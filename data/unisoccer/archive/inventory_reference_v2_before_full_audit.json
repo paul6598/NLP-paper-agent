@@ -1,0 +1,46 @@
+{
+  "schema_version": "experiment-reference-v2",
+  "paper_id": "unisoccer",
+  "pdf_sha256": "dde279ff4e2ec561c74ef1f4d38c498e6c957c7cb5da0cc5e7293d27e95be8eb",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": false,
+  "scope": "제공 PDF 본문과 부록의 경험적 비교·평가 및 별도 절차를 명시한 정성 실험. 이론 증명·방법 도식·데이터 통계는 제외.",
+  "boundary_policy": "data/EVALUATION_PROTOCOL.md",
+  "experiments": [],
+  "unresolved_coverage": [
+    "§5.3 Table 4/5의 각 조작 변수를 구조화하고, Appendix D.2 Table 10을 본문의 foul 평가와 연결하는지 확정 필요.",
+    "Appendix D.1 training curves와 D.3 qualitative examples를 부모 실험에 연결해야 함."
+  ],
+  "legacy_inventory_hints": [
+    {
+      "id": "UNI-01",
+      "paper_id": "unisoccer",
+      "kind": "inventory",
+      "anchor": "§5.2–5.3과 Tables 2–5",
+      "check": "한 표에 실린 서로 다른 평가 과제와 각 ablation을 구분했는가?",
+      "gold": [
+        "본 비교의 이벤트 분류·해설 생성·멀티뷰 파울 인식을 각각 식별",
+        "Table 2의 이벤트 분류와 해설 생성은 같은 표지만 과제·평가셋·지표를 구별",
+        "Tables 4–5는 SoccerReplay-test에서 각 과제의 사전학습/학습 전략을 바꾸는 별도 비교로 식별"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.4 downstream tasks"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "Table 2 및 §5.1–5.2"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "Tables 3–4"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "Table 5"
+        }
+      ]
+    }
+  ]
+}

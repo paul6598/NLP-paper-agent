@@ -1,0 +1,193 @@
+{
+  "schema_version": "paper-coverage-audit-v1",
+  "paper_id": "soccerclip",
+  "date": "2026-11-29",
+  "annotation_status": "assistant_draft",
+  "source_page_count": 12,
+  "source_pdf_sha256": null,
+  "source_review_method": "web_pdf_full_text",
+  "coverage_complete": true,
+  "source_binding_ready": false,
+  "evidence_index": [
+    {
+      "experiment_id": "CLIP-E01",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§IV-A"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "Table 1"
+        },
+        {
+          "pdf_page": 9,
+          "locator": "Fig. 6"
+        }
+      ],
+      "boundary_rule": "Fig. 6 class breakdown은 동일 평가의 supporting view."
+    },
+    {
+      "experiment_id": "CLIP-E02",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§IV-A.1"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "Table 2"
+        }
+      ],
+      "boundary_rule": "SoccerNet과 데이터/출력/평가 프로토콜 차이로 분리."
+    },
+    {
+      "experiment_id": "CLIP-E03",
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "prompt construction"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "Table 3"
+        },
+        {
+          "pdf_page": 10,
+          "locator": "Table 5 prompt conditions"
+        }
+      ],
+      "boundary_rule": "Tables 3/5의 반복 prompt 변형은 같은 설계; loss 비교는 별도."
+    },
+    {
+      "experiment_id": "CLIP-E04",
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "Table 4"
+        },
+        {
+          "pdf_page": 9,
+          "locator": "augmentation discussion"
+        },
+        {
+          "pdf_page": 10,
+          "locator": "Table 5 augmentation conditions"
+        }
+      ],
+      "boundary_rule": "Tables 4/5의 중복 조건은 하나의 augmentation intervention."
+    },
+    {
+      "experiment_id": "CLIP-E05",
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Fig. 7"
+        }
+      ],
+      "boundary_rule": "학습 default값을 추출하는 것과 별도 length sweep을 구별."
+    },
+    {
+      "experiment_id": "CLIP-E06",
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Table 5, loss function discussion"
+        }
+      ],
+      "boundary_rule": "같은 Table 5라도 prompt/augmentation과 조작이 달라 독립 실험."
+    }
+  ],
+  "not_independent_experiments": [
+    {
+      "pdf_page": 1,
+      "locator": "pp.1–7, Figs.1–5",
+      "reason": "background and method/preprocessing diagrams; settings used as evidence"
+    },
+    {
+      "pdf_page": 10,
+      "locator": "pp.10–12",
+      "reason": "conclusion/references/author biographies after Table 5"
+    }
+  ],
+  "findings": [
+    "Prompt/augmentation 외 sequence length와 loss function 실험도 추가했다.",
+    "Table5의 여러 조작은 분리하되 앞 표와 반복되는 prompt/augmentation 조건은 중복 실험으로 세지 않았다.",
+    "웹 PDF 전체 텍스트를 검토했지만 로컬 파일 및 SHA 연결은 미완료다. 읽히지 않는 세부 표 수치를 정답으로 추정하지 않았다."
+  ],
+  "pending_review": [
+    "assistant 작성 전체 목록 초안: 실험 경계/수치/claim 연결을 사람이 교차 검토해야 함.",
+    "결과·설정 기준은 주요 요건의 표본이며 모든 사실의 전수 정답은 아님.",
+    "새 reference를 사용한 Agent 실행 및 독립 judge 평가 미수행.",
+    "같은 판본 로컬 PDF 및 SHA256 binding 미완료."
+  ],
+  "checks_by_experiment": {
+    "CLIP-E01": {
+      "analysis": [
+        "CLIP-02"
+      ],
+      "claim_link": [
+        "CLIP-FULL-01-L"
+      ],
+      "settings": [
+        "CLIP-04",
+        "CLIP-05"
+      ]
+    },
+    "CLIP-E02": {
+      "analysis": [
+        "CLIP-03"
+      ],
+      "claim_link": [
+        "CLIP-FULL-02-L"
+      ],
+      "settings": [
+        "CLIP-06"
+      ]
+    },
+    "CLIP-E03": {
+      "analysis": [
+        "CLIP-FULL-03-R"
+      ],
+      "claim_link": [
+        "CLIP-FULL-03-L"
+      ],
+      "settings": [
+        "CLIP-FULL-03-S"
+      ]
+    },
+    "CLIP-E04": {
+      "analysis": [
+        "CLIP-FULL-04-R"
+      ],
+      "claim_link": [
+        "CLIP-FULL-04-L"
+      ],
+      "settings": [
+        "CLIP-FULL-04-S"
+      ]
+    },
+    "CLIP-E05": {
+      "analysis": [
+        "CLIP-FULL-05-R"
+      ],
+      "claim_link": [
+        "CLIP-FULL-05-L"
+      ],
+      "settings": [
+        "CLIP-FULL-05-S"
+      ]
+    },
+    "CLIP-E06": {
+      "analysis": [
+        "CLIP-FULL-06-R"
+      ],
+      "claim_link": [
+        "CLIP-FULL-06-L"
+      ],
+      "settings": [
+        "CLIP-FULL-06-S"
+      ]
+    }
+  }
+}

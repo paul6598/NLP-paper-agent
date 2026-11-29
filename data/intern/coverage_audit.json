@@ -1,0 +1,602 @@
+{
+  "schema_version": "paper-coverage-audit-v1",
+  "paper_id": "intern",
+  "date": "2026-11-29",
+  "annotation_status": "assistant_draft",
+  "source_page_count": 27,
+  "source_pdf_sha256": "add122ae7ce9d53876348ed04656c6e23d9164cbfe3b73f884790b4999ad9863",
+  "source_review_method": "local_pdf_text_with_table_and_caption_crosscheck",
+  "coverage_complete": true,
+  "source_binding_ready": true,
+  "evidence_index": [
+    {
+      "experiment_id": "INTERN-E01",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1.1, Table 2"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "Table 15의 Action Recognition 집계"
+        }
+      ],
+      "boundary_rule": "Table 15는 기존 결과의 집계이므로 독립 실험을 추가하지 않음."
+    },
+    {
+      "experiment_id": "INTERN-E02",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1.1, Table 3"
+        }
+      ],
+      "boundary_rule": "linear probing과 학습 head가 달라 분리."
+    },
+    {
+      "experiment_id": "INTERN-E03",
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "Table 4"
+        }
+      ],
+      "boundary_rule": "attentive probing과 head/입력 절차 차이 보존."
+    },
+    {
+      "experiment_id": "INTERN-E04",
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "Tables 5–6"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "Table 15의 Zero-shot Action Recognition 집계"
+        }
+      ],
+      "boundary_rule": "같은 zero-shot 절차의 여러 데이터셋을 outcomes로 보존."
+    },
+    {
+      "experiment_id": "INTERN-E05",
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "§5.1.2"
+        },
+        {
+          "pdf_page": 9,
+          "locator": "Table 7"
+        }
+      ],
+      "boundary_rule": "주 방법 비교와 feature-layer 선택 ablation은 분리."
+    },
+    {
+      "experiment_id": "INTERN-E06",
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§5.1.2, Table 8"
+        }
+      ],
+      "boundary_rule": "localization과 task/head/metric이 달라 분리."
+    },
+    {
+      "experiment_id": "INTERN-E07",
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§5.2.1, Table 9"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "Table 15 Retrieval 집계"
+        },
+        {
+          "pdf_page": 26,
+          "locator": "Appendix C.2, Table 24"
+        }
+      ],
+      "boundary_rule": "Table 24는 같은 평가의 추가 조건/지표이며 새 학습 프로토콜이 아님."
+    },
+    {
+      "experiment_id": "INTERN-E08",
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§5.2.1, Table 10"
+        }
+      ],
+      "boundary_rule": "zero-shot retrieval과 학습 유무가 달라 독립 항목."
+    },
+    {
+      "experiment_id": "INTERN-E09",
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "§5.2.2, Table 11"
+        }
+      ],
+      "boundary_rule": "Table 11의 관련 grounding/highlight outcomes는 동일 방법 비교 안에서 보존."
+    },
+    {
+      "experiment_id": "INTERN-E10",
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "§5.2.3, Table 12"
+        }
+      ],
+      "boundary_rule": "동일 표라도 fine-tuning과 별도 절차."
+    },
+    {
+      "experiment_id": "INTERN-E11",
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "§5.2.3, Table 12"
+        }
+      ],
+      "boundary_rule": "zero-shot과 학습 유무를 분리."
+    },
+    {
+      "experiment_id": "INTERN-E12",
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Table 13(a), §5.2.3"
+        }
+      ],
+      "boundary_rule": "audio classification과 출력 task가 달라 분리."
+    },
+    {
+      "experiment_id": "INTERN-E13",
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Table 13(b)"
+        }
+      ],
+      "boundary_rule": "Table 13(a) QA와 별도 task/head."
+    },
+    {
+      "experiment_id": "INTERN-E14",
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§5.3, Table 14"
+        }
+      ],
+      "boundary_rule": "Stage2 matching QA(Table 25), 영화 multi-scene QA(Table 26)와 분리."
+    },
+    {
+      "experiment_id": "INTERN-E15",
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "Figs. 4–5"
+        },
+        {
+          "pdf_page": 13,
+          "locator": "Figs. 6–7"
+        },
+        {
+          "pdf_page": 14,
+          "locator": "Figs. 8–9"
+        }
+      ],
+      "boundary_rule": "별도로 구성한 정성 질문 프로토콜이며 여러 그림을 별개 성공률 실험으로 세지 않음."
+    },
+    {
+      "experiment_id": "INTERN-E16",
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "Table 16"
+        },
+        {
+          "pdf_page": 12,
+          "locator": "§5.4.2"
+        }
+      ],
+      "boundary_rule": "Table 15 요약과 다르게 별도 사전학습 intervention. 여러 요인을 동시에 바꾼 행에서 원인을 단정하지 않음."
+    },
+    {
+      "experiment_id": "INTERN-E17",
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§5.4.3 Encoder Alignment"
+        },
+        {
+          "pdf_page": 15,
+          "locator": "Table 17"
+        }
+      ],
+      "boundary_rule": "caption/segmentation 개입(Table 18)과 분리."
+    },
+    {
+      "experiment_id": "INTERN-E18",
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§5.4.3 Caption Fusion"
+        },
+        {
+          "pdf_page": 15,
+          "locator": "Table 18"
+        }
+      ],
+      "boundary_rule": "같은 ablation 표의 복합 변형이며 차이를 caption 단독의 효과로 단정하지 않음."
+    },
+    {
+      "experiment_id": "INTERN-E19",
+      "evidence": [
+        {
+          "pdf_page": 14,
+          "locator": "§5.4.4"
+        },
+        {
+          "pdf_page": 15,
+          "locator": "Table 19"
+        }
+      ],
+      "boundary_rule": "주 Stage3 model 비교와 별도 intervention."
+    },
+    {
+      "experiment_id": "INTERN-E20",
+      "evidence": [
+        {
+          "pdf_page": 25,
+          "locator": "Appendix C.1"
+        },
+        {
+          "pdf_page": 26,
+          "locator": "Table 23"
+        }
+      ],
+      "boundary_rule": "주 Table 7의 모델 비교와 다른 조작이며 각 layer는 조건."
+    },
+    {
+      "experiment_id": "INTERN-E21",
+      "evidence": [
+        {
+          "pdf_page": 26,
+          "locator": "Table 25"
+        },
+        {
+          "pdf_page": 27,
+          "locator": "Appendix C.3"
+        }
+      ],
+      "boundary_rule": "주 Table 14와 model stage/추론 방법 차이로 분리."
+    },
+    {
+      "experiment_id": "INTERN-E22",
+      "evidence": [
+        {
+          "pdf_page": 27,
+          "locator": "Appendix C.4, Table 26"
+        }
+      ],
+      "boundary_rule": "주 benchmark QA와 입력 장면 범위·별도 benchmark protocol 차이로 분리."
+    }
+  ],
+  "not_independent_experiments": [
+    {
+      "pdf_page": 1,
+      "locator": "Fig. 1",
+      "reason": "overview summarizing downstream evaluations"
+    },
+    {
+      "pdf_page": 3,
+      "locator": "Fig. 2",
+      "reason": "framework"
+    },
+    {
+      "pdf_page": 5,
+      "locator": "Table 1/Fig. 3",
+      "reason": "pretraining datasets and captioning framework"
+    },
+    {
+      "pdf_page": 15,
+      "locator": "Potential Biases",
+      "reason": "caption demographic keyword statistics, not a measured model bias evaluation"
+    },
+    {
+      "pdf_page": 16,
+      "locator": "pp.16–22",
+      "reason": "references"
+    },
+    {
+      "pdf_page": 23,
+      "locator": "Table 20",
+      "reason": "encoder architecture"
+    },
+    {
+      "pdf_page": 24,
+      "locator": "Tables 21–22",
+      "reason": "data statistics and caption fusion prompt"
+    },
+    {
+      "pdf_page": 25,
+      "locator": "Fig. 10",
+      "reason": "generated caption examples, no independent quality comparison"
+    }
+  ],
+  "findings": [
+    "Fine-tuning, attentive/linear probing, zero-shot, Stage2 matching QA, Stage3 LLM QA의 절차를 분리했다.",
+    "Stage2/3 ablation, feature layer ablation과 MoVQA를 추가했다.",
+    "Table15는 기존 평가의 집계, Table24는 zero-shot retrieval의 추가 지표/조건으로 연결했다.",
+    "Table25의 데이터셋은 LSMDC지만 C.3 본문은 VATEX로 표기한다. 출처 충돌을 기록했다.",
+    "현재 default max_experiments=12는 22개 실험 초안보다 작다. 초과 시 코드가 중단하므로 실행 전 공통 예산 검토가 필요하다."
+  ],
+  "pending_review": [
+    "assistant 작성 전체 목록 초안: 실험 경계/수치/claim 연결을 사람이 교차 검토해야 함.",
+    "결과·설정 기준은 주요 요건의 표본이며 모든 사실의 전수 정답은 아님.",
+    "새 reference를 사용한 Agent 실행 및 독립 judge 평가 미수행.",
+    "22개 초안과 Agent default max_experiments=12의 한도 불일치. 평가 실행 전 공통 예산 결정 필요."
+  ],
+  "checks_by_experiment": {
+    "INTERN-E01": {
+      "analysis": [
+        "INTERN-02"
+      ],
+      "claim_link": [
+        "INTERN-FULL-01-L"
+      ],
+      "settings": [
+        "INTERN-05",
+        "INTERN-FULL-01-S"
+      ]
+    },
+    "INTERN-E02": {
+      "analysis": [
+        "INTERN-FULL-02-R"
+      ],
+      "claim_link": [
+        "INTERN-FULL-02-L"
+      ],
+      "settings": [
+        "INTERN-05",
+        "INTERN-FULL-02-S"
+      ]
+    },
+    "INTERN-E03": {
+      "analysis": [
+        "INTERN-FULL-03-R"
+      ],
+      "claim_link": [
+        "INTERN-FULL-03-L"
+      ],
+      "settings": [
+        "INTERN-05",
+        "INTERN-FULL-03-S"
+      ]
+    },
+    "INTERN-E04": {
+      "analysis": [
+        "INTERN-FULL-04-R"
+      ],
+      "claim_link": [
+        "INTERN-FULL-04-L"
+      ],
+      "settings": [
+        "INTERN-05",
+        "INTERN-FULL-04-S"
+      ]
+    },
+    "INTERN-E05": {
+      "analysis": [
+        "INTERN-FULL-05-R"
+      ],
+      "claim_link": [
+        "INTERN-FULL-05-L"
+      ],
+      "settings": [
+        "INTERN-05",
+        "INTERN-FULL-05-S"
+      ]
+    },
+    "INTERN-E06": {
+      "analysis": [
+        "INTERN-FULL-06-R"
+      ],
+      "claim_link": [
+        "INTERN-FULL-06-L"
+      ],
+      "settings": [
+        "INTERN-05",
+        "INTERN-FULL-06-S"
+      ]
+    },
+    "INTERN-E07": {
+      "analysis": [
+        "INTERN-FULL-07-R"
+      ],
+      "claim_link": [
+        "INTERN-FULL-07-L"
+      ],
+      "settings": [
+        "INTERN-05",
+        "INTERN-06",
+        "INTERN-FULL-07-S"
+      ]
+    },
+    "INTERN-E08": {
+      "analysis": [
+        "INTERN-FULL-08-R"
+      ],
+      "claim_link": [
+        "INTERN-FULL-08-L"
+      ],
+      "settings": [
+        "INTERN-05",
+        "INTERN-06",
+        "INTERN-FULL-08-S"
+      ]
+    },
+    "INTERN-E09": {
+      "analysis": [
+        "INTERN-FULL-09-R"
+      ],
+      "claim_link": [
+        "INTERN-FULL-09-L"
+      ],
+      "settings": [
+        "INTERN-05",
+        "INTERN-FULL-09-S"
+      ]
+    },
+    "INTERN-E10": {
+      "analysis": [
+        "INTERN-03",
+        "INTERN-FULL-10-R"
+      ],
+      "claim_link": [
+        "INTERN-FULL-10-L"
+      ],
+      "settings": [
+        "INTERN-05",
+        "INTERN-FULL-10-S"
+      ]
+    },
+    "INTERN-E11": {
+      "analysis": [
+        "INTERN-03",
+        "INTERN-FULL-11-R"
+      ],
+      "claim_link": [
+        "INTERN-FULL-11-L"
+      ],
+      "settings": [
+        "INTERN-05",
+        "INTERN-FULL-11-S"
+      ]
+    },
+    "INTERN-E12": {
+      "analysis": [
+        "INTERN-FULL-12-R"
+      ],
+      "claim_link": [
+        "INTERN-FULL-12-L"
+      ],
+      "settings": [
+        "INTERN-05",
+        "INTERN-FULL-12-S"
+      ]
+    },
+    "INTERN-E13": {
+      "analysis": [
+        "INTERN-FULL-13-R"
+      ],
+      "claim_link": [
+        "INTERN-FULL-13-L"
+      ],
+      "settings": [
+        "INTERN-05",
+        "INTERN-FULL-13-S"
+      ]
+    },
+    "INTERN-E14": {
+      "analysis": [
+        "INTERN-04"
+      ],
+      "claim_link": [
+        "INTERN-L01"
+      ],
+      "settings": [
+        "INTERN-05",
+        "INTERN-FULL-14-S"
+      ]
+    },
+    "INTERN-E15": {
+      "analysis": [
+        "INTERN-FULL-15-R"
+      ],
+      "claim_link": [
+        "INTERN-FULL-15-L"
+      ],
+      "settings": [
+        "INTERN-FULL-15-S"
+      ]
+    },
+    "INTERN-E16": {
+      "analysis": [
+        "INTERN-FULL-16-R"
+      ],
+      "claim_link": [
+        "INTERN-FULL-16-L"
+      ],
+      "settings": [
+        "INTERN-07"
+      ]
+    },
+    "INTERN-E17": {
+      "analysis": [
+        "INTERN-FULL-17-R"
+      ],
+      "claim_link": [
+        "INTERN-FULL-17-L"
+      ],
+      "settings": [
+        "INTERN-FULL-17-S"
+      ]
+    },
+    "INTERN-E18": {
+      "analysis": [
+        "INTERN-FULL-18-R"
+      ],
+      "claim_link": [
+        "INTERN-FULL-18-L"
+      ],
+      "settings": [
+        "INTERN-FULL-18-S"
+      ]
+    },
+    "INTERN-E19": {
+      "analysis": [
+        "INTERN-FULL-19-R"
+      ],
+      "claim_link": [
+        "INTERN-FULL-19-L"
+      ],
+      "settings": [
+        "INTERN-FULL-19-S"
+      ]
+    },
+    "INTERN-E20": {
+      "analysis": [
+        "INTERN-FULL-20-R"
+      ],
+      "claim_link": [
+        "INTERN-FULL-20-L"
+      ],
+      "settings": [
+        "INTERN-FULL-20-S"
+      ]
+    },
+    "INTERN-E21": {
+      "analysis": [
+        "INTERN-FULL-21-R"
+      ],
+      "claim_link": [
+        "INTERN-FULL-21-L"
+      ],
+      "settings": [
+        "INTERN-FULL-21-S"
+      ]
+    },
+    "INTERN-E22": {
+      "analysis": [
+        "INTERN-FULL-22-R"
+      ],
+      "claim_link": [
+        "INTERN-FULL-22-L"
+      ],
+      "settings": [
+        "INTERN-FULL-22-S"
+      ]
+    }
+  }
+}

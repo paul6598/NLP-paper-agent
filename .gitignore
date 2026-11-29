@@ -1,0 +1,16 @@
+api.key
+.env
+__pycache__/
+*.pyc
+
+# Source PDFs and private local execution artifacts
+*.pdf
+.env.*
+!*.env.example
+/runs/*
+!/runs/attention_is_all_you_need_demo/
+/runs/attention_is_all_you_need_demo/*
+!/runs/attention_is_all_you_need_demo/inspection.md
+!/runs/attention_is_all_you_need_demo/inspection.json
+!/runs/attention_is_all_you_need_demo/run_status.json
+/pilot/BitFit_ACL2022.extracted.txt

@@ -1,0 +1,955 @@
+{
+  "schema_version": "experiment-reference-v2",
+  "paper_id": "intern",
+  "pdf_sha256": "add122ae7ce9d53876348ed04656c6e23d9164cbfe3b73f884790b4999ad9863",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": true,
+  "scope": "제공 PDF 본문과 부록의 경험적 비교·평가 및 별도 절차를 명시한 정성 실험. 이론 증명·방법 도식·데이터 통계는 제외.",
+  "boundary_policy": "data/EVALUATION_PROTOCOL.md",
+  "experiments": [
+    {
+      "id": "INTERN-E01",
+      "question": "fine-tuning 후 행동 인식 성능은 어떠한가?",
+      "varied_conditions": [
+        "Stage1 1B/6B",
+        "8/16 frames",
+        "baselines"
+      ],
+      "evaluation_units": [
+        "K400",
+        "K600",
+        "K700",
+        "SSv2",
+        "MiT",
+        "ANet",
+        "HACS"
+      ],
+      "protocol": "backbone을 포함해 task별 fine-tuning 후 top-1 비교.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1.1, Table 2"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "Table 15의 Action Recognition 집계"
+        }
+      ],
+      "boundary_rule": "Table 15는 기존 결과의 집계이므로 독립 실험을 추가하지 않음.",
+      "annotation_basis": {
+        "analysis": [
+          "6B 8→16 frames: K400 91.9→92.1, SSv2 77.5→77.4."
+        ],
+        "settings": [
+          "Stage1, end-to-end fine-tuning, 해당 6B 비교는 224 해상도."
+        ],
+        "claim_link": [
+          "video representation의 downstream 성능을 검증하나 프레임 증가가 모든 task에 유리하지 않음."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 7,
+            "locator": "§5.1.1, Table 2"
+          },
+          {
+            "pdf_page": 11,
+            "locator": "Table 15의 Action Recognition 집계"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INTERN-E02",
+      "question": "frozen backbone의 attentive probing 성능은?",
+      "varied_conditions": [
+        "Stage2 1B/6B",
+        "frozen baselines"
+      ],
+      "evaluation_units": [
+        "K400",
+        "K600",
+        "K700",
+        "MiT",
+        "SSv2"
+      ],
+      "protocol": "backbone을 고정하고 attention pooling classifier를 학습.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1.1, Table 3"
+        }
+      ],
+      "boundary_rule": "linear probing과 학습 head가 달라 분리.",
+      "annotation_basis": {
+        "analysis": [
+          "6B K400 88.8, SSv2 67.7; SSv2 V-JEPA 72.2보다 낮음."
+        ],
+        "settings": [
+          "backbone frozen, 추가 attention pooling head 학습."
+        ],
+        "claim_link": [
+          "표현의 전이성을 검증하되 전체 fine-tuning 결과와 같은 절차로 비교하지 않음."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 7,
+            "locator": "§5.1.1, Table 3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INTERN-E03",
+      "question": "linear probing에서 Stage2 표현의 변화는?",
+      "varied_conditions": [
+        "Stage1/Stage2",
+        "1B/6B",
+        "baselines"
+      ],
+      "evaluation_units": [
+        "K400",
+        "SSv2",
+        "UCF-101",
+        "HMDB-51"
+      ],
+      "protocol": "frozen representation에 linear head를 학습.",
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "Table 4"
+        }
+      ],
+      "boundary_rule": "attentive probing과 head/입력 절차 차이 보존.",
+      "annotation_basis": {
+        "analysis": [
+          "6B Stage1→2: K400 82.0→84.2, SSv2 47.8→56.7."
+        ],
+        "settings": [
+          "16×224 입력, backbone frozen, linear head."
+        ],
+        "claim_link": [
+          "Stage2 정렬 후에도 행동 정보가 전이됨을 검사."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 8,
+            "locator": "Table 4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INTERN-E04",
+      "question": "zero-shot 행동 분류는 얼마나 일반화되는가?",
+      "varied_conditions": [
+        "Stage2 1B/6B",
+        "baselines"
+      ],
+      "evaluation_units": [
+        "K400",
+        "K600",
+        "K700",
+        "UCF",
+        "HMDB",
+        "MiT",
+        "SSv2-MC",
+        "Charades"
+      ],
+      "protocol": "text-video matching 기반 zero-shot 분류.",
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "Tables 5–6"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "Table 15의 Zero-shot Action Recognition 집계"
+        }
+      ],
+      "boundary_rule": "같은 zero-shot 절차의 여러 데이터셋을 outcomes로 보존.",
+      "annotation_basis": {
+        "analysis": [
+          "K400 6B 72.7 < 1B 73.1; 모든 규모 증가가 이득은 아님."
+        ],
+        "settings": [
+          "Stage2, zero-shot, 8 frames; downstream classification fine-tuning과 구별."
+        ],
+        "claim_link": [
+          "언어 정렬 표현의 zero-shot 전이 근거."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 8,
+            "locator": "Tables 5–6"
+          },
+          {
+            "pdf_page": 11,
+            "locator": "Table 15의 Zero-shot Action Recognition 집계"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INTERN-E05",
+      "question": "temporal action localization 성능은?",
+      "varied_conditions": [
+        "1B/6B features",
+        "baselines"
+      ],
+      "evaluation_units": [
+        "THUMOS14/ActivityNet/HACS/FineAction"
+      ],
+      "protocol": "사전 추출 feature에 ActionFormer를 학습해 localization mAP 평가.",
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "§5.1.2"
+        },
+        {
+          "pdf_page": 9,
+          "locator": "Table 7"
+        }
+      ],
+      "boundary_rule": "주 방법 비교와 feature-layer 선택 ablation은 분리.",
+      "annotation_basis": {
+        "analysis": [
+          "6B mAP은 THUMOS14 72.0, HACS 43.3, ActivityNet 41.2, FineAction 27.7."
+        ],
+        "settings": [
+          "ActionFormer downstream head; feature-layer 선택은 Table 23 별도 ablation과 연결."
+        ],
+        "claim_link": [
+          "clip-level 표현의 시간 위치 검출 전이를 검증."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 8,
+            "locator": "§5.1.2"
+          },
+          {
+            "pdf_page": 9,
+            "locator": "Table 7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INTERN-E06",
+      "question": "video instance segmentation으로 전이되는가?",
+      "varied_conditions": [
+        "InternVideo2",
+        "InternViT",
+        "Swin"
+      ],
+      "evaluation_units": [
+        "YouTube-VIS 2019"
+      ],
+      "protocol": "Mask2Former와 ViT adapter를 사용하여 instance segmentation 평가.",
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§5.1.2, Table 8"
+        }
+      ],
+      "boundary_rule": "localization과 task/head/metric이 달라 분리.",
+      "annotation_basis": {
+        "analysis": [
+          "6B AP 64.2 vs InternViT 63.4, Swin 60.3."
+        ],
+        "settings": [
+          "Mask2Former + ViT adapter, YouTube-VIS 2019."
+        ],
+        "claim_link": [
+          "다른 dense prediction task로 표현이 전이되는 근거."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 9,
+            "locator": "§5.1.2, Table 8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INTERN-E07",
+      "question": "zero-shot text-video retrieval 성능은?",
+      "varied_conditions": [
+        "Stage2 1B/6B",
+        "4/8 frames",
+        "baselines"
+      ],
+      "evaluation_units": [
+        "MSRVTT",
+        "DiDeMo",
+        "ActivityNet",
+        "MSVD",
+        "LSMDC",
+        "VATEX (Appendix Table 24)"
+      ],
+      "protocol": "task fine-tuning 없이 text↔video retrieval. 부록의 R@1/5/10과 프레임 조건 포함.",
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§5.2.1, Table 9"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "Table 15 Retrieval 집계"
+        },
+        {
+          "pdf_page": 26,
+          "locator": "Appendix C.2, Table 24"
+        }
+      ],
+      "boundary_rule": "Table 24는 같은 평가의 추가 조건/지표이며 새 학습 프로토콜이 아님.",
+      "annotation_basis": {
+        "analysis": [
+          "6B MSRVTT R@1 T2V 55.9, V2T 53.7. 방향과 zero-shot 조건을 구별."
+        ],
+        "settings": [
+          "주 비교 8 frames uniform sampling, R@1 양방향; Table 24의 4/8 frames와 R@5/10은 추가 조건/지표."
+        ],
+        "claim_link": [
+          "video-text alignment의 retrieval 전이 목적을 검증."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 9,
+            "locator": "§5.2.1, Table 9"
+          },
+          {
+            "pdf_page": 11,
+            "locator": "Table 15 Retrieval 집계"
+          },
+          {
+            "pdf_page": 26,
+            "locator": "Appendix C.2, Table 24"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INTERN-E08",
+      "question": "retrieval fine-tuning 후 성능은?",
+      "varied_conditions": [
+        "Stage2 1B/6B",
+        "baselines"
+      ],
+      "evaluation_units": [
+        "video retrieval benchmarks"
+      ],
+      "protocol": "각 retrieval dataset에서 fine-tuning 후 양방향 recall 평가.",
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§5.2.1, Table 10"
+        }
+      ],
+      "boundary_rule": "zero-shot retrieval과 학습 유무가 달라 독립 항목.",
+      "annotation_basis": {
+        "analysis": [
+          "6B MSRVTT R@1 T2V 62.8, V2T 60.2."
+        ],
+        "settings": [
+          "8 frames uniform sampling, R@1; dataset별 fine-tuning."
+        ],
+        "claim_link": [
+          "정렬 표현을 task에 적응시켰을 때의 성능 근거."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 9,
+            "locator": "§5.2.1, Table 10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INTERN-E09",
+      "question": "자연어 temporal grounding/highlight는 가능한가?",
+      "varied_conditions": [
+        "1B/6B features",
+        "baselines"
+      ],
+      "evaluation_units": [
+        "QVHighlights/Charades-STA"
+      ],
+      "protocol": "CG-DETR에 feature를 제공하여 구간 grounding 및 highlight 평가.",
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "§5.2.2, Table 11"
+        }
+      ],
+      "boundary_rule": "Table 11의 관련 grounding/highlight outcomes는 동일 방법 비교 안에서 보존.",
+      "annotation_basis": {
+        "analysis": [
+          "Charades-STA R1@0.5는 1B 68.36, 6B 70.03."
+        ],
+        "settings": [
+          "CG-DETR, QVHighlights와 Charades-STA; metric/threshold 보존."
+        ],
+        "claim_link": [
+          "video-language 표현의 시간 구간 정렬 활용성을 검증."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "§5.2.2, Table 11"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INTERN-E10",
+      "question": "zero-shot text-audio retrieval 성능은?",
+      "varied_conditions": [
+        "Stage2 6B",
+        "baselines"
+      ],
+      "evaluation_units": [
+        "AudioCaps/Clotho v1/v2"
+      ],
+      "protocol": "downstream fine-tuning 없이 text-to-audio R@1 평가.",
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "§5.2.3, Table 12"
+        }
+      ],
+      "boundary_rule": "동일 표라도 fine-tuning과 별도 절차.",
+      "annotation_basis": {
+        "analysis": [
+          "AudioCaps 37.1, Clotho v1/v2 17.4 R@1."
+        ],
+        "settings": [
+          "zero-shot 영역과 fine-tuning 영역을 구별."
+        ],
+        "claim_link": [
+          "audio까지 포함한 multimodal 정렬의 전이성 근거."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "§5.2.3, Table 12"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INTERN-E11",
+      "question": "fine-tuned text-audio retrieval 성능은?",
+      "varied_conditions": [
+        "Stage2 6B",
+        "baselines"
+      ],
+      "evaluation_units": [
+        "AudioCaps/Clotho v1/v2"
+      ],
+      "protocol": "각 audio retrieval dataset fine-tuning 후 text-to-audio R@1.",
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "§5.2.3, Table 12"
+        }
+      ],
+      "boundary_rule": "zero-shot과 학습 유무를 분리.",
+      "annotation_basis": {
+        "analysis": [
+          "AudioCaps 55.2, Clotho v1 25.3, v2 27.2."
+        ],
+        "settings": [
+          "fine-tuning 결과이며 zero-shot 37.1과 조건을 구별."
+        ],
+        "claim_link": [
+          "audio retrieval에 적응했을 때 얻는 성능 근거."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "§5.2.3, Table 12"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INTERN-E12",
+      "question": "audio question answering 성능은?",
+      "varied_conditions": [
+        "Stage2 6B",
+        "baselines"
+      ],
+      "evaluation_units": [
+        "Clotho-AQA",
+        "Audio-MusicAVQA (AMAVQA)"
+      ],
+      "protocol": "audio QA downstream fine-tuning 평가.",
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Table 13(a), §5.2.3"
+        }
+      ],
+      "boundary_rule": "audio classification과 출력 task가 달라 분리.",
+      "annotation_basis": {
+        "analysis": [
+          "Clotho-AQA 30.14, AMAVQA 80.51."
+        ],
+        "settings": [
+          "fine-tuned audio QA이며 Table 14의 Stage3 video LLM QA와 구별."
+        ],
+        "claim_link": [
+          "audio representation의 QA 활용을 검증."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Table 13(a), §5.2.3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INTERN-E13",
+      "question": "audio classification 성능은?",
+      "varied_conditions": [
+        "Stage2 6B",
+        "BEATs 등"
+      ],
+      "evaluation_units": [
+        "ESC-50"
+      ],
+      "protocol": "audio classification fine-tuning 후 accuracy 비교.",
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Table 13(b)"
+        }
+      ],
+      "boundary_rule": "Table 13(a) QA와 별도 task/head.",
+      "annotation_basis": {
+        "analysis": [
+          "InternVideo2 98.6 vs BEATs 98.1."
+        ],
+        "settings": [
+          "ESC-50, fine-tuning, accuracy."
+        ],
+        "claim_link": [
+          "audio 표현의 분류 전이 근거."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Table 13(b)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INTERN-E14",
+      "question": "VideoChat2 기반 video LLM의 benchmark QA 성능은?",
+      "varied_conditions": [
+        "Stage3 1B/6B",
+        "F8/F16",
+        "baselines"
+      ],
+      "evaluation_units": [
+        "MVBench/EgoSchema/PerceptionTest"
+      ],
+      "protocol": "video LLM instruction tuning 후 benchmark QA 비교.",
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§5.3, Table 14"
+        }
+      ],
+      "boundary_rule": "Stage2 matching QA(Table 25), 영화 multi-scene QA(Table 26)와 분리.",
+      "annotation_basis": {
+        "analysis": [
+          "6B F16 67.2/60.0/63.4; EgoSchema Gemini 72.2보다 낮음."
+        ],
+        "settings": [
+          "Stage3 VideoChat2; F16 condition을 보존."
+        ],
+        "claim_link": [
+          "video representation을 LLM에 연결한 이해 성능 근거이며 모든 benchmark 최고라는 주장은 피함."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 11,
+            "locator": "§5.3, Table 14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INTERN-E15",
+      "question": "선택한 video-language 사례에서 응답은 어떻게 다른가?",
+      "varied_conditions": [
+        "InternVideo2 video LLM",
+        "Gemini 등"
+      ],
+      "evaluation_units": [
+        "선택 영상·질문 사례"
+      ],
+      "protocol": "질문/영상과 모델별 자연어 응답을 비교한 정성 진단.",
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "Figs. 4–5"
+        },
+        {
+          "pdf_page": 13,
+          "locator": "Figs. 6–7"
+        },
+        {
+          "pdf_page": 14,
+          "locator": "Figs. 8–9"
+        }
+      ],
+      "boundary_rule": "별도로 구성한 정성 질문 프로토콜이며 여러 그림을 별개 성공률 실험으로 세지 않음.",
+      "annotation_basis": {
+        "analysis": [
+          "반복 동작 counting 사례에서 InternVideo2는 3회, Gemini는 6회로 답함. 선택 사례만으로 성공률을 계산하지 않음."
+        ],
+        "settings": [
+          "논문에 제시된 동일 영상·질문·모델 답변을 비교. benchmark 전체 표본과 동일시하지 않음."
+        ],
+        "claim_link": [
+          "counting, 동작/사건/공간 이해의 능력과 실패를 정성적으로 보이는 목적."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 12,
+            "locator": "Figs. 4–5"
+          },
+          {
+            "pdf_page": 13,
+            "locator": "Figs. 6–7"
+          },
+          {
+            "pdf_page": 14,
+            "locator": "Figs. 8–9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INTERN-E16",
+      "question": "Stage1 teacher/data/model 규모 선택의 영향은?",
+      "varied_conditions": [
+        "ViT1B/6B",
+        "InternVL",
+        "VideoMAE",
+        "훈련 데이터 조합"
+      ],
+      "evaluation_units": [
+        "K400/SSv2"
+      ],
+      "protocol": "Stage1 사전학습 구성을 바꾼 변형의 downstream top-1 비교.",
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "Table 16"
+        },
+        {
+          "pdf_page": 12,
+          "locator": "§5.4.2"
+        }
+      ],
+      "boundary_rule": "Table 15 요약과 다르게 별도 사전학습 intervention. 여러 요인을 동시에 바꾼 행에서 원인을 단정하지 않음.",
+      "annotation_basis": {
+        "analysis": [
+          "1B에서 VideoMAE teacher 추가 시 SSv2 76.5→77.1, K400 91.4→91.3."
+        ],
+        "settings": [
+          "8×224 입력. Table 16 row별 teacher/data/model 조건을 함께 대조."
+        ],
+        "claim_link": [
+          "다중 teacher의 complementary knowledge 설계 근거이나 모든 task 개선은 아님."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 11,
+            "locator": "Table 16"
+          },
+          {
+            "pdf_page": 12,
+            "locator": "§5.4.2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INTERN-E17",
+      "question": "Stage2 modality/encoder alignment의 영향은?",
+      "varied_conditions": [
+        "baseline",
+        "audio-text",
+        "audio-video-text",
+        "speech 추가"
+      ],
+      "evaluation_units": [
+        "MSRVTT zero-shot retrieval"
+      ],
+      "protocol": "ViT-B/BERT-B ablation에서 정렬 구성을 바꾸어 R@1 비교.",
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§5.4.3 Encoder Alignment"
+        },
+        {
+          "pdf_page": 15,
+          "locator": "Table 17"
+        }
+      ],
+      "boundary_rule": "caption/segmentation 개입(Table 18)과 분리.",
+      "annotation_basis": {
+        "analysis": [
+          "24.7→audio-text 24.0, audio-video-text 27.8, speech 추가 25.7."
+        ],
+        "settings": [
+          "ViT-B/BERT-B ablation; 6B 주 모델 수치를 섞지 않음.",
+          "Table 17–18 Stage2 ablation 입력은 8×224×224."
+        ],
+        "claim_link": [
+          "alignment 구성 효과와 일부 modality 추가의 역효과를 검토."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 13,
+            "locator": "§5.4.3 Encoder Alignment"
+          },
+          {
+            "pdf_page": 15,
+            "locator": "Table 17"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INTERN-E18",
+      "question": "caption 구성과 video segmentation의 영향은?",
+      "varied_conditions": [
+        "video captions",
+        "fused VAS",
+        "AutoShot segmentation"
+      ],
+      "evaluation_units": [
+        "MSRVTT zero-shot retrieval"
+      ],
+      "protocol": "caption과 segment 구성 변형을 비교.",
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§5.4.3 Caption Fusion"
+        },
+        {
+          "pdf_page": 15,
+          "locator": "Table 18"
+        }
+      ],
+      "boundary_rule": "같은 ablation 표의 복합 변형이며 차이를 caption 단독의 효과로 단정하지 않음.",
+      "annotation_basis": {
+        "analysis": [
+          "video 24.7, fused VAS 27.1, AutoShot 34.8 R@1."
+        ],
+        "settings": [
+          "ViT-B/BERT-B ablation, row별 caption fusion/segmentation 조건 보존.",
+          "Table 17–18 Stage2 ablation 입력은 8×224×224."
+        ],
+        "claim_link": [
+          "풍부한 caption 및 의미적 segment 구성의 training signal 근거."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 13,
+            "locator": "§5.4.3 Caption Fusion"
+          },
+          {
+            "pdf_page": 15,
+            "locator": "Table 18"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INTERN-E19",
+      "question": "Stage3 Q-Former instruction 사용 효과는?",
+      "varied_conditions": [
+        "with instruction",
+        "without instruction"
+      ],
+      "evaluation_units": [
+        "MVBench/NextQA/EgoSchema"
+      ],
+      "protocol": "Q-Former에 instruction을 넣는지 바꿔 QA 비교.",
+      "evidence": [
+        {
+          "pdf_page": 14,
+          "locator": "§5.4.4"
+        },
+        {
+          "pdf_page": 15,
+          "locator": "Table 19"
+        }
+      ],
+      "boundary_rule": "주 Stage3 model 비교와 별도 intervention.",
+      "annotation_basis": {
+        "analysis": [
+          "with:59.9/79.0/52.9, without:60.4/78.6/55.8. NextQA만 방향이 다름."
+        ],
+        "settings": [
+          "NextQA는 instruction training에 포함되었다는 조건을 보존."
+        ],
+        "claim_link": [
+          "instruction conditioning의 일반화 한계를 보이는 설계 선택 근거."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 14,
+            "locator": "§5.4.4"
+          },
+          {
+            "pdf_page": 15,
+            "locator": "Table 19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INTERN-E20",
+      "question": "feature extraction layer가 localization에 미치는 영향은?",
+      "varied_conditions": [
+        "last-1…last-7",
+        "1B/6B"
+      ],
+      "evaluation_units": [
+        "THUMOS14/ActivityNet/HACS/FineAction"
+      ],
+      "protocol": "추출 feature layer를 바꾸고 ActionFormer 성능 비교.",
+      "evidence": [
+        {
+          "pdf_page": 25,
+          "locator": "Appendix C.1"
+        },
+        {
+          "pdf_page": 26,
+          "locator": "Table 23"
+        }
+      ],
+      "boundary_rule": "주 Table 7의 모델 비교와 다른 조작이며 각 layer는 조건.",
+      "annotation_basis": {
+        "analysis": [
+          "6B THUMOS14는 last-1 70.3, last-6 72.0."
+        ],
+        "settings": [
+          "backbone feature layer를 조작; downstream은 ActionFormer."
+        ],
+        "claim_link": [
+          "주 localization에서 feature layer를 선택하는 근거."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 25,
+            "locator": "Appendix C.1"
+          },
+          {
+            "pdf_page": 26,
+            "locator": "Table 23"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INTERN-E21",
+      "question": "Stage2 matching 기반 multiple-choice QA 성능은?",
+      "varied_conditions": [
+        "Stage2 6B",
+        "baselines"
+      ],
+      "evaluation_units": [
+        "MSRVTT/LSMDC"
+      ],
+      "protocol": "질문 선택지와 video를 정렬해 multiple-choice 정확도 비교.",
+      "evidence": [
+        {
+          "pdf_page": 26,
+          "locator": "Table 25"
+        },
+        {
+          "pdf_page": 27,
+          "locator": "Appendix C.3"
+        }
+      ],
+      "boundary_rule": "주 Table 14와 model stage/추론 방법 차이로 분리.",
+      "annotation_basis": {
+        "analysis": [
+          "Table 25의 MSRVTT 94.4, LSMDC 76.9; LSMDC는 InternVideo 77.3보다 낮음.",
+          "C.3 본문은 VATEX라고 쓰지만 Table 25 열은 LSMDC. 충돌을 보존하고 임의로 동일시하지 않음."
+        ],
+        "settings": [
+          "Stage2 alignment 방식; Stage3 video LLM과 분리."
+        ],
+        "claim_link": [
+          "정렬 기반 표현이 multiple-choice QA로 전이되는 범위를 검토."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 26,
+            "locator": "Table 25"
+          },
+          {
+            "pdf_page": 27,
+            "locator": "Appendix C.3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INTERN-E22",
+      "question": "영화의 multi-scene/full-scene QA 성능은?",
+      "varied_conditions": [
+        "VideoChat2+InternVideo2",
+        "baselines"
+      ],
+      "evaluation_units": [
+        "MoVQA movie questions"
+      ],
+      "protocol": "장면 범위·질문형태별 영화 QA 및 overall 정확도 비교.",
+      "evidence": [
+        {
+          "pdf_page": 27,
+          "locator": "Appendix C.4, Table 26"
+        }
+      ],
+      "boundary_rule": "주 benchmark QA와 입력 장면 범위·별도 benchmark protocol 차이로 분리.",
+      "annotation_basis": {
+        "analysis": [
+          "6B overall 40.1. 단일 clip QA와 동일 평가로 합치지 않음."
+        ],
+        "settings": [
+          "MoVQA의 multi-scene/full-scene 조건을 보존."
+        ],
+        "claim_link": [
+          "길고 복잡한 영화 장면 이해로의 적용 범위를 검사."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 27,
+            "locator": "Appendix C.4, Table 26"
+          }
+        ]
+      }
+    }
+  ],
+  "unresolved_coverage": [],
+  "pending_review": [
+    "assistant 작성 전체 목록 초안: 실험 경계/수치/claim 연결을 사람이 교차 검토해야 함.",
+    "결과·설정 기준은 주요 요건의 표본이며 모든 사실의 전수 정답은 아님.",
+    "새 reference를 사용한 Agent 실행 및 독립 judge 평가 미수행.",
+    "22개 초안과 Agent default max_experiments=12의 한도 불일치. 평가 실행 전 공통 예산 결정 필요."
+  ],
+  "source_binding_ready": true,
+  "coverage_audit": "coverage_audit.json"
+}

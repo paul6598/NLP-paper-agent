@@ -1,0 +1,21 @@
+{
+  "schema_version": "paper-evaluation-v2",
+  "paper_id": "intern",
+  "input_mode": "pdf_only_end_to_end",
+  "split": "candidate_not_frozen",
+  "annotation_status": "assistant_draft",
+  "human_author": null,
+  "human_reviewer": null,
+  "pdf_sha256": "add122ae7ce9d53876348ed04656c6e23d9164cbfe3b73f884790b4999ad9863",
+  "local_pdf": "/tmp/team_project_shared_paper_review_20261128/intern.pdf",
+  "source_note": "판본과 출처 URL은 review.md 참고. local_pdf는 이 환경의 경로이며 배포용 경로가 아니다.",
+  "inventory_coverage_complete": false,
+  "result_setting_coverage": "selected_checks_not_exhaustive",
+  "known_gaps": [
+    "§5.4 모델 크기 및 teacher/data ablation (PDF 11–12, Tables 15–16)이 기존 inventory에서 빠짐.",
+    "Appendix C.1 feature layer ablation (PDF 25–26, Table 23), C.3 MC QA와 C.4 MoVQA (PDF 26–27, Tables 25–26)가 빠짐.",
+    "zero-shot/finetuning/probing과 여러 QA 프로토콜의 경계를 고정해야 함.",
+    "Appendix C.2 Table 24는 zero-shot retrieval의 확장 지표/프레임 조건인지 판정해 주 비교에 연결해야 함."
+  ],
+  "history_note": "v1 문항은 archive/evaluation_v1.jsonl로 보존. HLAS/CALM은 기존 출력을 본 뒤 기준을 보완했으므로 독립 test가 아니다."
+}

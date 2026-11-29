@@ -1,0 +1,298 @@
+{
+  "schema_version": "experiment-reference-v2",
+  "paper_id": "soccerclip",
+  "pdf_sha256": null,
+  "annotation_status": "assistant_draft",
+  "coverage_complete": true,
+  "scope": "제공 PDF 본문과 부록의 경험적 비교·평가 및 별도 절차를 명시한 정성 실험. 이론 증명·방법 도식·데이터 통계는 제외.",
+  "boundary_policy": "data/EVALUATION_PROTOCOL.md",
+  "experiments": [
+    {
+      "id": "CLIP-E01",
+      "question": "SoccerNet-v2 action spotting에서 성능은?",
+      "varied_conditions": [
+        "Soccer-CLIP",
+        "COMEDIAN 등"
+      ],
+      "evaluation_units": [
+        "SoccerNet-v2"
+      ],
+      "protocol": "tight average mAP로 주 baseline 비교, class별 결과 보조 분석.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§IV-A"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "Table 1"
+        },
+        {
+          "pdf_page": 9,
+          "locator": "Fig. 6"
+        }
+      ],
+      "boundary_rule": "Fig. 6 class breakdown은 동일 평가의 supporting view.",
+      "annotation_basis": {
+        "analysis": [
+          "t-AmAP75.7 vs COMEDIAN73.1;차이2.6%p."
+        ],
+        "settings": [
+          "train300/val100/test100 matches,17 classes,2fps398×224."
+        ],
+        "claim_link": [
+          "soccer-specific visual-language representation의 action spotting 활용 근거."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 7,
+            "locator": "§IV-A"
+          },
+          {
+            "pdf_page": 8,
+            "locator": "Table 1"
+          },
+          {
+            "pdf_page": 9,
+            "locator": "Fig. 6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CLIP-E02",
+      "question": "Tennis7에서도 action recognition 성능을 얻는가?",
+      "varied_conditions": [
+        "Soccer-CLIP",
+        "baselines"
+      ],
+      "evaluation_units": [
+        "Tennis7"
+      ],
+      "protocol": "tennis action recognition accuracy 비교.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§IV-A.1"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "Table 2"
+        }
+      ],
+      "boundary_rule": "SoccerNet과 데이터/출력/평가 프로토콜 차이로 분리.",
+      "annotation_basis": {
+        "analysis": [
+          "Tennis7 accuracy93.8. SoccerNet t-AmAP와 지표를 구별."
+        ],
+        "settings": [
+          "5 matches train4592/val1142 clips,4 test matches2509 clips;30fps224×224,32 consecutive frames."
+        ],
+        "claim_link": [
+          "soccer 외 스포츠 task에 대한 제한적 확장성 검증."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 7,
+            "locator": "§IV-A.1"
+          },
+          {
+            "pdf_page": 8,
+            "locator": "Table 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CLIP-E03",
+      "question": "text/visual prompt 구성의 영향은?",
+      "varied_conditions": [
+        "no prompts",
+        "manual",
+        "LLM",
+        "prompt learner",
+        "visual prompts"
+      ],
+      "evaluation_units": [
+        "SoccerNet-v2"
+      ],
+      "protocol": "prompt 구성 변형의 action spotting 성능 비교.",
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "prompt construction"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "Table 3"
+        },
+        {
+          "pdf_page": 10,
+          "locator": "Table 5 prompt conditions"
+        }
+      ],
+      "boundary_rule": "Tables 3/5의 반복 prompt 변형은 같은 설계; loss 비교는 별도.",
+      "annotation_basis": {
+        "analysis": [
+          "LLM refinement+learned prefix+visual prompts 조합을 지지하며 manual prompt만으로 이득이 보장되지 않음."
+        ],
+        "settings": [
+          "LLM label refinement는 GPT-4, text prompt learner와 visual prompts 사용 여부를 구별."
+        ],
+        "claim_link": [
+          "도메인 언어와 영상의 prompt adaptation 설계 근거."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "prompt construction"
+          },
+          {
+            "pdf_page": 8,
+            "locator": "Table 3"
+          },
+          {
+            "pdf_page": 10,
+            "locator": "Table 5 prompt conditions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CLIP-E04",
+      "question": "augmentation 조합의 영향은?",
+      "varied_conditions": [
+        "none",
+        "CutMix",
+        "MixUp",
+        "temporal masking",
+        "combinations"
+      ],
+      "evaluation_units": [
+        "SoccerNet-v2"
+      ],
+      "protocol": "augmentation 조합을 바꾸어 spotting t-AmAP 비교.",
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "Table 4"
+        },
+        {
+          "pdf_page": 9,
+          "locator": "augmentation discussion"
+        },
+        {
+          "pdf_page": 10,
+          "locator": "Table 5 augmentation conditions"
+        }
+      ],
+      "boundary_rule": "Tables 4/5의 중복 조건은 하나의 augmentation intervention.",
+      "annotation_basis": {
+        "analysis": [
+          "no augmentation74.6;조합 사용이 유리하다는 보고. 세부 unreadable cell을 만들어내지 않음."
+        ],
+        "settings": [
+          "CutMix/MixUp/temporal masking 조합 사용 여부를 보존."
+        ],
+        "claim_link": [
+          "학습 데이터 변형의 robustness/성능 역할을 검토."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 8,
+            "locator": "Table 4"
+          },
+          {
+            "pdf_page": 9,
+            "locator": "augmentation discussion"
+          },
+          {
+            "pdf_page": 10,
+            "locator": "Table 5 augmentation conditions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CLIP-E05",
+      "question": "sequence length가 spotting 성능에 미치는 영향은?",
+      "varied_conditions": [
+        "10/20/30/40 consecutive frames"
+      ],
+      "evaluation_units": [
+        "SoccerNet-v2"
+      ],
+      "protocol": "2fps에서 sequence length를 바꾼 성능/효율 비교.",
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Fig. 7"
+        }
+      ],
+      "boundary_rule": "학습 default값을 추출하는 것과 별도 length sweep을 구별.",
+      "annotation_basis": {
+        "analysis": [
+          "40 frames까지 증가 시 개선하나 효율을 고려해 기본30을 선택."
+        ],
+        "settings": [
+          "2fps,10/20/30/40 frames=5/10/15/20s. 이 실험의 consecutive sampling과 기본 sparse training 설명을 구별."
+        ],
+        "claim_link": [
+          "temporal context 길이와 비용 사이 선택의 근거."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 9,
+            "locator": "Fig. 7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CLIP-E06",
+      "question": "loss function의 영향은?",
+      "varied_conditions": [
+        "cross-entropy",
+        "focal",
+        "balanced binary cross-entropy"
+      ],
+      "evaluation_units": [
+        "SoccerNet-v2"
+      ],
+      "protocol": "loss를 바꾸어 spotting 성능 비교.",
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Table 5, loss function discussion"
+        }
+      ],
+      "boundary_rule": "같은 Table 5라도 prompt/augmentation과 조작이 달라 독립 실험.",
+      "annotation_basis": {
+        "analysis": [
+          "본문은 cross-entropy가 가장 우수하다고 보고. 확인하지 못한 cell 수치를 요구하지 않음."
+        ],
+        "settings": [
+          "cross-entropy/focal/balanced binary cross-entropy 비교."
+        ],
+        "claim_link": [
+          "기본 목적함수 선택 근거. 모든 불균형 데이터에서 CE가 우수하다고 확장하지 않음."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Table 5, loss function discussion"
+          }
+        ]
+      }
+    }
+  ],
+  "unresolved_coverage": [],
+  "pending_review": [
+    "assistant 작성 전체 목록 초안: 실험 경계/수치/claim 연결을 사람이 교차 검토해야 함.",
+    "결과·설정 기준은 주요 요건의 표본이며 모든 사실의 전수 정답은 아님.",
+    "새 reference를 사용한 Agent 실행 및 독립 judge 평가 미수행.",
+    "같은 판본 로컬 PDF 및 SHA256 binding 미완료."
+  ],
+  "source_binding_ready": false,
+  "coverage_audit": "coverage_audit.json"
+}

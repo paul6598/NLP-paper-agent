@@ -1,0 +1,283 @@
+{
+  "schema_version": "paper-coverage-audit-v1",
+  "paper_id": "adapt",
+  "date": "2026-11-29",
+  "annotation_status": "assistant_draft",
+  "source_page_count": 21,
+  "source_pdf_sha256": "8157f1128a16a4a48c64dd43f2a097cd67ed6a71be0c2c7d3798f9d8d0c2db2a",
+  "source_review_method": "local_pdf_text_with_table_and_caption_crosscheck",
+  "coverage_complete": true,
+  "source_binding_ready": true,
+  "evidence_index": [
+    {
+      "experiment_id": "ADAPT-E01",
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "§5.1 Task 1"
+        },
+        {
+          "pdf_page": 5,
+          "locator": "§5.2"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "Table 1"
+        },
+        {
+          "pdf_page": 17,
+          "locator": "Table 6"
+        }
+      ],
+      "boundary_rule": "Table 6은 caption의 추가 지표. Table 1의 각 dataset 열은 별도 실험이 아니다."
+    },
+    {
+      "experiment_id": "ADAPT-E02",
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§5.1 Task 2"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "Fig. 2"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "Table 2, Fig. 3"
+        },
+        {
+          "pdf_page": 21,
+          "locator": "Figs. 11–12"
+        }
+      ],
+      "boundary_rule": "Fig. 2와 Table 2 및 선택 qualitative 예시는 동일 주 평가의 여러 표현."
+    },
+    {
+      "experiment_id": "ADAPT-E03",
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "Task 3"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "§5.2"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "Fig. 4"
+        },
+        {
+          "pdf_page": 17,
+          "locator": "Table 7"
+        }
+      ],
+      "boundary_rule": "Fig. 4는 Table 7의 confusion view. Stage 2 VQA와 출력·학습·평가 절차가 다름."
+    },
+    {
+      "experiment_id": "ADAPT-E04",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 3, Multi-Stage Training Process"
+        }
+      ],
+      "boundary_rule": "순서 양방향 비교가 아니라 사용 단계·CA→IT 조합 비교. AC ablation은 별도."
+    },
+    {
+      "experiment_id": "ADAPT-E05",
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Training the Projector or Not"
+        },
+        {
+          "pdf_page": 18,
+          "locator": "Appendix 4.1, Tables 8–9"
+        }
+      ],
+      "boundary_rule": "동일 training intervention의 두 평가 결과로 묶는다. 주 VQA와 독립 ablation."
+    },
+    {
+      "experiment_id": "ADAPT-E06",
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Appendix 4.2, Tables 10–11"
+        }
+      ],
+      "boundary_rule": "dataset·metric별 결과를 rank 비교의 outcomes로 둔다."
+    },
+    {
+      "experiment_id": "ADAPT-E07",
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Appendix 4.3, Tables 12–13"
+        }
+      ],
+      "boundary_rule": "Tables 12–13 같은 intervention, 이전 rank 표의 숫자와 임의 합치지 않음."
+    },
+    {
+      "experiment_id": "ADAPT-E08",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Multi-Stage Training Process"
+        },
+        {
+          "pdf_page": 20,
+          "locator": "Appendix 4.4, Table 14"
+        }
+      ],
+      "boundary_rule": "VQA Table 3와 metric·downstream training protocol이 달라 별도."
+    },
+    {
+      "experiment_id": "ADAPT-E09",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Extension to longer duration clips"
+        }
+      ],
+      "boundary_rule": "Fig. 5의 2초/14초 프레임 도식은 동기 설명이며 이 2초/5초 모델 평가와 다르다."
+    }
+  ],
+  "not_independent_experiments": [
+    {
+      "pdf_page": 2,
+      "locator": "Fig. 1",
+      "reason": "training workflow"
+    },
+    {
+      "pdf_page": 8,
+      "locator": "Fig. 5",
+      "reason": "illustrative 2s/14s scene continuity, not the 2s/5s model evaluation"
+    },
+    {
+      "pdf_page": 9,
+      "locator": "pp.9–11",
+      "reason": "references"
+    },
+    {
+      "pdf_page": 12,
+      "locator": "Table 4 / Fig. 6 / Table 5; pp.12–16",
+      "reason": "data/instruction construction, prompts, question categories"
+    }
+  ],
+  "findings": [
+    "Projector, rank, 이미지 포함, AC 학습 단계 ablation 및 2초 학습/5초 평가를 추가했다.",
+    "20K AC 정확도는 p.6 본문 57.8%, Table7/Fig4 63.5%로 충돌한다. 어느 한쪽을 임의로 삭제하지 않았다."
+  ],
+  "pending_review": [
+    "assistant 작성 전체 목록 초안: 실험 경계/수치/claim 연결을 사람이 교차 검토해야 함.",
+    "결과·설정 기준은 주요 요건의 표본이며 모든 사실의 전수 정답은 아님.",
+    "새 reference를 사용한 Agent 실행 및 독립 judge 평가 미수행."
+  ],
+  "checks_by_experiment": {
+    "ADAPT-E01": {
+      "analysis": [
+        "ADAPT-02"
+      ],
+      "claim_link": [
+        "ADAPT-FULL-01-L"
+      ],
+      "settings": [
+        "ADAPT-04",
+        "ADAPT-FULL-01-S"
+      ]
+    },
+    "ADAPT-E02": {
+      "analysis": [
+        "ADAPT-FULL-02-R"
+      ],
+      "claim_link": [
+        "ADAPT-FULL-02-L"
+      ],
+      "settings": [
+        "ADAPT-04",
+        "ADAPT-05",
+        "ADAPT-06"
+      ]
+    },
+    "ADAPT-E03": {
+      "analysis": [
+        "ADAPT-FULL-03-R"
+      ],
+      "claim_link": [
+        "ADAPT-FULL-03-L"
+      ],
+      "settings": [
+        "ADAPT-04",
+        "ADAPT-FULL-03-S"
+      ]
+    },
+    "ADAPT-E04": {
+      "analysis": [
+        "ADAPT-03"
+      ],
+      "claim_link": [
+        "ADAPT-L01"
+      ],
+      "settings": [
+        "ADAPT-FULL-04-S"
+      ]
+    },
+    "ADAPT-E05": {
+      "analysis": [
+        "ADAPT-FULL-05-R"
+      ],
+      "claim_link": [
+        "ADAPT-FULL-05-L"
+      ],
+      "settings": [
+        "ADAPT-FULL-05-S"
+      ]
+    },
+    "ADAPT-E06": {
+      "analysis": [
+        "ADAPT-FULL-06-R"
+      ],
+      "claim_link": [
+        "ADAPT-FULL-06-L"
+      ],
+      "settings": [
+        "ADAPT-FULL-06-S"
+      ]
+    },
+    "ADAPT-E07": {
+      "analysis": [
+        "ADAPT-FULL-07-R"
+      ],
+      "claim_link": [
+        "ADAPT-FULL-07-L"
+      ],
+      "settings": [
+        "ADAPT-FULL-07-S"
+      ]
+    },
+    "ADAPT-E08": {
+      "analysis": [
+        "ADAPT-FULL-08-R"
+      ],
+      "claim_link": [
+        "ADAPT-FULL-08-L"
+      ],
+      "settings": [
+        "ADAPT-FULL-08-S"
+      ]
+    },
+    "ADAPT-E09": {
+      "analysis": [
+        "ADAPT-FULL-09-R"
+      ],
+      "claim_link": [
+        "ADAPT-FULL-09-L"
+      ],
+      "settings": [
+        "ADAPT-FULL-09-S"
+      ]
+    }
+  }
+}

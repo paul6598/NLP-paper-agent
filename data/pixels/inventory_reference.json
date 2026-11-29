@@ -1,0 +1,248 @@
+{
+  "schema_version": "experiment-reference-v2",
+  "paper_id": "pixels",
+  "pdf_sha256": "1acc1663742b364fa782a4bca8326c13af9ce8696085443c01a27c6a46457d58",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": true,
+  "scope": "제공 PDF 본문과 부록의 경험적 비교·평가 및 별도 절차를 명시한 정성 실험. 이론 증명·방법 도식·데이터 통계는 제외.",
+  "boundary_policy": "data/EVALUATION_PROTOCOL.md",
+  "experiments": [
+    {
+      "id": "PIXELS-E01",
+      "question": "tracking과 video modality 성능·비용은?",
+      "varied_conditions": [
+        "tracking",
+        "video",
+        "frozen/fine-tuned"
+      ],
+      "evaluation_units": [
+        "soccer group activity dataset"
+      ],
+      "protocol": "같은 task에서 balanced accuracy/macro F1 및 학습비용 비교.",
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§5.1"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "Table 2"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "Fig. 4"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "Fig. 5"
+        }
+      ],
+      "boundary_rule": "Fig. 4 class breakdown, Fig. 5 전체 구성 요약은 supporting views. 비용의 독립 프로토콜은 없음.",
+      "annotation_basis": {
+        "analysis": [
+          "tracking은 balanced accuracy/macro F1에서 우수하며 학습시간 약4 vs28 GPU-hours."
+        ],
+        "settings": [
+          "tracking 5 seeds, video single run; 불확실성 비교 조건이 다름."
+        ],
+        "claim_link": [
+          "구조화된 공간 관계가 해당 task에서 유리하다는 주장 근거. 데이터 양을 직접 줄인 실험이라고 쓰지 않음."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§5.1"
+          },
+          {
+            "pdf_page": 6,
+            "locator": "Table 2"
+          },
+          {
+            "pdf_page": 7,
+            "locator": "Fig. 4"
+          },
+          {
+            "pdf_page": 8,
+            "locator": "Fig. 5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PIXELS-E02",
+      "question": "video backbone과 freezing 효과는?",
+      "varied_conditions": [
+        "VideoMAE-B/VideoMAEv2-B",
+        "frozen/fine-tuned"
+      ],
+      "evaluation_units": [
+        "같은 group activity test"
+      ],
+      "protocol": "backbone×update 여부를 바꿔 balanced accuracy 비교.",
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§5.1"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "Table 3"
+        }
+      ],
+      "boundary_rule": "모달리티 간 비교와 별도 video 내부 ablation.",
+      "annotation_basis": {
+        "analysis": [
+          "VideoMAE-B 34.6→55.2; VideoMAEv2-B 49.3→60.9."
+        ],
+        "settings": [
+          "일반 fine-tune batch16 lr1e-4, VideoMAEv2-B는 batch8 lr5e-5."
+        ],
+        "claim_link": [
+          "video representation adaptation의 효과를 검토하나 optimizer 조건 차이도 보존."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§5.1"
+          },
+          {
+            "pdf_page": 6,
+            "locator": "Table 3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PIXELS-E03",
+      "question": "graph convolution 종류의 영향은?",
+      "varied_conditions": [
+        "GraphConv",
+        "GIN",
+        "GraphSAGE",
+        "EdgeConv"
+      ],
+      "evaluation_units": [
+        "tracking group activity"
+      ],
+      "protocol": "graph layer 유형을 바꿔 accuracy/F1과 seed 변동 비교.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 4"
+        }
+      ],
+      "boundary_rule": "edge definition이나 temporal pooling과 다른 조작.",
+      "annotation_basis": {
+        "analysis": [
+          "GraphConv 76.3/56.5, GIN 77.8/57.0, GraphSAGE 75.9/56.9. EdgeConv 변동이 큼."
+        ],
+        "settings": [
+          "20-layer DeepGCN, residual/LayerNorm, max pooling, positional edges, 5 seeds."
+        ],
+        "claim_link": [
+          "tracking graph encoder의 선택 근거; 모든 metric에 동일 순위는 아님."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 7,
+            "locator": "Table 4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PIXELS-E04",
+      "question": "graph edge 정의의 영향은?",
+      "varied_conditions": [
+        "no/full",
+        "ball radius20",
+        "ball KNN8",
+        "distance15",
+        "KNN8",
+        "positional"
+      ],
+      "evaluation_units": [
+        "tracking group activity"
+      ],
+      "protocol": "GIN에서 edge construction만 바꾼 비교.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 5"
+        }
+      ],
+      "boundary_rule": "각 edge 방식은 하나의 설계 내 조건.",
+      "annotation_basis": {
+        "analysis": [
+          "positional 77.8/57.0 vs fully connected 71.4/49.8."
+        ],
+        "settings": [
+          "GIN + max temporal pooling, 5 seeds; edge radius와 K 값을 각 조건에 대응."
+        ],
+        "claim_link": [
+          "선수 간 공간 구조의 명시적 선택을 지지하는 근거."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 7,
+            "locator": "Table 5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PIXELS-E05",
+      "question": "temporal aggregation의 영향은?",
+      "varied_conditions": [
+        "max",
+        "mean",
+        "TCN",
+        "기타 표의 집계"
+      ],
+      "evaluation_units": [
+        "tracking group activity"
+      ],
+      "protocol": "고정 graph encoder에서 temporal aggregation 비교.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 6"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "observed window discussion"
+        }
+      ],
+      "boundary_rule": "video backbone ablation과 별도 temporal intervention.",
+      "annotation_basis": {
+        "analysis": [
+          "max balanced accuracy 77.8, TCN macro F1 58.4로 지표별 최적 방식이 다름."
+        ],
+        "settings": [
+          "GIN positional graph, 20 layers, 5 seeds, 관측 window 4.5s."
+        ],
+        "claim_link": [
+          "집계 방식 선택과 metric tradeoff를 검토."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 7,
+            "locator": "Table 6"
+          },
+          {
+            "pdf_page": 8,
+            "locator": "observed window discussion"
+          }
+        ]
+      }
+    }
+  ],
+  "unresolved_coverage": [],
+  "pending_review": [
+    "assistant 작성 전체 목록 초안: 실험 경계/수치/claim 연결을 사람이 교차 검토해야 함.",
+    "결과·설정 기준은 주요 요건의 표본이며 모든 사실의 전수 정답은 아님.",
+    "새 reference를 사용한 Agent 실행 및 독립 judge 평가 미수행."
+  ],
+  "source_binding_ready": true,
+  "coverage_audit": "coverage_audit.json"
+}

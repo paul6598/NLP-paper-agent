@@ -1,0 +1,341 @@
+{
+  "schema_version": "paper-coverage-audit-v1",
+  "paper_id": "epv",
+  "date": "2026-11-29",
+  "annotation_status": "assistant_draft",
+  "source_page_count": 24,
+  "source_pdf_sha256": "b6c340b60e532a44825becbfa49b605571b2e7f31df571d02ffeb69c39643668",
+  "source_review_method": "local_pdf_text_with_table_and_caption_crosscheck",
+  "coverage_complete": true,
+  "source_binding_ready": true,
+  "evidence_index": [
+    {
+      "experiment_id": "EPV-E01",
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "§2.3"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "Table 1"
+        },
+        {
+          "pdf_page": 9,
+          "locator": "Fig. 2"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "§2.5 evaluation protocol"
+        }
+      ],
+      "boundary_rule": "Fig. 2는 goal로 이어지는 한 possession의 EPV 시각화이며 같은 모델의 supporting example."
+    },
+    {
+      "experiment_id": "EPV-E02",
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§3.1 pass-success validation"
+        },
+        {
+          "pdf_page": 10,
+          "locator": "AUC comparison"
+        }
+      ],
+      "boundary_rule": "Appendix C.1 frequency baseline component loss와 비교대상/측정이 다름."
+    },
+    {
+      "experiment_id": "EPV-E03",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§2.5 reliability"
+        },
+        {
+          "pdf_page": 10,
+          "locator": "§3.2, Table 2"
+        }
+      ],
+      "boundary_rule": "state-level 예측 평가와 평가 단위/분할 절차가 다름."
+    },
+    {
+      "experiment_id": "EPV-E04",
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "§3.3"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "Table 3"
+        }
+      ],
+      "boundary_rule": "동일 타당성 질문의 회귀 및 robustness 조건. 미래 xG 연결은 보조 outcome으로 보존."
+    },
+    {
+      "experiment_id": "EPV-E05",
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "§3.3 synthetic-policy tests 문장"
+        }
+      ],
+      "boundary_rule": "별도 synthetic protocol이 명시되어 포함. 상세가 부족해 인간 교차 검토 때 독립 항목 경계를 우선 확인."
+    },
+    {
+      "experiment_id": "EPV-E06",
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§2.4.4"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "eligibility"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "§4.1, Fig. 3"
+        },
+        {
+          "pdf_page": 12,
+          "locator": "§4.1 continuation"
+        }
+      ],
+      "boundary_rule": "위치·압력 조건별 관측/모형 비교를 한 설계로 연결. 실제 선수에게 무작위 intervention을 가한 실험이 아님."
+    },
+    {
+      "experiment_id": "EPV-E07",
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "§4.2"
+        },
+        {
+          "pdf_page": 13,
+          "locator": "Fig. 4"
+        }
+      ],
+      "boundary_rule": "action type 선택과 output·조건부 pass-direction protocol 차이로 분리."
+    },
+    {
+      "experiment_id": "EPV-E08",
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§4.3"
+        },
+        {
+          "pdf_page": 14,
+          "locator": "Fig. 5"
+        }
+      ],
+      "boundary_rule": "앞선 context intervention과 달리 profile-level similarity protocol."
+    },
+    {
+      "experiment_id": "EPV-E09",
+      "evidence": [
+        {
+          "pdf_page": 16,
+          "locator": "Appendix A protocol"
+        },
+        {
+          "pdf_page": 17,
+          "locator": "Table A.1 and Fig. A.1"
+        }
+      ],
+      "boundary_rule": "주 architecture 비교와 별도 학습량 intervention."
+    },
+    {
+      "experiment_id": "EPV-E10",
+      "evidence": [
+        {
+          "pdf_page": 21,
+          "locator": "Appendix C.1"
+        },
+        {
+          "pdf_page": 22,
+          "locator": "Table C1"
+        }
+      ],
+      "boundary_rule": "provider AUC comparison과 baseline 및 metric 차이."
+    },
+    {
+      "experiment_id": "EPV-E11",
+      "evidence": [
+        {
+          "pdf_page": 22,
+          "locator": "Appendix C.2"
+        },
+        {
+          "pdf_page": 23,
+          "locator": "Tables C2–C3"
+        },
+        {
+          "pdf_page": 24,
+          "locator": "Table C4"
+        }
+      ],
+      "boundary_rule": "단위별 상관은 같은 외부지표 검증의 outcomes."
+    }
+  ],
+  "not_independent_experiments": [
+    {
+      "pdf_page": 4,
+      "locator": "Fig. 1",
+      "reason": "architecture"
+    },
+    {
+      "pdf_page": 11,
+      "locator": "Table 4",
+      "reason": "context state counts, settings for §4"
+    },
+    {
+      "pdf_page": 15,
+      "locator": "References",
+      "reason": "bibliography"
+    },
+    {
+      "pdf_page": 18,
+      "locator": "Appendix B pp.18–21, Tables B.1–B.3",
+      "reason": "input feature definitions"
+    }
+  ],
+  "findings": [
+    "Pass-CNN/provider 검증, 선수 reliability, context 분석, learning curve, component loss와 OBV 비교를 포함했다.",
+    "Synthetic-policy test는 명시적 언급이 있으나 상세가 부족해 독립 항목으로 포함하면서 경계 재검토 표시를 남겼다.",
+    "200 states/10 matches 기준은 각 선수 개인이 아니라 position–context group의 포함 조건이다."
+  ],
+  "pending_review": [
+    "assistant 작성 전체 목록 초안: 실험 경계/수치/claim 연결을 사람이 교차 검토해야 함.",
+    "결과·설정 기준은 주요 요건의 표본이며 모든 사실의 전수 정답은 아님.",
+    "새 reference를 사용한 Agent 실행 및 독립 judge 평가 미수행.",
+    "EPV-E05 synthetic-policy test는 요약 한 문장 수준으로 독립 실험 경계 우선 검토."
+  ],
+  "checks_by_experiment": {
+    "EPV-E01": {
+      "analysis": [
+        "EPV-02"
+      ],
+      "claim_link": [
+        "EPV-FULL-01-L"
+      ],
+      "settings": [
+        "EPV-04",
+        "EPV-05",
+        "EPV-06"
+      ]
+    },
+    "EPV-E02": {
+      "analysis": [
+        "EPV-FULL-02-R"
+      ],
+      "claim_link": [
+        "EPV-FULL-02-L"
+      ],
+      "settings": [
+        "EPV-FULL-02-S"
+      ]
+    },
+    "EPV-E03": {
+      "analysis": [
+        "EPV-FULL-03-R"
+      ],
+      "claim_link": [
+        "EPV-FULL-03-L"
+      ],
+      "settings": [
+        "EPV-FULL-03-S"
+      ]
+    },
+    "EPV-E04": {
+      "analysis": [
+        "EPV-03"
+      ],
+      "claim_link": [
+        "EPV-L01"
+      ],
+      "settings": [
+        "EPV-FULL-04-S"
+      ]
+    },
+    "EPV-E05": {
+      "analysis": [
+        "EPV-FULL-05-R"
+      ],
+      "claim_link": [
+        "EPV-FULL-05-L"
+      ],
+      "settings": [
+        "EPV-FULL-05-S"
+      ]
+    },
+    "EPV-E06": {
+      "analysis": [
+        "EPV-FULL-06-R"
+      ],
+      "claim_link": [
+        "EPV-FULL-06-L"
+      ],
+      "settings": [
+        "EPV-FULL-06-S"
+      ]
+    },
+    "EPV-E07": {
+      "analysis": [
+        "EPV-FULL-07-R"
+      ],
+      "claim_link": [
+        "EPV-FULL-07-L"
+      ],
+      "settings": [
+        "EPV-FULL-07-S"
+      ]
+    },
+    "EPV-E08": {
+      "analysis": [
+        "EPV-FULL-08-R"
+      ],
+      "claim_link": [
+        "EPV-FULL-08-L"
+      ],
+      "settings": [
+        "EPV-FULL-08-S"
+      ]
+    },
+    "EPV-E09": {
+      "analysis": [
+        "EPV-FULL-09-R"
+      ],
+      "claim_link": [
+        "EPV-FULL-09-L"
+      ],
+      "settings": [
+        "EPV-FULL-09-S"
+      ]
+    },
+    "EPV-E10": {
+      "analysis": [
+        "EPV-FULL-10-R"
+      ],
+      "claim_link": [
+        "EPV-FULL-10-L"
+      ],
+      "settings": [
+        "EPV-FULL-10-S"
+      ]
+    },
+    "EPV-E11": {
+      "analysis": [
+        "EPV-FULL-11-R"
+      ],
+      "claim_link": [
+        "EPV-FULL-11-L"
+      ],
+      "settings": [
+        "EPV-FULL-11-S"
+      ]
+    }
+  }
+}

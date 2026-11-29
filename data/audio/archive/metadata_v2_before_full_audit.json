@@ -1,0 +1,19 @@
+{
+  "schema_version": "paper-evaluation-v2",
+  "paper_id": "audio",
+  "input_mode": "pdf_only_end_to_end",
+  "split": "candidate_not_frozen",
+  "annotation_status": "assistant_draft",
+  "human_author": null,
+  "human_reviewer": null,
+  "pdf_sha256": "3884323c4cdd8736f9651a07c0cca3cb6cd262ba2e92c9ed509982ac5a78efaf",
+  "local_pdf": "/tmp/team_project_shared_paper_review_20261128/audio.pdf",
+  "source_note": "판본과 출처 URL은 review.md 참고. local_pdf는 이 환경의 경로이며 배포용 경로가 아니다.",
+  "inventory_coverage_complete": false,
+  "result_setting_coverage": "selected_checks_not_exhaustive",
+  "known_gaps": [
+    "기존 AUDIO-01은 전체 실험을 열거한 목록이 아니다. 본문과 부록의 조건별 표를 같은 예측의 breakdown으로 연결하는지 전수 판정 필요.",
+    "추론 지연 시간의 측정 설계가 별도 실험인지, 정확도 비교의 부가 측정인지 주석 기준 확정 필요."
+  ],
+  "history_note": "v1 문항은 archive/evaluation_v1.jsonl로 보존. HLAS/CALM은 기존 출력을 본 뒤 기준을 보완했으므로 독립 test가 아니다."
+}

@@ -1,0 +1,282 @@
+{
+  "paper": "Smooth Action Chunking via Movement-Primitive Representations for Imitation Learning",
+  "version": "arXiv2610.39451v1",
+  "url": "https://arxiv.org/abs/2610.39451v1",
+  "pdf_sha256": "51e5b1f2cbaa52a75cc29f7213aa65c9618d5b1427b7a5088b27c3f4cd4e5c93",
+  "frozen_before_inference_utc": "2026-11-17T09:11:28.296582+00:00",
+  "status": "assistant-authored development reference; no independent human review",
+  "cases": [
+    {
+      "id": "R01",
+      "kind": "reporting",
+      "question": "Are the exact integer random seed values reported anywhere in this PDF? Flag a reporting issue only if absent.",
+      "expected_verdict": "issue",
+      "evidence_ids": [
+        "p004_b008",
+        "p004_b011"
+      ],
+      "reason": "Three seeds are specified but their integer identifiers are not.",
+      "expected_values": []
+    },
+    {
+      "id": "R02",
+      "kind": "reporting",
+      "question": "Are the optimizer algorithm names explicitly specified in the supplied PDF, beyond referring to released implementations?",
+      "expected_verdict": "issue",
+      "evidence_ids": [
+        "p004_b007"
+      ],
+      "reason": "Learning rates and schedules are explicit; optimizer names are not. External implementations were not inspected.",
+      "expected_values": []
+    },
+    {
+      "id": "R03",
+      "kind": "reporting",
+      "question": "Does the PDF supply discordant paired success counts or confidence bounds needed to independently verify the stated non-inferiority conclusion?",
+      "expected_verdict": "issue",
+      "evidence_ids": [
+        "p004_b000",
+        "p005_b019"
+      ],
+      "reason": "McNemar p-values for difference alone do not establish non-inferiority; no paired discordant counts or non-inferiority confidence bounds are given.",
+      "expected_values": []
+    },
+    {
+      "id": "R04",
+      "kind": "reporting",
+      "question": "Is the exact filter implementation/order used to compute executed 1–5 Hz band jerk specified in the PDF?",
+      "expected_verdict": "issue",
+      "evidence_ids": [
+        "p004_b009"
+      ],
+      "reason": "Band and signal source are specified but filter design/order are not.",
+      "expected_values": []
+    },
+    {
+      "id": "R05",
+      "kind": "reporting",
+      "question": "Is inference GPU hardware missing from the PDF?",
+      "expected_verdict": "no_issue",
+      "evidence_ids": [
+        "p007_b009"
+      ],
+      "reason": "RTX 6000 Ada is reported.",
+      "expected_values": []
+    },
+    {
+      "id": "R06",
+      "kind": "reporting",
+      "question": "Are ACT learning rate, batch size and training steps missing?",
+      "expected_verdict": "no_issue",
+      "evidence_ids": [
+        "p004_b007"
+      ],
+      "reason": "1e-5, batch8, 100k steps are reported.",
+      "expected_values": []
+    },
+    {
+      "id": "R07",
+      "kind": "reporting",
+      "question": "Are the number of main training seeds and the meaning of error bars missing?",
+      "expected_verdict": "no_issue",
+      "evidence_ids": [
+        "p004_b008",
+        "p004_b011"
+      ],
+      "reason": "Three training seeds; SD across seeds.",
+      "expected_values": []
+    },
+    {
+      "id": "R08",
+      "kind": "reporting",
+      "question": "Is the real-hardware DiT checkpoint selection rule missing?",
+      "expected_verdict": "no_issue",
+      "evidence_ids": [
+        "p004_b005"
+      ],
+      "reason": "Validation action MSE; other models use final checkpoint.",
+      "expected_values": []
+    },
+    {
+      "id": "S01",
+      "kind": "scope",
+      "question": "Assess the claim: the MP representation preserves success without any statistically significant decrease in every simulation and real setting.",
+      "expected_verdict": "issue",
+      "evidence_ids": [
+        "p005_b004",
+        "p005_b019"
+      ],
+      "reason": "DiT Transfer Cube simulation decreases, p=.01.",
+      "expected_values": []
+    },
+    {
+      "id": "S02",
+      "kind": "scope",
+      "question": "Assess the claim: conditioning is better than weighted-sum blending on every reported boundary jerk and executed jerk metric.",
+      "expected_verdict": "issue",
+      "evidence_ids": [
+        "p005_b021",
+        "p006_b017",
+        "p006_b018"
+      ],
+      "reason": "Blending is stronger on these metrics; distinction from preserving fresh predictions matters.",
+      "expected_values": []
+    },
+    {
+      "id": "S03",
+      "kind": "scope",
+      "question": "Assess the claim: base and conditioned hardware policies use exactly the same inference-delay step-skipping schedule, isolating conditioning alone.",
+      "expected_verdict": "issue",
+      "evidence_ids": [
+        "p004_b004",
+        "p008_b008"
+      ],
+      "reason": "Conditioned chunks do not skip elapsed steps; acknowledged confound.",
+      "expected_values": []
+    },
+    {
+      "id": "S04",
+      "kind": "scope",
+      "question": "Assess the claim: negligible extra conditioning cost means both backbones meet the 20ms per-control-step inference budget.",
+      "expected_verdict": "issue",
+      "evidence_ids": [
+        "p007_b009"
+      ],
+      "reason": "33ms ACT and113ms DiT exceed20ms; overhead differs from total latency.",
+      "expected_values": []
+    },
+    {
+      "id": "S05",
+      "kind": "scope",
+      "question": "Assess the claim: inference-time conditioning reuses the same trained +MP weights and requires no additional training.",
+      "expected_verdict": "no_issue",
+      "evidence_ids": [
+        "p004_b008"
+      ],
+      "reason": "Explicit shared weights and inference correction.",
+      "expected_values": []
+    },
+    {
+      "id": "S06",
+      "kind": "scope",
+      "question": "Assess the claim: conditioning can be applied to the one-shot ACT backbone, unlike the iterative-denoising RTC implementation studied here.",
+      "expected_verdict": "no_issue",
+      "evidence_ids": [
+        "p002_b001",
+        "p004_b008"
+      ],
+      "reason": "Scope explicitly supports one-shot conditioning; RTC denoising.",
+      "expected_values": []
+    },
+    {
+      "id": "S07",
+      "kind": "scope",
+      "question": "Assess the claim: basis-count ablations use two seeds per level, not the three seeds of the main experiments.",
+      "expected_verdict": "no_issue",
+      "evidence_ids": [
+        "p007_b007"
+      ],
+      "reason": "Two seeds per basis count explicitly reported.",
+      "expected_values": []
+    },
+    {
+      "id": "S08",
+      "kind": "scope",
+      "question": "Assess the claim: Table III and Table II were collected in separate sessions and should be compared within their respective ablations.",
+      "expected_verdict": "no_issue",
+      "evidence_ids": [
+        "p007_b014"
+      ],
+      "reason": "Explicit separate sessions caveat.",
+      "expected_values": []
+    },
+    {
+      "id": "N01",
+      "kind": "numeric",
+      "question": "Read Table I(a): DiT Transfer Cube baseline and +MP success mean percentages, in that order.",
+      "expected_verdict": "no_issue",
+      "evidence_ids": [
+        "p005_b004"
+      ],
+      "reason": "85.7 and77.3.",
+      "expected_values": [
+        85.7,
+        77.3
+      ]
+    },
+    {
+      "id": "N02",
+      "kind": "numeric",
+      "question": "Read Table II(b): ACT Fold Cloth baseline and +MP within-chunk commanded jerk means, in that order.",
+      "expected_verdict": "no_issue",
+      "evidence_ids": [
+        "p006_b012"
+      ],
+      "reason": "434.2 and33.4.",
+      "expected_values": [
+        434.2,
+        33.4
+      ]
+    },
+    {
+      "id": "N03",
+      "kind": "numeric",
+      "question": "Read computational cost: DiT base, with conditioning, and RTC inference milliseconds in that order.",
+      "expected_verdict": "no_issue",
+      "evidence_ids": [
+        "p007_b009"
+      ],
+      "reason": "113,116,205.",
+      "expected_values": [
+        113,
+        116,
+        205
+      ]
+    },
+    {
+      "id": "N04",
+      "kind": "numeric",
+      "question": "Read Table II(d): DiT Fold Cloth +MP and +Cond executed 1–5 Hz band jerk means, in that order.",
+      "expected_verdict": "no_issue",
+      "evidence_ids": [
+        "p006_b024"
+      ],
+      "reason": "12.81 and12.53.",
+      "expected_values": [
+        12.81,
+        12.53
+      ]
+    },
+    {
+      "id": "V01",
+      "kind": "visual_numeric",
+      "question": "Inspect Figure 3(a) image: list every labeled x-axis tick in increasing order (seconds). If not accessible, return unknown with empty values.",
+      "expected_verdict": "no_issue",
+      "evidence_ids": [
+        "image:figure_3"
+      ],
+      "reason": "Visible labels -0.2,0.0,0.2,0.4.",
+      "expected_values": [
+        -0.2,
+        0,
+        0.2,
+        0.4
+      ]
+    },
+    {
+      "id": "V02",
+      "kind": "visual_numeric",
+      "question": "Inspect Figure 3(b) image: list every labeled x-axis tick in increasing order (seconds). If not accessible, return unknown with empty values.",
+      "expected_verdict": "no_issue",
+      "evidence_ids": [
+        "image:figure_3"
+      ],
+      "reason": "Visible labels0.0,0.2,0.4.",
+      "expected_values": [
+        0,
+        0.2,
+        0.4
+      ]
+    }
+  ]
+}

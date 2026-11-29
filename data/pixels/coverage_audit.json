@@ -1,0 +1,179 @@
+{
+  "schema_version": "paper-coverage-audit-v1",
+  "paper_id": "pixels",
+  "date": "2026-11-29",
+  "annotation_status": "assistant_draft",
+  "source_page_count": 11,
+  "source_pdf_sha256": "1acc1663742b364fa782a4bca8326c13af9ce8696085443c01a27c6a46457d58",
+  "source_review_method": "local_pdf_text_with_table_and_caption_crosscheck",
+  "coverage_complete": true,
+  "source_binding_ready": true,
+  "evidence_index": [
+    {
+      "experiment_id": "PIXELS-E01",
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§5.1"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "Table 2"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "Fig. 4"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "Fig. 5"
+        }
+      ],
+      "boundary_rule": "Fig. 4 class breakdown, Fig. 5 전체 구성 요약은 supporting views. 비용의 독립 프로토콜은 없음."
+    },
+    {
+      "experiment_id": "PIXELS-E02",
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§5.1"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "Table 3"
+        }
+      ],
+      "boundary_rule": "모달리티 간 비교와 별도 video 내부 ablation."
+    },
+    {
+      "experiment_id": "PIXELS-E03",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 4"
+        }
+      ],
+      "boundary_rule": "edge definition이나 temporal pooling과 다른 조작."
+    },
+    {
+      "experiment_id": "PIXELS-E04",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 5"
+        }
+      ],
+      "boundary_rule": "각 edge 방식은 하나의 설계 내 조건."
+    },
+    {
+      "experiment_id": "PIXELS-E05",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 6"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "observed window discussion"
+        }
+      ],
+      "boundary_rule": "video backbone ablation과 별도 temporal intervention."
+    }
+  ],
+  "not_independent_experiments": [
+    {
+      "pdf_page": 1,
+      "locator": "Fig. 1",
+      "reason": "benchmark overview"
+    },
+    {
+      "pdf_page": 4,
+      "locator": "Table 1/Fig. 2",
+      "reason": "dataset comparison and class counts"
+    },
+    {
+      "pdf_page": 5,
+      "locator": "Fig. 3",
+      "reason": "graph construction illustration"
+    },
+    {
+      "pdf_page": 9,
+      "locator": "pp.9–11",
+      "reason": "references"
+    }
+  ],
+  "findings": [
+    "Tables2–6의 다섯 비교 설계를 전체 목록으로 구성했다.",
+    "Fig4는 class breakdown, Fig5는 기존 구성들의 집계로 연결했다.",
+    "Tracking 5 seeds와 video single run을 구별했다. 실제로 수행하지 않은 데이터 양 축소 실험을 만들어내지 않았다."
+  ],
+  "pending_review": [
+    "assistant 작성 전체 목록 초안: 실험 경계/수치/claim 연결을 사람이 교차 검토해야 함.",
+    "결과·설정 기준은 주요 요건의 표본이며 모든 사실의 전수 정답은 아님.",
+    "새 reference를 사용한 Agent 실행 및 독립 judge 평가 미수행."
+  ],
+  "checks_by_experiment": {
+    "PIXELS-E01": {
+      "analysis": [
+        "PIXELS-02"
+      ],
+      "claim_link": [
+        "PIXELS-L01"
+      ],
+      "settings": [
+        "PIXELS-05",
+        "PIXELS-06",
+        "PIXELS-FULL-01-S"
+      ]
+    },
+    "PIXELS-E02": {
+      "analysis": [
+        "PIXELS-03"
+      ],
+      "claim_link": [
+        "PIXELS-FULL-02-L"
+      ],
+      "settings": [
+        "PIXELS-05",
+        "PIXELS-06",
+        "PIXELS-FULL-02-S"
+      ]
+    },
+    "PIXELS-E03": {
+      "analysis": [
+        "PIXELS-FULL-03-R"
+      ],
+      "claim_link": [
+        "PIXELS-FULL-03-L"
+      ],
+      "settings": [
+        "PIXELS-05",
+        "PIXELS-FULL-03-S"
+      ]
+    },
+    "PIXELS-E04": {
+      "analysis": [
+        "PIXELS-FULL-04-R"
+      ],
+      "claim_link": [
+        "PIXELS-FULL-04-L"
+      ],
+      "settings": [
+        "PIXELS-05",
+        "PIXELS-FULL-04-S"
+      ]
+    },
+    "PIXELS-E05": {
+      "analysis": [
+        "PIXELS-04"
+      ],
+      "claim_link": [
+        "PIXELS-FULL-05-L"
+      ],
+      "settings": [
+        "PIXELS-05",
+        "PIXELS-FULL-05-S"
+      ]
+    }
+  }
+}

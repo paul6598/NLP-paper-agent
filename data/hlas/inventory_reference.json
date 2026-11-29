@@ -1,0 +1,123 @@
+{
+  "schema_version": "experiment-reference-v2",
+  "paper_id": "hlas",
+  "pdf_sha256": "1d5a16ce4befc8cb6d8463dd43f167aff47765d1850638e4727e9fc1754e07ae",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": true,
+  "scope": "제공 PDF 본문과 부록의 경험적 비교·평가 및 별도 절차를 명시한 정성 실험. 이론 증명·방법 도식·데이터 통계는 제외.",
+  "boundary_policy": "data/EVALUATION_PROTOCOL.md",
+  "experiments": [
+    {
+      "id": "HLAS-E01",
+      "question": "장거리 재진입에서 HLAS 궤적은 NLP 해와 얼마나 가까운가?",
+      "varied_conditions": [
+        "HLAS-Output",
+        "HLAS-Control",
+        "NLP (Pyomo/IPOPT)"
+      ],
+      "evaluation_units": [
+        "명목 초기조건의 shuttle latitude maximization"
+      ],
+      "protocol": "훈련된 정책으로 생성한 궤적과 NLP 해의 도달 위도·종단 오차를 비교. 정책 호출 시간과 NLP 전체 풀이 시간의 보고 단위를 구별한다.",
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C.1, Fig. 6"
+        },
+        {
+          "pdf_page": 12,
+          "locator": "Fig. 7"
+        }
+      ],
+      "boundary_rule": "Fig. 6 궤적과 Fig. 7 각도·행동 지속시간은 같은 비교의 결과. 실행시간 서술에 별도 측정 설계가 없으므로 이 비교의 속성으로 포함."
+    },
+    {
+      "id": "HLAS-E02",
+      "question": "HLAS의 표현·가변 행동 지속시간·anti-windup이 PPO 학습과 최종 결과에 어떤 차이를 만드는가?",
+      "varied_conditions": [
+        "HLAS-Output",
+        "HLAS-Control",
+        "HLAS-Output-Fixed-τ",
+        "HLAS-Output-NoAntiWindUp",
+        "Baseline PPO"
+      ],
+      "evaluation_units": [
+        "동일 장거리 shuttle 문제의 다섯 PPO 변형"
+      ],
+      "protocol": "Fig. 8 학습 추이와 Table II 사후 평가를 연결. 위도·terminal miss distance는 명목값, return은 평균, terminal miss는 1,000회 중 건수.",
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "§V.C.2, Fig. 8"
+        },
+        {
+          "pdf_page": 13,
+          "locator": "Tables I–II"
+        }
+      ],
+      "boundary_rule": "여러 변형의 동일 비교 설계를 한 항목으로 주석. Fixed-τ와 NoAntiWindUp은 비교 조건. Fig. 8을 독립 실험으로 중복 추출하지 않는다."
+    },
+    {
+      "id": "HLAS-E03",
+      "question": "고정 장애물 지도의 다양한 초기조건에서 HLAS-Control은 목표에 도달하며 NLP는 어떻게 작동하는가?",
+      "varied_conditions": [
+        "HLAS-Control planner",
+        "NLP 및 warm-start 시도",
+        "초기조건 변화"
+      ],
+      "evaluation_units": [
+        "고정 debris map과 고정 목표",
+        "무작위 초기조건 100개"
+      ],
+      "protocol": "정책은 동일 고정 지도에서 100개 초기조건으로 평가. NLP의 수렴 어려움과 한 초기조건의 warm-start 실패 예시도 같은 문제의 비교 근거로 연결.",
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D.1"
+        },
+        {
+          "pdf_page": 14,
+          "locator": "Figs. 9–10 및 본문"
+        }
+      ],
+      "boundary_rule": "100개 궤적을 100개 실험으로 세지 않는다. Fig. 10은 비교 사례로 연결. 임의 지도·동적 장애물 일반화 실험으로 바꾸지 않는다."
+    }
+  ],
+  "unresolved_coverage": [],
+  "legacy_inventory_hints": [
+    {
+      "id": "HLAS-01",
+      "paper_id": "hlas",
+      "kind": "inventory",
+      "anchor": "§V.C–D 실험 설계",
+      "check": "장거리 궤적 생성에서 수치 최적화 기준과 비교한 실험, PPO 변형 비교, 고정 장애물 회피 시험을 식별했는가?",
+      "gold": [
+        "장거리 궤적 생성에서 HLAS-Output·HLAS-Control과 수치 최적화(NLP) 기준 해를 대조",
+        "같은 장거리 문제의 PPO 변형 비교에서 Figure 8의 학습 곡선과 Table II의 사후 지표를 같은 비교에 연결",
+        "고정 장애물이 있는 별도 궤적 계획 문제를 식별"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C.1 및 Fig. 6"
+        },
+        {
+          "pdf_page": 12,
+          "locator": "§V.C.2 및 Fig. 8"
+        },
+        {
+          "pdf_page": 13,
+          "locator": "Table II 및 §V.D.1"
+        },
+        {
+          "pdf_page": 14,
+          "locator": "Fig. 9–10"
+        }
+      ]
+    }
+  ],
+  "excluded_or_attached": [
+    "모든 결과표·그림을 별도 항목으로 세지 않는다. 각 experiment.boundary_rule에 병합·분리 이유를 기록했다.",
+    "보조 시각화와 표는 evidence로 연결하며 숫자 정확성은 별도 결과 기준으로 평가한다."
+  ]
+}

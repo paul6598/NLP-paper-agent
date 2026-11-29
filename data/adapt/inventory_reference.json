@@ -1,0 +1,423 @@
+{
+  "schema_version": "experiment-reference-v2",
+  "paper_id": "adapt",
+  "pdf_sha256": "8157f1128a16a4a48c64dd43f2a097cd67ed6a71be0c2c7d3798f9d8d0c2db2a",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": true,
+  "scope": "제공 PDF 본문과 부록의 경험적 비교·평가 및 별도 절차를 명시한 정성 실험. 이론 증명·방법 도식·데이터 통계는 제외.",
+  "boundary_policy": "data/EVALUATION_PROTOCOL.md",
+  "experiments": [
+    {
+      "id": "ADAPT-E01",
+      "question": "축구 적응이 caption 품질을 어떻게 바꾸는가?",
+      "varied_conditions": [
+        "Base",
+        "3K",
+        "10K",
+        "20K",
+        "Claude/LLaMA"
+      ],
+      "evaluation_units": [
+        "SoccerNet/WyScout caption test"
+      ],
+      "protocol": "Stage 2 후 caption을 생성하고 Correctness/Detailness 및 BLEU/ROUGE로 평가.",
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "§5.1 Task 1"
+        },
+        {
+          "pdf_page": 5,
+          "locator": "§5.2"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "Table 1"
+        },
+        {
+          "pdf_page": 17,
+          "locator": "Table 6"
+        }
+      ],
+      "boundary_rule": "Table 6은 caption의 추가 지표. Table 1의 각 dataset 열은 별도 실험이 아니다.",
+      "annotation_basis": {
+        "analysis": [
+          "20K Correctness 평균 2.528이 Base 2.130보다 높지만 3K 평균 1.782는 낮음."
+        ],
+        "settings": [
+          "1,000 test와 200 ablation subset. Claude 3.5 Sonnet V1의 correctness/detailness는 1–5 척도."
+        ],
+        "claim_link": [
+          "multi-stage domain adaptation의 caption 활용성을 지지하되 SoccerNet-only 학습의 WyScout 성능 저하와 전통 지표의 예외를 보존."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 8,
+            "locator": "§6 Conclusion"
+          },
+          {
+            "pdf_page": 5,
+            "locator": "§5.2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ADAPT-E02",
+      "question": "적응 모델은 soccer VQA를 잘 수행하는가?",
+      "varied_conditions": [
+        "Base",
+        "3K",
+        "10K",
+        "20K",
+        "Claude/LLaMA"
+      ],
+      "evaluation_units": [
+        "SoccerNet/WyScout VQA"
+      ],
+      "protocol": "Stage 2 모델을 5개 질문 유형과 free-form/MC 형식으로 평가. reference 대비 judge relative score 사용.",
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§5.1 Task 2"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "Fig. 2"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "Table 2, Fig. 3"
+        },
+        {
+          "pdf_page": 21,
+          "locator": "Figs. 11–12"
+        }
+      ],
+      "boundary_rule": "Fig. 2와 Table 2 및 선택 qualitative 예시는 동일 주 평가의 여러 표현.",
+      "annotation_basis": {
+        "analysis": [
+          "Table 2 overall Base 60.20, 3K 71.31, 10K 73.77, 20K 82.79. relative score이며 분류 정확도가 아님."
+        ],
+        "settings": [
+          "1,000 및 200 test, SoccerNet/WyScout 균등, free-form:MC=4:1."
+        ],
+        "claim_link": [
+          "soccer query 대응 능력으로 전문 분야 적응의 활용성을 설명. judge 점수와 실제 오류 없는 답변을 동일시하지 않음."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 8,
+            "locator": "§6 Conclusion"
+          },
+          {
+            "pdf_page": 5,
+            "locator": "Task 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ADAPT-E03",
+      "question": "추가 task fine-tuning으로 action classification이 개선되는가?",
+      "varied_conditions": [
+        "Base",
+        "3K",
+        "10K",
+        "20K",
+        "일반 VLM"
+      ],
+      "evaluation_units": [
+        "SoccerNet 13 action classes"
+      ],
+      "protocol": "Stage 3 후 2초 클립의 action을 instruction 형식으로 출력. accuracy/precision/recall/F1.",
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "Task 3"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "§5.2"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "Fig. 4"
+        },
+        {
+          "pdf_page": 17,
+          "locator": "Table 7"
+        }
+      ],
+      "boundary_rule": "Fig. 4는 Table 7의 confusion view. Stage 2 VQA와 출력·학습·평가 절차가 다름.",
+      "annotation_basis": {
+        "analysis": [
+          "Table 7은 Base accuracy 0.118, 3K 0.578, 10K 0.623, 20K 0.635.",
+          "본문 6쪽은 20K를 57.8%로 서술하지만 Fig. 4와 Table 7은 63.5%여서 출처별 불일치를 보존."
+        ],
+        "settings": [
+          "Stage 3 training 3.3K, test 1,300 (13 classes×100) 및 100 subset. classifier head 추가 없이 instruction-following."
+        ],
+        "claim_link": [
+          "도메인 적응 후 작은 task-specific 학습으로 action classification을 수행한다는 목적. 본문/표 충돌을 임의 수정하지 않음."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 4,
+            "locator": "Stage 3 목적"
+          },
+          {
+            "pdf_page": 5,
+            "locator": "Task 3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ADAPT-E04",
+      "question": "VQA에서 CA/IT의 적용 단계 조합은 어떤 영향을 주는가?",
+      "varied_conditions": [
+        "Base",
+        "CA",
+        "IT",
+        "CA→IT"
+      ],
+      "evaluation_units": [
+        "VQA ablation"
+      ],
+      "protocol": "20K 단계별 변형을 average relative score로 비교.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 3, Multi-Stage Training Process"
+        }
+      ],
+      "boundary_rule": "순서 양방향 비교가 아니라 사용 단계·CA→IT 조합 비교. AC ablation은 별도.",
+      "annotation_basis": {
+        "analysis": [
+          "58.57/54.85/79.09/85.80을 Base/CA/IT/CA→IT에 대응."
+        ],
+        "settings": [
+          "20K 단계 조합 ablation이며 Table 2의 main overall score와 분모/평가 결과를 혼용하지 않음."
+        ],
+        "claim_link": [
+          "CA 다음 IT라는 학습 구성의 근거지만 CA 단독이 항상 유리하거나 IT→CA도 시험했다고 주장하지 않음."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 7,
+            "locator": "Table 3, Multi-Stage Training Process"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ADAPT-E05",
+      "question": "projector까지 학습시키면 어떻게 달라지는가?",
+      "varied_conditions": [
+        "3K LLM-only",
+        "3K projector+LLM"
+      ],
+      "evaluation_units": [
+        "caption 및 VQA 200-sample ablation"
+      ],
+      "protocol": "동일 개입 변형을 caption과 VQA outcomes로 평가.",
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Training the Projector or Not"
+        },
+        {
+          "pdf_page": 18,
+          "locator": "Appendix 4.1, Tables 8–9"
+        }
+      ],
+      "boundary_rule": "동일 training intervention의 두 평가 결과로 묶는다. 주 VQA와 독립 ablation.",
+      "annotation_basis": {
+        "analysis": [
+          "caption correctness 평균 1.76→1.92, VQA overall 71.85→72.99. WyScout VQA는 66.35→65.09로 하락."
+        ],
+        "settings": [
+          "3K 변형, 평가 200개 중 SoccerNet/WyScout 각100. projector 학습 유무 조작."
+        ],
+        "claim_link": [
+          "projector를 함께 학습하는 권고의 근거. 모든 source/task에서 이득이라고 일반화하지 않음."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "Training the Projector or Not"
+          },
+          {
+            "pdf_page": 18,
+            "locator": "Appendix 4.1, Tables 8–9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ADAPT-E06",
+      "question": "LoRA rank 32와 64의 영향은 무엇인가?",
+      "varied_conditions": [
+        "rank32",
+        "rank64"
+      ],
+      "evaluation_units": [
+        "10K caption/VQA ablation"
+      ],
+      "protocol": "rank를 바꾼 변형을 같은 두 평가 과제로 비교.",
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Appendix 4.2, Tables 10–11"
+        }
+      ],
+      "boundary_rule": "dataset·metric별 결과를 rank 비교의 outcomes로 둔다.",
+      "annotation_basis": {
+        "analysis": [
+          "caption correctness 평균 2.08→2.16, VQA overall 78.15→77.94로 서로 방향이 다름."
+        ],
+        "settings": [
+          "10K 학습 변형의 rank32/64. 20K 주 모델은 rank64 선택."
+        ],
+        "claim_link": [
+          "capacity 선택 근거이지만 rank 증가가 모든 성능을 높인다는 결론은 지지하지 않음."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 19,
+            "locator": "Appendix 4.2, Tables 10–11"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ADAPT-E07",
+      "question": "CA에 이미지 데이터를 넣는 방식이 어떤 영향을 주는가?",
+      "varied_conditions": [
+        "No Image",
+        "Image then Video",
+        "Image and Video Mixed"
+      ],
+      "evaluation_units": [
+        "10K caption/VQA ablation"
+      ],
+      "protocol": "CA stage의 이미지 포함 방식·순서를 바꾸고 두 task를 평가.",
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Appendix 4.3, Tables 12–13"
+        }
+      ],
+      "boundary_rule": "Tables 12–13 같은 intervention, 이전 rank 표의 숫자와 임의 합치지 않음.",
+      "annotation_basis": {
+        "analysis": [
+          "VQA overall 78.15/79.04/76.18로 순차 포함은 높고 mixed는 낮음."
+        ],
+        "settings": [
+          "10K ablation. 주 실험에서는 이미지 데이터를 제외했다는 설명과 구별."
+        ],
+        "claim_link": [
+          "이미지 활용 가능성과 한계를 검토하는 설계. 이미지 양/epoch 증가 시 incoherent output 보고도 있어 항상 유리하다고 쓰지 않음."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 20,
+            "locator": "Appendix 4.3, Tables 12–13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ADAPT-E08",
+      "question": "action classification에서 다단계 학습이 필요한가?",
+      "varied_conditions": [
+        "Base",
+        "Base→AC",
+        "CA",
+        "CA→AC",
+        "CA→IT→AC"
+      ],
+      "evaluation_units": [
+        "SoccerNet action classification ablation"
+      ],
+      "protocol": "학습 단계 변형의 classification accuracy를 비교.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Multi-Stage Training Process"
+        },
+        {
+          "pdf_page": 20,
+          "locator": "Appendix 4.4, Table 14"
+        }
+      ],
+      "boundary_rule": "VQA Table 3와 metric·downstream training protocol이 달라 별도.",
+      "annotation_basis": {
+        "analysis": [
+          "11.8/16/23/52/63.5%를 순서대로 대응."
+        ],
+        "settings": [
+          "Table 14의 20K CA/IT 단계와 AC task-specific fine-tuning 적용 여부를 보존."
+        ],
+        "claim_link": [
+          "완전한 CA→IT→AC 경로의 downstream 적용 근거. 모든 단계 단독의 인과 효과를 완전히 분리했다고 보지 않음."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 7,
+            "locator": "Multi-Stage Training Process"
+          },
+          {
+            "pdf_page": 20,
+            "locator": "Appendix 4.4, Table 14"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ADAPT-E09",
+      "question": "2초로 학습한 모델은 5초 영상에도 적용되는가?",
+      "varied_conditions": [
+        "2-second eval",
+        "5-second eval"
+      ],
+      "evaluation_units": [
+        "action classification clip-length transfer"
+      ],
+      "protocol": "2초 클립으로 학습한 fine-tuned 모델을 5초 클립에 평가.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Extension to longer duration clips"
+        }
+      ],
+      "boundary_rule": "Fig. 5의 2초/14초 프레임 도식은 동기 설명이며 이 2초/5초 모델 평가와 다르다.",
+      "annotation_basis": {
+        "analysis": [
+          "macro F1은 5초 0.61, 2초 0.63으로 보고. 큰 차이가 없다는 서술과 소폭 하락을 함께 보존."
+        ],
+        "settings": [
+          "바뀌는 것은 평가 clip duration. 5초 클립으로 재학습했다고 쓰지 않음."
+        ],
+        "claim_link": [
+          "길이 변화에 대한 제한적 일반화 근거. 모든 길이의 견고함을 입증하지 않음."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 7,
+            "locator": "Extension to longer duration clips"
+          }
+        ]
+      }
+    }
+  ],
+  "unresolved_coverage": [],
+  "pending_review": [
+    "assistant 작성 전체 목록 초안: 실험 경계/수치/claim 연결을 사람이 교차 검토해야 함.",
+    "결과·설정 기준은 주요 요건의 표본이며 모든 사실의 전수 정답은 아님.",
+    "새 reference를 사용한 Agent 실행 및 독립 judge 평가 미수행."
+  ],
+  "source_binding_ready": true,
+  "coverage_audit": "coverage_audit.json"
+}

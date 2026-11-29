@@ -1,0 +1,14 @@
+{
+  "version": "experiment-agent-v2",
+  "status": "partial",
+  "pdf_sha256": "d87d482d5ae7960e2e43d7dd6d21377e60e73e8fce1bf2a01aff7aca8a08c537",
+  "inventory_provisional": true,
+  "n": 10,
+  "analyzed_experiments": 10,
+  "r": 0,
+  "logical_calls_executed": 11,
+  "planned_base_calls": 11,
+  "provider_requests": 11,
+  "cache_hits": 0,
+  "note": "One inventory + one initial call per experiment + bounded extra calls. No final LLM synthesis; no transport retries. Finished is workflow state, not scientific correctness."
+}

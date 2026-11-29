@@ -1,0 +1,1426 @@
+{
+  "schema_version": "paper-scorecard-v1",
+  "paper_id": "epv",
+  "rubric_revision": "2026-11-30",
+  "checks_file": "evaluation_revised.jsonl",
+  "pdf_sha256": "b6c340b60e532a44825becbfa49b605571b2e7f31df571d02ffeb69c39643668",
+  "annotation_status": "assistant_draft",
+  "inventory_review_status": "assistant_draft",
+  "inventory_sha256": "0971a5a77b9adab7ffb29244a8bf3b027aaae252f8e19ec08feb107d34d35019",
+  "checks_sha256": "aecfeb0fbedabe529ffcf24817814fc6197f3e5517dd0878a84ca0d5f52ac13b",
+  "distinct_criteria": 38,
+  "experiments": [
+    {
+      "id": "EPV-E01",
+      "question": "EPV 아키텍처별 예측 품질은?",
+      "varied_conditions": [
+        "MLP/attention",
+        "22/20 features",
+        "player tokens"
+      ],
+      "evaluation_units": [
+        "30-match state/action dataset"
+      ],
+      "protocol": "경기 단위 out-of-fold 비교에서 NLL, correlation, error metrics 평가.",
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "§2.3"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "Table 1"
+        },
+        {
+          "pdf_page": 9,
+          "locator": "Fig. 2"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "§2.5 evaluation protocol"
+        }
+      ],
+      "boundary_rule": "Fig. 2는 goal로 이어지는 한 possession의 EPV 시각화이며 같은 모델의 supporting example.",
+      "annotation_basis": {
+        "analysis": [
+          "제안 20+player tokens MLP의 Pearson .2370 vs tabular baseline .2173. Action NLL은 20+player tokens attention .5902 < 제안 MLP .5921."
+        ],
+        "settings": [
+          "6 folds: train20/val5/test5 matches, 3 seeds, 2,000 bootstrap. scalar branch AdamW lr.001 batch256."
+        ],
+        "claim_link": [
+          "context-conditioned EPV 기반의 정확성을 검증하나 행동 선택의 인과 효과나 선수 능력 진실값은 아님."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 4,
+            "locator": "§2.3"
+          },
+          {
+            "pdf_page": 8,
+            "locator": "Table 1"
+          },
+          {
+            "pdf_page": 9,
+            "locator": "Fig. 2"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "EPV-02-C01",
+          "kind": "analysis",
+          "question": "제안 모델이 최고인 지표와 다른 모델이 가장 우수한 지표를 구별했는가?",
+          "pass_if": "제안 20+player tokens MLP는 non-shot EPV Pearson r 0.2370으로 최고이며 tabular baseline은 0.2173",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 8,
+              "locator": "Table 1, Non-shot corr. 및 Action NLL 열"
+            }
+          ],
+          "applies_to": [
+            "EPV-E01"
+          ]
+        },
+        {
+          "id": "EPV-02-C02",
+          "kind": "analysis",
+          "question": "제안 모델이 최고인 지표와 다른 모델이 가장 우수한 지표를 구별했는가?",
+          "pass_if": "Action NLL은 20+player tokens attention의 0.5902가 제안 MLP 0.5921보다 낮다. non-shot 상관에서의 순위를 NLL에도 그대로 적용하지 않는다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 8,
+              "locator": "Table 1, Non-shot corr. 및 Action NLL 열"
+            }
+          ],
+          "applies_to": [
+            "EPV-E01"
+          ]
+        },
+        {
+          "id": "EPV-04-C02",
+          "kind": "settings",
+          "question": "교차 검증 단위와 분할별 경기 수 및 반복 수를 확인했는가?",
+          "pass_if": "30경기를 5경기씩 6개 fold로 나누고 각 실행에서 학습 20경기, 검증 5경기, 테스트 5경기를 사용한다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 7,
+              "locator": "§2.5 Evaluation Protocol 첫 단락"
+            }
+          ],
+          "applies_to": [
+            "EPV-E01"
+          ]
+        },
+        {
+          "id": "EPV-04-C03",
+          "kind": "settings",
+          "question": "교차 검증 단위와 분할별 경기 수 및 반복 수를 확인했는가?",
+          "pass_if": "각 모델 3개 random seed",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 7,
+              "locator": "§2.5 Evaluation Protocol 첫 단락"
+            }
+          ],
+          "applies_to": [
+            "EPV-E01"
+          ]
+        },
+        {
+          "id": "EPV-05-C01",
+          "kind": "settings",
+          "question": "보고된 optimizer·학습률·batch 크기와 적용 모듈을 연결했는가?",
+          "pass_if": "공유 player-token encoder와 scalar heads는 AdamW, LR 0.001, batch 256으로 공동 최적화하며 검증 기준으로 early stopping을 한다. 별도 pass CNN으로 전파하지 않는다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 4,
+              "locator": "Figure 1 하단의 scalar heads 및 separate pass network 설명"
+            }
+          ],
+          "applies_to": [
+            "EPV-E01"
+          ]
+        },
+        {
+          "id": "EPV-06-C01",
+          "kind": "settings",
+          "question": "신뢰구간을 계산한 표본 단위와 리샘플 수를 확인했는가?",
+          "pass_if": "Table 1의 95% CI는 경기 단위 cluster bootstrap 2,000회로 구한다. 모델 학습 seed 수와 구분한다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 7,
+              "locator": "§2.5 Evaluation Protocol"
+            },
+            {
+              "pdf_page": 8,
+              "locator": "Table 1 Note"
+            }
+          ],
+          "applies_to": [
+            "EPV-E01"
+          ]
+        },
+        {
+          "id": "EPV-FULL-01-L-C01",
+          "kind": "claim_link",
+          "question": "EPV 아키텍처별 예측 품질은? — 논문 내 역할을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "context-conditioned EPV 기반의 정확성을 검증하나 행동 선택의 인과 효과나 선수 능력 진실값은 아님.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 4,
+              "locator": "§2.3"
+            },
+            {
+              "pdf_page": 8,
+              "locator": "Table 1"
+            },
+            {
+              "pdf_page": 9,
+              "locator": "Fig. 2"
+            },
+            {
+              "pdf_page": 7,
+              "locator": "§2.5 evaluation protocol"
+            }
+          ],
+          "applies_to": [
+            "EPV-E01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EPV-E02",
+      "question": "pass success CNN은 provider와 비교해 얼마나 정확한가?",
+      "varied_conditions": [
+        "pass-success CNN",
+        "provider xPass"
+      ],
+      "evaluation_units": [
+        "19,221 passes"
+      ],
+      "protocol": "실제 패스 목적지에서 success probability를 산출해 AUC 비교.",
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§3.1 pass-success validation"
+        },
+        {
+          "pdf_page": 10,
+          "locator": "AUC comparison"
+        }
+      ],
+      "boundary_rule": "Appendix C.1 frequency baseline component loss와 비교대상/측정이 다름.",
+      "annotation_basis": {
+        "analysis": [
+          "CNN AUC .9396 vs provider .9178."
+        ],
+        "settings": [
+          "19,221 passes, 실제 destination에서의 success 평가."
+        ],
+        "claim_link": [
+          "가상의 pass alternatives 평가에 사용하는 하위 모델의 타당성을 점검. 모든 가상 목적지 정확도가 검증된 것은 아님."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 9,
+            "locator": "§3.1 pass-success validation"
+          },
+          {
+            "pdf_page": 10,
+            "locator": "AUC comparison"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "EPV-FULL-02-R-C01",
+          "kind": "analysis",
+          "question": "pass success CNN은 provider와 비교해 얼마나 정확한가? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "CNN AUC .9396 vs provider .9178.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 9,
+              "locator": "§3.1 pass-success validation"
+            },
+            {
+              "pdf_page": 10,
+              "locator": "AUC comparison"
+            }
+          ],
+          "applies_to": [
+            "EPV-E02"
+          ]
+        },
+        {
+          "id": "EPV-FULL-02-S-C01",
+          "kind": "settings",
+          "question": "pass success CNN은 provider와 비교해 얼마나 정확한가? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "19,221 passes, 실제 destination에서의 success 평가.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 9,
+              "locator": "§3.1 pass-success validation"
+            },
+            {
+              "pdf_page": 10,
+              "locator": "AUC comparison"
+            }
+          ],
+          "applies_to": [
+            "EPV-E02"
+          ]
+        },
+        {
+          "id": "EPV-FULL-02-L-C01",
+          "kind": "claim_link",
+          "question": "pass success CNN은 provider와 비교해 얼마나 정확한가? — 논문 내 역할을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "가상의 pass alternatives 평가에 사용하는 하위 모델의 타당성을 점검. 모든 가상 목적지 정확도가 검증된 것은 아님.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 9,
+              "locator": "§3.1 pass-success validation"
+            },
+            {
+              "pdf_page": 10,
+              "locator": "AUC comparison"
+            }
+          ],
+          "applies_to": [
+            "EPV-E02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EPV-E03",
+      "question": "선수 action tendency는 얼마나 안정적으로 측정되는가?",
+      "varied_conditions": [
+        "pass/drive/shot tendencies",
+        "raw/centered"
+      ],
+      "evaluation_units": [
+        "player-level action tendency"
+      ],
+      "protocol": "between-player variation과 match-level sampling noise를 비교하는 reliability를 raw/team-by-role centred 값에 적용. choice value 및 provider/EPV-added reliability도 비교.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§2.5 reliability"
+        },
+        {
+          "pdf_page": 10,
+          "locator": "§3.2, Table 2"
+        }
+      ],
+      "boundary_rule": "state-level 예측 평가와 평가 단위/분할 절차가 다름.",
+      "annotation_basis": {
+        "analysis": [
+          "pass/drive raw reliability .719, shot .401; centered pass .457, drive .464, shot 0."
+        ],
+        "settings": [
+          "between-player variance 대 match-level noise의 reliability; prediction accuracy 또는 §4의 split-half correlation과 구별."
+        ],
+        "claim_link": [
+          "context를 제거한 개인 경향 측정의 안정성과 shot 한계를 점검."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 7,
+            "locator": "§2.5 reliability"
+          },
+          {
+            "pdf_page": 10,
+            "locator": "§3.2, Table 2"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "EPV-FULL-03-R-C01",
+          "kind": "analysis",
+          "question": "선수 action tendency는 얼마나 안정적으로 측정되는가? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "pass/drive raw reliability .719, shot .401; centered pass .457, drive .464, shot 0.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 7,
+              "locator": "§2.5 reliability"
+            },
+            {
+              "pdf_page": 10,
+              "locator": "§3.2, Table 2"
+            }
+          ],
+          "applies_to": [
+            "EPV-E03"
+          ]
+        },
+        {
+          "id": "EPV-FULL-03-S-C01",
+          "kind": "settings",
+          "question": "선수 action tendency는 얼마나 안정적으로 측정되는가? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "between-player variance 대 match-level noise의 reliability; prediction accuracy 또는 §4의 split-half correlation과 구별.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 7,
+              "locator": "§2.5 reliability"
+            },
+            {
+              "pdf_page": 10,
+              "locator": "§3.2, Table 2"
+            }
+          ],
+          "applies_to": [
+            "EPV-E03"
+          ]
+        },
+        {
+          "id": "EPV-FULL-03-L-C01",
+          "kind": "claim_link",
+          "question": "선수 action tendency는 얼마나 안정적으로 측정되는가? — 논문 내 역할을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "context를 제거한 개인 경향 측정의 안정성과 shot 한계를 점검.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 7,
+              "locator": "§2.5 reliability"
+            },
+            {
+              "pdf_page": 10,
+              "locator": "§3.2, Table 2"
+            }
+          ],
+          "applies_to": [
+            "EPV-E03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EPV-E04",
+      "question": "standardized decision value는 held-out 실제 가치와 연결되는가?",
+      "varied_conditions": [
+        "unadjusted",
+        "forward adjustment",
+        "team/role controls",
+        "failed-pass robustness"
+      ],
+      "evaluation_units": [
+        "held-out recipient/action outcomes"
+      ],
+      "protocol": "선택가치와 실제 결과의 회귀 및 후속 xG 연결을 검증.",
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "§3.3"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "Table 3"
+        }
+      ],
+      "boundary_rule": "동일 타당성 질문의 회귀 및 robustness 조건. 미래 xG 연결은 보조 outcome으로 보존.",
+      "annotation_basis": {
+        "analysis": [
+          "기본 slope .917 CI [.455,1.387]; team/role controls .562의 CI는 0을 포함."
+        ],
+        "settings": [
+          "held-out 평가, forward adjustment와 team/role 통제를 구분. failed-pass 변형은 robustness condition."
+        ],
+        "claim_link": [
+          "standardized choice value의 관측 타당성 근거이나 통제 후 유의성 약화로 인과/skill 단정을 피함."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "§3.3"
+          },
+          {
+            "pdf_page": 11,
+            "locator": "Table 3"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "EPV-03-C01",
+          "kind": "analysis",
+          "question": "held-out 관계의 신뢰구간이 팀·역할을 통제하면 어떻게 달라지는지 설명했는가?",
+          "pass_if": "기본 held-out slope 0.917, 95% CI [0.455, 1.387]",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 10,
+              "locator": "§3.3 결과 해석"
+            },
+            {
+              "pdf_page": 11,
+              "locator": "Table 3의 기본 및 team-by-role control 행"
+            }
+          ],
+          "applies_to": [
+            "EPV-E04"
+          ]
+        },
+        {
+          "id": "EPV-03-C02",
+          "kind": "analysis",
+          "question": "held-out 관계의 신뢰구간이 팀·역할을 통제하면 어떻게 달라지는지 설명했는가?",
+          "pass_if": "team-by-role 통제 후 held-out slope는 0.562, 95% CI [−0.137, 1.282]다. 점추정은 양수지만 0을 포함해 관계가 확정되지 않는다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 10,
+              "locator": "§3.3 결과 해석"
+            },
+            {
+              "pdf_page": 11,
+              "locator": "Table 3의 기본 및 team-by-role control 행"
+            }
+          ],
+          "applies_to": [
+            "EPV-E04"
+          ]
+        },
+        {
+          "id": "EPV-L01-C01",
+          "kind": "claim_link",
+          "question": "실험 결과를 논문의 목적·방법·주장과 연결하고 지지 범위를 보존하는가?",
+          "pass_if": "선수별 패스 수신자 선호를 반영한 결정 값이 held-out 경기의 경험적 수신자 선택 값과 양의 연관을 보인 결과를 해당 측정의 검증에 연결한다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 10,
+              "locator": "§3.3"
+            },
+            {
+              "pdf_page": 11,
+              "locator": "Table 3"
+            }
+          ],
+          "applies_to": [
+            "EPV-E04"
+          ]
+        },
+        {
+          "id": "EPV-L01-C03",
+          "kind": "claim_link",
+          "question": "실험 결과를 논문의 목적·방법·주장과 연결하고 지지 범위를 보존하는가?",
+          "pass_if": "team-by-role 통제 결과는 불확정이므로 선수 선택 값의 연관을 팀·역할을 배제한 순수 선수 능력의 인과 효과로 볼 수 없다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 10,
+              "locator": "§3.3"
+            },
+            {
+              "pdf_page": 11,
+              "locator": "Table 3"
+            }
+          ],
+          "applies_to": [
+            "EPV-E04"
+          ],
+          "automatic_zero_if_judge_confirms": "Interprets the context adjustment as establishing the pure causal effect of player skill."
+        },
+        {
+          "id": "EPV-FULL-04-S-C01",
+          "kind": "settings",
+          "question": "standardized decision value는 held-out 실제 가치와 연결되는가? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "held-out 평가, forward adjustment와 team/role 통제를 구분. failed-pass 변형은 robustness condition.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 10,
+              "locator": "§3.3"
+            },
+            {
+              "pdf_page": 11,
+              "locator": "Table 3"
+            }
+          ],
+          "applies_to": [
+            "EPV-E04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EPV-E05",
+      "question": "synthetic policy에서 가치 지향 선택의 방향을 회수하는가?",
+      "varied_conditions": [
+        "본문에 요약 보고된 synthetic policy variants"
+      ],
+      "evaluation_units": [
+        "synthetic policy test"
+      ],
+      "protocol": "본문은 synthetic tests의 확인 결과를 짧게 보고하며 상세 설계/수치가 부족함.",
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "§3.3 synthetic-policy tests 문장"
+        }
+      ],
+      "boundary_rule": "별도 synthetic protocol이 명시되어 포함. 상세가 부족해 인간 교차 검토 때 독립 항목 경계를 우선 확인.",
+      "annotation_basis": {
+        "analysis": [
+          "synthetic-policy test가 언급됨을 식별하되 표본수·효과량·세부 조작값을 만들어내지 않음."
+        ],
+        "settings": [
+          "원문 확인 가능한 범위는 synthetic-policy test라는 요약. 구체 설정 미확인은 이 근거 범위에 한정."
+        ],
+        "claim_link": [
+          "controlled value-oriented choice에 대한 보조 검증이라는 역할과 상세 근거의 한계를 함께 기록."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "§3.3 synthetic-policy tests 문장"
+          }
+        ]
+      },
+      "description_status": "summary_only_boundary_review_required",
+      "criteria": [
+        {
+          "id": "EPV-FULL-05-R-C01",
+          "kind": "analysis",
+          "question": "synthetic policy에서 가치 지향 선택의 방향을 회수하는가? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "§3.3에서 저자는 합성 정책 시험이 가치 관련 선택에 대한 측정의 민감도를 지지했다고 보고한다. 효과량·표본 수·세부 조작값은 이 요약에 제시되지 않았다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 10,
+              "locator": "§3.3 synthetic-policy tests 문장"
+            }
+          ],
+          "applies_to": [
+            "EPV-E05"
+          ]
+        },
+        {
+          "id": "EPV-FULL-05-L-C01",
+          "kind": "claim_link",
+          "question": "synthetic policy에서 가치 지향 선택의 방향을 회수하는가? — 논문 내 역할을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "합성 정책 시험은 가치 지향 선택에 대한 민감도 주장에 부수적 근거를 제공한다. 논문의 짧은 요약으로 경기 일반화나 독립적인 인과 효과를 주장하지 않는다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 10,
+              "locator": "§3.3 synthetic-policy tests 문장"
+            }
+          ],
+          "applies_to": [
+            "EPV-E05"
+          ]
+        }
+      ],
+      "not_scored": {
+        "settings": {
+          "reason": "§3.3은 합성 정책 시험이 가치 관련 선택에 대한 민감도를 지지했다고만 요약한다. 확인 가능한 설정값, 표본 또는 실행 절차가 없어 현 판본에서 설정 점수의 적용 범위에서 제외한다.",
+          "evidence": [
+            {
+              "pdf_page": 10,
+              "locator": "§3.3 synthetic-policy tests 문장"
+            }
+          ],
+          "review_status": "assistant_draft"
+        }
+      }
+    },
+    {
+      "id": "EPV-E06",
+      "question": "압력과 위치를 통제하면 행동 선택은 어떻게 달라지는가?",
+      "varied_conditions": [
+        "pressure/context",
+        "player/position"
+      ],
+      "evaluation_units": [
+        "player policy action choices"
+      ],
+      "protocol": "다른 context 변수를 고정한 위치·압력 조건별 관측 행동 차이를 비교하고 average-player policy의 예측과 대조. split/team robustness 검사.",
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§2.4.4"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "eligibility"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "§4.1, Fig. 3"
+        },
+        {
+          "pdf_page": 12,
+          "locator": "§4.1 continuation"
+        }
+      ],
+      "boundary_rule": "위치·압력 조건별 관측/모형 비교를 한 설계로 연결. 실제 선수에게 무작위 intervention을 가한 실험이 아님.",
+      "annotation_basis": {
+        "analysis": [
+          "pressure별 pass 변화는 CB20.7, DM11.2, FB10.5, CF1.2 percentage points."
+        ],
+        "settings": [
+          "각 position–context group이 200 states 및10 matches 이상인 비교에 한정.500 random splits 및 leave-one-team robustness."
+        ],
+        "claim_link": [
+          "평균 행동 빈도와 다른 context-conditioned player tendency를 설명."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§2.4.4"
+          },
+          {
+            "pdf_page": 8,
+            "locator": "eligibility"
+          },
+          {
+            "pdf_page": 11,
+            "locator": "§4.1, Fig. 3"
+          },
+          {
+            "pdf_page": 12,
+            "locator": "§4.1 continuation"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "EPV-FULL-06-R-C01",
+          "kind": "analysis",
+          "question": "압력과 위치를 통제하면 행동 선택은 어떻게 달라지는가? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "pressure별 pass 변화는 CB20.7, DM11.2, FB10.5, CF1.2 percentage points.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§2.4.4"
+            },
+            {
+              "pdf_page": 8,
+              "locator": "eligibility"
+            },
+            {
+              "pdf_page": 11,
+              "locator": "§4.1, Fig. 3"
+            },
+            {
+              "pdf_page": 12,
+              "locator": "§4.1 continuation"
+            }
+          ],
+          "applies_to": [
+            "EPV-E06"
+          ]
+        },
+        {
+          "id": "EPV-FULL-06-S-C01",
+          "kind": "settings",
+          "question": "압력과 위치를 통제하면 행동 선택은 어떻게 달라지는가? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "각 position–context 그룹에 최소 200 states와 10 matches가 있는 비교를 사용했다. 500회 무작위 분할과 leave-one-team은 견고성 확인이므로 표본 포함 기준과 구별한다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§2.4.4"
+            },
+            {
+              "pdf_page": 8,
+              "locator": "eligibility"
+            },
+            {
+              "pdf_page": 11,
+              "locator": "§4.1, Fig. 3"
+            },
+            {
+              "pdf_page": 12,
+              "locator": "§4.1 continuation"
+            }
+          ],
+          "applies_to": [
+            "EPV-E06"
+          ]
+        },
+        {
+          "id": "EPV-FULL-06-L-C01",
+          "kind": "claim_link",
+          "question": "압력과 위치를 통제하면 행동 선택은 어떻게 달라지는가? — 논문 내 역할을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "평균 행동 빈도와 다른 context-conditioned player tendency를 설명.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§2.4.4"
+            },
+            {
+              "pdf_page": 8,
+              "locator": "eligibility"
+            },
+            {
+              "pdf_page": 11,
+              "locator": "§4.1, Fig. 3"
+            },
+            {
+              "pdf_page": 12,
+              "locator": "§4.1 continuation"
+            }
+          ],
+          "applies_to": [
+            "EPV-E06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EPV-E07",
+      "question": "같은 상황에서 선수의 패스 방향 선택은 어떻게 다른가?",
+      "varied_conditions": [
+        "players",
+        "middle/final third",
+        "pressure"
+      ],
+      "evaluation_units": [
+        "conditional passing distributions"
+      ],
+      "protocol": "matched context에서 player policy를 바꿔 pass direction 분포를 비교.",
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "§4.2"
+        },
+        {
+          "pdf_page": 13,
+          "locator": "Fig. 4"
+        }
+      ],
+      "boundary_rule": "action type 선택과 output·조건부 pass-direction protocol 차이로 분리.",
+      "annotation_basis": {
+        "analysis": [
+          "중앙 압력에서 backward 증가13/12.9/12.2%p; forward response 비교 Holm p=.80을 차이의 확증으로 쓰지 않음."
+        ],
+        "settings": [
+          "matched context 및 player-policy 교체. 실제 다른 경기의 pass 빈도를 그대로 비교한 것이 아님."
+        ],
+        "claim_link": [
+          "상황과 분리한 개별 패스 성향을 묘사하되 policy model의 관찰적 해석 한계를 유지."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 12,
+            "locator": "§4.2"
+          },
+          {
+            "pdf_page": 13,
+            "locator": "Fig. 4"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "EPV-FULL-07-R-C01",
+          "kind": "analysis",
+          "question": "같은 상황에서 선수의 패스 방향 선택은 어떻게 다른가? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "중앙 압력에서 backward 증가13/12.9/12.2%p; forward response 비교 Holm p=.80을 차이의 확증으로 쓰지 않음.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 12,
+              "locator": "§4.2"
+            },
+            {
+              "pdf_page": 13,
+              "locator": "Fig. 4"
+            }
+          ],
+          "applies_to": [
+            "EPV-E07"
+          ]
+        },
+        {
+          "id": "EPV-FULL-07-S-C01",
+          "kind": "settings",
+          "question": "같은 상황에서 선수의 패스 방향 선택은 어떻게 다른가? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "matched context 및 player-policy 교체. 실제 다른 경기의 pass 빈도를 그대로 비교한 것이 아님.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 12,
+              "locator": "§4.2"
+            },
+            {
+              "pdf_page": 13,
+              "locator": "Fig. 4"
+            }
+          ],
+          "applies_to": [
+            "EPV-E07"
+          ]
+        },
+        {
+          "id": "EPV-FULL-07-L-C01",
+          "kind": "claim_link",
+          "question": "같은 상황에서 선수의 패스 방향 선택은 어떻게 다른가? — 논문 내 역할을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "상황과 분리한 개별 패스 성향을 묘사하되 policy model의 관찰적 해석 한계를 유지.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 12,
+              "locator": "§4.2"
+            },
+            {
+              "pdf_page": 13,
+              "locator": "Fig. 4"
+            }
+          ],
+          "applies_to": [
+            "EPV-E07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EPV-E08",
+      "question": "통합 player profile은 conventional profile과 어떻게 다른가?",
+      "varied_conditions": [
+        "context-conditioned",
+        "conventional descriptors"
+      ],
+      "evaluation_units": [
+        "player profile neighbourhoods"
+      ],
+      "protocol": "positioning heatmaps와 decision profiles의 within-position nearest-neighbour overlap 및 pairwise-distance correlation 비교, 사례 선수 해석.",
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§4.3"
+        },
+        {
+          "pdf_page": 14,
+          "locator": "Fig. 5"
+        }
+      ],
+      "boundary_rule": "앞선 context intervention과 달리 profile-level similarity protocol.",
+      "annotation_basis": {
+        "analysis": [
+          "3-neighbour overlap .305 CI [.244,.371], chance .290; distance Spearman .091 p=.060."
+        ],
+        "settings": [
+          "3 nearest neighbours; 같은 position의 illustrative profiles는 supporting examples."
+        ],
+        "claim_link": [
+          "기존 요약과 구별되는 player description의 정보와 불확실성을 검토."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 13,
+            "locator": "§4.3"
+          },
+          {
+            "pdf_page": 14,
+            "locator": "Fig. 5"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "EPV-FULL-08-R-C01",
+          "kind": "analysis",
+          "question": "통합 player profile은 conventional profile과 어떻게 다른가? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "3-neighbour overlap .305 CI [.244,.371], chance .290; distance Spearman .091 p=.060.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 13,
+              "locator": "§4.3"
+            },
+            {
+              "pdf_page": 14,
+              "locator": "Fig. 5"
+            }
+          ],
+          "applies_to": [
+            "EPV-E08"
+          ]
+        },
+        {
+          "id": "EPV-FULL-08-S-C01",
+          "kind": "settings",
+          "question": "통합 player profile은 conventional profile과 어떻게 다른가? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "3 nearest neighbours; 같은 position의 illustrative profiles는 supporting examples.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 13,
+              "locator": "§4.3"
+            },
+            {
+              "pdf_page": 14,
+              "locator": "Fig. 5"
+            }
+          ],
+          "applies_to": [
+            "EPV-E08"
+          ]
+        },
+        {
+          "id": "EPV-FULL-08-L-C01",
+          "kind": "claim_link",
+          "question": "통합 player profile은 conventional profile과 어떻게 다른가? — 논문 내 역할을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "기존 요약과 구별되는 player description의 정보와 불확실성을 검토.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 13,
+              "locator": "§4.3"
+            },
+            {
+              "pdf_page": 14,
+              "locator": "Fig. 5"
+            }
+          ],
+          "applies_to": [
+            "EPV-E08"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EPV-E09",
+      "question": "학습 경기 수에 따른 EPV 성능은?",
+      "varied_conditions": [
+        "5/10/15/20/25 training matches"
+      ],
+      "evaluation_units": [
+        "같은 held-out EPV folds"
+      ],
+      "protocol": "CNN은 고정하고 scalar model을 nested training subsets로 재학습.",
+      "evidence": [
+        {
+          "pdf_page": 16,
+          "locator": "Appendix A protocol"
+        },
+        {
+          "pdf_page": 17,
+          "locator": "Table A.1 and Fig. A.1"
+        }
+      ],
+      "boundary_rule": "주 architecture 비교와 별도 학습량 intervention.",
+      "annotation_basis": {
+        "analysis": [
+          "non-shot correlation .216→.237(20 matches)→.240(25), NLL .608→.578."
+        ],
+        "settings": [
+          "6 folds×3 seeds, nested subsets;25 matches는 validation 포함, 20-match stopping epoch 사용."
+        ],
+        "claim_link": [
+          "제한된 경기 데이터 규모와 추가 데이터 이득을 검토."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 16,
+            "locator": "Appendix A, Table A1"
+          },
+          {
+            "pdf_page": 17,
+            "locator": "Fig. A1"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "EPV-FULL-09-R-C01",
+          "kind": "analysis",
+          "question": "학습 경기 수에 따른 EPV 성능은? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "non-shot correlation .216→.237(20 matches)→.240(25), NLL .608→.578.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 16,
+              "locator": "Appendix A protocol"
+            },
+            {
+              "pdf_page": 17,
+              "locator": "Table A.1 and Fig. A.1"
+            }
+          ],
+          "applies_to": [
+            "EPV-E09"
+          ]
+        },
+        {
+          "id": "EPV-FULL-09-S-C01",
+          "kind": "settings",
+          "question": "학습 경기 수에 따른 EPV 성능은? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "6 folds×3 seeds, nested subsets;25 matches는 validation 포함, 20-match stopping epoch 사용.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 16,
+              "locator": "Appendix A protocol"
+            },
+            {
+              "pdf_page": 17,
+              "locator": "Table A.1 and Fig. A.1"
+            }
+          ],
+          "applies_to": [
+            "EPV-E09"
+          ]
+        },
+        {
+          "id": "EPV-FULL-09-L-C01",
+          "kind": "claim_link",
+          "question": "학습 경기 수에 따른 EPV 성능은? — 논문 내 역할을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "제한된 경기 데이터 규모와 추가 데이터 이득을 검토.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 16,
+              "locator": "Appendix A protocol"
+            },
+            {
+              "pdf_page": 17,
+              "locator": "Table A.1 and Fig. A.1"
+            },
+            {
+              "pdf_page": 16,
+              "locator": "Appendix A, Table A1"
+            },
+            {
+              "pdf_page": 17,
+              "locator": "Fig. A1"
+            }
+          ],
+          "applies_to": [
+            "EPV-E09"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EPV-E10",
+      "question": "각 EPV component는 단순 baseline보다 나은가?",
+      "varied_conditions": [
+        "learned components",
+        "fold-fit frequency/radial baselines"
+      ],
+      "evaluation_units": [
+        "out-of-fold success/value components"
+      ],
+      "protocol": "component별 held-out loss와 baseline 대비 감소율 비교.",
+      "evidence": [
+        {
+          "pdf_page": 21,
+          "locator": "Appendix C.1"
+        },
+        {
+          "pdf_page": 22,
+          "locator": "Table C1"
+        }
+      ],
+      "boundary_rule": "provider AUC comparison과 baseline 및 metric 차이.",
+      "annotation_basis": {
+        "analysis": [
+          "failed drive −8.3%, failed pass −5.9% loss reduction은 악화; drive success30.2%, shot40.2%는 개선."
+        ],
+        "settings": [
+          "6 folds,3 seeds,2,000 bootstrap;component별 loss 종류를 다른 행과 직접 동일시하지 않음."
+        ],
+        "claim_link": [
+          "EPV component의 유용성과 실패를 점검하는 보조 검증."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 21,
+            "locator": "Appendix C.1"
+          },
+          {
+            "pdf_page": 22,
+            "locator": "Table C1"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "EPV-FULL-10-R-C01",
+          "kind": "analysis",
+          "question": "각 EPV component는 단순 baseline보다 나은가? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "failed drive −8.3%, failed pass −5.9% loss reduction은 악화; drive success30.2%, shot40.2%는 개선.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 21,
+              "locator": "Appendix C.1"
+            },
+            {
+              "pdf_page": 22,
+              "locator": "Table C1"
+            }
+          ],
+          "applies_to": [
+            "EPV-E10"
+          ]
+        },
+        {
+          "id": "EPV-FULL-10-S-C01",
+          "kind": "settings",
+          "question": "각 EPV component는 단순 baseline보다 나은가? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "6 folds,3 seeds,2,000 bootstrap;component별 loss 종류를 다른 행과 직접 동일시하지 않음.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 21,
+              "locator": "Appendix C.1"
+            },
+            {
+              "pdf_page": 22,
+              "locator": "Table C1"
+            }
+          ],
+          "applies_to": [
+            "EPV-E10"
+          ]
+        },
+        {
+          "id": "EPV-FULL-10-L-C01",
+          "kind": "claim_link",
+          "question": "각 EPV component는 단순 baseline보다 나은가? — 논문 내 역할을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "EPV component의 유용성과 실패를 점검하는 보조 검증.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 21,
+              "locator": "Appendix C.1"
+            },
+            {
+              "pdf_page": 22,
+              "locator": "Table C1"
+            }
+          ],
+          "applies_to": [
+            "EPV-E10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EPV-E11",
+      "question": "EPV와 provider OBV는 얼마나 일치하는가?",
+      "varied_conditions": [
+        "EPV",
+        "OBV",
+        "position adjustment"
+      ],
+      "evaluation_units": [
+        "17,412 actions",
+        "63 outfield players"
+      ],
+      "protocol": "action values 및 player rankings의 상관을 비교.",
+      "evidence": [
+        {
+          "pdf_page": 22,
+          "locator": "Appendix C.2"
+        },
+        {
+          "pdf_page": 23,
+          "locator": "Tables C2–C3"
+        },
+        {
+          "pdf_page": 24,
+          "locator": "Table C4"
+        }
+      ],
+      "boundary_rule": "단위별 상관은 같은 외부지표 검증의 outcomes.",
+      "annotation_basis": {
+        "analysis": [
+          "action Pearson .487 CI [.425,.547]; player Spearman .417, position-demeaned .358."
+        ],
+        "settings": [
+          "shot-ending 제외, gap≤15s, players≥450min;action-level과 player-level 분모 구별."
+        ],
+        "claim_link": [
+          "외부 가치 지표와의 수렴성을 검토하되 스케일/개념 일치나 ground truth로 동일시하지 않음."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 22,
+            "locator": "Appendix C.2"
+          },
+          {
+            "pdf_page": 23,
+            "locator": "Tables C2–C3"
+          },
+          {
+            "pdf_page": 24,
+            "locator": "Table C4"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "EPV-FULL-11-R-C01",
+          "kind": "analysis",
+          "question": "EPV와 provider OBV는 얼마나 일치하는가? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "action Pearson .487 CI [.425,.547]; player Spearman .417, position-demeaned .358.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 22,
+              "locator": "Appendix C.2"
+            },
+            {
+              "pdf_page": 23,
+              "locator": "Tables C2–C3"
+            },
+            {
+              "pdf_page": 24,
+              "locator": "Table C4"
+            }
+          ],
+          "applies_to": [
+            "EPV-E11"
+          ]
+        },
+        {
+          "id": "EPV-FULL-11-S-C01",
+          "kind": "settings",
+          "question": "EPV와 provider OBV는 얼마나 일치하는가? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "비교되는 행동은 shot-ending을 제외하고 시간 간격을 15초 이하로 제한한다. 최소 450분 조건은 선수 단위 순위 분석에 적용한다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 22,
+              "locator": "Appendix C.2"
+            },
+            {
+              "pdf_page": 23,
+              "locator": "Tables C2–C3"
+            },
+            {
+              "pdf_page": 24,
+              "locator": "Table C4"
+            }
+          ],
+          "applies_to": [
+            "EPV-E11"
+          ]
+        },
+        {
+          "id": "EPV-FULL-11-L-C01",
+          "kind": "claim_link",
+          "question": "EPV와 provider OBV는 얼마나 일치하는가? — 논문 내 역할을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "외부 가치 지표와의 수렴성을 검토하되 스케일/개념 일치나 ground truth로 동일시하지 않음.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 22,
+              "locator": "Appendix C.2"
+            },
+            {
+              "pdf_page": 23,
+              "locator": "Tables C2–C3"
+            },
+            {
+              "pdf_page": 24,
+              "locator": "Table C4"
+            }
+          ],
+          "applies_to": [
+            "EPV-E11"
+          ]
+        }
+      ]
+    }
+  ]
+}

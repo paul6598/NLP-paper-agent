@@ -1,0 +1,20 @@
+{
+  "schema_version": "paper-evaluation-v2",
+  "paper_id": "callback_audit",
+  "split": "cross_domain_pilot",
+  "domain": "노동경제학",
+  "input_mode": "pdf_only_end_to_end",
+  "annotation_status": "assistant_draft",
+  "human_author": null,
+  "human_reviewer": null,
+  "pdf_sha256": "68959e235f277222d2f3101ac2465c1aecc3ecaa9baaa209228afdcb1ecee834",
+  "local_pdf": "data/callback_audit/paper.pdf",
+  "pdf_page_count": 23,
+  "source_binding_ready": true,
+  "inventory_coverage_complete": true,
+  "result_setting_coverage": "selected_checks_not_exhaustive",
+  "source_url": "https://jenni.uchicago.edu/econ341/readings/Bertrand_Mullainathan_2004_AER_v94_n4.pdf",
+  "doi": "10.1257/0002828042002561",
+  "source_note": "AER 게재 논문 본문·표·Appendix A1·참고문헌(인쇄 p.991–1013). 뒤에 자동으로 붙은 인용 논문 목록 139쪽 제외.",
+  "reference_authored_before_generation_utc": "2026-11-29T09:31:34.205836+00:00"
+}

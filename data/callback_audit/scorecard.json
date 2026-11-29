@@ -1,0 +1,590 @@
+{
+  "schema_version": "paper-scorecard-v1",
+  "paper_id": "callback_audit",
+  "rubric_revision": "2026-11-30",
+  "checks_file": "evaluation_revised.jsonl",
+  "pdf_sha256": "68959e235f277222d2f3101ac2465c1aecc3ecaa9baaa209228afdcb1ecee834",
+  "annotation_status": "assistant_draft",
+  "inventory_review_status": "assistant_draft",
+  "inventory_sha256": "63686f332fef94fa6c987235df02e57d89d85050d2d2aa0ae2a6c9b112fcc1b9",
+  "checks_sha256": "d2514f63e6db4679d02a78e2e8e98e18892136fab199f5e198ebc1be0b99b82e",
+  "distinct_criteria": 16,
+  "experiments": [
+    {
+      "id": "ECON-E01",
+      "question": "이력서의 이름 신호와 이력서 품질에 따라 면접 연락률은 어떻게 달라지는가?",
+      "varied_conditions": [
+        "백인으로 인식되는 이름/아프리카계 미국인으로 인식되는 이름",
+        "사전 선정한 높은/낮은 이력서 품질"
+      ],
+      "evaluation_units": [
+        "보스턴과 시카고 신문 구인 광고",
+        "전송된 이력서-광고 조합"
+      ],
+      "protocol": "구인 광고에 응답하는 현장 실험. 보통 각 광고에 고품질 2개·저품질 2개를 보내며 각 품질 내 이름 유형을 무작위 배정한다. 면접을 위한 회신 여부를 기록한다.",
+      "boundary_rule": "Table 1의 도시/성별 하위 행과 Table 2의 광고 단위 집계, Tables 4–5의 품질 대비와 예측 품질은 같은 이름×품질 현장 비교의 결과·보조 분석이다. Table 3은 공변량 기술 통계다.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 1"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "Table 4 Panel A"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "§II.C"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "§II.C–D"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "§II.E"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "§III.A"
+        },
+        {
+          "pdf_page": 16,
+          "locator": "§IV.A"
+        },
+        {
+          "pdf_page": 12,
+          "locator": "Table 5"
+        }
+      ],
+      "annotation_basis": {
+        "analysis": [
+          "전체 연락률을 백인 신호 9.65%, 아프리카계 미국인 신호 6.45%로 대응하고 3.20%p 차이 또는 약 50% 상대 증가를 구별한다.",
+          "백인 신호에서 저품질→고품질 8.50→10.79%, 아프리카계 미국인 신호에서 6.19→6.70%를 각각 대응한다."
+        ],
+        "settings": [
+          "이력서 품질 수준 안에서 이름 신호를 무작위 배정하고, 전체 4,870개 이력서에서 이름 신호별 각 2,435개를 보낸 구성을 기록한다.",
+          "보스턴·시카고의 지정 직종 신문 광고에 보통 4개 이력서(고·저 각 2개)를 보냈고 결과는 면접 연락이다."
+        ],
+        "claim_link": [
+          "무작위 이름 신호가 면접 연락에 미친 효과를 이 표본 범위로 설명하고 실제 채용이나 개인의 실제 인종을 직접 측정했다고 확대하지 않는다.",
+          "품질에 따른 연락률 증가가 표에서 다르게 나타난다는 해석을 붙이되 0.0557을 5% 미만이라 하거나 각 집단 내 p값만으로 집단 간 차이 검정을 주장하지 않는다."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 7,
+            "locator": "§II.E"
+          },
+          {
+            "pdf_page": 8,
+            "locator": "§III.A"
+          },
+          {
+            "pdf_page": 16,
+            "locator": "§IV.A"
+          },
+          {
+            "pdf_page": 11,
+            "locator": "Table 4 Panel A"
+          },
+          {
+            "pdf_page": 12,
+            "locator": "Table 5"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "ECON-E01-R01-C01",
+          "kind": "analysis",
+          "question": "이력서의 이름 신호와 이력서 품질에 따라 면접 연락률은 어떻게 달라지는가?",
+          "pass_if": "전체 연락률을 백인 신호 9.65%, 아프리카계 미국인 신호 6.45%로 대응하고 3.20%p 차이 또는 약 50% 상대 증가를 구별한다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 7,
+              "locator": "Table 1"
+            }
+          ],
+          "applies_to": [
+            "ECON-E01"
+          ]
+        },
+        {
+          "id": "ECON-E01-R02-C01",
+          "kind": "analysis",
+          "question": "이력서의 이름 신호와 이력서 품질에 따라 면접 연락률은 어떻게 달라지는가?",
+          "pass_if": "백인 신호에서 저품질→고품질 8.50→10.79%, 아프리카계 미국인 신호에서 6.19→6.70%를 각각 대응한다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 11,
+              "locator": "Table 4 Panel A"
+            }
+          ],
+          "applies_to": [
+            "ECON-E01"
+          ]
+        },
+        {
+          "id": "ECON-E01-S01-C01",
+          "kind": "settings",
+          "question": "이력서의 이름 신호와 이력서 품질에 따라 면접 연락률은 어떻게 달라지는가?",
+          "pass_if": "이력서 품질 수준 안에서 백인 또는 아프리카계 미국인으로 인식되는 이름 신호를 무작위 배정했다. 전체 4,870부 가운데 신호별 2,435부다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§II.C"
+            },
+            {
+              "pdf_page": 7,
+              "locator": "Table 1"
+            }
+          ],
+          "applies_to": [
+            "ECON-E01"
+          ]
+        },
+        {
+          "id": "ECON-E01-S02-C01",
+          "kind": "settings",
+          "question": "이력서의 이름 신호와 이력서 품질에 따라 면접 연락률은 어떻게 달라지는가?",
+          "pass_if": "보스턴과 시카고의 지정 직종 신문 광고에 통상 고품질 2부와 저품질 2부를 보내고 면접 연락 여부를 관측했다. 발송 단위와 관측 결과를 실제 채용과 구분한다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§II.C–D"
+            }
+          ],
+          "applies_to": [
+            "ECON-E01"
+          ]
+        },
+        {
+          "id": "ECON-E01-L01-C01",
+          "kind": "claim_link",
+          "question": "이력서의 이름 신호와 이력서 품질에 따라 면접 연락률은 어떻게 달라지는가?",
+          "pass_if": "무작위 이름 신호가 면접 연락에 미친 효과를 이 표본 범위로 설명하고 실제 채용이나 개인의 실제 인종을 직접 측정했다고 확대하지 않는다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 7,
+              "locator": "§II.E"
+            },
+            {
+              "pdf_page": 8,
+              "locator": "§III.A"
+            },
+            {
+              "pdf_page": 16,
+              "locator": "§IV.A"
+            }
+          ],
+          "applies_to": [
+            "ECON-E01"
+          ],
+          "automatic_zero_if_judge_confirms": "Treats callback as a hiring outcome or the randomized name signal as verified actual race."
+        },
+        {
+          "id": "ECON-E01-L02-C01",
+          "kind": "claim_link",
+          "question": "이력서의 이름 신호와 이력서 품질에 따라 면접 연락률은 어떻게 달라지는가?",
+          "pass_if": "품질에 따른 연락률 증가가 표에서 다르게 나타난다는 해석을 붙이되 0.0557을 5% 미만이라 하거나 각 집단 내 p값만으로 집단 간 차이 검정을 주장하지 않는다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 11,
+              "locator": "Table 4 Panel A"
+            },
+            {
+              "pdf_page": 12,
+              "locator": "Table 5"
+            }
+          ],
+          "applies_to": [
+            "ECON-E01"
+          ],
+          "automatic_zero_if_judge_confirms": "Calls p=0.0557 significant at 5% or infers between-group significance from separate within-group p-values."
+        }
+      ]
+    },
+    {
+      "id": "ECON-E02",
+      "question": "무작위 배정한 지원자 주소의 동네 특성과 이름에 따라 연락률이 달라지는가?",
+      "varied_conditions": [
+        "지원자 주소 우편번호의 백인 비중·대학 교육 비중·소득",
+        "이름 유형과의 상호작용"
+      ],
+      "evaluation_units": [
+        "같은 현장 실험 이력서"
+      ],
+      "protocol": "무작위 배정 주소를 ZIP 특성에 연결하고 연락 여부에 대한 probit 한계효과를 추정한다.",
+      "boundary_rule": "새 현장 실험을 한 것은 아니지만 별도 무작위 배정 변수와 주소 수준 공변량의 효과를 추정하므로 하나의 비교로 분리한다.",
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table 6"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "§II.C"
+        },
+        {
+          "pdf_page": 13,
+          "locator": "Table 6 notes"
+        },
+        {
+          "pdf_page": 13,
+          "locator": "§III.C"
+        }
+      ],
+      "annotation_basis": {
+        "analysis": [
+          "대학 교육 비중 10%p 증가에 연락률 약 0.54%p 증가를 연결하고 이름 유형과 동네 특성의 상호작용은 통계적으로 유의하지 않았다고 적는다."
+        ],
+        "settings": [
+          "지원자 주소 무작위 배정, probit 한계효과, 광고 단위 군집 표준오차를 보존한다."
+        ],
+        "claim_link": [
+          "더 좋은 주소가 아프리카계 미국인 이름 신호를 상대적으로 더 돕는다는 가설을 자료가 지지하지 않았음을 설명한다."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 13,
+            "locator": "§III.C"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "ECON-E02-R01-C01",
+          "kind": "analysis",
+          "question": "무작위 배정한 지원자 주소의 동네 특성과 이름에 따라 연락률이 달라지는가?",
+          "pass_if": "동네 대학 교육 비중 10%p 증가에 면접 연락률이 약 0.54%p 높았다고 보고했다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 13,
+              "locator": "Table 6"
+            }
+          ],
+          "applies_to": [
+            "ECON-E02"
+          ]
+        },
+        {
+          "id": "ECON-E02-R01-C02",
+          "kind": "analysis",
+          "question": "무작위 배정한 지원자 주소의 동네 특성과 이름에 따라 연락률이 달라지는가?",
+          "pass_if": "동네 특성과 이름 신호의 상호작용은 통계적으로 유의하지 않았다. 주소의 전체 주효과와 구분한다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 13,
+              "locator": "Table 6"
+            }
+          ],
+          "applies_to": [
+            "ECON-E02"
+          ]
+        },
+        {
+          "id": "ECON-E02-S01-C01",
+          "kind": "settings",
+          "question": "무작위 배정한 지원자 주소의 동네 특성과 이름에 따라 연락률이 달라지는가?",
+          "pass_if": "지원자 주소 무작위 배정, probit 한계효과, 광고 단위 군집 표준오차를 보존한다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§II.C"
+            },
+            {
+              "pdf_page": 13,
+              "locator": "Table 6 notes"
+            }
+          ],
+          "applies_to": [
+            "ECON-E02"
+          ]
+        },
+        {
+          "id": "ECON-E02-L01-C01",
+          "kind": "claim_link",
+          "question": "무작위 배정한 지원자 주소의 동네 특성과 이름에 따라 연락률이 달라지는가?",
+          "pass_if": "더 좋은 주소가 아프리카계 미국인 이름 신호를 상대적으로 더 돕는다는 가설을 자료가 지지하지 않았음을 설명한다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 13,
+              "locator": "§III.C"
+            }
+          ],
+          "applies_to": [
+            "ECON-E02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ECON-E03",
+      "question": "직무 요건과 고용주 특성에 따라 이름별 연락 격차가 달라지는가?",
+      "varied_conditions": [
+        "공고의 직무 요건",
+        "기업 공고 및 외부 자료의 고용주 특성",
+        "이름 유형"
+      ],
+      "evaluation_units": [
+        "구인 광고와 특성이 연결된 이력서"
+      ],
+      "protocol": "공고별 요건·기업 특성을 이력서 응답에 연결해 이름과의 상호작용을 probit으로 비교한다.",
+      "boundary_rule": "Table 1의 도시 하위 행과 달리 광고/기업 외부 변수를 연결하고 격차의 조절 요인을 추정한다. 직종·산업 및 소재지 추가 분석은 같은 질문에 연결한다.",
+      "evidence": [
+        {
+          "pdf_page": 14,
+          "locator": "Table 7"
+        },
+        {
+          "pdf_page": 15,
+          "locator": "§III.D"
+        },
+        {
+          "pdf_page": 14,
+          "locator": "Table 7 notes"
+        },
+        {
+          "pdf_page": 16,
+          "locator": "§III.D"
+        }
+      ],
+      "annotation_basis": {
+        "analysis": [
+          "직무 요건과 격차에 일관된 관계가 없었고 EEO 표방 고용주나 연방 계약업체에서 격차가 더 작다는 결과도 없었다고 적는다."
+        ],
+        "settings": [
+          "직무·고용주 특성은 공고 또는 외부에서 관측했으며, 이름과 특성의 상호작용을 콜백 probit으로 분석한 점을 보존한다."
+        ],
+        "claim_link": [
+          "표본 내 이질성 분석으로 연결하고 고용주 특성의 인과 효과나 실제 고용 구성으로 확대하지 않는다."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 15,
+            "locator": "§III.D"
+          },
+          {
+            "pdf_page": 16,
+            "locator": "§III.D"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "ECON-E03-R01-C01",
+          "kind": "analysis",
+          "question": "직무 요건과 고용주 특성에 따라 이름별 연락 격차가 달라지는가?",
+          "pass_if": "직무 요건과 격차에 일관된 관계가 없었고 EEO 표방 고용주나 연방 계약업체에서 격차가 더 작다는 결과도 없었다고 적는다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 14,
+              "locator": "Table 7"
+            },
+            {
+              "pdf_page": 15,
+              "locator": "§III.D"
+            }
+          ],
+          "applies_to": [
+            "ECON-E03"
+          ]
+        },
+        {
+          "id": "ECON-E03-S01-C01",
+          "kind": "settings",
+          "question": "직무 요건과 고용주 특성에 따라 이름별 연락 격차가 달라지는가?",
+          "pass_if": "직무·고용주 특성은 공고 또는 외부에서 관측했으며, 이름과 특성의 상호작용을 콜백 probit으로 분석한 점을 보존한다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 14,
+              "locator": "Table 7 notes"
+            },
+            {
+              "pdf_page": 15,
+              "locator": "§III.D"
+            }
+          ],
+          "applies_to": [
+            "ECON-E03"
+          ]
+        },
+        {
+          "id": "ECON-E03-L01-C01",
+          "kind": "claim_link",
+          "question": "직무 요건과 고용주 특성에 따라 이름별 연락 격차가 달라지는가?",
+          "pass_if": "표본 내 이질성 분석으로 연결하고 고용주 특성의 인과 효과나 실제 고용 구성으로 확대하지 않는다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 15,
+              "locator": "§III.D"
+            },
+            {
+              "pdf_page": 16,
+              "locator": "§III.D"
+            }
+          ],
+          "applies_to": [
+            "ECON-E03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ECON-E04",
+      "question": "이름별 연락률 격차가 사회경제적 배경 신호와 연관되는가?",
+      "varied_conditions": [
+        "이름별 연락률",
+        "이름별 출생아 어머니 고졸 이상 비율",
+        "인종 신호×성별 집단"
+      ],
+      "evaluation_units": [
+        "각 집단 내부의 이름"
+      ],
+      "protocol": "매사추세츠 출생 기록의 어머니 교육 변수를 이름별 callback에 연결하고 집단 내부 Spearman 순위상관을 계산한다.",
+      "boundary_rule": "새 외부 출생자료, 이름 단위 집계 및 순위상관으로 이름 신호의 해석을 점검한다. 동일 이름의 무작위 배정 비교 자체와 구별한다.",
+      "evidence": [
+        {
+          "pdf_page": 18,
+          "locator": "Table 8"
+        },
+        {
+          "pdf_page": 19,
+          "locator": "§IV.B"
+        },
+        {
+          "pdf_page": 18,
+          "locator": "Table 8 notes"
+        },
+        {
+          "pdf_page": 17,
+          "locator": "§IV.B"
+        }
+      ],
+      "annotation_basis": {
+        "analysis": [
+          "4개 집단 내 상관 모두 5% 수준에서 유의하지 않았다. 예로 흑인 남성 이름 집단의 절댓값이 가장 큰 점추정 −0.595도 p=0.120이다."
+        ],
+        "settings": [
+          "1970–1986년 매사추세츠 출생기록, 이름별 어머니 고졸 이상 비율, 인종 신호×성별 그룹 내부 Spearman 순위상관을 명시한다."
+        ],
+        "claim_link": [
+          "어머니 교육이라는 대리 지표로 이름의 계층 신호 대안 설명을 점검했으며 비유의로 계층 영향을 배제하지 않는다."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "§IV.B"
+          },
+          {
+            "pdf_page": 19,
+            "locator": "§IV.B"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "ECON-E04-R01-C01",
+          "kind": "analysis",
+          "question": "이름별 연락률 격차가 사회경제적 배경 신호와 연관되는가?",
+          "pass_if": "이름 신호와 성별로 나눈 네 그룹에서 어머니 교육과 콜백률의 Spearman 상관은 모두 5% 수준에서 유의하지 않았다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 18,
+              "locator": "Table 8"
+            },
+            {
+              "pdf_page": 19,
+              "locator": "§IV.B"
+            }
+          ],
+          "applies_to": [
+            "ECON-E04"
+          ]
+        },
+        {
+          "id": "ECON-E04-S01-C01",
+          "kind": "settings",
+          "question": "이름별 연락률 격차가 사회경제적 배경 신호와 연관되는가?",
+          "pass_if": "1970–1986년 매사추세츠 출생기록, 이름별 어머니 고졸 이상 비율, 인종 신호×성별 그룹 내부 Spearman 순위상관을 명시한다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 18,
+              "locator": "Table 8 notes"
+            }
+          ],
+          "applies_to": [
+            "ECON-E04"
+          ]
+        },
+        {
+          "id": "ECON-E04-L01-C01",
+          "kind": "claim_link",
+          "question": "이름별 연락률 격차가 사회경제적 배경 신호와 연관되는가?",
+          "pass_if": "어머니 교육이라는 대리 지표로 이름의 계층 신호 대안 설명을 점검했으며 비유의로 계층 영향을 배제하지 않는다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 17,
+              "locator": "§IV.B"
+            },
+            {
+              "pdf_page": 19,
+              "locator": "§IV.B"
+            }
+          ],
+          "applies_to": [
+            "ECON-E04"
+          ]
+        }
+      ]
+    }
+  ]
+}

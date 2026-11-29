@@ -1,0 +1,164 @@
+{
+  "schema_version": "paper-coverage-audit-v1",
+  "paper_id": "marl",
+  "date": "2026-11-29",
+  "annotation_status": "assistant_draft",
+  "source_page_count": 18,
+  "source_pdf_sha256": "1c7d54af463f6a877a7acd95435f357dd9e7945a3d19f950e6fd44da3d542096",
+  "source_review_method": "local_pdf_text_with_table_and_caption_crosscheck",
+  "coverage_complete": true,
+  "source_binding_ready": true,
+  "evidence_index": [
+    {
+      "experiment_id": "MARL-E01",
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§5.1"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "§5.2–5.3, Figs. 3–5"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "§5.5, Fig. 6"
+        }
+      ],
+      "boundary_rule": "§5.3은 선택한 주 학습 run의 계측이며 새 훈련 조건을 도입하지 않아 supporting view. Fig. 6은 주 정책의 예시."
+    },
+    {
+      "experiment_id": "MARL-E02",
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.4, Fig. 4(b)"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "Fig. 7 및 §5.4 결론"
+        }
+      ],
+      "boundary_rule": "Fig. 4(a)의 MAPPO를 고정 instruction condition으로 쓰지 않는다."
+    },
+    {
+      "experiment_id": "MARL-E03",
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix C.4 Analysis on Coefficient ρ"
+        },
+        {
+          "pdf_page": 18,
+          "locator": "Fig. 11"
+        }
+      ],
+      "boundary_rule": "주 비교의 default와 별도 하이퍼파라미터 스윕. Fig. 11 각 곡선은 조건."
+    },
+    {
+      "experiment_id": "MARL-E04",
+      "evidence": [
+        {
+          "pdf_page": 18,
+          "locator": "C.4 Additional Experiments, Fig. 12"
+        }
+      ],
+      "boundary_rule": "11v11과 제어 agent 수·훈련 예산·ρ가 달라 독립 프로토콜. easy/hard는 내부 조건."
+    }
+  ],
+  "not_independent_experiments": [
+    {
+      "pdf_page": 1,
+      "locator": "Fig. 1",
+      "reason": "motivating policy visualization, linked to main comparison"
+    },
+    {
+      "pdf_page": 4,
+      "locator": "Fig. 2",
+      "reason": "method framework"
+    },
+    {
+      "pdf_page": 11,
+      "locator": "Appendix A, pp.11–13",
+      "reason": "derivations/proofs"
+    },
+    {
+      "pdf_page": 14,
+      "locator": "Fig. 8 and Appendix B pp.14–15",
+      "reason": "state-image representation and prompts"
+    },
+    {
+      "pdf_page": 16,
+      "locator": "Fig. 9",
+      "reason": "environment initial configurations"
+    },
+    {
+      "pdf_page": 17,
+      "locator": "Table 1",
+      "reason": "settings supporting experiments"
+    },
+    {
+      "pdf_page": 17,
+      "locator": "Fig. 10",
+      "reason": "xT baseline construction, not a new evaluated method comparison"
+    }
+  ],
+  "findings": [
+    "보상계수 스윕과 counterattack 모두 Appendix C.4에 있다. 과거 C.5 표기는 정정했다.",
+    "고정 지시 Fig.7의 비교 대상은 adaptive Fig.4(b)이며 Fig.4(a)가 아니다.",
+    "Counterattack의 ρ=1과 주 비교의 ρ=0.5를 구별했다."
+  ],
+  "pending_review": [
+    "assistant 작성 전체 목록 초안: 실험 경계/수치/claim 연결을 사람이 교차 검토해야 함.",
+    "결과·설정 기준은 주요 요건의 표본이며 모든 사실의 전수 정답은 아님.",
+    "새 reference를 사용한 Agent 실행 및 독립 judge 평가 미수행."
+  ],
+  "checks_by_experiment": {
+    "MARL-E01": {
+      "analysis": [
+        "MARL-02"
+      ],
+      "claim_link": [
+        "MARL-FULL-01-L"
+      ],
+      "settings": [
+        "MARL-04",
+        "MARL-05",
+        "MARL-06"
+      ]
+    },
+    "MARL-E02": {
+      "analysis": [
+        "MARL-03"
+      ],
+      "claim_link": [
+        "MARL-L01"
+      ],
+      "settings": [
+        "MARL-FULL-02-S"
+      ]
+    },
+    "MARL-E03": {
+      "analysis": [
+        "MARL-FULL-03-R"
+      ],
+      "claim_link": [
+        "MARL-FULL-03-L"
+      ],
+      "settings": [
+        "MARL-FULL-03-S"
+      ]
+    },
+    "MARL-E04": {
+      "analysis": [
+        "MARL-FULL-04-R"
+      ],
+      "claim_link": [
+        "MARL-FULL-04-L"
+      ],
+      "settings": [
+        "MARL-FULL-04-S"
+      ]
+    }
+  }
+}

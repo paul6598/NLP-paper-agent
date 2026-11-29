@@ -1,0 +1,11 @@
+{
+  "EPV-E05": {
+    "settings": {
+      "reason": "§3.3은 합성 정책 시험이 가치 관련 선택에 대한 민감도를 지지했다고만 요약한다. 확인 가능한 설정값, 표본 또는 실행 절차가 없어 현 판본에서 설정 점수의 적용 범위에서 제외한다.",
+      "evidence": [
+        {"pdf_page": 10, "locator": "§3.3 synthetic-policy tests 문장"}
+      ],
+      "review_status": "assistant_draft"
+    }
+  }
+}

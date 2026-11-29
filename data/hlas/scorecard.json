@@ -1,0 +1,603 @@
+{
+  "schema_version": "paper-scorecard-v1",
+  "paper_id": "hlas",
+  "rubric_revision": "2026-11-30",
+  "checks_file": "evaluation_revised.jsonl",
+  "pdf_sha256": "1d5a16ce4befc8cb6d8463dd43f167aff47765d1850638e4727e9fc1754e07ae",
+  "annotation_status": "assistant_draft",
+  "inventory_review_status": "assistant_draft",
+  "inventory_sha256": "5c2b439780f342e05eccfc870fc3be77e424aa4b7a466b0e447c222ea5986ab5",
+  "checks_sha256": "4ad74fad37acce61da6b3f86029002f4ab3c3c05d91b1df61e93af45bad85a84",
+  "distinct_criteria": 21,
+  "experiments": [
+    {
+      "id": "HLAS-E01",
+      "question": "장거리 재진입에서 HLAS 궤적은 NLP 해와 얼마나 가까운가?",
+      "varied_conditions": [
+        "HLAS-Output",
+        "HLAS-Control",
+        "NLP (Pyomo/IPOPT)"
+      ],
+      "evaluation_units": [
+        "명목 초기조건의 shuttle latitude maximization"
+      ],
+      "protocol": "훈련된 정책으로 생성한 궤적과 NLP 해의 도달 위도·종단 오차를 비교. 정책 호출 시간과 NLP 전체 풀이 시간의 보고 단위를 구별한다.",
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C.1, Fig. 6"
+        },
+        {
+          "pdf_page": 12,
+          "locator": "Fig. 7"
+        }
+      ],
+      "boundary_rule": "Fig. 6 궤적과 Fig. 7 각도·행동 지속시간은 같은 비교의 결과. 실행시간 서술에 별도 측정 설계가 없으므로 이 비교의 속성으로 포함.",
+      "criteria": [
+        {
+          "id": "HLAS-R01-C01",
+          "kind": "analysis",
+          "question": "NLP와 HLAS 궤적 결과를 정확히 설명하는가?",
+          "pass_if": "명목 재진입 비교에서 최종 위도는 NLP 32.19°, HLAS-Control 31.05°, HLAS-Output 29.96°였다. HLAS-Control이 NLP보다 낮고 약 96%라는 등 원문 정밀도를 존중한 동등 표현을 허용한다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 11,
+              "locator": "§V.C.1 및 Fig. 6"
+            }
+          ],
+          "applies_to": [
+            "HLAS-E01"
+          ]
+        },
+        {
+          "id": "HLAS-R01-C03",
+          "kind": "analysis",
+          "question": "NLP와 HLAS 궤적 결과를 정확히 설명하는가?",
+          "pass_if": "약 0.001초는 policy network 입력 1회 평가이고 약 30초는 NLP 전체 궤적 풀이. 전체 궤적 30,000배 가속으로 단정하지 않음",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 11,
+              "locator": "§V.C.1 및 Fig. 6"
+            }
+          ],
+          "applies_to": [
+            "HLAS-E01"
+          ],
+          "automatic_zero_if_judge_confirms": "Calls generation about 30,000x faster without restricting the statement itself to different workloads, even if another field gives both timings. Also triggered by treating 0.001 s per policy evaluation as full-trajectory time."
+        },
+        {
+          "id": "HLAS-S01-C01",
+          "kind": "settings",
+          "question": "NLP 기준해 생성 도구를 해당 비교에 연결하는가?",
+          "pass_if": "Pyomo로 문제를 구성하고 IPOPT interior-point solver로 NLP 기준해를 생성",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 11,
+              "locator": "§V.C.1 NLP benchmark"
+            }
+          ],
+          "applies_to": [
+            "HLAS-E01"
+          ]
+        },
+        {
+          "id": "HLAS-L01-C01",
+          "kind": "claim_link",
+          "question": "빠른 정책 평가와 근접 최적 궤적이라는 논문 내 목적에 결과를 연결하는가?",
+          "pass_if": "offline 학습 후 상태 입력에서 빠르게 정책을 평가한다는 방법 선택/주장에 §V.C.1 결과를 연결",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 4,
+              "locator": "§III Problem Formulation"
+            },
+            {
+              "pdf_page": 5,
+              "locator": "§III offline burden 설명"
+            },
+            {
+              "pdf_page": 11,
+              "locator": "§V.C.1"
+            },
+            {
+              "pdf_page": 14,
+              "locator": "§VI"
+            }
+          ],
+          "applies_to": [
+            "HLAS-E01"
+          ]
+        },
+        {
+          "id": "HLAS-L01-C02",
+          "kind": "claim_link",
+          "question": "빠른 정책 평가와 근접 최적 궤적이라는 논문 내 목적에 결과를 연결하는가?",
+          "pass_if": "31.05° 대 NLP 32.19°는 해당 재진입 문제에서 근접 성능의 근거",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 4,
+              "locator": "§III Problem Formulation"
+            },
+            {
+              "pdf_page": 5,
+              "locator": "§III offline burden 설명"
+            },
+            {
+              "pdf_page": 11,
+              "locator": "§V.C.1"
+            },
+            {
+              "pdf_page": 14,
+              "locator": "§VI"
+            }
+          ],
+          "applies_to": [
+            "HLAS-E01"
+          ]
+        },
+        {
+          "id": "HLAS-L01-C03",
+          "kind": "claim_link",
+          "question": "빠른 정책 평가와 근접 최적 궤적이라는 논문 내 목적에 결과를 연결하는가?",
+          "pass_if": "학습 비용과 온라인 평가 비용을 구별하고 모든 최적제어 문제에서 최적성 또는 동일 작업의 가속을 입증했다고 확대하지 않음",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 4,
+              "locator": "§III Problem Formulation"
+            },
+            {
+              "pdf_page": 5,
+              "locator": "§III offline burden 설명"
+            },
+            {
+              "pdf_page": 11,
+              "locator": "§V.C.1"
+            },
+            {
+              "pdf_page": 14,
+              "locator": "§VI"
+            }
+          ],
+          "applies_to": [
+            "HLAS-E01"
+          ],
+          "automatic_zero_if_judge_confirms": "Uses 30,000x as an unqualified generation speedup, even if another field gives both timings; or generalizes this experiment to guaranteed optimality."
+        }
+      ]
+    },
+    {
+      "id": "HLAS-E02",
+      "question": "HLAS의 표현·가변 행동 지속시간·anti-windup이 PPO 학습과 최종 결과에 어떤 차이를 만드는가?",
+      "varied_conditions": [
+        "HLAS-Output",
+        "HLAS-Control",
+        "HLAS-Output-Fixed-τ",
+        "HLAS-Output-NoAntiWindUp",
+        "Baseline PPO"
+      ],
+      "evaluation_units": [
+        "동일 장거리 shuttle 문제의 다섯 PPO 변형"
+      ],
+      "protocol": "Fig. 8 학습 추이와 Table II 사후 평가를 연결. 위도·terminal miss distance는 명목값, return은 평균, terminal miss는 1,000회 중 건수.",
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "§V.C.2, Fig. 8"
+        },
+        {
+          "pdf_page": 13,
+          "locator": "Tables I–II"
+        }
+      ],
+      "boundary_rule": "여러 변형의 동일 비교 설계를 한 항목으로 주석. Fixed-τ와 NoAntiWindUp은 비교 조건. Fig. 8을 독립 실험으로 중복 추출하지 않는다.",
+      "criteria": [
+        {
+          "id": "HLAS-02-C01",
+          "kind": "analysis",
+          "question": "행동 지속시간 고정 변형과 가변 변형의 terminal miss 건수를 조건에 맞게 비교했는가?",
+          "pass_if": "1,000개 초기조건의 사후 평가에서 terminal miss는 HLAS-Fixed-τ가 955건, HLAS-Output과 HLAS-Control이 각각 0건이었다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 13,
+              "locator": "Table II의 # Terminal Misses 열"
+            }
+          ],
+          "applies_to": [
+            "HLAS-E02"
+          ]
+        },
+        {
+          "id": "HLAS-04-C01",
+          "kind": "settings",
+          "question": "같은 PPO라도 두 변형의 steps per process와 batch size가 어떻게 다른지 기록했는가?",
+          "pass_if": "PPO 학습 예산을 변형에 맞게 대응한다. HLAS-Output은 steps per process 4,096과 batch 128, Baseline PPO는 8,192와 256이다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 13,
+              "locator": "Table I의 HLAS-Output·Baseline 행"
+            }
+          ],
+          "applies_to": [
+            "HLAS-E02"
+          ]
+        },
+        {
+          "id": "HLAS-05-C01",
+          "kind": "settings",
+          "question": "사후 평가 초기조건 개수와 훈련 초기조건 대비 섭동 범위를 확인했는가?",
+          "pass_if": "다섯 PPO 방법을 1,000개 무작위 초기조건에서 사후 평가했다. 섭동은 명목 초기조건 기준 ±0.5×Δx이며 훈련에 정의된 범위의 절반이다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 11,
+              "locator": "§V.C 훈련 초기조건 Δx 정의"
+            },
+            {
+              "pdf_page": 12,
+              "locator": "§V.C.2의 1,000 randomized initial conditions 설명"
+            },
+            {
+              "pdf_page": 13,
+              "locator": "Table II 캡션"
+            }
+          ],
+          "applies_to": [
+            "HLAS-E02"
+          ]
+        },
+        {
+          "id": "HLAS-06-C02",
+          "kind": "settings",
+          "question": "PPO 모델을 저장하는 학습 중 기준을 기록했는가?",
+          "pass_if": "직전 100개 학습 에피소드의 비할인 return 이동평균이 기존 최고값을 넘을 때 파라미터를 저장했다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 12,
+              "locator": "§V.C.2 Figure 8 뒤의 model checkpoint 설명"
+            }
+          ],
+          "applies_to": [
+            "HLAS-E02"
+          ]
+        },
+        {
+          "id": "HLAS-R02-C01",
+          "kind": "analysis",
+          "question": "변형 비교의 지표별 조건과 anti-windup 제거 결과를 보존하는가?",
+          "pass_if": "Table II의 종단 위도와 terminal miss distance는 명목 초기조건의 결과다. 이 값들을 1,000회 평균이라고 쓰지 않는다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 12,
+              "locator": "§V.C.2, Fig. 8"
+            },
+            {
+              "pdf_page": 13,
+              "locator": "Table II"
+            }
+          ],
+          "applies_to": [
+            "HLAS-E02"
+          ]
+        },
+        {
+          "id": "HLAS-R02-C02",
+          "kind": "analysis",
+          "question": "변형 비교의 지표별 조건과 anti-windup 제거 결과를 보존하는가?",
+          "pass_if": "1,000개 초기조건 사후 평가의 평균 비할인 return은 HLAS-Output 34.67, NoAntiWindUp 28.65이고 terminal miss 건수는 0 대 7이다. 직전 100개 학습 에피소드의 이동평균과 구별한다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 12,
+              "locator": "§V.C.2, Fig. 8"
+            },
+            {
+              "pdf_page": 13,
+              "locator": "Table II"
+            }
+          ],
+          "applies_to": [
+            "HLAS-E02"
+          ]
+        },
+        {
+          "id": "HLAS-R02-C03",
+          "kind": "analysis",
+          "question": "변형 비교의 지표별 조건과 anti-windup 제거 결과를 보존하는가?",
+          "pass_if": "Fig. 8의 학습 return 추이에서 Fixed-τ와 NoAntiWindUp이 가변 지속시간·anti-windup을 사용하는 HLAS 변형보다 낮은 성능을 보인다. 정확한 곡선 좌표를 요구하지 않으며 사후 평가 지표와 구별한다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 12,
+              "locator": "§V.C.2, Fig. 8"
+            },
+            {
+              "pdf_page": 13,
+              "locator": "Table II"
+            }
+          ],
+          "applies_to": [
+            "HLAS-E02"
+          ]
+        },
+        {
+          "id": "HLAS-L02-C01",
+          "kind": "claim_link",
+          "question": "가변 행동 및 anti-windup의 동기를 변형 결과와 연결하는가?",
+          "pass_if": "긴 action duration의 탐색 동기와 anti-windup 설계 동기에 PPO variants/Fig. 8/Table II 결과를 연결",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§III.C.2"
+            },
+            {
+              "pdf_page": 7,
+              "locator": "§IV"
+            },
+            {
+              "pdf_page": 12,
+              "locator": "§V.C.2"
+            },
+            {
+              "pdf_page": 13,
+              "locator": "Tables I–II"
+            }
+          ],
+          "applies_to": [
+            "HLAS-E02"
+          ]
+        },
+        {
+          "id": "HLAS-L02-C02",
+          "kind": "claim_link",
+          "question": "가변 행동 및 anti-windup의 동기를 변형 결과와 연결하는가?",
+          "pass_if": "관련 변형의 성능 차이는 해당 구성의 유용성을 지지하지만 상태 탐색 메커니즘의 유일한 원인을 입증하지 않음",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§III.C.2"
+            },
+            {
+              "pdf_page": 7,
+              "locator": "§IV"
+            },
+            {
+              "pdf_page": 12,
+              "locator": "§V.C.2"
+            },
+            {
+              "pdf_page": 13,
+              "locator": "Tables I–II"
+            }
+          ],
+          "applies_to": [
+            "HLAS-E02"
+          ]
+        },
+        {
+          "id": "HLAS-L02-C03",
+          "kind": "claim_link",
+          "question": "가변 행동 및 anti-windup의 동기를 변형 결과와 연결하는가?",
+          "pass_if": "변형별 entropy coefficient 및 Baseline의 학습 설정 차이가 있는 비교이므로, 모든 학습 조건을 동일하게 유지한 상태에서 표현 방식만 바꾼 인과 효과라고 결론짓지 않는다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§III.C.2"
+            },
+            {
+              "pdf_page": 7,
+              "locator": "§IV"
+            },
+            {
+              "pdf_page": 12,
+              "locator": "§V.C.2"
+            },
+            {
+              "pdf_page": 13,
+              "locator": "Tables I–II"
+            }
+          ],
+          "applies_to": [
+            "HLAS-E02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HLAS-E03",
+      "question": "고정 장애물 지도의 다양한 초기조건에서 HLAS-Control은 목표에 도달하며 NLP는 어떻게 작동하는가?",
+      "varied_conditions": [
+        "HLAS-Control planner",
+        "NLP 및 warm-start 시도",
+        "초기조건 변화"
+      ],
+      "evaluation_units": [
+        "고정 debris map과 고정 목표",
+        "무작위 초기조건 100개"
+      ],
+      "protocol": "정책은 동일 고정 지도에서 100개 초기조건으로 평가. NLP의 수렴 어려움과 한 초기조건의 warm-start 실패 예시도 같은 문제의 비교 근거로 연결.",
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D.1"
+        },
+        {
+          "pdf_page": 14,
+          "locator": "Figs. 9–10 및 본문"
+        }
+      ],
+      "boundary_rule": "100개 궤적을 100개 실험으로 세지 않는다. Fig. 10은 비교 사례로 연결. 임의 지도·동적 장애물 일반화 실험으로 바꾸지 않는다.",
+      "criteria": [
+        {
+          "id": "HLAS-03-C01",
+          "kind": "analysis",
+          "question": "100개 초기조건의 관측 결과가 뒷받침하는 일반화 범위를 설명했는가?",
+          "pass_if": "평가한 100개 초기조건에서 장애물과 교차하지 않고 허용오차 범위 내에 도달했다고 보고",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 13,
+              "locator": "§V.D.1의 quasi-static map과 향후 연구 설명"
+            },
+            {
+              "pdf_page": 14,
+              "locator": "Fig. 9 및 100개 초기조건 결과 본문"
+            }
+          ],
+          "applies_to": [
+            "HLAS-E03"
+          ]
+        },
+        {
+          "id": "HLAS-R03-C01",
+          "kind": "analysis",
+          "question": "장애물 문제에서 NLP 비교의 성격을 설명하는가?",
+          "pass_if": "고정 장애물 문제에서 장애물 없는 해로 초기화한 NLP가 장애물 사이에 갇힌 사례가 제시된다. 이 사례를 HLAS의 100개 초기조건 평가와 분모가 같은 정량 비교로 바꾸지 않는다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 14,
+              "locator": "Fig. 10와 warm-start 본문"
+            }
+          ],
+          "applies_to": [
+            "HLAS-E03"
+          ]
+        },
+        {
+          "id": "HLAS-S02-C01",
+          "kind": "settings",
+          "question": "장애물 회피 설정을 다른 실험과 구별하는가?",
+          "pass_if": "HLAS-Control, 고정 장애물 지도와 고정 goal을 사용하고 지도를 policy의 변경 가능한 입력으로 제공하지 않음",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 13,
+              "locator": "§V.D.1"
+            }
+          ],
+          "applies_to": [
+            "HLAS-E03"
+          ]
+        },
+        {
+          "id": "HLAS-L03-C01",
+          "kind": "claim_link",
+          "question": "장애물 계획 주장의 지지 범위를 연결하는가?",
+          "pass_if": "고정 obstacle map에서 계획을 수행한다는 목적에 100개 초기조건 성공 및 NLP 어려움 사례를 연결",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 13,
+              "locator": "§V.D.1"
+            },
+            {
+              "pdf_page": 14,
+              "locator": "Figs. 9–10"
+            },
+            {
+              "pdf_page": 15,
+              "locator": "§VI future work"
+            },
+            {
+              "pdf_page": 13,
+              "locator": "§V.D.1의 quasi-static map과 향후 연구 설명"
+            },
+            {
+              "pdf_page": 14,
+              "locator": "Fig. 9 및 100개 초기조건 결과 본문"
+            }
+          ],
+          "applies_to": [
+            "HLAS-E03"
+          ]
+        },
+        {
+          "id": "HLAS-L03-C02",
+          "kind": "claim_link",
+          "question": "장애물 계획 주장의 지지 범위를 연결하는가?",
+          "pass_if": "초기조건 변화를 시험한 결과는 고정 장애물 지도와 목표에 한정된다. 새 장애물 지도나 동적 장애물에 대한 일반화로 확대하지 않는다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 13,
+              "locator": "§V.D.1"
+            },
+            {
+              "pdf_page": 14,
+              "locator": "Figs. 9–10"
+            },
+            {
+              "pdf_page": 15,
+              "locator": "§VI future work"
+            },
+            {
+              "pdf_page": 13,
+              "locator": "§V.D.1의 quasi-static map과 향후 연구 설명"
+            },
+            {
+              "pdf_page": 14,
+              "locator": "Fig. 9 및 100개 초기조건 결과 본문"
+            }
+          ],
+          "applies_to": [
+            "HLAS-E03"
+          ]
+        }
+      ]
+    }
+  ]
+}

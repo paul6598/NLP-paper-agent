@@ -1,0 +1,48 @@
+{
+  "schema_version": "experiment-reference-v2",
+  "paper_id": "adapt",
+  "pdf_sha256": "8157f1128a16a4a48c64dd43f2a097cd67ed6a71be0c2c7d3798f9d8d0c2db2a",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": false,
+  "scope": "제공 PDF 본문과 부록의 경험적 비교·평가 및 별도 절차를 명시한 정성 실험. 이론 증명·방법 도식·데이터 통계는 제외.",
+  "boundary_policy": "data/EVALUATION_PROTOCOL.md",
+  "experiments": [],
+  "unresolved_coverage": [
+    "Appendix §4.1 projector 학습 유무 (PDF 18, Tables 8–9)가 빠짐.",
+    "Appendix §4.2 LoRA rank (PDF 19, Tables 10–11)가 빠짐.",
+    "Appendix §4.3 이미지 혼합/순차 학습 (PDF 20, Tables 12–13)가 빠짐.",
+    "Appendix §4.4 Action Classification 훈련 단계 비교 (PDF 20, Table 14)를 본문 VQA ablation과 구별해야 함."
+  ],
+  "legacy_inventory_hints": [
+    {
+      "id": "ADAPT-01",
+      "paper_id": "adapt",
+      "kind": "inventory",
+      "anchor": "§5.1–5.3 주 비교와 ablation",
+      "check": "공통 VLM을 어떤 서로 다른 과제로 평가했는지와 훈련 순서 ablation을 식별했는가?",
+      "gold": [
+        "Caption Generation, VQA, SoccerNet Action Classification 세 주요 과제를 식별",
+        "VQA의 CA/IT 훈련 순서 비교를 ablation으로 식별",
+        "동일 VQA 결과를 Fig. 2와 Table 2에 두 번 표시했다는 이유로 별도 실험으로 세지 않음"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "§5.1 Task 1"
+        },
+        {
+          "pdf_page": 5,
+          "locator": "§5.1 Tasks 2–3"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "Figure 2"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "Table 2 및 순서 ablation, Table 3"
+        }
+      ]
+    }
+  ]
+}

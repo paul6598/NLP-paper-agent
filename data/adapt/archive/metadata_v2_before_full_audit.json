@@ -1,0 +1,21 @@
+{
+  "schema_version": "paper-evaluation-v2",
+  "paper_id": "adapt",
+  "input_mode": "pdf_only_end_to_end",
+  "split": "candidate_not_frozen",
+  "annotation_status": "assistant_draft",
+  "human_author": null,
+  "human_reviewer": null,
+  "pdf_sha256": "8157f1128a16a4a48c64dd43f2a097cd67ed6a71be0c2c7d3798f9d8d0c2db2a",
+  "local_pdf": "/tmp/team_project_shared_paper_review_20261128/adapt.pdf",
+  "source_note": "판본과 출처 URL은 review.md 참고. local_pdf는 이 환경의 경로이며 배포용 경로가 아니다.",
+  "inventory_coverage_complete": false,
+  "result_setting_coverage": "selected_checks_not_exhaustive",
+  "known_gaps": [
+    "Appendix §4.1 projector 학습 유무 (PDF 18, Tables 8–9)가 빠짐.",
+    "Appendix §4.2 LoRA rank (PDF 19, Tables 10–11)가 빠짐.",
+    "Appendix §4.3 이미지 혼합/순차 학습 (PDF 20, Tables 12–13)가 빠짐.",
+    "Appendix §4.4 Action Classification 훈련 단계 비교 (PDF 20, Table 14)를 본문 VQA ablation과 구별해야 함."
+  ],
+  "history_note": "v1 문항은 archive/evaluation_v1.jsonl로 보존. HLAS/CALM은 기존 출력을 본 뒤 기준을 보완했으므로 독립 test가 아니다."
+}

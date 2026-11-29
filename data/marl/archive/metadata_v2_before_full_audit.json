@@ -1,0 +1,20 @@
+{
+  "schema_version": "paper-evaluation-v2",
+  "paper_id": "marl",
+  "input_mode": "pdf_only_end_to_end",
+  "split": "candidate_not_frozen",
+  "annotation_status": "assistant_draft",
+  "human_author": null,
+  "human_reviewer": null,
+  "pdf_sha256": "1c7d54af463f6a877a7acd95435f357dd9e7945a3d19f950e6fd44da3d542096",
+  "local_pdf": "/tmp/team_project_shared_paper_review_20261128/marl.pdf",
+  "source_note": "판본과 출처 URL은 review.md 참고. local_pdf는 이 환경의 경로이며 배포용 경로가 아니다.",
+  "inventory_coverage_complete": false,
+  "result_setting_coverage": "selected_checks_not_exhaustive",
+  "known_gaps": [
+    "§5.3 잠재함수 관찰은 주 실행의 분석인지 별도 설계인지 경계 확정 필요.",
+    "Appendix C.4 보상계수 ρ sweep (PDF 17–18, Fig. 11)이 기존 목록에 빠짐.",
+    "Appendix C.5 academy counterattack easy/hard (PDF 18, Fig. 12)가 기존 목록에 빠짐."
+  ],
+  "history_note": "v1 문항은 archive/evaluation_v1.jsonl로 보존. HLAS/CALM은 기존 출력을 본 뒤 기준을 보완했으므로 독립 test가 아니다."
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "experiment-reference-v2",
+  "paper_id": "audio",
+  "pdf_sha256": "3884323c4cdd8736f9651a07c0cca3cb6cd262ba2e92c9ed509982ac5a78efaf",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": false,
+  "scope": "제공 PDF 본문과 부록의 경험적 비교·평가 및 별도 절차를 명시한 정성 실험. 이론 증명·방법 도식·데이터 통계는 제외.",
+  "boundary_policy": "data/EVALUATION_PROTOCOL.md",
+  "experiments": [],
+  "unresolved_coverage": [
+    "기존 AUDIO-01은 전체 실험을 열거한 목록이 아니다. 본문과 부록의 조건별 표를 같은 예측의 breakdown으로 연결하는지 전수 판정 필요.",
+    "추론 지연 시간의 측정 설계가 별도 실험인지, 정확도 비교의 부가 측정인지 주석 기준 확정 필요."
+  ],
+  "legacy_inventory_hints": [
+    {
+      "id": "AUDIO-01",
+      "paper_id": "audio",
+      "kind": "inventory",
+      "anchor": "§5–6, Tables 3–6",
+      "check": "주 비교와 보조 분석이 어떤 관계인지 설명했는가?",
+      "gold": [
+        "BAT 기준선과 NoMask·AGM·GT의 Thinking/Non-Thinking 정확도 비교를 주 실험으로 식별",
+        "질문 유형별 결과와 겹침·관련 음원 수 분석을 같은 예측을 조건별로 나눈 결과로 연결",
+        "GT에서의 오류 유형 비교를 보조 분석으로 기록 가능"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.1, §5.2 및 마스킹 조건"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "Tables 3–5"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "Table 6와 오류 분석"
+        }
+      ]
+    }
+  ]
+}

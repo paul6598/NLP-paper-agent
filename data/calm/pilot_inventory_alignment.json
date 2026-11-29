@@ -1,0 +1,60 @@
+{
+  "schema_version": "inventory-alignment-v1",
+  "paper_id": "calm",
+  "review_status": "assistant_draft",
+  "reviewer": "assistant",
+  "human_reviewer": null,
+  "reference_sha256": "2c7e043c3a790f99aa3f1acd68242825aa6156eb35c1a675a7633709ef7d1a06",
+  "prediction_sha256": "bbd21ad55a68a0c2ff71b33b5caad07b2a0f1fce035649a761e3c684d342ab06",
+  "pdf_sha256": "913d4ccaceda14a2ca39f7e080e679d948225894f5721aed8d3115551d78d285",
+  "prediction_path": "runs/calm_evaluation/inventory.json",
+  "reference_path": "data/calm/inventory_reference.json",
+  "scope_note": "기존 실행을 본 뒤 재작성한 기준으로 채점한 개발용 진단. 새로운 API 실행·독립 평가가 아님.",
+  "decisions": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "CALM-E01",
+      "reason": "Table 1의 CALM 대 ASE 사전학습 모델 비교. 세 outcome을 포함."
+    },
+    {
+      "prediction_id": "E002",
+      "gold_id": "CALM-E02",
+      "reason": "Heading과 FSM zero-shot을 한 항목에 합침. design의 varied_conditions와 평가 절차가 Heading을 중심으로 기술하여 Heading 한 항목에만 대응. CALM-E03은 독립 항목 누락."
+    },
+    {
+      "prediction_id": "E003",
+      "gold_id": "CALM-E04",
+      "reason": "Table 3의 negative samples/regularization 제거 설계를 식별."
+    },
+    {
+      "prediction_id": "E004",
+      "gold_id": "CALM-E08",
+      "reason": "Appendix F의 의미 범주별 pairwise distance 분석을 식별. t-SNE의 정확한 해석은 결과 평가에서 별도로 확인."
+    },
+    {
+      "prediction_id": "E005",
+      "gold_id": null,
+      "reason": "Appendix D는 E001의 동일 40×3 사람 평가 절차를 다시 설명한 것이므로 중복 FP."
+    },
+    {
+      "prediction_id": "E006",
+      "gold_id": "CALM-E07",
+      "reason": "Appendix E.3의 직접 task reward로 고수준 정책을 학습한 네 과제군을 식별."
+    },
+    {
+      "prediction_id": "E007",
+      "gold_id": "CALM-E05",
+      "reason": "Appendix E.2/Fig. 7의 한 episode에서 모션을 교체하는 기술 전환을 식별."
+    }
+  ],
+  "missed_gold": [
+    {
+      "gold_id": "CALM-E03",
+      "reason": "E002의 Heading과 병합되어 독립 실험 항목이 없음. 내용 언급은 있으므로 semantic content 진단과 발견 FN을 구별."
+    },
+    {
+      "gold_id": "CALM-E06",
+      "reason": "§8.1.1/Fig. 3(e)의 두 endpoint 사이 연속 latent 보간 설계가 독립적으로 추출되지 않음."
+    }
+  ]
+}

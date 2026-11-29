@@ -1,0 +1,39 @@
+{
+  "schema_version": "experiment-reference-v2",
+  "paper_id": "marl",
+  "pdf_sha256": "1c7d54af463f6a877a7acd95435f357dd9e7945a3d19f950e6fd44da3d542096",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": false,
+  "scope": "제공 PDF 본문과 부록의 경험적 비교·평가 및 별도 절차를 명시한 정성 실험. 이론 증명·방법 도식·데이터 통계는 제외.",
+  "boundary_policy": "data/EVALUATION_PROTOCOL.md",
+  "experiments": [],
+  "unresolved_coverage": [
+    "§5.3 잠재함수 관찰은 주 실행의 분석인지 별도 설계인지 경계 확정 필요.",
+    "Appendix C.4 보상계수 ρ sweep (PDF 17–18, Fig. 11)이 기존 목록에 빠짐.",
+    "Appendix C.5 academy counterattack easy/hard (PDF 18, Fig. 12)가 기존 목록에 빠짐."
+  ],
+  "legacy_inventory_hints": [
+    {
+      "id": "MARL-01",
+      "paper_id": "marl",
+      "kind": "inventory",
+      "anchor": "§5.2–5.4의 실험 목록",
+      "check": "승률 비교와 정책 분석, 적응 선택 ablation을 식별했는가?",
+      "gold": [
+        "GRF 11v11 easy/hard에서 기준선과 승률을 비교한 주 실험을 식별",
+        "잠재함수의 훈련 중 변화와 고정 지시별 정책 특성 분석을 파악",
+        "적응적 스킬 선택과 비적응 설정을 비교한 ablation을 구분. 레이더 차트의 축은 각각 별도 실험으로 세지 않음"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.2–5.4, Figures 3–5"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "§5.4 설명 및 Figure 7"
+        }
+      ]
+    }
+  ]
+}

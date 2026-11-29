@@ -1,0 +1,52 @@
+{
+  "schema_version": "experiment-reference-v2",
+  "paper_id": "intern",
+  "pdf_sha256": "add122ae7ce9d53876348ed04656c6e23d9164cbfe3b73f884790b4999ad9863",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": false,
+  "scope": "제공 PDF 본문과 부록의 경험적 비교·평가 및 별도 절차를 명시한 정성 실험. 이론 증명·방법 도식·데이터 통계는 제외.",
+  "boundary_policy": "data/EVALUATION_PROTOCOL.md",
+  "experiments": [],
+  "unresolved_coverage": [
+    "§5.4 모델 크기 및 teacher/data ablation (PDF 11–12, Tables 15–16)이 기존 inventory에서 빠짐.",
+    "Appendix C.1 feature layer ablation (PDF 25–26, Table 23), C.3 MC QA와 C.4 MoVQA (PDF 26–27, Tables 25–26)가 빠짐.",
+    "zero-shot/finetuning/probing과 여러 QA 프로토콜의 경계를 고정해야 함.",
+    "Appendix C.2 Table 24는 zero-shot retrieval의 확장 지표/프레임 조건인지 판정해 주 비교에 연결해야 함."
+  ],
+  "legacy_inventory_hints": [
+    {
+      "id": "INTERN-01",
+      "paper_id": "intern",
+      "kind": "inventory",
+      "anchor": "§5.1–5.3 평가 과제 구성",
+      "check": "평가 과제군과 각 결과의 비교 범위를 연결했는가?",
+      "gold": [
+        "영상 인식·시간적 행동 검출·인스턴스 분할 (§5.1), 영상 검색·grounding 및 오디오 평가 (§5.2), 영상 QA·대화 (§5.3)를 식별",
+        "동일 실험 안의 dataset 열은 하위 결과로 처리",
+        "action recognition의 finetuning·attentive probing·linear probing·zero-shot을 별도 프로토콜로 표시하거나 하나의 상위 항목 아래에서 구별"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5 개요와 §5.1.1"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "§5.1.2–5.1.3"
+        },
+        {
+          "pdf_page": 9,
+          "locator": "§5.2와 Tables 9–10"
+        },
+        {
+          "pdf_page": 10,
+          "locator": "Tables 11–13"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "§5.3과 Table 14"
+        }
+      ]
+    }
+  ]
+}

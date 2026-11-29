@@ -1,0 +1,38 @@
+{
+  "schema_version": "experiment-reference-v2",
+  "paper_id": "pixels",
+  "pdf_sha256": "1acc1663742b364fa782a4bca8326c13af9ce8696085443c01a27c6a46457d58",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": false,
+  "scope": "제공 PDF 본문과 부록의 경험적 비교·평가 및 별도 절차를 명시한 정성 실험. 이론 증명·방법 도식·데이터 통계는 제외.",
+  "boundary_policy": "data/EVALUATION_PROTOCOL.md",
+  "experiments": [],
+  "unresolved_coverage": [
+    "Tables 2–6을 비교 조건·프로토콜별 구조화 목록으로 작성해야 함.",
+    "Figure 4 per-class/혼동행렬과 Figure 5 파라미터 수·정확도 관계를 부모 결과에 연결해야 함."
+  ],
+  "legacy_inventory_hints": [
+    {
+      "id": "PIXELS-01",
+      "paper_id": "pixels",
+      "kind": "inventory",
+      "anchor": "§5.2–5.3, Table 2–6",
+      "check": "주 모달리티 비교와 어떤 설계를 바꿔 ablation 했는지 식별했는가?",
+      "gold": [
+        "비디오 대 tracking 주 비교를 식별하고 balanced accuracy·macro F1·비용을 같은 비교에 연결",
+        "비디오 backbone/frozen 여부와 tracking의 graph layer·edge connectivity·temporal aggregation을 구별",
+        "Figure 4 per-class 분석은 해당 모달리티 결과에 연결"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.2–5.3, Tables 2–3"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "Figure 4, Tables 4–6"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "status": "pass",
+  "scope": "structure_source_binding_and_coverage_links_only_not_semantic_correctness",
+  "papers": [
+    {
+      "paper_id": "adapt",
+      "experiments": 9,
+      "checks": 29,
+      "criteria": 40,
+      "kinds": {
+        "analysis": 9,
+        "settings": 11,
+        "claim_link": 9
+      },
+      "source_bound": true,
+      "coverage_complete": true,
+      "annotation_status": "assistant_draft",
+      "revised_criteria": 34
+    },
+    {
+      "paper_id": "audio",
+      "experiments": 2,
+      "checks": 11,
+      "criteria": 20,
+      "kinds": {
+        "analysis": 5,
+        "settings": 4,
+        "claim_link": 2
+      },
+      "source_bound": true,
+      "coverage_complete": true,
+      "annotation_status": "assistant_draft",
+      "revised_criteria": 12
+    },
+    {
+      "paper_id": "callback_audit",
+      "experiments": 4,
+      "checks": 15,
+      "criteria": 15,
+      "kinds": {
+        "analysis": 5,
+        "settings": 5,
+        "claim_link": 5
+      },
+      "source_bound": true,
+      "coverage_complete": true,
+      "annotation_status": "assistant_draft",
+      "revised_criteria": 16
+    },
+    {
+      "paper_id": "calm",
+      "experiments": 8,
+      "checks": 26,
+      "criteria": 52,
+      "kinds": {
+        "analysis": 8,
+        "settings": 10,
+        "claim_link": 8
+      },
+      "source_bound": true,
+      "coverage_complete": true,
+      "annotation_status": "assistant_draft",
+      "revised_criteria": 39
+    },
+    {
+      "paper_id": "epv",
+      "experiments": 11,
+      "checks": 35,
+      "criteria": 45,
+      "kinds": {
+        "analysis": 11,
+        "settings": 13,
+        "claim_link": 11
+      },
+      "source_bound": true,
+      "coverage_complete": true,
+      "annotation_status": "assistant_draft",
+      "revised_criteria": 38
+    },
+    {
+      "paper_id": "hlas",
+      "experiments": 3,
+      "checks": 13,
+      "criteria": 30,
+      "kinds": {
+        "analysis": 5,
+        "settings": 5,
+        "claim_link": 3
+      },
+      "source_bound": true,
+      "coverage_complete": true,
+      "annotation_status": "assistant_draft",
+      "revised_criteria": 21
+    },
+    {
+      "paper_id": "intern",
+      "experiments": 22,
+      "checks": 69,
+      "criteria": 82,
+      "kinds": {
+        "analysis": 23,
+        "settings": 24,
+        "claim_link": 22
+      },
+      "source_bound": true,
+      "coverage_complete": true,
+      "annotation_status": "assistant_draft",
+      "revised_criteria": 70
+    },
+    {
+      "paper_id": "marl",
+      "experiments": 4,
+      "checks": 14,
+      "criteria": 25,
+      "kinds": {
+        "analysis": 4,
+        "settings": 6,
+        "claim_link": 4
+      },
+      "source_bound": true,
+      "coverage_complete": true,
+      "annotation_status": "assistant_draft",
+      "revised_criteria": 18
+    },
+    {
+      "paper_id": "novel_inner_life",
+      "experiments": 3,
+      "checks": 10,
+      "criteria": 10,
+      "kinds": {
+        "analysis": 3,
+        "settings": 4,
+        "claim_link": 3
+      },
+      "source_bound": true,
+      "coverage_complete": true,
+      "annotation_status": "assistant_draft",
+      "revised_criteria": 10
+    },
+    {
+      "paper_id": "pixels",
+      "experiments": 5,
+      "checks": 17,
+      "criteria": 28,
+      "kinds": {
+        "analysis": 5,
+        "settings": 7,
+        "claim_link": 5
+      },
+      "source_bound": true,
+      "coverage_complete": true,
+      "annotation_status": "assistant_draft",
+      "revised_criteria": 19
+    },
+    {
+      "paper_id": "soccerclip",
+      "experiments": 6,
+      "checks": 19,
+      "criteria": 25,
+      "kinds": {
+        "analysis": 6,
+        "settings": 7,
+        "claim_link": 6
+      },
+      "source_bound": false,
+      "coverage_complete": true,
+      "annotation_status": "assistant_draft",
+      "revised_criteria": 21
+    },
+    {
+      "paper_id": "unisoccer",
+      "experiments": 5,
+      "checks": 17,
+      "criteria": 25,
+      "kinds": {
+        "analysis": 5,
+        "settings": 7,
+        "claim_link": 5
+      },
+      "source_bound": true,
+      "coverage_complete": true,
+      "annotation_status": "assistant_draft",
+      "revised_criteria": 21
+    }
+  ],
+  "totals": {
+    "papers": 12,
+    "experiments": 82,
+    "checks": 275,
+    "criteria": 397,
+    "revised_criteria": 319
+  },
+  "warnings": [
+    "soccerclip: local PDF/SHA binding incomplete; scoring blocked"
+  ],
+  "errors": []
+}

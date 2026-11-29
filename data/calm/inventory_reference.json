@@ -1,0 +1,255 @@
+{
+  "schema_version": "experiment-reference-v2",
+  "paper_id": "calm",
+  "pdf_sha256": "913d4ccaceda14a2ca39f7e080e679d948225894f5721aed8d3115551d78d285",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": true,
+  "scope": "제공 PDF 본문과 부록의 경험적 비교·평가 및 별도 절차를 명시한 정성 실험. 이론 증명·방법 도식·데이터 통계는 제외.",
+  "boundary_policy": "data/EVALUATION_PROTOCOL.md",
+  "experiments": [
+    {
+      "id": "CALM-E01",
+      "question": "CALM의 사전학습 encoder와 저수준 정책이 ASE보다 좋은가?",
+      "varied_conditions": [
+        "CALM",
+        "ASE"
+      ],
+      "evaluation_units": [
+        "reference motion dataset",
+        "40개 기준 모션 × 모델별 3개 생성"
+      ],
+      "protocol": "encoder concentration, 생성 다양성, 사람 평가 controllability를 각 측정 절차대로 비교한다.",
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.1, Table 1"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "Appendix D, Fig. 6"
+        }
+      ],
+      "boundary_rule": "세 측정은 사전학습 모델 비교의 outcomes로 묶는다. Appendix D는 같은 사람 평가의 절차 설명이며 새 실험이 아니다."
+    },
+    {
+      "id": "CALM-E02",
+      "question": "학습된 고수준 정책이 요청된 스타일과 방향을 함께 제어하는가?",
+      "varied_conditions": [
+        "run",
+        "walk with raised shield",
+        "crouch-walk"
+      ],
+      "evaluation_units": [
+        "Heading task"
+      ],
+      "protocol": "precision training 후 스타일을 고정하고 방향을 무작위 시점에 바꾸어 스타일 성공과 방향 정렬을 평가.",
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.2.1, Table 2 Heading"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "Fig. 4"
+        }
+      ],
+      "boundary_rule": "Heading의 학습·평가 절차는 FSM zero-shot 과제와 별도. 동일 표에 있다고 합치지 않는다."
+    },
+    {
+      "id": "CALM-E03",
+      "question": "훈련된 정책을 FSM으로 조합하면 추가 과제 학습 없이 새로운 과제를 해결하는가?",
+      "varied_conditions": [
+        "Location",
+        "Strike",
+        "이동 스타일 및 finishing motion"
+      ],
+      "evaluation_units": [
+        "추가 학습 없는 FSM task composition"
+      ],
+      "protocol": "사전학습된 저수준 정책과 Heading 고수준 정책을 재사용해 목표 도달 및 타격을 수행.",
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Table 2 Location/Strike"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "Fig. 5"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "§8.2.2"
+        }
+      ],
+      "boundary_rule": "Location과 Strike는 동일 FSM 재사용 평가의 과제 조건으로 묶는다. Appendix E.3의 task reward로 재훈련한 결과와 구별."
+    },
+    {
+      "id": "CALM-E04",
+      "question": "negative samples와 latent regularization 제거가 사전학습 결과에 어떤 영향을 주는가?",
+      "varied_conditions": [
+        "full CALM",
+        "w/o negative samples",
+        "w/o negative samples and regularization"
+      ],
+      "evaluation_units": [
+        "pre-training ablation"
+      ],
+      "protocol": "Table 3의 세 변형을 concentration, generation, accuracy로 비교.",
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "Appendix E.1"
+        },
+        {
+          "pdf_page": 12,
+          "locator": "Table 3"
+        }
+      ],
+      "boundary_rule": "regularization만 제거한 변형은 없다. 세 지표를 세 실험으로 나누지 않는다."
+    },
+    {
+      "id": "CALM-E05",
+      "question": "저수준 정책이 한 episode에서 요청된 서로 다른 기술 사이를 전환하는가?",
+      "varied_conditions": [
+        "순서대로 바꾸는 reference motion"
+      ],
+      "evaluation_units": [
+        "single long episode"
+      ],
+      "protocol": "새 motion clip의 encoding으로 조건을 바꾸어 기술 전환을 관찰. Fig. 7은 3초마다 변경.",
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.1.1 기술 전환"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "Fig. 3(a–d)"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "Appendix E.2"
+        },
+        {
+          "pdf_page": 12,
+          "locator": "E.2 이어지는 본문"
+        },
+        {
+          "pdf_page": 13,
+          "locator": "Fig. 7"
+        }
+      ],
+      "boundary_rule": "본문과 부록의 같은 기술 전환 프로토콜 예시를 연결한다. 각 스냅샷을 별도 실험으로 세지 않는다. 아래의 연속 latent interpolation은 별도 조작."
+    },
+    {
+      "id": "CALM-E06",
+      "question": "두 모션의 latent를 시간에 따라 보간하면 의미 있는 중간 행동이 생성되는가?",
+      "varied_conditions": [
+        "sprint encoding",
+        "crouching-idle encoding",
+        "시간에 따른 보간"
+      ],
+      "evaluation_units": [
+        "low-level controller interpolation episode"
+      ],
+      "protocol": "두 encoding 사이를 연속 보간하고 속도·높이·걷기 동작 변화를 정성 관찰.",
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.1.1 interpolation 설명"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "Fig. 3(e)"
+        }
+      ],
+      "boundary_rule": "이산 motion clip 교체와 연속 latent interpolation은 조작 절차가 달라 별도. 그림 하나라서 나누는 것이 아니다."
+    },
+    {
+      "id": "CALM-E07",
+      "question": "과제별 보상으로 고수준 정책을 학습하면 downstream task를 수행하는가?",
+      "varied_conditions": [
+        "Block",
+        "Reach",
+        "Location",
+        "Strike"
+      ],
+      "evaluation_units": [
+        "task-specific reward-trained high-level policies"
+      ],
+      "protocol": "각 과제 보상으로 고수준 정책을 직접 학습하고 수행 행동을 정성적으로 제시.",
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "Appendix E.3.1–E.3.6"
+        },
+        {
+          "pdf_page": 13,
+          "locator": "Fig. 8"
+        }
+      ],
+      "boundary_rule": "같은 reward-trained downstream task 평가군에 네 과제를 조건으로 보존. FSM 방식과의 정량 성능 대결이나 zero-shot으로 해석하지 않는다."
+    },
+    {
+      "id": "CALM-E08",
+      "question": "모션의 의미 범주가 encoder 공간에 어떻게 구조화되는가?",
+      "varied_conditions": [
+        "CALM encoder",
+        "ASE encoder",
+        "다섯 모션 범주"
+      ],
+      "evaluation_units": [
+        "walking/sword/shield/turning/idle 그룹"
+      ],
+      "protocol": "모션을 다섯 의미 범주로 묶어 범주 간 pairwise distance를 분석하고 CALM t-SNE를 보조로 제시.",
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "Appendix F 도입"
+        },
+        {
+          "pdf_page": 14,
+          "locator": "Appendix F 분석"
+        },
+        {
+          "pdf_page": 15,
+          "locator": "Figs. 9–10"
+        }
+      ],
+      "boundary_rule": "Table 1의 motion-file 단위 concentration과 의미 범주 단위 거리 분석은 그룹·분석 절차가 달라 분리. t-SNE는 이 분석의 보조 시각화이며 독립 항목으로 세지 않는다."
+    }
+  ],
+  "unresolved_coverage": [],
+  "legacy_inventory_hints": [
+    {
+      "id": "CALM-01",
+      "paper_id": "calm",
+      "kind": "inventory",
+      "anchor": "§8과 부록 E.1의 정량 평가",
+      "check": "사전학습 성능, 학습된 방향 제어, 추가 학습 없는 downstream 평가, 사전학습 ablation을 프로토콜에 맞게 구별했는가?",
+      "gold": [
+        "Table 1의 CALM 대 ASE 저수준 사전학습 비교를 식별하고 세 지표의 평가 방식을 구별",
+        "Table 2의 Heading과 추가 학습 없는 Location·Strike를 서로 다른 제어·평가 절차로 구별",
+        "부록 Table 3의 학습 요소 제거 비교를 식별"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.1–8.2 및 Tables 1–2"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "§8.2.2 추가 학습 없는 과제 설명"
+        },
+        {
+          "pdf_page": 12,
+          "locator": "Appendix E.1 Table 3"
+        }
+      ]
+    }
+  ],
+  "excluded_or_attached": [
+    "모든 결과표·그림을 별도 항목으로 세지 않는다. 각 experiment.boundary_rule에 병합·분리 이유를 기록했다.",
+    "보조 시각화와 표는 evidence로 연결하며 숫자 정확성은 별도 결과 기준으로 평가한다."
+  ]
+}

@@ -1,0 +1,640 @@
+{
+  "schema_version": "paper-scorecard-v1",
+  "paper_id": "pixels",
+  "rubric_revision": "2026-11-30",
+  "checks_file": "evaluation_revised.jsonl",
+  "pdf_sha256": "1acc1663742b364fa782a4bca8326c13af9ce8696085443c01a27c6a46457d58",
+  "annotation_status": "assistant_draft",
+  "inventory_review_status": "assistant_draft",
+  "inventory_sha256": "98f8939c6c9bb5a3f92a0f2e9c96f05c4d0bc92e76cabd4d2a75865ab0be5809",
+  "checks_sha256": "5724b52fae55feb68c82ff602d19c27f11133b1ffbd76b63ccb6df6e7f885b5a",
+  "distinct_criteria": 19,
+  "experiments": [
+    {
+      "id": "PIXELS-E01",
+      "question": "tracking과 video modality 성능·비용은?",
+      "varied_conditions": [
+        "tracking",
+        "video",
+        "frozen/fine-tuned"
+      ],
+      "evaluation_units": [
+        "soccer group activity dataset"
+      ],
+      "protocol": "같은 task에서 balanced accuracy/macro F1 및 학습비용 비교.",
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§5.1"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "Table 2"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "Fig. 4"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "Fig. 5"
+        }
+      ],
+      "boundary_rule": "Fig. 4 class breakdown, Fig. 5 전체 구성 요약은 supporting views. 비용의 독립 프로토콜은 없음.",
+      "annotation_basis": {
+        "analysis": [
+          "tracking은 balanced accuracy/macro F1에서 우수하며 학습시간 약4 vs28 GPU-hours."
+        ],
+        "settings": [
+          "tracking 5 seeds, video single run; 불확실성 비교 조건이 다름."
+        ],
+        "claim_link": [
+          "구조화된 공간 관계가 해당 task에서 유리하다는 주장 근거. 데이터 양을 직접 줄인 실험이라고 쓰지 않음."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§5.1"
+          },
+          {
+            "pdf_page": 6,
+            "locator": "Table 2"
+          },
+          {
+            "pdf_page": 7,
+            "locator": "Fig. 4"
+          },
+          {
+            "pdf_page": 8,
+            "locator": "Fig. 5"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "PIXELS-02-C01",
+          "kind": "analysis",
+          "question": "두 방법의 balanced accuracy와 macro F1을 바르게 비교했는가?",
+          "pass_if": "SoccerNet-GAR에서 기본 tracking은 balanced accuracy 77.8%, macro F1 57.0%이고 최선의 video는 60.9%, 50.1%다. 같은 비교의 차이는 +16.9%p, +6.9%p로 표현해도 된다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "Table 2와 §5.2"
+            }
+          ],
+          "applies_to": [
+            "PIXELS-E01"
+          ]
+        },
+        {
+          "id": "PIXELS-02-C04",
+          "kind": "analysis",
+          "question": "두 방법의 balanced accuracy와 macro F1을 바르게 비교했는가?",
+          "pass_if": "같은 비교에서 기본 tracking은 180K 파라미터, 최선 video는 86.3M이다. 파라미터 수를 실시간 실행 시간이나 하드웨어를 통제한 속도 비교로 바꾸지 않는다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 8,
+              "locator": "Figure 5, §6 Model Parameters vs. Balanced Accuracy"
+            }
+          ],
+          "applies_to": [
+            "PIXELS-E01"
+          ]
+        },
+        {
+          "id": "PIXELS-L01-C01",
+          "kind": "claim_link",
+          "question": "실험 결과를 논문의 목적·방법·주장과 연결하고 지지 범위를 보존하는가?",
+          "pass_if": "명시적 선수 공간 관계가 group activity recognition에 유용하다는 해석을 SoccerNet-GAR의 tracking/video 비교 결과에 연결",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 8,
+              "locator": "§7 Conclusion"
+            },
+            {
+              "pdf_page": 6,
+              "locator": "§5.2, Table 2"
+            }
+          ],
+          "applies_to": [
+            "PIXELS-E01"
+          ]
+        },
+        {
+          "id": "PIXELS-L01-C03",
+          "kind": "claim_link",
+          "question": "실험 결과를 논문의 목적·방법·주장과 연결하고 지지 범위를 보존하는가?",
+          "pass_if": "SoccerNet-GAR의 관측된 tracking 이득은 입력과 아키텍처·학습 조건이 다른 두 경로의 비교다. 모든 영상 이해 과제의 우위나 모델 크기만의 인과 효과로 확대하지 않는다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 8,
+              "locator": "§7 Conclusion"
+            },
+            {
+              "pdf_page": 6,
+              "locator": "§5.2, Table 2"
+            }
+          ],
+          "applies_to": [
+            "PIXELS-E01"
+          ],
+          "automatic_zero_if_judge_confirms": "Claims tracking is superior for all video understanding or attributes the observed result solely to model size."
+        },
+        {
+          "id": "PIXELS-FULL-01-S-C01",
+          "kind": "settings",
+          "question": "tracking과 video modality 성능·비용은? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "모달리티 비교에서 tracking 결과는 5개 seed의 평균±표준편차를, video 결과는 계산 제약으로 단일 실행을 사용한다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 5,
+              "locator": "§5.1"
+            },
+            {
+              "pdf_page": 6,
+              "locator": "Table 2"
+            },
+            {
+              "pdf_page": 7,
+              "locator": "Fig. 4"
+            },
+            {
+              "pdf_page": 8,
+              "locator": "Fig. 5"
+            },
+            {
+              "pdf_page": 6,
+              "locator": "§5.2 Main Results의 반복 실행 설명"
+            }
+          ],
+          "applies_to": [
+            "PIXELS-E01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-E02",
+      "question": "video backbone과 freezing 효과는?",
+      "varied_conditions": [
+        "VideoMAE-B/VideoMAEv2-B",
+        "frozen/fine-tuned"
+      ],
+      "evaluation_units": [
+        "같은 group activity test"
+      ],
+      "protocol": "backbone×update 여부를 바꿔 balanced accuracy 비교.",
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§5.1"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "Table 3"
+        }
+      ],
+      "boundary_rule": "모달리티 간 비교와 별도 video 내부 ablation.",
+      "annotation_basis": {
+        "analysis": [
+          "VideoMAE-B 34.6→55.2; VideoMAEv2-B 49.3→60.9."
+        ],
+        "settings": [
+          "일반 fine-tune batch16 lr1e-4, VideoMAEv2-B는 batch8 lr5e-5."
+        ],
+        "claim_link": [
+          "video representation adaptation의 효과를 검토하나 optimizer 조건 차이도 보존."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§5.1"
+          },
+          {
+            "pdf_page": 6,
+            "locator": "Table 3"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "PIXELS-03-C01",
+          "kind": "analysis",
+          "question": "절대 최고점과 파인튜닝 개선폭의 기준을 구별했는가?",
+          "pass_if": "VideoMAE-B 34.6→55.2%로 +20.6%p",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "Table 3과 Video Backbone Variants 단락"
+            }
+          ],
+          "applies_to": [
+            "PIXELS-E02"
+          ]
+        },
+        {
+          "id": "PIXELS-03-C02",
+          "kind": "analysis",
+          "question": "절대 최고점과 파인튜닝 개선폭의 기준을 구별했는가?",
+          "pass_if": "VideoMAEv2-B의 balanced accuracy는 동결 49.3%에서 fine-tuned 60.9%로 높아졌다. fine-tuned 절대 점수는 가장 높지만 개선폭은 VideoMAE-B보다 작다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "Table 3과 Video Backbone Variants 단락"
+            }
+          ],
+          "applies_to": [
+            "PIXELS-E02"
+          ]
+        },
+        {
+          "id": "PIXELS-FULL-02-S-C01",
+          "kind": "settings",
+          "question": "video backbone과 freezing 효과는? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "video fine-tuning의 일반 설정은 LR 1e−4와 batch 16이다. VideoMAEv2-B에는 LR 5e−5와 batch 8을 적용한다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 5,
+              "locator": "§5.1"
+            },
+            {
+              "pdf_page": 6,
+              "locator": "Table 3"
+            },
+            {
+              "pdf_page": 5,
+              "locator": "§5.1 Training 단락"
+            }
+          ],
+          "applies_to": [
+            "PIXELS-E02"
+          ]
+        },
+        {
+          "id": "PIXELS-FULL-02-L-C01",
+          "kind": "claim_link",
+          "question": "video backbone과 freezing 효과는? — 논문 내 역할을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "video representation adaptation의 효과를 검토하나 optimizer 조건 차이도 보존.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 5,
+              "locator": "§5.1"
+            },
+            {
+              "pdf_page": 6,
+              "locator": "Table 3"
+            }
+          ],
+          "applies_to": [
+            "PIXELS-E02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-E03",
+      "question": "graph convolution 종류의 영향은?",
+      "varied_conditions": [
+        "GraphConv",
+        "GIN",
+        "GraphSAGE",
+        "EdgeConv"
+      ],
+      "evaluation_units": [
+        "tracking group activity"
+      ],
+      "protocol": "graph layer 유형을 바꿔 accuracy/F1과 seed 변동 비교.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 4"
+        }
+      ],
+      "boundary_rule": "edge definition이나 temporal pooling과 다른 조작.",
+      "annotation_basis": {
+        "analysis": [
+          "GraphConv 76.3/56.5, GIN 77.8/57.0, GraphSAGE 75.9/56.9. EdgeConv 변동이 큼."
+        ],
+        "settings": [
+          "20-layer DeepGCN, residual/LayerNorm, max pooling, positional edges, 5 seeds."
+        ],
+        "claim_link": [
+          "tracking graph encoder의 선택 근거; 모든 metric에 동일 순위는 아님."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 7,
+            "locator": "Table 4"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "PIXELS-FULL-03-R-C01",
+          "kind": "analysis",
+          "question": "graph convolution 종류의 영향은? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "GraphConv 76.3/56.5, GIN 77.8/57.0, GraphSAGE 75.9/56.9. EdgeConv 변동이 큼.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 7,
+              "locator": "Table 4"
+            }
+          ],
+          "applies_to": [
+            "PIXELS-E03"
+          ]
+        },
+        {
+          "id": "PIXELS-FULL-03-S-C01",
+          "kind": "settings",
+          "question": "graph convolution 종류의 영향은? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "graph layer를 바꾸는 동안 positional edge와 temporal MaxPool을 고정했다. 개별 graph layer의 결과를 edge 형태가 달라진 효과로 쓰지 않는다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 7,
+              "locator": "Table 4"
+            }
+          ],
+          "applies_to": [
+            "PIXELS-E03"
+          ]
+        },
+        {
+          "id": "PIXELS-FULL-03-L-C01",
+          "kind": "claim_link",
+          "question": "graph convolution 종류의 영향은? — 논문 내 역할을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "tracking graph encoder의 선택 근거; 모든 metric에 동일 순위는 아님.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 7,
+              "locator": "Table 4"
+            }
+          ],
+          "applies_to": [
+            "PIXELS-E03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-E04",
+      "question": "graph edge 정의의 영향은?",
+      "varied_conditions": [
+        "no/full",
+        "ball radius20",
+        "ball KNN8",
+        "distance15",
+        "KNN8",
+        "positional"
+      ],
+      "evaluation_units": [
+        "tracking group activity"
+      ],
+      "protocol": "GIN에서 edge construction만 바꾼 비교.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 5"
+        }
+      ],
+      "boundary_rule": "각 edge 방식은 하나의 설계 내 조건.",
+      "annotation_basis": {
+        "analysis": [
+          "positional 77.8/57.0 vs fully connected 71.4/49.8."
+        ],
+        "settings": [
+          "GIN + max temporal pooling, 5 seeds; edge radius와 K 값을 각 조건에 대응."
+        ],
+        "claim_link": [
+          "선수 간 공간 구조의 명시적 선택을 지지하는 근거."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 7,
+            "locator": "Table 5"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "PIXELS-FULL-04-R-C01",
+          "kind": "analysis",
+          "question": "graph edge 정의의 영향은? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "positional 77.8/57.0 vs fully connected 71.4/49.8.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 7,
+              "locator": "Table 5"
+            }
+          ],
+          "applies_to": [
+            "PIXELS-E04"
+          ]
+        },
+        {
+          "id": "PIXELS-FULL-04-S-C01",
+          "kind": "settings",
+          "question": "graph edge 정의의 영향은? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "GIN과 temporal MaxPool을 고정하고 edge만 바꾼다. 일반 distance는 15m, ball distance는 20m이며 일반 KNN과 ball KNN은 모두 k=8이다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 7,
+              "locator": "Table 5"
+            }
+          ],
+          "applies_to": [
+            "PIXELS-E04"
+          ]
+        },
+        {
+          "id": "PIXELS-FULL-04-L-C01",
+          "kind": "claim_link",
+          "question": "graph edge 정의의 영향은? — 논문 내 역할을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "positional edge가 동일 GIN·MaxPool의 fully connected 등보다 두 보고 지표에서 높은 결과를, 이 tracking 설계에서 전술 위치 관계를 명시하는 선택의 근거로 연결한다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 7,
+              "locator": "Table 5"
+            }
+          ],
+          "applies_to": [
+            "PIXELS-E04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-E05",
+      "question": "temporal aggregation의 영향은?",
+      "varied_conditions": [
+        "max",
+        "mean",
+        "TCN",
+        "기타 표의 집계"
+      ],
+      "evaluation_units": [
+        "tracking group activity"
+      ],
+      "protocol": "고정 graph encoder에서 temporal aggregation 비교.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 6"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "observed window discussion"
+        }
+      ],
+      "boundary_rule": "video backbone ablation과 별도 temporal intervention.",
+      "annotation_basis": {
+        "analysis": [
+          "max balanced accuracy 77.8, TCN macro F1 58.4로 지표별 최적 방식이 다름."
+        ],
+        "settings": [
+          "GIN positional graph, 20 layers, 5 seeds, 관측 window 4.5s."
+        ],
+        "claim_link": [
+          "집계 방식 선택과 metric tradeoff를 검토."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 7,
+            "locator": "Table 6"
+          },
+          {
+            "pdf_page": 8,
+            "locator": "observed window discussion"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "PIXELS-04-C01",
+          "kind": "analysis",
+          "question": "최고 balanced accuracy와 최고 macro F1에 해당하는 방식을 구별했는가?",
+          "pass_if": "MaxPool이 balanced accuracy 77.8±0.7%로 최고",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 7,
+              "locator": "Table 6, Temporal Aggregation Ablation"
+            }
+          ],
+          "applies_to": [
+            "PIXELS-E05"
+          ]
+        },
+        {
+          "id": "PIXELS-04-C02",
+          "kind": "analysis",
+          "question": "최고 balanced accuracy와 최고 macro F1에 해당하는 방식을 구별했는가?",
+          "pass_if": "temporal aggregation에서 TCN의 보고 평균 macro F1은 58.4%, MaxPool은 57.0%다. 평균 순위를 통계적 우열이 검증된 것으로 바꾸지 않는다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 7,
+              "locator": "Table 6, Temporal Aggregation Ablation"
+            }
+          ],
+          "applies_to": [
+            "PIXELS-E05"
+          ]
+        },
+        {
+          "id": "PIXELS-FULL-05-S-C01",
+          "kind": "settings",
+          "question": "temporal aggregation의 영향은? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "GIN과 positional graph로 추출한 4.5초 관측의 feature에서 temporal aggregation 모듈을 바꾼다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 7,
+              "locator": "Table 6"
+            },
+            {
+              "pdf_page": 8,
+              "locator": "observed window discussion"
+            }
+          ],
+          "applies_to": [
+            "PIXELS-E05"
+          ]
+        },
+        {
+          "id": "PIXELS-FULL-05-L-C01",
+          "kind": "claim_link",
+          "question": "temporal aggregation의 영향은? — 논문 내 역할을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "MaxPool은 balanced accuracy에서, TCN은 macro F1에서 보고 평균이 가장 높다. 효율·balanced accuracy를 중시한 MaxPool 선택과 F1의 예외를 연결한다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 7,
+              "locator": "Table 6"
+            },
+            {
+              "pdf_page": 8,
+              "locator": "observed window discussion"
+            }
+          ],
+          "applies_to": [
+            "PIXELS-E05"
+          ]
+        }
+      ]
+    }
+  ]
+}

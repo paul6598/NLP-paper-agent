@@ -1,0 +1,731 @@
+{
+  "schema_version": "paper-scorecard-v1",
+  "paper_id": "marl",
+  "pdf_sha256": "1c7d54af463f6a877a7acd95435f357dd9e7945a3d19f950e6fd44da3d542096",
+  "annotation_status": "assistant_draft",
+  "inventory_review_status": "assistant_draft",
+  "inventory_sha256": "27e797889ae614fbc46ec7ca5a8b4833960a2f8c1182bbbab6a3f4ed2f3af0ba",
+  "checks_sha256": "c73ae52c364ccc788e70b3d7fbb525d983be9d5fc790a71b3df1e4fd97402c03",
+  "distinct_criteria": 25,
+  "experiments": [
+    {
+      "id": "MARL-E01",
+      "question": "11v11에서 V-GEPF는 다른 MARL 방법보다 어떤 정책과 승률을 얻는가?",
+      "varied_conditions": [
+        "V-GEPF",
+        "MAPPO-xT",
+        "MAPPO",
+        "IPPO",
+        "HAPPO"
+      ],
+      "evaluation_units": [
+        "GRF 11v11 easy/hard"
+      ],
+      "protocol": "11명 agent를 훈련하여 승률 학습곡선을 비교. 정책 스타일·선택한 한 run의 potential trace·플레이 시각화를 보조 분석으로 연결.",
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§5.1"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "§5.2–5.3, Figs. 3–5"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "§5.5, Fig. 6"
+        }
+      ],
+      "boundary_rule": "§5.3은 선택한 주 학습 run의 계측이며 새 훈련 조건을 도입하지 않아 supporting view. Fig. 6은 주 정책의 예시.",
+      "annotation_basis": {
+        "analysis": [
+          "easy에서는 일부 baseline이 빠르게 수렴하나 V-GEPF 최종 승률이 높다는 본문 결론을 구별."
+        ],
+        "settings": [
+          "32 workers, 본문 3000 steps/epoch, 300 epochs. Appendix rollout length 3001 표기는 별도 보존."
+        ],
+        "claim_link": [
+          "승률과 정책 스타일을 인간 상식에 가까운 협동 정책이라는 목적에 연결. radar·선택 영상만으로 사람 상식 전체의 검증이나 유일한 인과 메커니즘이라고 쓰지 않음."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§4.2 목적"
+          },
+          {
+            "pdf_page": 7,
+            "locator": "§5.5"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "MARL-02-C01",
+          "kind": "analysis",
+          "question": "수렴 속도와 최종 승률의 차이를 조건별로 구분했는가?",
+          "pass_if": "Easy에서는 HAPPO·MAPPO·MAPPO-xT가 수렴 속도에서 앞선다고 본문이 설명하나, 최종 승률은 V-GEPF가 더 높음",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§5.2와 Figure 3(a),(b)"
+            }
+          ],
+          "applies_to": [
+            "MARL-E01"
+          ]
+        },
+        {
+          "id": "MARL-02-C02",
+          "kind": "analysis",
+          "question": "수렴 속도와 최종 승률의 차이를 조건별로 구분했는가?",
+          "pass_if": "Hard에서는 MAPPO·MAPPO-xT·HAPPO가 약 1,500만 스텝에서 정체하며 V-GEPF가 최종 승률에서 더 높다고 보고",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§5.2와 Figure 3(a),(b)"
+            }
+          ],
+          "applies_to": [
+            "MARL-E01"
+          ]
+        },
+        {
+          "id": "MARL-04-C01",
+          "kind": "settings",
+          "question": "본문이 보고한 worker 수와 학습 종료 조건을 기록했는가?",
+          "pass_if": "32 workers",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 5,
+              "locator": "§5.1 parallel sampling과 종료 조건"
+            },
+            {
+              "pdf_page": 17,
+              "locator": "Table 1, Rollout length"
+            }
+          ],
+          "applies_to": [
+            "MARL-E01"
+          ]
+        },
+        {
+          "id": "MARL-04-C02",
+          "kind": "settings",
+          "question": "본문이 보고한 worker 수와 학습 종료 조건을 기록했는가?",
+          "pass_if": "본문 기준 worker마다 epoch당 3,000 steps, 총 300 epochs",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 5,
+              "locator": "§5.1 parallel sampling과 종료 조건"
+            },
+            {
+              "pdf_page": 17,
+              "locator": "Table 1, Rollout length"
+            }
+          ],
+          "applies_to": [
+            "MARL-E01"
+          ]
+        },
+        {
+          "id": "MARL-04-C03",
+          "kind": "settings",
+          "question": "본문이 보고한 worker 수와 학습 종료 조건을 기록했는가?",
+          "pass_if": "본문의 총량은 약 2,800만 steps. Table 1의 rollout length 3001과는 보고 위치별로 구별",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 5,
+              "locator": "§5.1 parallel sampling과 종료 조건"
+            },
+            {
+              "pdf_page": 17,
+              "locator": "Table 1, Rollout length"
+            }
+          ],
+          "applies_to": [
+            "MARL-E01"
+          ]
+        },
+        {
+          "id": "MARL-05-C01",
+          "kind": "settings",
+          "question": "VLM과 상위 모델 및 재선택 간격을 맞게 연결했는가?",
+          "pass_if": "잠재함수를 평가하는 VLM은 CLIP-RN50",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 5,
+              "locator": "§5.1 V-GEPF setup"
+            }
+          ],
+          "applies_to": [
+            "MARL-E01"
+          ]
+        },
+        {
+          "id": "MARL-05-C02",
+          "kind": "settings",
+          "question": "VLM과 상위 모델 및 재선택 간격을 맞게 연결했는가?",
+          "pass_if": "스킬을 선택하는 vLLM은 MiniCPM-Llama3-V2",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 5,
+              "locator": "§5.1 V-GEPF setup"
+            }
+          ],
+          "applies_to": [
+            "MARL-E01"
+          ]
+        },
+        {
+          "id": "MARL-05-C03",
+          "kind": "settings",
+          "question": "VLM과 상위 모델 및 재선택 간격을 맞게 연결했는가?",
+          "pass_if": "학습 중 스킬은 50 epochs마다 재선택",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 5,
+              "locator": "§5.1 V-GEPF setup"
+            }
+          ],
+          "applies_to": [
+            "MARL-E01"
+          ]
+        },
+        {
+          "id": "MARL-06-C01",
+          "kind": "settings",
+          "question": "기본 보상 계수 ρ를 V-GEPF와 MAPPO-xT에 올바르게 배정했는가?",
+          "pass_if": "기본 V-GEPF ρ=0.5",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 17,
+              "locator": "Appendix C.2 Table 1의 마지막 두 행"
+            },
+            {
+              "pdf_page": 17,
+              "locator": "Appendix C.4의 ρ 스윕 소개"
+            }
+          ],
+          "applies_to": [
+            "MARL-E01"
+          ]
+        },
+        {
+          "id": "MARL-06-C02",
+          "kind": "settings",
+          "question": "기본 보상 계수 ρ를 V-GEPF와 MAPPO-xT에 올바르게 배정했는가?",
+          "pass_if": "MAPPO-xT ρ=0.02",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 17,
+              "locator": "Appendix C.2 Table 1의 마지막 두 행"
+            },
+            {
+              "pdf_page": 17,
+              "locator": "Appendix C.4의 ρ 스윕 소개"
+            }
+          ],
+          "applies_to": [
+            "MARL-E01"
+          ]
+        },
+        {
+          "id": "MARL-06-C03",
+          "kind": "settings",
+          "question": "기본 보상 계수 ρ를 V-GEPF와 MAPPO-xT에 올바르게 배정했는가?",
+          "pass_if": "부록의 별도 ρ 스윕 값을 기본 비교 설정에 적용하지 않음",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 17,
+              "locator": "Appendix C.2 Table 1의 마지막 두 행"
+            },
+            {
+              "pdf_page": 17,
+              "locator": "Appendix C.4의 ρ 스윕 소개"
+            }
+          ],
+          "applies_to": [
+            "MARL-E01"
+          ]
+        },
+        {
+          "id": "MARL-FULL-01-L-C01",
+          "kind": "claim_link",
+          "question": "11v11에서 V-GEPF는 다른 MARL 방법보다 어떤 정책과 승률을 얻는가? — 논문 내 역할을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "승률과 정책 스타일을 인간 상식에 가까운 협동 정책이라는 목적에 연결. radar·선택 영상만으로 사람 상식 전체의 검증이나 유일한 인과 메커니즘이라고 쓰지 않음.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 5,
+              "locator": "§5.1"
+            },
+            {
+              "pdf_page": 6,
+              "locator": "§5.2–5.3, Figs. 3–5"
+            },
+            {
+              "pdf_page": 7,
+              "locator": "§5.5, Fig. 6"
+            },
+            {
+              "pdf_page": 5,
+              "locator": "§4.2 목적"
+            },
+            {
+              "pdf_page": 7,
+              "locator": "§5.5"
+            }
+          ],
+          "applies_to": [
+            "MARL-E01"
+          ],
+          "automatic_zero_if_judge_confirms": "Treats selected trajectories or radar plots as establishing human commonsense broadly or the sole causal explanation for wins."
+        }
+      ]
+    },
+    {
+      "id": "MARL-E02",
+      "question": "적응적 skill 선택과 고정 instruction의 정책 스타일은 어떻게 다른가?",
+      "varied_conditions": [
+        "adaptive V-GEPF",
+        "fixed attack",
+        "fixed defend",
+        "fixed dribble",
+        "fixed formation"
+      ],
+      "evaluation_units": [
+        "GRF 정책 스타일"
+      ],
+      "protocol": "adaptive Fig. 4(b)와 fixed instruction별 Fig. 7의 radar 지표를 비교.",
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.4, Fig. 4(b)"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "Fig. 7 및 §5.4 결론"
+        }
+      ],
+      "boundary_rule": "Fig. 4(a)의 MAPPO를 고정 instruction condition으로 쓰지 않는다.",
+      "annotation_basis": {
+        "analysis": [
+          "고정 지시는 특정 스타일에 치우치고 적응 선택은 더 균형적이라고 해석."
+        ],
+        "settings": [
+          "고정 지시 조건은 attack/defend/dribble/formation. radar 지표는 승률 곡선과 별도."
+        ],
+        "claim_link": [
+          "adaptive skill selection 설계의 균형성 목적을 뒷받침하나 최종 승률 개선량을 이 radar에서 읽지 않음."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§4.2"
+          },
+          {
+            "pdf_page": 7,
+            "locator": "§5.4"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "MARL-03-C01",
+          "kind": "analysis",
+          "question": "적응 선택 ablation의 결과와 직접 측정한 대상을 설명했는가?",
+          "pass_if": "Figure 4(b)의 adaptive V-GEPF와 Figure 7의 고정 지시별 정책을 비교. Figure 4(a)는 MAPPO이므로 adaptive 유무 비교의 고정 지시 조건으로 쓰지 않음",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§5.4, Figure 4(b) adaptive V-GEPF"
+            },
+            {
+              "pdf_page": 7,
+              "locator": "Figure 7 고정 지시별 정책과 §5.4 결론"
+            }
+          ],
+          "applies_to": [
+            "MARL-E02"
+          ]
+        },
+        {
+          "id": "MARL-03-C02",
+          "kind": "analysis",
+          "question": "적응 선택 ablation의 결과와 직접 측정한 대상을 설명했는가?",
+          "pass_if": "저자는 적응 선택을 사용한 정책 스타일이 더 균형적이라고 해석",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§5.4, Figure 4(b) adaptive V-GEPF"
+            },
+            {
+              "pdf_page": 7,
+              "locator": "Figure 7 고정 지시별 정책과 §5.4 결론"
+            }
+          ],
+          "applies_to": [
+            "MARL-E02"
+          ]
+        },
+        {
+          "id": "MARL-03-C03",
+          "kind": "analysis",
+          "question": "적응 선택 ablation의 결과와 직접 측정한 대상을 설명했는가?",
+          "pass_if": "레이더 차트의 정책 특성 비교이며 이 비교만으로 최종 승률이 얼마나 달라졌는지 수치로 주장하지 않음",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§5.4, Figure 4(b) adaptive V-GEPF"
+            },
+            {
+              "pdf_page": 7,
+              "locator": "Figure 7 고정 지시별 정책과 §5.4 결론"
+            }
+          ],
+          "applies_to": [
+            "MARL-E02"
+          ]
+        },
+        {
+          "id": "MARL-L01-C01",
+          "kind": "claim_link",
+          "question": "실험 결과를 논문의 목적·방법·주장과 연결하고 지지 범위를 보존하는가?",
+          "pass_if": "적응적 skill 선택의 목적은 단일 지시가 만드는 편향된 스타일을 완화해 균형적 정책을 얻는 것",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§5.4 및 Fig. 4(b)"
+            },
+            {
+              "pdf_page": 7,
+              "locator": "§5.4 결론 및 Fig. 7"
+            }
+          ],
+          "applies_to": [
+            "MARL-E02"
+          ]
+        },
+        {
+          "id": "MARL-L01-C02",
+          "kind": "claim_link",
+          "question": "실험 결과를 논문의 목적·방법·주장과 연결하고 지지 범위를 보존하는가?",
+          "pass_if": "Fig. 4(b)와 Fig. 7의 정책 특성 비교를 이 목적의 근거로 연결",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§5.4 및 Fig. 4(b)"
+            },
+            {
+              "pdf_page": 7,
+              "locator": "§5.4 결론 및 Fig. 7"
+            }
+          ],
+          "applies_to": [
+            "MARL-E02"
+          ]
+        },
+        {
+          "id": "MARL-L01-C03",
+          "kind": "claim_link",
+          "question": "실험 결과를 논문의 목적·방법·주장과 연결하고 지지 범위를 보존하는가?",
+          "pass_if": "레이더 특성 비교만으로 win-rate의 인과 효과 크기나 사람 상식 전체를 입증했다고 확대하지 않음",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§5.4 및 Fig. 4(b)"
+            },
+            {
+              "pdf_page": 7,
+              "locator": "§5.4 결론 및 Fig. 7"
+            }
+          ],
+          "applies_to": [
+            "MARL-E02"
+          ]
+        },
+        {
+          "id": "MARL-FULL-02-S-C01",
+          "kind": "settings",
+          "question": "적응적 skill 선택과 고정 instruction의 정책 스타일은 어떻게 다른가? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "고정 지시 조건은 attack/defend/dribble/formation. radar 지표는 승률 곡선과 별도.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§5.4, Fig. 4(b)"
+            },
+            {
+              "pdf_page": 7,
+              "locator": "Fig. 7 및 §5.4 결론"
+            }
+          ],
+          "applies_to": [
+            "MARL-E02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MARL-E03",
+      "question": "보상계수 ρ 선택은 승률에 어떤 영향을 주는가?",
+      "varied_conditions": [
+        "ρ=1",
+        "ρ=0.5",
+        "ρ=0.1"
+      ],
+      "evaluation_units": [
+        "GRF 11v11 hard"
+      ],
+      "protocol": "같은 hard 시나리오에서 reward coefficient를 바꿔 승률 학습곡선 비교.",
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix C.4 Analysis on Coefficient ρ"
+        },
+        {
+          "pdf_page": 18,
+          "locator": "Fig. 11"
+        }
+      ],
+      "boundary_rule": "주 비교의 default와 별도 하이퍼파라미터 스윕. Fig. 11 각 곡선은 조건.",
+      "annotation_basis": {
+        "analysis": [
+          "ρ=1은 goal reward보다 potential reward가 지배하고, 0.1도 0.5보다 최종 승률이 낮다고 보고."
+        ],
+        "settings": [
+          "스윕은 11v11 hard의 1,0.5,0.1. 기본 비교 선택값은 0.5."
+        ],
+        "claim_link": [
+          "dense potential과 sparse goal reward 균형을 위한 ρ=0.5 선택 근거. 다른 환경에서도 최적이라는 보장은 없음."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "C.4 보상 균형 설명"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "MARL-FULL-03-R-C01",
+          "kind": "analysis",
+          "question": "보상계수 ρ 선택은 승률에 어떤 영향을 주는가? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "ρ=1은 goal reward보다 potential reward가 지배하고, 0.1도 0.5보다 최종 승률이 낮다고 보고.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 17,
+              "locator": "Appendix C.4 Analysis on Coefficient ρ"
+            },
+            {
+              "pdf_page": 18,
+              "locator": "Fig. 11"
+            }
+          ],
+          "applies_to": [
+            "MARL-E03"
+          ]
+        },
+        {
+          "id": "MARL-FULL-03-S-C01",
+          "kind": "settings",
+          "question": "보상계수 ρ 선택은 승률에 어떤 영향을 주는가? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "스윕은 11v11 hard의 1,0.5,0.1. 기본 비교 선택값은 0.5.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 17,
+              "locator": "Appendix C.4 Analysis on Coefficient ρ"
+            },
+            {
+              "pdf_page": 18,
+              "locator": "Fig. 11"
+            }
+          ],
+          "applies_to": [
+            "MARL-E03"
+          ]
+        },
+        {
+          "id": "MARL-FULL-03-L-C01",
+          "kind": "claim_link",
+          "question": "보상계수 ρ 선택은 승률에 어떤 영향을 주는가? — 논문 내 역할을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "dense potential과 sparse goal reward 균형을 위한 ρ=0.5 선택 근거. 다른 환경에서도 최적이라는 보장은 없음.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 17,
+              "locator": "Appendix C.4 Analysis on Coefficient ρ"
+            },
+            {
+              "pdf_page": 18,
+              "locator": "Fig. 11"
+            },
+            {
+              "pdf_page": 17,
+              "locator": "C.4 보상 균형 설명"
+            }
+          ],
+          "applies_to": [
+            "MARL-E03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MARL-E04",
+      "question": "더 적은 agent를 제어하는 counterattack에서도 V-GEPF가 효과적인가?",
+      "varied_conditions": [
+        "V-GEPF",
+        "MAPPO",
+        "easy/hard"
+      ],
+      "evaluation_units": [
+        "GRF academy counterattack"
+      ],
+      "protocol": "4명만 RL이 제어하는 환경에서 별도 예산으로 훈련하여 승률 비교.",
+      "evidence": [
+        {
+          "pdf_page": 18,
+          "locator": "C.4 Additional Experiments, Fig. 12"
+        }
+      ],
+      "boundary_rule": "11v11과 제어 agent 수·훈련 예산·ρ가 달라 독립 프로토콜. easy/hard는 내부 조건.",
+      "annotation_basis": {
+        "analysis": [
+          "V-GEPF가 easy/hard 모두 MAPPO보다 높은 승률을 보고. 수치 좌표를 추정하지 않음."
+        ],
+        "settings": [
+          "80 workers, rollout 400, 200 epochs, 6.4M steps, ρ=1. 곡선은 같은 random seed 사용."
+        ],
+        "claim_link": [
+          "줄어든 탐색공간에서도 방법의 유효성이라는 목적에 연결. 11v11의 ρ=0.5를 여기 적용하거나 다중 seed 통계로 해석하지 않음."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 18,
+            "locator": "C.4 Additional Experiments, Fig. 12"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "MARL-FULL-04-R-C01",
+          "kind": "analysis",
+          "question": "더 적은 agent를 제어하는 counterattack에서도 V-GEPF가 효과적인가? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "V-GEPF가 easy/hard 모두 MAPPO보다 높은 승률을 보고. 수치 좌표를 추정하지 않음.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 18,
+              "locator": "C.4 Additional Experiments, Fig. 12"
+            }
+          ],
+          "applies_to": [
+            "MARL-E04"
+          ]
+        },
+        {
+          "id": "MARL-FULL-04-S-C01",
+          "kind": "settings",
+          "question": "더 적은 agent를 제어하는 counterattack에서도 V-GEPF가 효과적인가? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "80 workers, rollout 400, 200 epochs, 6.4M steps, ρ=1. 곡선은 같은 random seed 사용.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 18,
+              "locator": "C.4 Additional Experiments, Fig. 12"
+            }
+          ],
+          "applies_to": [
+            "MARL-E04"
+          ]
+        },
+        {
+          "id": "MARL-FULL-04-L-C01",
+          "kind": "claim_link",
+          "question": "더 적은 agent를 제어하는 counterattack에서도 V-GEPF가 효과적인가? — 논문 내 역할을 근거와 적용 조건에 맞게 설명했는가?",
+          "pass_if": "줄어든 탐색공간에서도 방법의 유효성이라는 목적에 연결. 11v11의 ρ=0.5를 여기 적용하거나 다중 seed 통계로 해석하지 않음.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 18,
+              "locator": "C.4 Additional Experiments, Fig. 12"
+            }
+          ],
+          "applies_to": [
+            "MARL-E04"
+          ]
+        }
+      ]
+    }
+  ]
+}

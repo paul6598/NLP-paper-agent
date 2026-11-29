@@ -1,0 +1,20 @@
+{
+  "schema_version": "paper-evaluation-v2",
+  "paper_id": "novel_inner_life",
+  "split": "cross_domain_pilot",
+  "domain": "정량 문학사",
+  "input_mode": "pdf_only_end_to_end",
+  "annotation_status": "assistant_draft",
+  "human_author": null,
+  "human_reviewer": null,
+  "pdf_sha256": "949f8e9901c1230da2fe39adbf7db735447ce4eddbe83efd7bc103b64eefe3f6",
+  "local_pdf": "data/novel_inner_life/paper.pdf",
+  "pdf_page_count": 9,
+  "source_binding_ready": true,
+  "inventory_coverage_complete": true,
+  "result_setting_coverage": "selected_checks_not_exhaustive",
+  "source_url": "https://www.linguateca.pt/Diana/download/Radaketal2024.pdf",
+  "doi": "10.12688/openreseurope.16290.2",
+  "source_note": "공저자가 공개한 ORE v2의 논문 본문·그림·참고문헌. PDF p.10 이후에 붙은 공개 동료심사와 저자 답변 제외.",
+  "reference_authored_before_generation_utc": "2026-11-29T09:31:34.205836+00:00"
+}

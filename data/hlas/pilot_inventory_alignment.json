@@ -1,0 +1,31 @@
+{
+  "schema_version": "inventory-alignment-v1",
+  "paper_id": "hlas",
+  "review_status": "assistant_draft",
+  "reviewer": "assistant",
+  "human_reviewer": null,
+  "reference_sha256": "5c2b439780f342e05eccfc870fc3be77e424aa4b7a466b0e447c222ea5986ab5",
+  "prediction_sha256": "8c702cdaac1d416677ca9501d178bb621684b22ab2e241cb4d8780e67e3fe28a",
+  "pdf_sha256": "1d5a16ce4befc8cb6d8463dd43f167aff47765d1850638e4727e9fc1754e07ae",
+  "prediction_path": "runs/hlas_evaluation/inventory.json",
+  "reference_path": "data/hlas/inventory_reference.json",
+  "scope_note": "기존 실행을 본 뒤 재작성한 기준으로 채점한 개발용 진단. 새로운 API 실행·독립 평가가 아님.",
+  "decisions": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "HLAS-E01",
+      "reason": "§V.C.1의 HLAS-Output/Control 대 NLP 장거리 궤적 비교를 식별."
+    },
+    {
+      "prediction_id": "E002",
+      "gold_id": "HLAS-E02",
+      "reason": "§V.C.2의 다섯 PPO 변형을 식별하고 Fig. 8과 Table II를 연결."
+    },
+    {
+      "prediction_id": "E003",
+      "gold_id": "HLAS-E03",
+      "reason": "§V.D의 고정 장애물 지도에서 초기조건을 바꾸는 계획 및 NLP 비교를 식별."
+    }
+  ],
+  "missed_gold": []
+}

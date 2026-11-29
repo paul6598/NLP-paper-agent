@@ -1,0 +1,9 @@
+Paper identifier: {paper_id}
+Analyze the supplied materials. Produce a provisional experiment inventory, confirmed settings with their scope, and evidence-supported reporting or interpretation checks. Acknowledge resolved apparent omissions in confirmed_settings. Prioritize the paper's own research questions, claims, and measurements. Do not assume that every experiment has a flaw.
+
+Visual observation count: {visual_count}
+FULL SUPPLIED PDF TEXT:
+{paper_text}
+
+PRELIMINARY VISUAL OBSERVATIONS (not independent ground truth):
+{visual_context}

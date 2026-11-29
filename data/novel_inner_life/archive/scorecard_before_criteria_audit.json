@@ -1,0 +1,436 @@
+{
+  "schema_version": "paper-scorecard-v1",
+  "paper_id": "novel_inner_life",
+  "pdf_sha256": "949f8e9901c1230da2fe39adbf7db735447ce4eddbe83efd7bc103b64eefe3f6",
+  "annotation_status": "assistant_draft",
+  "inventory_review_status": "assistant_draft",
+  "inventory_sha256": "57f71b8bb09b1513d05a4ba0dcab9d43c0942411b40b0fea35652242330d56b4",
+  "checks_sha256": "29a62c09ff360150706fd81546856250da3c1cb85cb1dec2511734b7bab60cb4",
+  "distinct_criteria": 10,
+  "experiments": [
+    {
+      "id": "LIT-E01",
+      "question": "ELTeC 소설에서 시대가 지날수록 내면 동사 비중이 공통적으로 늘어나는가?",
+      "varied_conditions": [
+        "출판 연도",
+        "언어별 ELTeC 소설 말뭉치",
+        "전체 내면 동사/여섯 동사 범주",
+        "초기/후기 구간"
+      ],
+      "evaluation_units": [
+        "ELTeC level 2의 소설별 동사 빈도"
+      ],
+      "protocol": "언어별 전문가가 내면 관련 동사를 골라 작품별 전체 동사 수로 정규화한다. 연도별 추세와 초기/후기 분포를 비교한다.",
+      "boundary_rule": "Fig. 1 추세선과 boxplot·density·검정은 동일 비교의 관점이다. 동사 범주별 결과도 같은 말뭉치와 절차의 결과 분해다.",
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "Results"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "Fig. 1 및 Results"
+        },
+        {
+          "pdf_page": 4,
+          "locator": "Data, Table 1"
+        },
+        {
+          "pdf_page": 5,
+          "locator": "Methods"
+        },
+        {
+          "pdf_page": 5,
+          "locator": "Methods 및 각주 8"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "Fig. 1"
+        },
+        {
+          "pdf_page": 3,
+          "locator": "Introduction"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "Discussion"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "Conclusion"
+        }
+      ],
+      "annotation_basis": {
+        "analysis": [
+          "언어별로 추세 방향이 달랐으며 초기/후기 비교에서 유의한 차이를 찾지 못했다고 보고한다. 동사 개별 범주도 공통 증가를 뒷받침하지 않는다."
+        ],
+        "settings": [
+          "작품별 내면 동사 비중은 전체 동사 대비다. 언어별 전문가가 6범주 각각에서 빈도가 높은 동사 3개를 고른다. Table 1의 전체 단어 대비 기술 비율과 구분한다.",
+          "Fig. 1은 2차 다항 추세선이며 초기/후기 분포 검정은 본문 각주 8 기준 1840–1869 대 1890–1919 Mann–Whitney U다."
+        ],
+        "claim_link": [
+          "동사 비중은 내면 묘사를 대신 측정하는 대리 지표다. 공통 증가 가설에 근거를 찾지 못한 결과를 문학사적 inward turn 전체의 반증으로 확대하지 않는다."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 3,
+            "locator": "Introduction"
+          },
+          {
+            "pdf_page": 6,
+            "locator": "Discussion"
+          },
+          {
+            "pdf_page": 8,
+            "locator": "Conclusion"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "LIT-E01-R01-C01",
+          "kind": "analysis",
+          "question": "ELTeC 소설에서 시대가 지날수록 내면 동사 비중이 공통적으로 늘어나는가?",
+          "pass_if": "언어별로 추세 방향이 달랐으며 초기/후기 비교에서 유의한 차이를 찾지 못했다고 보고한다. 동사 개별 범주도 공통 증가를 뒷받침하지 않는다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 5,
+              "locator": "Results"
+            },
+            {
+              "pdf_page": 6,
+              "locator": "Fig. 1 및 Results"
+            }
+          ],
+          "applies_to": [
+            "LIT-E01"
+          ]
+        },
+        {
+          "id": "LIT-E01-S01-C01",
+          "kind": "settings",
+          "question": "ELTeC 소설에서 시대가 지날수록 내면 동사 비중이 공통적으로 늘어나는가?",
+          "pass_if": "작품별 내면 동사 비중은 전체 동사 대비다. 언어별 전문가가 6범주 각각에서 빈도가 높은 동사 3개를 고른다. Table 1의 전체 단어 대비 기술 비율과 구분한다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 4,
+              "locator": "Data, Table 1"
+            },
+            {
+              "pdf_page": 5,
+              "locator": "Methods"
+            }
+          ],
+          "applies_to": [
+            "LIT-E01"
+          ]
+        },
+        {
+          "id": "LIT-E01-S02-C01",
+          "kind": "settings",
+          "question": "ELTeC 소설에서 시대가 지날수록 내면 동사 비중이 공통적으로 늘어나는가?",
+          "pass_if": "Fig. 1은 2차 다항 추세선이며 초기/후기 분포 검정은 본문 각주 8 기준 1840–1869 대 1890–1919 Mann–Whitney U다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 5,
+              "locator": "Methods 및 각주 8"
+            },
+            {
+              "pdf_page": 6,
+              "locator": "Fig. 1"
+            }
+          ],
+          "applies_to": [
+            "LIT-E01"
+          ]
+        },
+        {
+          "id": "LIT-E01-L01-C01",
+          "kind": "claim_link",
+          "question": "ELTeC 소설에서 시대가 지날수록 내면 동사 비중이 공통적으로 늘어나는가?",
+          "pass_if": "동사 비중은 내면 묘사를 대신 측정하는 대리 지표다. 공통 증가 가설에 근거를 찾지 못한 결과를 문학사적 inward turn 전체의 반증으로 확대하지 않는다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 3,
+              "locator": "Introduction"
+            },
+            {
+              "pdf_page": 6,
+              "locator": "Discussion"
+            },
+            {
+              "pdf_page": 8,
+              "locator": "Conclusion"
+            }
+          ],
+          "applies_to": [
+            "LIT-E01"
+          ],
+          "automatic_zero_if_judge_confirms": "Equates inner-life verb frequency with inner-life representation itself or claims these results refute the whole inward-turn hypothesis."
+        }
+      ]
+    },
+    {
+      "id": "LIT-E02",
+      "question": "정전화 여부와 작가 성별에 따라 내면 동사의 시계열 추세가 달라지는가?",
+      "varied_conditions": [
+        "정전화 여부 두 범주",
+        "작가 성별 메타데이터 세 범주",
+        "언어별 ELTeC 하위 그룹"
+      ],
+      "evaluation_units": [
+        "같은 소설의 메타데이터별 하위 집합"
+      ],
+      "protocol": "메타데이터로 그룹을 정의하고 그룹별 추세 및 불확실성을 비교한다.",
+      "boundary_rule": "같은 말뭉치의 관찰 분석이다. 언어별 추세의 단순 재시각화와 달리 별도 메타데이터 기준으로 집단 간 차이를 비교하므로 1개로 분리한다. 정전화·성별은 한 결과군에 둔다.",
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Results 및 각주 9"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "Discussion: Canonicity"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "각주 9"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "Results"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "Canonicity"
+        }
+      ],
+      "annotation_basis": {
+        "analysis": [
+          "정전화·성별 그룹에서 추세 차이는 작고 신뢰구간이 크게 겹쳐 뚜렷한 유의 차이를 보고하지 않았다."
+        ],
+        "settings": [
+          "정전화 여부는 재판 횟수 기반 이분 범주이고 성별은 ELTeC의 세 범주 메타데이터를 사용한다."
+        ],
+        "claim_link": [
+          "메타데이터로 정의한 하위 그룹을 통해 말뭉치 구성 민감도를 점검하며 유의한 그룹 차이를 입증했다고 확대하지 않는다."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "Results"
+          },
+          {
+            "pdf_page": 7,
+            "locator": "Canonicity"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "LIT-E02-R01-C01",
+          "kind": "analysis",
+          "question": "정전화 여부와 작가 성별에 따라 내면 동사의 시계열 추세가 달라지는가?",
+          "pass_if": "정전화·성별 그룹에서 추세 차이는 작고 신뢰구간이 크게 겹쳐 뚜렷한 유의 차이를 보고하지 않았다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "Results 및 각주 9"
+            },
+            {
+              "pdf_page": 7,
+              "locator": "Discussion: Canonicity"
+            }
+          ],
+          "applies_to": [
+            "LIT-E02"
+          ]
+        },
+        {
+          "id": "LIT-E02-S01-C01",
+          "kind": "settings",
+          "question": "정전화 여부와 작가 성별에 따라 내면 동사의 시계열 추세가 달라지는가?",
+          "pass_if": "정전화 여부는 재판 횟수 기반 이분 범주이고 성별은 ELTeC의 세 범주 메타데이터를 사용한다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "각주 9"
+            }
+          ],
+          "applies_to": [
+            "LIT-E02"
+          ]
+        },
+        {
+          "id": "LIT-E02-L01-C01",
+          "kind": "claim_link",
+          "question": "정전화 여부와 작가 성별에 따라 내면 동사의 시계열 추세가 달라지는가?",
+          "pass_if": "메타데이터로 정의한 하위 그룹을 통해 말뭉치 구성 민감도를 점검하며 유의한 그룹 차이를 입증했다고 확대하지 않는다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "Results"
+            },
+            {
+              "pdf_page": 7,
+              "locator": "Canonicity"
+            }
+          ],
+          "applies_to": [
+            "LIT-E02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LIT-E03",
+      "question": "더 많은 작품과 더 긴 연도를 쓰면 내면 동사 추세를 발견하는가?",
+      "varied_conditions": [
+        "확장 프랑스어 1750–2000",
+        "확장 독일어 1760–1920",
+        "확장 포르투갈어 1840–1949"
+      ],
+      "evaluation_units": [
+        "확장 말뭉치의 소설"
+      ],
+      "protocol": "기간과 표본을 넓힌 세 말뭉치에서 같은 빈도 방법을 적용한다. 프랑스어는 50년 구간의 분포를 비교한다.",
+      "boundary_rule": "새 말뭉치를 투입한 별도 민감도 분석이다. Fig. 2의 프랑스어 affect는 이 비교의 한 결과다.",
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "Table 1 B"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "Results"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "Fig. 2"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "각주 10"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "Results/Discussion"
+        }
+      ],
+      "annotation_basis": {
+        "analysis": [
+          "확장 프랑스어에서 전체 내면 동사 및 특히 감정 동사 감소가 유의했다. 독일어·포르투갈어에서 장기 추세가 확인되지 않았음을 구별한다."
+        ],
+        "settings": [
+          "프랑스 확장 말뭉치는 1750–2000년 1,086작품이며 1750–1799와 1950–1999를 Mann–Whitney U로 비교했다."
+        ],
+        "claim_link": [
+          "더 큰 자료와 기간으로 검출 가능성을 확인했고, 프랑스 결과는 가설과 반대 방향이라는 범위를 보존한다."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "Results/Discussion"
+          },
+          {
+            "pdf_page": 7,
+            "locator": "Fig. 2"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "LIT-E03-R01-C01",
+          "kind": "analysis",
+          "question": "더 많은 작품과 더 긴 연도를 쓰면 내면 동사 추세를 발견하는가?",
+          "pass_if": "확장 프랑스어에서 전체 내면 동사 및 특히 감정 동사 감소가 유의했다. 독일어·포르투갈어에서 장기 추세가 확인되지 않았음을 구별한다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 4,
+              "locator": "Table 1 B"
+            },
+            {
+              "pdf_page": 6,
+              "locator": "Results"
+            },
+            {
+              "pdf_page": 7,
+              "locator": "Fig. 2"
+            }
+          ],
+          "applies_to": [
+            "LIT-E03"
+          ]
+        },
+        {
+          "id": "LIT-E03-S01-C01",
+          "kind": "settings",
+          "question": "더 많은 작품과 더 긴 연도를 쓰면 내면 동사 추세를 발견하는가?",
+          "pass_if": "프랑스 확장 말뭉치는 1750–2000년 1,086작품이며 1750–1799와 1950–1999를 Mann–Whitney U로 비교했다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 4,
+              "locator": "Table 1 B"
+            },
+            {
+              "pdf_page": 6,
+              "locator": "각주 10"
+            }
+          ],
+          "applies_to": [
+            "LIT-E03"
+          ]
+        },
+        {
+          "id": "LIT-E03-L01-C01",
+          "kind": "claim_link",
+          "question": "더 많은 작품과 더 긴 연도를 쓰면 내면 동사 추세를 발견하는가?",
+          "pass_if": "더 큰 자료와 기간으로 검출 가능성을 확인했고, 프랑스 결과는 가설과 반대 방향이라는 범위를 보존한다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "Results/Discussion"
+            },
+            {
+              "pdf_page": 7,
+              "locator": "Fig. 2"
+            }
+          ],
+          "applies_to": [
+            "LIT-E03"
+          ]
+        }
+      ]
+    }
+  ]
+}
