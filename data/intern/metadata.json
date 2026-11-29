@@ -8,7 +8,7 @@
   "human_reviewer": null,
   "pdf_sha256": "add122ae7ce9d53876348ed04656c6e23d9164cbfe3b73f884790b4999ad9863",
   "local_pdf": "data/intern/paper.pdf",
-  "source_note": "판본/공개 URL은 review.md. local_pdf는 프로젝트 루트 기준 경로. PDF SHA256을 입력 manifest와 대조.",
+  "source_note": "판본/공개 URL은 data/README.md. local_pdf는 프로젝트 루트 기준 경로. PDF SHA256을 입력 manifest와 대조.",
   "inventory_coverage_complete": true,
   "result_setting_coverage": "selected_checks_not_exhaustive",
   "known_gaps": [

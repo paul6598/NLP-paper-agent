@@ -8,7 +8,7 @@
   "human_reviewer": null,
   "pdf_sha256": "913d4ccaceda14a2ca39f7e080e679d948225894f5721aed8d3115551d78d285",
   "local_pdf": "data/calm/paper.pdf",
-  "source_note": "판본과 출처 URL은 review.md 참고. local_pdf는 이 환경의 경로이며 배포용 경로가 아니다.",
+  "source_note": "판본과 출처 URL은 data/README.md 참고. local_pdf는 이 환경의 경로이며 배포용 경로가 아니다.",
   "inventory_coverage_complete": true,
   "result_setting_coverage": "selected_checks_not_exhaustive",
   "known_gaps": [],

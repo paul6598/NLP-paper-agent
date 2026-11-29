@@ -2,7 +2,7 @@
 
 12편의 개정 기준 319개 중, 평가 실행과 같은 판본을 연결할 수 있는 11편에 적용했다. 기존 분석 결과와 동일한 실험 대응표를 사용했으며, 논문 분석 Agent는 재실행하지 않았다. 추출 지표는 대응표로 재계산했고, 결과·주장 연결·설정은 무료 Judge `particle-ai/particle-1:free`를 동일하게 적용했다. 최신 첨부 EPV는 같은 논문의 별도 실행으로 평가했다.
 
-[기준 개정 기록](CRITERIA_AUDIT_20261130.md) · [이전 채점 결과](SCORECARD_RESULTS_20261129.md) · [재채점 결과 JSON](../runs/scorecard_eval_20261130/summary.json)
+[기준 개정 기록](CRITERIA_AUDIT_20261130.md) · [이전 채점 결과](https://github.com/paul6598/NLP-paper-agent/blob/52cd387/data/SCORECARD_RESULTS_20261129.md) · [재채점 결과 JSON](../runs/scorecard_eval_20261130/summary.json)
 
 - **발견**은 논문 전체에서 일대일로 대응한 실험의 Precision·Recall·F1이다.
 - **결과·설정**은 실험마다 필수 항목 충족률을 구한 후 실험에 동일한 가중치를 주어 평균했다. **역할**은 근거 있는 주장 연결에 대한 실험별 0–2점 평균이다.

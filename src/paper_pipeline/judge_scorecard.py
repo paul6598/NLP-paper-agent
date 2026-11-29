@@ -4,15 +4,18 @@ import base64
 from collections import Counter
 import json
 import os
+import re
 from pathlib import Path
 from statistics import mean
 
 import requests
 
-from .agent import PROMPTS, schema_check
-from .judge_role import USABLE, citations, object_schema, read_json
+from .agent import PROMPTS, obj as object_schema, schema_check
 from .pipeline import API, dump, key_from_file, post_completion, sha
 from .score_inventory import file_hash, score_files
+
+USABLE = {'finished', 'recheck_budget_exhausted', 'invalid_tool_request'}
+REF_ID = re.compile(r'^(?:p\d{3,}_b\d{3,}|image:[A-Za-z0-9_-]+)$')
 
 VERSION = 'scorecard-judge-v1.1'
 KINDS = ('analysis', 'settings', 'claim_link')
@@ -21,6 +24,22 @@ STRING = {'type': 'string'}
 STRINGS = {'type': 'array', 'items': STRING}
 GUARD = object_schema({'verdict': {'type': 'string', 'enum': ['triggered', 'clear', 'review']},
                        'reason': STRING, 'excerpt_ids': STRINGS, 'reference_source_ids': STRINGS})
+
+
+def read_json(path):
+    return json.loads(Path(path).read_text())
+
+
+def citations(value):
+    if isinstance(value, dict):
+        for key, child in value.items():
+            if key == 'evidence_ids':
+                yield from (item for item in child if REF_ID.fullmatch(item))
+            else:
+                yield from citations(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from citations(child)
 
 
 def decision_schema(payload):
