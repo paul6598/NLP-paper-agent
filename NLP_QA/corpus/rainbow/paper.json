@@ -1,0 +1,10 @@
+{
+  "title": "Rainbow: Combining Improvements in Deep Reinforcement Learning",
+  "domain": "강화학습",
+  "finding": "57개 게임의 중앙값을 게임별 우승률로 해석하면 결론이 달라진다. 학습 중 측정과 best snapshot 재평가도 구분해야 한다.",
+  "key": "rainbow",
+  "id": "1710.02298v1",
+  "source_url": "https://arxiv.org/pdf/1710.02298v1",
+  "pdf": "corpus/rainbow/paper.pdf",
+  "sha256": "0a209934694aa5575fb9bbce8db1c3a6a25a42e152df94eae7b8eacdc1dfc821"
+}

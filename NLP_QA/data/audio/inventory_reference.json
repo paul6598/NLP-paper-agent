@@ -1,0 +1,114 @@
+{
+  "schema_version": "experiment-reference-v2",
+  "paper_id": "audio",
+  "pdf_sha256": "3884323c4cdd8736f9651a07c0cca3cb6cd262ba2e92c9ed509982ac5a78efaf",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": true,
+  "scope": "제공 PDF 본문과 부록의 경험적 비교·평가 및 별도 절차를 명시한 정성 실험. 이론 증명·방법 도식·데이터 통계는 제외.",
+  "boundary_policy": "data/EVALUATION_PROTOCOL.md",
+  "experiments": [
+    {
+      "id": "AUDIO-E01",
+      "question": "음원 마스킹과 Thinking이 공간음향 QA 결과에 어떤 영향을 주는가?",
+      "varied_conditions": [
+        "BAT",
+        "NoMask/AGM/GT",
+        "Thinking/Non-Thinking"
+      ],
+      "evaluation_units": [
+        "합성 동적 공간음향 QA"
+      ],
+      "protocol": "동일 평가에서 질문형식·겹침·관련 음원수로 정확도를 나누고 reasoning/rationale 및 오류 유형을 분석한다. 본문 평균 지연시간을 부가 측정으로 보존.",
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5–6"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "Tables 3–5 및 latency"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "Table 6"
+        },
+        {
+          "pdf_page": 16,
+          "locator": "Tables 7–8"
+        },
+        {
+          "pdf_page": 17,
+          "locator": "Tables 9–10"
+        },
+        {
+          "pdf_page": 21,
+          "locator": "Table 10 계속"
+        }
+      ],
+      "boundary_rule": "Tables 3–9는 같은 masking×thinking 비교의 outcomes/breakdowns. Table 10은 선택 사례. 별도 지연시간 벤치마크 설계가 없어 latency도 여기에 연결.",
+      "annotation_basis": {
+        "analysis": [
+          "Thinking 전체 정확도 NoMask 54.3, AGM 55.0, GT 56.1%. 조건별 예외를 보존.",
+          "Table 7의 rationale 평균은 Thinking에서 NoMask 4.156, AGM 4.168, GT 4.179이며 non-thinking보다 항상 높지는 않음."
+        ],
+        "settings": [
+          "§5.2의 학습률·10 epochs·4 A100 설정과 inference-time AGM 마스킹을 구별."
+        ],
+        "claim_link": [
+          "query-relevant 분리가 공간 추론을 돕는다는 §7 결론에 조건별 정확도를 연결하고, 모든 조건의 개선이나 진정한 reasoning 인과를 단정하지 않음."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 8,
+            "locator": "§7 Conclusion 및 Limitations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "AUDIO-E02",
+      "question": "합성 Spatial AQA 데이터의 품질은 사람이 보기에 어떠한가?",
+      "varied_conditions": [
+        "Answer Accuracy",
+        "Reasoning Quality",
+        "Groundedness"
+      ],
+      "evaluation_units": [
+        "200 randomly selected synthesized QA samples"
+      ],
+      "protocol": "사람이 QA 품질을 1–5 척도로 평가한 데이터 검증.",
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "§3.1.3, Table 1"
+        }
+      ],
+      "boundary_rule": "데이터 크기 통계가 아니라 별도 표본과 평가자를 둔 품질 검증이므로 포함. 주 masking×thinking 모델 평가와 분리.",
+      "annotation_basis": {
+        "analysis": [
+          "Answer Accuracy4.93, Reasoning Quality4.94, Groundedness4.97은 1–5 점수이며 93/94/97% 정확도가 아님."
+        ],
+        "settings": [
+          "200개 무작위 표본, 사람 평가,1–5 higher-is-better 척도."
+        ],
+        "claim_link": [
+          "합성 질문/답변의 answerability·reasoning·grounding 품질을 뒷받침. 모델 평가용 GPT-5-mini judge와 구별."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 4,
+            "locator": "§3.1.3, Table 1"
+          }
+        ]
+      }
+    }
+  ],
+  "unresolved_coverage": [],
+  "pending_review": [
+    "assistant 작성 전체 목록 초안: 실험 경계/수치/claim 연결을 사람이 교차 검토해야 함.",
+    "결과·설정 기준은 주요 요건의 표본이며 모든 사실의 전수 정답은 아님.",
+    "새 reference를 사용한 Agent 실행 및 독립 judge 평가 미수행."
+  ],
+  "source_binding_ready": true,
+  "coverage_audit": "coverage_audit.json"
+}

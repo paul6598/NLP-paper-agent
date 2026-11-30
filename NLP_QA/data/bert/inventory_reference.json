@@ -1,0 +1,62 @@
+{
+  "schema_version": "experiment-reference-v2",
+  "paper_id": "bert",
+  "pdf_sha256": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": false,
+  "scope": "원문 기반 선정 실험 표본. 논문 내 모든 독립 실험의 전수 인벤토리가 아님.",
+  "boundary_policy": "data/EVALUATION_PROTOCOL.md",
+  "experiments": [
+    {
+      "id": "BERT-E01",
+      "question": "NSP 제거와 LTR 조건은 개발 세트 성능에 어떤 영향을 주는가?",
+      "varied_conditions": [
+        "BERT Base",
+        "No NSP",
+        "LTR and No NSP"
+      ],
+      "evaluation_units": [
+        "GLUE dev 및 SQuAD 1.1 dev"
+      ],
+      "protocol": "사전학습 목표 비교. 모델 크기 스윕과 분리한다.",
+      "boundary_rule": "사전학습 목표 비교. 모델 크기 스윕과 분리한다.",
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "Table 5, §5.1 Effect of Pre-training Tasks"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "§5.1 No NSP and LTR definitions"
+        }
+      ]
+    },
+    {
+      "id": "BERT-E02",
+      "question": "미세조정 전 사전학습 스텝 수가 MNLI 개발 성능을 바꾸는가?",
+      "varied_conditions": [
+        "MLM",
+        "LTR",
+        "checkpoint step"
+      ],
+      "evaluation_units": [
+        "MNLI dev"
+      ],
+      "protocol": "각 사전학습 체크포인트를 미세조정한다. 단일 학습 중 dev 곡선과 구분한다.",
+      "boundary_rule": "각 사전학습 체크포인트를 미세조정한다. 단일 학습 중 dev 곡선과 구분한다.",
+      "evidence": [
+        {
+          "pdf_page": 16,
+          "locator": "Appendix C.1 Figure 5 및 두 질문·답"
+        }
+      ]
+    }
+  ],
+  "unresolved_coverage": [
+    "수록하지 않은 본문·부록 실험을 포함해 실험 경계를 독립 검토하기 전에는 발견 P/R/F1 산출 금지."
+  ],
+  "pending_review": [
+    "팀원 독립 원문 검수 전"
+  ],
+  "source_binding_ready": true
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "paper-evaluation-v2",
+  "paper_id": "dspast",
+  "input_mode": "pdf_only_end_to_end",
+  "split": "candidate_not_frozen",
+  "annotation_status": "assistant_draft",
+  "human_author": null,
+  "human_reviewer": null,
+  "pdf_sha256": "6bf924f724a4ac9b4d5c78e9d148c37cc1008851cb9723cd05372d52313dc5a9",
+  "local_pdf": "data/dspast/paper.pdf",
+  "pdf_page_count": 5,
+  "source_binding_ready": true,
+  "inventory_coverage_complete": false,
+  "result_setting_coverage": "selected_checks_not_exhaustive",
+  "source_note": "https://arxiv.org/pdf/2509.13927v2",
+  "known_gaps": [
+    "수록하지 않은 본문·부록 실험을 포함해 실험 경계를 독립 검토하기 전에는 발견 P/R/F1 산출 금지.",
+    "팀원 독립 원문 검수 전"
+  ]
+}

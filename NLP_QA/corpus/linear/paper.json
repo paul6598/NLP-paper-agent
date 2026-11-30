@@ -1,0 +1,10 @@
+{
+  "title": "Are Transformers Effective for Time Series Forecasting?",
+  "domain": "시계열 예측",
+  "finding": "최고 선형 변형의 Transformer 대비 개선은 개별 변형 또는 단순 Repeat 대비 일관된 우위를 뜻하지 않는다.",
+  "key": "linear",
+  "id": "2205.13504v3",
+  "source_url": "https://arxiv.org/pdf/2205.13504v3",
+  "pdf": "corpus/linear/paper.pdf",
+  "sha256": "97abddd1821cc72942c8d7ddde7e99466bb91f1bddc37c2b54e0e97be7b5be1b"
+}

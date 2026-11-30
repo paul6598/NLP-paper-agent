@@ -1,0 +1,4 @@
+condition,direction_pct,distance_pct,average_pct
+one_stage_binaural,65.12,81.98,73.55
+three_stage_binaural,69.77,84.01,76.89
+prompt_only,58.28,50.67,54.48

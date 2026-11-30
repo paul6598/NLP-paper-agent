@@ -1,0 +1,65 @@
+{
+  "schema_version": "experiment-reference-v2",
+  "paper_id": "aura",
+  "pdf_sha256": "e599d20d9b025697052a1fe239edb96cd31c4f272080a22b8478a0c660b3b888",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": false,
+  "scope": "원문 기반 선정 실험 표본. 논문 내 모든 독립 실험의 전수 인벤토리가 아님.",
+  "boundary_policy": "data/EVALUATION_PROTOCOL.md",
+  "experiments": [
+    {
+      "id": "AURA-E01",
+      "question": "장면 감독과 좌우 차이 슬롯이 음원별 위치 결합에 함께 필요한가?",
+      "varied_conditions": [
+        "4/6 슬롯",
+        "답만/장면 감독"
+      ],
+      "evaluation_units": [
+        "SSQA 이중 음원의 같은 편·반대편 질문"
+      ],
+      "protocol": "2×2 실험과 축별 하위집단은 같은 모델 예측을 분해한 것이다.",
+      "boundary_rule": "2×2 실험과 축별 하위집단은 같은 모델 예측을 분해한 것이다.",
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "Figure 4 left/right, §5.3; 수치 해석 p.12"
+        },
+        {
+          "pdf_page": 12,
+          "locator": "§5.3 stratified results"
+        }
+      ]
+    },
+    {
+      "id": "AURA-E02",
+      "question": "최종 AURA의 이득은 모든 지각·관계 지표에 동일한가?",
+      "varied_conditions": [
+        "BAT",
+        "DSpAST-BAT†",
+        "AURA"
+      ],
+      "evaluation_units": [
+        "SpatialSoundQA 시스템 비교"
+      ],
+      "protocol": "최종 모델 비교는 인터페이스·감독을 통제한 2×2 실험과 별개다.",
+      "boundary_rule": "최종 모델 비교는 인터페이스·감독을 통제한 2×2 실험과 별개다.",
+      "evidence": [
+        {
+          "pdf_page": 15,
+          "locator": "Table 2 single/dual DoA, distance relation BA"
+        },
+        {
+          "pdf_page": 16,
+          "locator": "§7.1 Baselines"
+        }
+      ]
+    }
+  ],
+  "unresolved_coverage": [
+    "수록하지 않은 본문·부록 실험을 포함해 실험 경계를 독립 검토하기 전에는 발견 P/R/F1 산출 금지."
+  ],
+  "pending_review": [
+    "팀원 독립 원문 검수 전"
+  ],
+  "source_binding_ready": true
+}

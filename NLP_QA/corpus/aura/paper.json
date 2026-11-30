@@ -1,0 +1,10 @@
+{
+  "title": "AURA: Auditory Spatial Intelligence via a Unified Representation from a General-Audio Encoder through Complete Alignment",
+  "domain": "오디오–언어 정렬",
+  "finding": "같은 방향의 두 소리에서 높은 정확도와, 서로 반대 방향의 특정 음원을 찾아내는 능력은 별개다.",
+  "key": "aura",
+  "id": "2611.13687v1",
+  "source_url": "https://arxiv.org/pdf/2611.13687v1",
+  "pdf": "corpus/aura/paper.pdf",
+  "sha256": "e599d20d9b025697052a1fe239edb96cd31c4f272080a22b8478a0c660b3b888"
+}

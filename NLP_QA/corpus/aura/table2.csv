@@ -1,0 +1,4 @@
+model,single_DoA_pct,dual_DoA_pct,distance_BA_pct
+BAT,72.28,36.64,71.35
+DSpAST-BAT_dagger,80.84,37.90,47.72
+AURA,73.58,48.21,70.65

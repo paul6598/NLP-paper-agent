@@ -1,0 +1,152 @@
+{
+  "status": "pass",
+  "upstream_commit": "ed5d1644460571373d4bea15517b0d42ccfa8778",
+  "scope": "local_schema_hash_evidence_checks_not_upstream_runtime_or_human_validation",
+  "papers": [
+    {
+      "paper": "bat",
+      "arxiv": "2402.01591v4",
+      "checks": 6,
+      "criteria": 6,
+      "experiments": 2,
+      "coverage_complete": false,
+      "kinds": {
+        "analysis": 2,
+        "claim_link": 2,
+        "settings": 2
+      },
+      "upstream_reused": false
+    },
+    {
+      "paper": "dspast",
+      "arxiv": "2509.13927v2",
+      "checks": 6,
+      "criteria": 6,
+      "experiments": 2,
+      "coverage_complete": false,
+      "kinds": {
+        "analysis": 2,
+        "claim_link": 2,
+        "settings": 2
+      },
+      "upstream_reused": false
+    },
+    {
+      "paper": "owl",
+      "arxiv": "2509.26140v1",
+      "checks": 6,
+      "criteria": 6,
+      "experiments": 2,
+      "coverage_complete": false,
+      "kinds": {
+        "analysis": 2,
+        "claim_link": 2,
+        "settings": 2
+      },
+      "upstream_reused": false
+    },
+    {
+      "paper": "aura",
+      "arxiv": "2611.13687v1",
+      "checks": 6,
+      "criteria": 6,
+      "experiments": 2,
+      "coverage_complete": false,
+      "kinds": {
+        "analysis": 2,
+        "claim_link": 2,
+        "settings": 2
+      },
+      "upstream_reused": false
+    },
+    {
+      "paper": "audio",
+      "arxiv": "2602.16334v1",
+      "checks": 9,
+      "criteria": 12,
+      "experiments": 2,
+      "coverage_complete": true,
+      "kinds": {
+        "analysis": 5,
+        "settings": 2,
+        "claim_link": 2
+      },
+      "upstream_reused": true
+    },
+    {
+      "paper": "bert",
+      "arxiv": "1810.04805v2",
+      "checks": 6,
+      "criteria": 6,
+      "experiments": 2,
+      "coverage_complete": false,
+      "kinds": {
+        "analysis": 2,
+        "claim_link": 2,
+        "settings": 2
+      },
+      "upstream_reused": false
+    },
+    {
+      "paper": "resnet",
+      "arxiv": "1512.03385v1",
+      "checks": 6,
+      "criteria": 6,
+      "experiments": 1,
+      "coverage_complete": false,
+      "kinds": {
+        "analysis": 2,
+        "claim_link": 2,
+        "settings": 2
+      },
+      "upstream_reused": false
+    },
+    {
+      "paper": "linear",
+      "arxiv": "2205.13504v3",
+      "checks": 6,
+      "criteria": 6,
+      "experiments": 2,
+      "coverage_complete": false,
+      "kinds": {
+        "analysis": 2,
+        "claim_link": 2,
+        "settings": 2
+      },
+      "upstream_reused": false
+    },
+    {
+      "paper": "rainbow",
+      "arxiv": "1710.02298v1",
+      "checks": 6,
+      "criteria": 6,
+      "experiments": 2,
+      "coverage_complete": false,
+      "kinds": {
+        "analysis": 2,
+        "claim_link": 2,
+        "settings": 2
+      },
+      "upstream_reused": false
+    },
+    {
+      "paper": "flash",
+      "arxiv": "2205.14135v2",
+      "checks": 6,
+      "criteria": 6,
+      "experiments": 2,
+      "coverage_complete": false,
+      "kinds": {
+        "analysis": 2,
+        "claim_link": 2,
+        "settings": 2
+      },
+      "upstream_reused": false
+    }
+  ],
+  "repo_checks": 63,
+  "repo_criteria": 66,
+  "diagnostic_items": 60,
+  "judge_execution": "NOT_RUN",
+  "human_review": "PENDING"
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "eid": "owl:T5",
+    "kind": "table",
+    "locator": "PDF p.9, Table 5 Loss component ablation, §6.3",
+    "pdf_page": 9,
+    "source_url": "https://arxiv.org/pdf/2509.26140v1#page=9",
+    "file": "corpus/owl/table5.csv",
+    "excerpt_note": "원문 일부 행·열 수기 전사; CSV의 단위·조건 참조"
+  },
+  {
+    "eid": "owl:S6",
+    "kind": "text",
+    "locator": "PDF p.8, §6.2 SAGE performance on SELD",
+    "pdf_page": 8,
+    "source_url": "https://arxiv.org/pdf/2509.26140v1#page=8",
+    "file": "corpus/owl/S6.md",
+    "excerpt_note": "테스트 시에는 바이노럴 오디오만 사용하며 깊이는 학습 보조 감독으로 사용한다."
+  },
+  {
+    "eid": "owl:T3",
+    "kind": "table",
+    "locator": "PDF p.8, Table 3, Type III·IV BA",
+    "pdf_page": 8,
+    "source_url": "https://arxiv.org/pdf/2509.26140v1#page=8",
+    "file": "corpus/owl/table3.csv",
+    "excerpt_note": "원문 일부 행·열 수기 전사; CSV의 단위·조건 참조"
+  },
+  {
+    "eid": "owl:T1",
+    "kind": "text",
+    "locator": "PDF p.6, Table 1 및 §5.1 CoT curriculum",
+    "pdf_page": 6,
+    "source_url": "https://arxiv.org/pdf/2509.26140v1#page=6",
+    "file": "corpus/owl/T1.md",
+    "excerpt_note": "3단계의 Type IV는 이중 음원 250K이다. 2단계는 Type III 300K이다."
+  }
+]

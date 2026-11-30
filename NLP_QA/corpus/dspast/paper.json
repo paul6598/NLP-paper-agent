@@ -1,0 +1,10 @@
+{
+  "title": "DSpAST: Disentangled Representations for Spatial Audio Reasoning with Large Language Models",
+  "domain": "공간 표현 학습",
+  "finding": "인코더 방향 오차 개선과 과제별 게이트 차이는 관찰되지만, 표현의 통계적 독립성까지 검증하지는 않는다.",
+  "key": "dspast",
+  "id": "2509.13927v2",
+  "source_url": "https://arxiv.org/pdf/2509.13927v2",
+  "pdf": "corpus/dspast/paper.pdf",
+  "sha256": "6bf924f724a4ac9b4d5c78e9d148c37cc1008851cb9723cd05372d52313dc5a9"
+}

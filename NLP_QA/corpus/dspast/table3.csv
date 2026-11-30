@@ -1,0 +1,5 @@
+encoder,training,direction_pct,distance_pct,avg_pct
+SpatialAST,single,67.53,80.56,74.04
+DSpAST,single,72.52,82.91,77.71
+SpatialAST,multi,69.81,80.29,75.05
+DSpAST,multi,71.63,81.21,76.42

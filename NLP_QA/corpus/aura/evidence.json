@@ -1,0 +1,38 @@
+[
+  {
+    "eid": "aura:F4",
+    "kind": "figure",
+    "locator": "PDF p.11, Figure 4 left/right, §5.3; 수치 해석 p.12",
+    "pdf_page": 11,
+    "source_url": "https://arxiv.org/pdf/2611.13687v1#page=11",
+    "file": "corpus/aura/fig4.svg",
+    "excerpt_note": "빈 표식은 두 음원이 같은 쪽, 채운 표식은 반대쪽이다. 반대편에서는 결합 개입이 개별 개입보다 우수하다."
+  },
+  {
+    "eid": "aura:S5",
+    "kind": "text",
+    "locator": "PDF p.12, §5.3 stratified results",
+    "pdf_page": 12,
+    "source_url": "https://arxiv.org/pdf/2611.13687v1#page=12",
+    "file": "corpus/aura/S5.md",
+    "excerpt_note": "반대편 좌우 정확도: 장면 감독만 53.4%, 차이 슬롯만 50.0%, 두 개입 70.4%. 같은 편의 슬롯 단독 94.9%, 결합 89.0%."
+  },
+  {
+    "eid": "aura:T2",
+    "kind": "table",
+    "locator": "PDF p.15, Table 2 single/dual DoA, distance relation BA",
+    "pdf_page": 15,
+    "source_url": "https://arxiv.org/pdf/2611.13687v1#page=15",
+    "file": "corpus/aura/table2.csv",
+    "excerpt_note": "원문 일부 행·열 수기 전사; CSV의 단위·조건 참조"
+  },
+  {
+    "eid": "aura:S7",
+    "kind": "text",
+    "locator": "PDF p.16, §7.1 Baselines",
+    "pdf_page": 16,
+    "source_url": "https://arxiv.org/pdf/2611.13687v1#page=16",
+    "file": "corpus/aura/S7.md",
+    "excerpt_note": "DSpAST-BAT†는 공개 인코더를 사용해 SSQA에서 한 epoch 학습한 로컬 재구성 모델이다."
+  }
+]

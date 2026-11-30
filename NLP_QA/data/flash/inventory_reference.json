@@ -1,0 +1,69 @@
+{
+  "schema_version": "experiment-reference-v2",
+  "paper_id": "flash",
+  "pdf_sha256": "ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": false,
+  "scope": "원문 기반 선정 실험 표본. 논문 내 모든 독립 실험의 전수 인벤토리가 아님.",
+  "boundary_policy": "data/EVALUATION_PROTOCOL.md",
+  "experiments": [
+    {
+      "id": "FLASH-E01",
+      "question": "BERT-large 단일 노드 학습에서 목표 정확도에 이르는 시간이 단축되는가?",
+      "varied_conditions": [
+        "Nvidia MLPerf 1.1",
+        "FlashAttention"
+      ],
+      "evaluation_units": [
+        "동일 초기화의 BERT-large"
+      ],
+      "protocol": "최종 정확도 우열이 아니라 같은 목표까지의 경과 시간을 비교한다.",
+      "boundary_rule": "최종 정확도 우열이 아니라 같은 목표까지의 경과 시간을 비교한다.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§4.1 Table 1 Training time of BERT-large"
+        }
+      ]
+    },
+    {
+      "id": "FLASH-E02",
+      "question": "시퀀스 길이에 따른 attention 단위 비용은 어떻게 변하는가?",
+      "varied_conditions": [
+        "표준 exact",
+        "FlashAttention",
+        "근사·희소 기준선"
+      ],
+      "evaluation_units": [
+        "forward+backward 시간과 attention 메모리"
+      ],
+      "protocol": "동일 커널 벤치마크의 두 패널을 묶고 end-to-end BERT와 분리한다.",
+      "boundary_rule": "동일 커널 벤치마크의 두 패널을 묶고 end-to-end BERT와 분리한다.",
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Figure 3 right memory / left runtime; §4.3 p.9–10"
+        },
+        {
+          "pdf_page": 10,
+          "locator": "§4.3 Runtime / Memory Footprint"
+        },
+        {
+          "pdf_page": 30,
+          "locator": "Appendix E.6 Setup"
+        },
+        {
+          "pdf_page": 31,
+          "locator": "Appendix E.6, Table 8 및 Setup 계속"
+        }
+      ]
+    }
+  ],
+  "unresolved_coverage": [
+    "수록하지 않은 본문·부록 실험을 포함해 실험 경계를 독립 검토하기 전에는 발견 P/R/F1 산출 금지."
+  ],
+  "pending_review": [
+    "팀원 독립 원문 검수 전"
+  ],
+  "source_binding_ready": true
+}

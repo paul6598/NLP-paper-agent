@@ -1,0 +1,3 @@
+dataset,horizon,Linear_MSE,NLinear_MSE,DLinear_MSE,FEDformer_MSE,Repeat_MSE
+Exchange,96,0.082,0.089,0.081,0.148,0.081
+ETTh1,720,0.624,0.440,0.472,0.506,1.339

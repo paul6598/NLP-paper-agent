@@ -1,0 +1,177 @@
+{
+  "schema_version": "paper-scorecard-v1",
+  "paper_id": "owl",
+  "rubric_revision": "2026-11-30",
+  "checks_file": "evaluation_revised.jsonl",
+  "annotation_status": "assistant_draft",
+  "inventory_review_status": "assistant_draft",
+  "pdf_sha256": "4813ae88dd827c2bff273ddd49609835bd94afb92b73f4ce1587e304ed8a391f",
+  "inventory_sha256": "be92ea1faa937ecb6afdcd17c572365a4c830cfd7faa708966095d6469c34eae",
+  "checks_sha256": "24309abbfff9378ee510fc0d6637ff31da6b01f3b9320c6e9c9755cdc212eec2",
+  "distinct_criteria": 6,
+  "experiments": [
+    {
+      "id": "OWL-E01",
+      "question": "SAGE의 기하 감독은 위치 추정 오차를 줄이는가?",
+      "varied_conditions": [
+        "오디오 손실만",
+        "기하 손실 결합"
+      ],
+      "evaluation_units": [
+        "BiDepth SELD"
+      ],
+      "protocol": "같은 표 안의 손실 제거를 사용한다. 학습 데이터가 다른 타 인코더 비교와 분리한다.",
+      "boundary_rule": "같은 표 안의 손실 제거를 사용한다. 학습 데이터가 다른 타 인코더 비교와 분리한다.",
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 5 Loss component ablation, §6.3"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "§6.2 SAGE performance on SELD"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "OWL-QA01-C01",
+          "kind": "analysis",
+          "question": "오디오 손실만 쓴 행에 대한 MAE 차이는?",
+          "pass_if": "26.32°에서 21.67°로 4.65° 감소했다. 다른 모델·학습조건의 약 11°와 구분한다.",
+          "zero_if": "비교값·단위·부호·실험 조건을 바꾸거나 비교를 누락하면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 9,
+              "locator": "Table 5 Loss component ablation, §6.3"
+            }
+          ],
+          "applies_to": [
+            "OWL-E01"
+          ]
+        },
+        {
+          "id": "OWL-QA02-C01",
+          "kind": "claim_link",
+          "question": "기하 감독의 효과를 어디까지 일반화할 수 있는가?",
+          "pass_if": "BiDepth에서 각도·거리 오차가 감소한다. 시뮬레이션의 오차 감소만으로 실제 방 전체에서 같은 크기의 개선을 보장할 수 없다.",
+          "zero_if": "주장과 결과의 연결이 없거나 명시한 범위를 넘어 일반화하면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 9,
+              "locator": "Table 5 Loss component ablation, §6.3"
+            },
+            {
+              "pdf_page": 8,
+              "locator": "§6.2 SAGE performance on SELD"
+            }
+          ],
+          "applies_to": [
+            "OWL-E01"
+          ]
+        },
+        {
+          "id": "OWL-QA03-C01",
+          "kind": "settings",
+          "question": "학습·추론에서 깊이 정보 사용은 어떻게 다른가?",
+          "pass_if": "기하 감독은 학습에만 쓰고 테스트에는 바이노럴 오디오를 사용한다.",
+          "zero_if": "다른 조건의 설정으로 바꾸거나 적용 단위·절차가 틀리면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 8,
+              "locator": "§6.2 SAGE performance on SELD"
+            }
+          ],
+          "applies_to": [
+            "OWL-E01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OWL-E02",
+      "question": "CoT가 BiDepth의 설명 포함 관계 판단에 주는 이득은?",
+      "varied_conditions": [
+        "BAT",
+        "OWL w/o CoT",
+        "OWL w CoT"
+      ],
+      "evaluation_units": [
+        "BiDepth Type III 및 IV"
+      ],
+      "protocol": "같은 비교의 두 QA 유형은 결과 열로 묶는다. 다른 데이터셋 전이 결과와 혼합하지 않는다.",
+      "boundary_rule": "같은 비교의 두 QA 유형은 결과 열로 묶는다. 다른 데이터셋 전이 결과와 혼합하지 않는다.",
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "Table 3, Type III·IV BA"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "Table 1 및 §5.1 CoT curriculum"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "OWL-QA04-C01",
+          "kind": "analysis",
+          "question": "BAT가 아닌 OWL 자체 제거 실험을 계산하면?",
+          "pass_if": "CoT 없음 65.27%, 있음 76.53%로 11.26%p 상승한다.",
+          "zero_if": "비교값·단위·부호·실험 조건을 바꾸거나 비교를 누락하면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 8,
+              "locator": "Table 3, Type III·IV BA"
+            }
+          ],
+          "applies_to": [
+            "OWL-E02"
+          ]
+        },
+        {
+          "id": "OWL-QA05-C01",
+          "kind": "claim_link",
+          "question": "최대 향상의 분모와 단위는?",
+          "pass_if": "61.29%에서 76.53%로 15.24%p, BAT를 분모로 약 24.9% 상대 향상이다. 전체 평균도 아니다.",
+          "zero_if": "주장과 결과의 연결이 없거나 명시한 범위를 넘어 일반화하면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 8,
+              "locator": "Table 3, Type III·IV BA"
+            }
+          ],
+          "applies_to": [
+            "OWL-E02"
+          ]
+        },
+        {
+          "id": "OWL-QA06-C01",
+          "kind": "settings",
+          "question": "최종 단계의 자료 유형과 규모는?",
+          "pass_if": "이중 음원 Type IV 250K를 쓴다. 300K는 앞 단계의 Type III다.",
+          "zero_if": "다른 조건의 설정으로 바꾸거나 적용 단위·절차가 틀리면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "Table 1 및 §5.1 CoT curriculum"
+            }
+          ],
+          "applies_to": [
+            "OWL-E02"
+          ]
+        }
+      ]
+    }
+  ]
+}

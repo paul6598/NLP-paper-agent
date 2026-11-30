@@ -1,0 +1,193 @@
+{
+  "schema_version": "paper-scorecard-v1",
+  "paper_id": "flash",
+  "rubric_revision": "2026-11-30",
+  "checks_file": "evaluation_revised.jsonl",
+  "annotation_status": "assistant_draft",
+  "inventory_review_status": "assistant_draft",
+  "pdf_sha256": "ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+  "inventory_sha256": "3efa2055764d73ca7efafe791de2c4de2eef4f5929e603ea0598fa1401141f67",
+  "checks_sha256": "47600ec3f6b073d25d940b479214b343ff3b36cd5207aa653563c250e3f73f9c",
+  "distinct_criteria": 6,
+  "experiments": [
+    {
+      "id": "FLASH-E01",
+      "question": "BERT-large 단일 노드 학습에서 목표 정확도에 이르는 시간이 단축되는가?",
+      "varied_conditions": [
+        "Nvidia MLPerf 1.1",
+        "FlashAttention"
+      ],
+      "evaluation_units": [
+        "동일 초기화의 BERT-large"
+      ],
+      "protocol": "최종 정확도 우열이 아니라 같은 목표까지의 경과 시간을 비교한다.",
+      "boundary_rule": "최종 정확도 우열이 아니라 같은 목표까지의 경과 시간을 비교한다.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§4.1 Table 1 Training time of BERT-large"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "FLASH-QA01-C01",
+          "kind": "analysis",
+          "question": "학습 전체 시간의 절대 차이와 기준값은?",
+          "pass_if": "기준 20.0분에서 17.4분으로 2.6분 줄었다. 시간 감소율은 13%이며 속도비 20.0/17.4는 약 1.15다.",
+          "zero_if": "비교값·단위·부호·실험 조건을 바꾸거나 비교를 누락하면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 7,
+              "locator": "§4.1 Table 1 Training time of BERT-large"
+            }
+          ],
+          "applies_to": [
+            "FLASH-E01"
+          ]
+        },
+        {
+          "id": "FLASH-QA02-C01",
+          "kind": "claim_link",
+          "question": "이 실험이 논문의 어떤 주장을 검사하는가?",
+          "pass_if": "동일 목표에 도달하기까지 더 빠르다는 근거다. 최종 정확도 차이는 측정하지 않았다.",
+          "zero_if": "주장과 결과의 연결이 없거나 명시한 범위를 넘어 일반화하면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 7,
+              "locator": "§4.1 Table 1 Training time of BERT-large"
+            }
+          ],
+          "applies_to": [
+            "FLASH-E01"
+          ]
+        },
+        {
+          "id": "FLASH-QA03-C01",
+          "kind": "settings",
+          "question": "자원·반복·종료 기준은?",
+          "pass_if": "8개 A100, 10회 평균이며 masked LM 정확도 72.0%가 종료 기준이다. 두 구현은 같은 MLPerf 초기화에서 시작한다.",
+          "zero_if": "다른 조건의 설정으로 바꾸거나 적용 단위·절차가 틀리면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 7,
+              "locator": "§4.1 Table 1 Training time of BERT-large"
+            }
+          ],
+          "applies_to": [
+            "FLASH-E01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FLASH-E02",
+      "question": "시퀀스 길이에 따른 attention 단위 비용은 어떻게 변하는가?",
+      "varied_conditions": [
+        "표준 exact",
+        "FlashAttention",
+        "근사·희소 기준선"
+      ],
+      "evaluation_units": [
+        "forward+backward 시간과 attention 메모리"
+      ],
+      "protocol": "동일 커널 벤치마크의 두 패널을 묶고 end-to-end BERT와 분리한다.",
+      "boundary_rule": "동일 커널 벤치마크의 두 패널을 묶고 end-to-end BERT와 분리한다.",
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Figure 3 right memory / left runtime; §4.3 p.9–10"
+        },
+        {
+          "pdf_page": 10,
+          "locator": "§4.3 Runtime / Memory Footprint"
+        },
+        {
+          "pdf_page": 30,
+          "locator": "Appendix E.6 Setup"
+        },
+        {
+          "pdf_page": 31,
+          "locator": "Appendix E.6, Table 8 및 Setup 계속"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "FLASH-QA04-C01",
+          "kind": "analysis",
+          "question": "두 패널의 세로축과 관찰 결과는?",
+          "pass_if": "오른쪽은 attention 메모리로 FlashAttention이 선형 증가한다. 왼쪽은 forward+backward 시간이다. 메모리 추세를 그대로 시간 추세로 옮길 수 없다.",
+          "zero_if": "비교값·단위·부호·실험 조건을 바꾸거나 비교를 누락하면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 9,
+              "locator": "Figure 3 right memory / left runtime; §4.3 p.9–10"
+            },
+            {
+              "pdf_page": 10,
+              "locator": "§4.3 Runtime / Memory Footprint"
+            }
+          ],
+          "applies_to": [
+            "FLASH-E02"
+          ]
+        },
+        {
+          "id": "FLASH-QA05-C01",
+          "kind": "claim_link",
+          "question": "IO 절감은 시간 복잡도 해석에 어떤 제약을 두는가?",
+          "pass_if": "표준 exact 기준선보다 빠르지만 dense 런타임은 길이에 대해 이차로 증가한다. 메모리 개선이나 희소 변형의 결과를 dense 시간에 적용하면 안 된다.",
+          "zero_if": "주장과 결과의 연결이 없거나 명시한 범위를 넘어 일반화하면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 9,
+              "locator": "Figure 3 right memory / left runtime; §4.3 p.9–10"
+            },
+            {
+              "pdf_page": 10,
+              "locator": "§4.3 Runtime / Memory Footprint"
+            }
+          ],
+          "applies_to": [
+            "FLASH-E02"
+          ]
+        },
+        {
+          "id": "FLASH-QA06-C01",
+          "kind": "settings",
+          "question": "BERT 전체 학습과 다른 장비 및 두 패널의 측정 조건은?",
+          "pass_if": "40GB HBM의 A100 한 장에서 측정했다. 시간 패널의 기본 조건은 dropout과 padding mask를 사용하지만 메모리 패널은 둘 없이 측정했다. 일부 희소 기준선의 masking 예외도 보존한다. 8개 A100의 BERT 전체 학습과 구분한다.",
+          "zero_if": "다른 조건의 설정으로 바꾸거나 적용 단위·절차가 틀리면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 9,
+              "locator": "Figure 3 right memory / left runtime; §4.3 p.9–10"
+            },
+            {
+              "pdf_page": 30,
+              "locator": "Appendix E.6 Setup"
+            },
+            {
+              "pdf_page": 31,
+              "locator": "Appendix E.6, Table 8 및 Setup 계속"
+            }
+          ],
+          "applies_to": [
+            "FLASH-E02"
+          ]
+        }
+      ]
+    }
+  ]
+}

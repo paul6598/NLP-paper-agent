@@ -1,0 +1,4 @@
+model,typeIII_BA_pct,typeIV_BA_pct
+BAT,69.46,61.29
+OWL_without_CoT,74.29,65.27
+OWL_with_CoT,77.89,76.53

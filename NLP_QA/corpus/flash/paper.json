@@ -1,0 +1,10 @@
+{
+  "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+  "domain": "GPU 시스템",
+  "finding": "학습 전체 시간과 attention 커널의 시간·메모리는 서로 다른 측정이다. exact 구현과 block-sparse 근사 변형을 구분한다.",
+  "key": "flash",
+  "id": "2205.14135v2",
+  "source_url": "https://arxiv.org/pdf/2205.14135v2",
+  "pdf": "corpus/flash/paper.pdf",
+  "sha256": "ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4"
+}

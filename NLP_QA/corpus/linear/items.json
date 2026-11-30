@@ -1,0 +1,85 @@
+[
+  {
+    "qid": "linear-01",
+    "paper": "linear",
+    "axis": "table",
+    "label": "contradicted",
+    "origin": "constructed",
+    "claim": "ETTh1 720에서 세 선형 모델은 각각 FEDformer보다 MSE가 낮다.",
+    "question": "모델군의 최고값과 각 모델의 결과가 일치하는가?",
+    "answer": "NLinear 0.440, DLinear 0.472는 0.506보다 낮지만 Linear 0.624는 높다. 모델군의 best와 개별 변형은 다르다.",
+    "evidence": [
+      "linear:T2"
+    ]
+  },
+  {
+    "qid": "linear-02",
+    "paper": "linear",
+    "axis": "logic",
+    "label": "contradicted",
+    "origin": "constructed",
+    "claim": "Exchange 96의 최저 선형 MSE는 Repeat보다 엄격하게 작다.",
+    "question": "선형 기준선의 강점을 해석할 때 포함할 동률은?",
+    "answer": "DLinear와 Repeat는 0.081로 동률이다. Transformer보다 좋은 것과 모든 단순 기준선보다 좋은 것은 다르다.",
+    "evidence": [
+      "linear:T2",
+      "linear:S5"
+    ]
+  },
+  {
+    "qid": "linear-03",
+    "paper": "linear",
+    "axis": "logic",
+    "label": "supported",
+    "origin": "constructed",
+    "claim": "Repeat는 과거 마지막 값을 예측 기간 내내 반복하는 대조군이다.",
+    "question": "이 기준선과 평가 지표의 방향은?",
+    "answer": "마지막 관측값을 반복하고 MSE는 작을수록 좋다. 학습된 선형 모델로 분류하지 않는다.",
+    "evidence": [
+      "linear:T2",
+      "linear:S5"
+    ]
+  },
+  {
+    "qid": "linear-04",
+    "paper": "linear",
+    "axis": "figure",
+    "label": "supported",
+    "origin": "author_paraphrase",
+    "claim": "Traffic의 720-step 예측에서 과거 창을 길게 주면 선형 모델들의 MSE가 전반적으로 낮아진다.",
+    "question": "Traffic 패널의 추세와 오차 방향은?",
+    "answer": "긴 과거 창에서 선형 계열 곡선은 대체로 더 낮은 MSE를 보인다. 모든 인접한 두 점에서의 엄격한 단조 감소까지 요구하지 않는다.",
+    "evidence": [
+      "linear:F4",
+      "linear:S4"
+    ]
+  },
+  {
+    "qid": "linear-05",
+    "paper": "linear",
+    "axis": "quality",
+    "label": "insufficient",
+    "origin": "constructed",
+    "claim": "Traffic 패널 하나가 모든 Transformer가 긴 과거의 시간 순서를 잃는 인과 기제를 입증한다.",
+    "question": "그래프가 직접 관찰한 것과 해석은 어떻게 다른가?",
+    "answer": "고정 horizon의 모델별 예측 오차 변화가 직접 측정값이다. 전체 아키텍처의 순서 정보 손실을 직접 측정하거나 원인을 분리한 그래프가 아니다.",
+    "evidence": [
+      "linear:F4",
+      "linear:S4"
+    ]
+  },
+  {
+    "qid": "linear-06",
+    "paper": "linear",
+    "axis": "logic",
+    "label": "supported",
+    "origin": "constructed",
+    "claim": "Figure 4(a)에서 예측 기간은 고정되고 입력 창만 변한다.",
+    "question": "실험의 독립변수와 고정값은?",
+    "answer": "look-back 길이 L이 가로축에서 변하며, Traffic의 출력 horizon T는 720 step으로 고정된다.",
+    "evidence": [
+      "linear:F4",
+      "linear:S4"
+    ]
+  }
+]

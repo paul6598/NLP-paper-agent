@@ -1,0 +1,114 @@
+{
+  "papers": 10,
+  "questions": 60,
+  "label": {
+    "supported": 30,
+    "insufficient": 10,
+    "contradicted": 20
+  },
+  "axis": {
+    "figure": 8,
+    "quality": 10,
+    "logic": 30,
+    "table": 12
+  },
+  "origin": {
+    "author_paraphrase": 20,
+    "constructed": 40
+  },
+  "evidence_objects": {
+    "figure": 8,
+    "table": 13,
+    "text": 15
+  },
+  "by_paper": {
+    "bat": {
+      "questions": 6,
+      "axes": {
+        "figure": 1,
+        "quality": 1,
+        "logic": 3,
+        "table": 1
+      }
+    },
+    "dspast": {
+      "questions": 6,
+      "axes": {
+        "figure": 1,
+        "quality": 1,
+        "logic": 3,
+        "table": 1
+      }
+    },
+    "owl": {
+      "questions": 6,
+      "axes": {
+        "table": 2,
+        "quality": 1,
+        "logic": 3
+      }
+    },
+    "aura": {
+      "questions": 6,
+      "axes": {
+        "figure": 1,
+        "quality": 1,
+        "logic": 3,
+        "table": 1
+      }
+    },
+    "motion": {
+      "questions": 6,
+      "axes": {
+        "table": 2,
+        "logic": 3,
+        "quality": 1
+      }
+    },
+    "bert": {
+      "questions": 6,
+      "axes": {
+        "table": 1,
+        "quality": 1,
+        "logic": 3,
+        "figure": 1
+      }
+    },
+    "resnet": {
+      "questions": 6,
+      "axes": {
+        "table": 1,
+        "figure": 1,
+        "quality": 1,
+        "logic": 3
+      }
+    },
+    "linear": {
+      "questions": 6,
+      "axes": {
+        "table": 1,
+        "logic": 3,
+        "figure": 1,
+        "quality": 1
+      }
+    },
+    "rainbow": {
+      "questions": 6,
+      "axes": {
+        "figure": 1,
+        "quality": 1,
+        "logic": 3,
+        "table": 1
+      }
+    },
+    "flash": {
+      "questions": 6,
+      "axes": {
+        "table": 1,
+        "quality": 1,
+        "logic": 3,
+        "figure": 1
+      }
+    }
+  }
+}

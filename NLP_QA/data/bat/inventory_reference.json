@@ -1,0 +1,61 @@
+{
+  "schema_version": "experiment-reference-v2",
+  "paper_id": "bat",
+  "pdf_sha256": "22df7830742b7d3828ca279839f8ea1151d2b04c2b565a27f5fc348772c29d44",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": false,
+  "scope": "원문 기반 선정 실험 표본. 논문 내 모든 독립 실험의 전수 인벤토리가 아님.",
+  "boundary_policy": "data/EVALUATION_PROTOCOL.md",
+  "experiments": [
+    {
+      "id": "BAT-E01",
+      "question": "종류 손실의 가중치가 인코더의 두 지각 과제를 함께 개선하는가?",
+      "varied_conditions": [
+        "λ1 변화",
+        "λ2·λ3 고정"
+      ],
+      "evaluation_units": [
+        "Spatial-AST 분류·방향"
+      ],
+      "protocol": "가중치 스윕을 하나의 설계로 묶고, 최종 LLM 관계 QA와 분리한다.",
+      "boundary_rule": "가중치 스윕을 하나의 설계로 묶고, 최종 LLM 관계 QA와 분리한다.",
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Appendix E Figure 2 및 Loss Weights 단락"
+        }
+      ]
+    },
+    {
+      "id": "BAT-E02",
+      "question": "바이노럴 입력·단계 학습은 E형 관계 질문에 도움이 되는가?",
+      "varied_conditions": [
+        "전체 3단계",
+        "단일 단계",
+        "질문만"
+      ],
+      "evaluation_units": [
+        "SpatialSoundQA E형"
+      ],
+      "protocol": "동일 QA 체계의 입력·커리큘럼 변형을 비교하며 인코더 MAE와 분리한다.",
+      "boundary_rule": "동일 QA 체계의 입력·커리큘럼 변형을 비교하며 인코더 MAE와 분리한다.",
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "Table 4 Reasoning Type E, BA ↑"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "Table 2 curriculum"
+        }
+      ]
+    }
+  ],
+  "unresolved_coverage": [
+    "수록하지 않은 본문·부록 실험을 포함해 실험 경계를 독립 검토하기 전에는 발견 P/R/F1 산출 금지."
+  ],
+  "pending_review": [
+    "팀원 독립 원문 검수 전"
+  ],
+  "source_binding_ready": true
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "eid": "linear:T2",
+    "kind": "table",
+    "locator": "PDF p.5, Table 2 Exchange 96 및 ETTh1 720, MSE ↓",
+    "pdf_page": 5,
+    "source_url": "https://arxiv.org/pdf/2205.13504v3#page=5",
+    "file": "corpus/linear/table2.csv",
+    "excerpt_note": "원문 일부 행·열 수기 전사; CSV의 단위·조건 참조"
+  },
+  {
+    "eid": "linear:S5",
+    "kind": "text",
+    "locator": "PDF p.4, §5.1 compared methods 및 §5.2 quantitative results",
+    "pdf_page": 4,
+    "source_url": "https://arxiv.org/pdf/2205.13504v3#page=4",
+    "file": "corpus/linear/S5.md",
+    "excerpt_note": "Repeat는 마지막 관측값 반복이다. 저자는 LTSF-Linear 모델군과 기존 Transformer 기반 방법을 비교한다."
+  },
+  {
+    "eid": "linear:F4",
+    "kind": "figure",
+    "locator": "PDF p.6, Figure 4(a) Traffic; §5.3 논의는 p.5",
+    "pdf_page": 6,
+    "source_url": "https://arxiv.org/pdf/2205.13504v3#page=6",
+    "file": "corpus/linear/traffic_720.pdf",
+    "excerpt_note": "가로축 look-back 길이, 세로축 MSE. 출력 길이 720인 Traffic 패널만 발췌."
+  },
+  {
+    "eid": "linear:S4",
+    "kind": "text",
+    "locator": "PDF p.5, §5.3 마지막 단락 (look-back sweep)",
+    "pdf_page": 5,
+    "source_url": "https://arxiv.org/pdf/2205.13504v3#page=5",
+    "file": "corpus/linear/S4.md",
+    "excerpt_note": "L을 24에서 720까지 변화시키고 T=720에서 비교. 저자는 긴 입력에서 선형 모델들의 전반적인 개선과 기존 Transformer의 악화 또는 정체를 논한다."
+  }
+]

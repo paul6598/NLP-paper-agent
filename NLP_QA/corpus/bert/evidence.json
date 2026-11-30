@@ -1,0 +1,29 @@
+[
+  {
+    "eid": "bert:T5",
+    "kind": "table",
+    "locator": "PDF p.8, Table 5, §5.1 Effect of Pre-training Tasks",
+    "pdf_page": 8,
+    "source_url": "https://arxiv.org/pdf/1810.04805v2#page=8",
+    "file": "corpus/bert/table5.csv",
+    "excerpt_note": "원문 일부 행·열 수기 전사; CSV의 단위·조건 참조"
+  },
+  {
+    "eid": "bert:S5",
+    "kind": "text",
+    "locator": "PDF p.8, §5.1 No NSP and LTR definitions",
+    "pdf_page": 8,
+    "source_url": "https://arxiv.org/pdf/1810.04805v2#page=8",
+    "file": "corpus/bert/S5.md",
+    "excerpt_note": "No NSP는 양방향 MLM을 유지한다. LTR & No NSP는 사전학습과 미세조정에서 왼쪽 문맥만 사용한다."
+  },
+  {
+    "eid": "bert:F5",
+    "kind": "figure",
+    "locator": "PDF p.16, Appendix C.1 Figure 5 및 두 질문·답",
+    "pdf_page": 16,
+    "source_url": "https://arxiv.org/pdf/1810.04805v2#page=16",
+    "file": "corpus/bert/fig5.svg",
+    "excerpt_note": "가로축 사전학습 스텝(천 단위), 세로축 미세조정 후 MNLI dev 정확도. 저자는 500K에서 1M으로 늘리면 거의 1%p 이득이라고 기술한다."
+  }
+]

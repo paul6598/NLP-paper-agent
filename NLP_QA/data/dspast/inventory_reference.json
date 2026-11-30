@@ -1,0 +1,62 @@
+{
+  "schema_version": "experiment-reference-v2",
+  "paper_id": "dspast",
+  "pdf_sha256": "6bf924f724a4ac9b4d5c78e9d148c37cc1008851cb9723cd05372d52313dc5a9",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": false,
+  "scope": "원문 기반 선정 실험 표본. 논문 내 모든 독립 실험의 전수 인벤토리가 아님.",
+  "boundary_policy": "data/EVALUATION_PROTOCOL.md",
+  "experiments": [
+    {
+      "id": "DSPAST-E01",
+      "question": "다중 과제 인코더의 특징 선택은 과제에 따라 다른가?",
+      "varied_conditions": [
+        "SED",
+        "DP",
+        "DoAE"
+      ],
+      "evaluation_units": [
+        "테스트 세트의 특징 게이트"
+      ],
+      "protocol": "동일 인코더의 세 분기 평균을 비교한다. LLM의 답변 정확도와 다르다.",
+      "boundary_rule": "동일 인코더의 세 분기 평균을 비교한다. LLM의 답변 정확도와 다르다.",
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "locator": "Figure 2, §4.1.3; 설명은 p.4 첫 문장에 계속"
+        },
+        {
+          "pdf_page": 2,
+          "locator": "§3.2 Feature Attention"
+        }
+      ]
+    },
+    {
+      "id": "DSPAST-E02",
+      "question": "인코더 교체 효과가 BAT 관계 QA에도 남는가?",
+      "varied_conditions": [
+        "SpatialAST",
+        "DSpAST",
+        "단일·다단계"
+      ],
+      "evaluation_units": [
+        "SpatialSoundQA Type E"
+      ],
+      "protocol": "동일 BAT 학습 방식끼리 인코더를 비교한다. 인코더 사전학습 성능과 분리한다.",
+      "boundary_rule": "동일 BAT 학습 방식끼리 인코더를 비교한다. 인코더 사전학습 성능과 분리한다.",
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "Table 3, Type E BAcc 및 §4.2"
+        }
+      ]
+    }
+  ],
+  "unresolved_coverage": [
+    "수록하지 않은 본문·부록 실험을 포함해 실험 경계를 독립 검토하기 전에는 발견 P/R/F1 산출 금지."
+  ],
+  "pending_review": [
+    "팀원 독립 원문 검수 전"
+  ],
+  "source_binding_ready": true
+}

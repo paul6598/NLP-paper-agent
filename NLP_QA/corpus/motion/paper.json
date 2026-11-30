@@ -1,0 +1,10 @@
+{
+  "title": "Spatial Audio Question Answering and Reasoning on Dynamic Source Movements",
+  "domain": "동적 공간 오디오 QA",
+  "finding": "Table 3과 Table 4에는 본문의 소폭 개선·엄격한 순위 표현과 맞지 않는 감소 및 동률이 있다. 분리 마스크 효과는 음원이 겹치는지에 따라 달라진다.",
+  "key": "motion",
+  "id": "2602.16334v1",
+  "source_url": "https://arxiv.org/pdf/2602.16334v1",
+  "pdf": "corpus/motion/paper.pdf",
+  "sha256": "3884323c4cdd8736f9651a07c0cca3cb6cd262ba2e92c9ed509982ac5a78efaf"
+}

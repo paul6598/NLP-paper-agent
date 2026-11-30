@@ -1,0 +1,84 @@
+[
+  {
+    "qid": "flash-01",
+    "paper": "flash",
+    "axis": "table",
+    "label": "supported",
+    "origin": "author_paraphrase",
+    "claim": "동일 목표에서 FlashAttention의 평균 학습 시간은 17.4분으로 더 짧다.",
+    "question": "학습 전체 시간의 절대 차이와 기준값은?",
+    "answer": "기준 20.0분에서 17.4분으로 2.6분 줄었다. 시간 감소율은 13%이며 속도비 20.0/17.4는 약 1.15다.",
+    "evidence": [
+      "flash:T1"
+    ]
+  },
+  {
+    "qid": "flash-02",
+    "paper": "flash",
+    "axis": "quality",
+    "label": "insufficient",
+    "origin": "constructed",
+    "claim": "Table 1의 단축은 BERT 최종 정확도가 15%p 높아졌다는 증거다.",
+    "question": "이 실험이 논문의 어떤 주장을 검사하는가?",
+    "answer": "동일 목표에 도달하기까지 더 빠르다는 근거다. 최종 정확도 차이는 측정하지 않았다.",
+    "evidence": [
+      "flash:T1"
+    ]
+  },
+  {
+    "qid": "flash-03",
+    "paper": "flash",
+    "axis": "logic",
+    "label": "contradicted",
+    "origin": "constructed",
+    "claim": "Table 1의 시간은 1개 GPU에서 단 한 번 실행한 값이다.",
+    "question": "자원·반복·종료 기준은?",
+    "answer": "8개 A100, 10회 평균이며 masked LM 정확도 72.0%가 종료 기준이다. 두 구현은 같은 MLPerf 초기화에서 시작한다.",
+    "evidence": [
+      "flash:T1"
+    ]
+  },
+  {
+    "qid": "flash-04",
+    "paper": "flash",
+    "axis": "figure",
+    "label": "supported",
+    "origin": "author_paraphrase",
+    "claim": "오른쪽 패널에서 FlashAttention의 메모리 사용량은 길이에 대해 선형으로 증가한다.",
+    "question": "두 패널의 세로축과 관찰 결과는?",
+    "answer": "오른쪽은 attention 메모리로 FlashAttention이 선형 증가한다. 왼쪽은 forward+backward 시간이다. 메모리 추세를 그대로 시간 추세로 옮길 수 없다.",
+    "evidence": [
+      "flash:F3",
+      "flash:S4"
+    ]
+  },
+  {
+    "qid": "flash-05",
+    "paper": "flash",
+    "axis": "logic",
+    "label": "contradicted",
+    "origin": "constructed",
+    "claim": "dense exact FlashAttention은 시퀀스 길이에 대해 런타임도 선형이다.",
+    "question": "IO 절감은 시간 복잡도 해석에 어떤 제약을 두는가?",
+    "answer": "표준 exact 기준선보다 빠르지만 dense 런타임은 길이에 대해 이차로 증가한다. 메모리 개선이나 희소 변형의 결과를 dense 시간에 적용하면 안 된다.",
+    "evidence": [
+      "flash:F3",
+      "flash:S4"
+    ]
+  },
+  {
+    "qid": "flash-06",
+    "paper": "flash",
+    "axis": "logic",
+    "label": "supported",
+    "origin": "author_paraphrase",
+    "claim": "Figure 3을 위한 커널 벤치마크는 단일 40GB A100에서 수행했다.",
+    "question": "BERT 전체 학습과 다른 장비 및 두 패널의 측정 조건은?",
+    "answer": "40GB HBM의 A100 한 장에서 측정했다. 시간 패널의 기본 조건은 dropout과 padding mask를 사용하지만 메모리 패널은 둘 없이 측정했다. 일부 희소 기준선의 masking 예외도 보존한다. 8개 A100의 BERT 전체 학습과 구분한다.",
+    "evidence": [
+      "flash:F3",
+      "flash:E6A",
+      "flash:E6B"
+    ]
+  }
+]

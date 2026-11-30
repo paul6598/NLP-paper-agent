@@ -1,0 +1,10 @@
+{
+  "title": "OWL: Geometry-Aware Spatial Reasoning for Audio Large Language Models",
+  "domain": "기하 감독 오디오 추론",
+  "finding": "SAGE 손실 제거와 OWL의 관계 QA를 구분하면, 초록의 최대 이득을 평균 효과로 오독하지 않는다.",
+  "key": "owl",
+  "id": "2509.26140v1",
+  "source_url": "https://arxiv.org/pdf/2509.26140v1",
+  "pdf": "corpus/owl/paper.pdf",
+  "sha256": "4813ae88dd827c2bff273ddd49609835bd94afb92b73f4ce1587e304ed8a391f"
+}

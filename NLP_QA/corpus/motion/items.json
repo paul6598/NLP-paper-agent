@@ -1,0 +1,82 @@
+[
+  {
+    "qid": "motion-01",
+    "paper": "motion",
+    "axis": "table",
+    "label": "contradicted",
+    "origin": "author_paraphrase",
+    "claim": "NoMask에서 Thinking은 Yes/No와 Open의 정확도를 각각 소폭 높인다.",
+    "question": "본문의 개선 서술을 같은 표의 두 열과 대조하면?",
+    "answer": "Thinking−Non-Thinking은 Yes/No −0.5%p, Open −0.2%p로 감소한다. MC는 +2.7%p로 증가한다. 앞의 두 유형에서는 원문 서술과 표의 부호가 반대다.",
+    "evidence": [
+      "motion:T3",
+      "motion:S7"
+    ]
+  },
+  {
+    "qid": "motion-02",
+    "paper": "motion",
+    "axis": "logic",
+    "label": "contradicted",
+    "origin": "author_paraphrase",
+    "claim": "Thinking에서 중첩 장면도 NoMask보다 AGM이 엄격하게 높다.",
+    "question": "분리 효과를 주장할 때 어떤 동률을 포함해야 하는가?",
+    "answer": "중첩 장면에서 NoMask와 AGM은 모두 53.7%, GT는 54.3%다. 비중첩에서는 AGM이 1.4%p 앞선다. 중첩 장면의 엄격 부등호는 표와 맞지 않는다.",
+    "evidence": [
+      "motion:T4",
+      "motion:S7"
+    ]
+  },
+  {
+    "qid": "motion-03",
+    "paper": "motion",
+    "axis": "logic",
+    "label": "supported",
+    "origin": "constructed",
+    "claim": "Table 4는 Thinking 모드의 중첩 여부를 나눈 표다.",
+    "question": "Table 4에서 고정된 모드와 변화시킨 조건은?",
+    "answer": "Thinking으로 고정하고, 음원 중첩 여부별로 NoMask·AGM·GT 정확도를 비교한다.",
+    "evidence": [
+      "motion:T4"
+    ]
+  },
+  {
+    "qid": "motion-04",
+    "paper": "motion",
+    "axis": "table",
+    "label": "supported",
+    "origin": "author_paraphrase",
+    "claim": "사람 평정에서 Groundedness의 평균이 4.97로 가장 높다.",
+    "question": "세 평균은 어떤 척도의 값인가?",
+    "answer": "5점 척도에서 답 정확성 4.93, 추론 품질 4.94, 근거성 4.97이다. 백분율 정답률이 아니다.",
+    "evidence": [
+      "motion:T1"
+    ]
+  },
+  {
+    "qid": "motion-05",
+    "paper": "motion",
+    "axis": "quality",
+    "label": "insufficient",
+    "origin": "constructed",
+    "claim": "이 사람 평정만으로 모델이 실제 녹음에서 97%의 정확도로 답한다고 결론 내릴 수 있다.",
+    "question": "합성 데이터 품질 근거가 뒷받침하지 않는 것은?",
+    "answer": "평가 대상은 합성 질문·답의 품질이다. 실제 녹음에서 모델을 실행해 정답률을 측정한 실험이 아니다.",
+    "evidence": [
+      "motion:T1"
+    ]
+  },
+  {
+    "qid": "motion-06",
+    "paper": "motion",
+    "axis": "logic",
+    "label": "supported",
+    "origin": "author_paraphrase",
+    "claim": "사람 평가는 무작위 200개 샘플을 대상으로 했다.",
+    "question": "평가 주체·표집·범위를 복원하면?",
+    "answer": "합성 QA에서 무작위로 고른 200개를 사람이 1–5로 평정했다. 생성 답변에 대한 자동 Judge 평가와 구분한다.",
+    "evidence": [
+      "motion:T1"
+    ]
+  }
+]

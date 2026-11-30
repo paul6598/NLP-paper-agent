@@ -1,0 +1,174 @@
+{
+  "schema_version": "paper-scorecard-v1",
+  "paper_id": "bert",
+  "rubric_revision": "2026-11-30",
+  "checks_file": "evaluation_revised.jsonl",
+  "annotation_status": "assistant_draft",
+  "inventory_review_status": "assistant_draft",
+  "pdf_sha256": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e",
+  "inventory_sha256": "a0dc0c2c868923f9246b152bf070f0f10f87759dc70ab2db68898bd566aa9117",
+  "checks_sha256": "e903775efec4c77e9e5fc0c6a9665a121af92fb1a0d9f0a16802610cfda98ea5",
+  "distinct_criteria": 6,
+  "experiments": [
+    {
+      "id": "BERT-E01",
+      "question": "NSP 제거와 LTR 조건은 개발 세트 성능에 어떤 영향을 주는가?",
+      "varied_conditions": [
+        "BERT Base",
+        "No NSP",
+        "LTR and No NSP"
+      ],
+      "evaluation_units": [
+        "GLUE dev 및 SQuAD 1.1 dev"
+      ],
+      "protocol": "사전학습 목표 비교. 모델 크기 스윕과 분리한다.",
+      "boundary_rule": "사전학습 목표 비교. 모델 크기 스윕과 분리한다.",
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "Table 5, §5.1 Effect of Pre-training Tasks"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "§5.1 No NSP and LTR definitions"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "BERT-QA01-C01",
+          "kind": "analysis",
+          "question": "QNLI에서 같은 BERT Base의 차이는?",
+          "pass_if": "88.4%에서 84.9%로 3.5%p 하락한다. SQuAD F1 열을 QNLI 정확도로 읽지 않는다.",
+          "zero_if": "비교값·단위·부호·실험 조건을 바꾸거나 비교를 누락하면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 8,
+              "locator": "Table 5, §5.1 Effect of Pre-training Tasks"
+            }
+          ],
+          "applies_to": [
+            "BERT-E01"
+          ]
+        },
+        {
+          "id": "BERT-QA02-C01",
+          "kind": "claim_link",
+          "question": "이 제거 실험에서 정당한 결론 범위는?",
+          "pass_if": "이 사전학습 데이터·Base 구성·측정 과제에서의 기여를 보인다. 다른 언어·코퍼스를 바꾸는 외적 타당성 검사는 아니다.",
+          "zero_if": "주장과 결과의 연결이 없거나 명시한 범위를 넘어 일반화하면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 8,
+              "locator": "Table 5, §5.1 Effect of Pre-training Tasks"
+            },
+            {
+              "pdf_page": 8,
+              "locator": "§5.1 No NSP and LTR definitions"
+            }
+          ],
+          "applies_to": [
+            "BERT-E01"
+          ]
+        },
+        {
+          "id": "BERT-QA03-C01",
+          "kind": "settings",
+          "question": "두 제거 조건이 어떻게 다른가?",
+          "pass_if": "No NSP는 양방향 MLM에서 NSP만 제거한다. 왼쪽 문맥 제약을 적용한 것은 별도의 LTR & No NSP다.",
+          "zero_if": "다른 조건의 설정으로 바꾸거나 적용 단위·절차가 틀리면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 8,
+              "locator": "§5.1 No NSP and LTR definitions"
+            }
+          ],
+          "applies_to": [
+            "BERT-E01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BERT-E02",
+      "question": "미세조정 전 사전학습 스텝 수가 MNLI 개발 성능을 바꾸는가?",
+      "varied_conditions": [
+        "MLM",
+        "LTR",
+        "checkpoint step"
+      ],
+      "evaluation_units": [
+        "MNLI dev"
+      ],
+      "protocol": "각 사전학습 체크포인트를 미세조정한다. 단일 학습 중 dev 곡선과 구분한다.",
+      "boundary_rule": "각 사전학습 체크포인트를 미세조정한다. 단일 학습 중 dev 곡선과 구분한다.",
+      "evidence": [
+        {
+          "pdf_page": 16,
+          "locator": "Appendix C.1 Figure 5 및 두 질문·답"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "BERT-QA04-C01",
+          "kind": "analysis",
+          "question": "체크포인트 두 구간과 개선 방향은?",
+          "pass_if": "500K 대비 1M 스텝의 MNLI dev 정확도가 약 1%p 높다. 그림에서 더 정밀한 소수점 좌표를 추정할 필요는 없다.",
+          "zero_if": "비교값·단위·부호·실험 조건을 바꾸거나 비교를 누락하면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 16,
+              "locator": "Appendix C.1 Figure 5 및 두 질문·답"
+            }
+          ],
+          "applies_to": [
+            "BERT-E02"
+          ]
+        },
+        {
+          "id": "BERT-QA05-C01",
+          "kind": "claim_link",
+          "question": "수렴 속도와 절대 성능은 같은 결론인가?",
+          "pass_if": "아니다. 저자는 수렴 속도는 MLM이 약간 느리지만 절대 MNLI 정확도는 초기부터 대체로 MLM이 앞선다고 구분한다.",
+          "zero_if": "주장과 결과의 연결이 없거나 명시한 범위를 넘어 일반화하면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 16,
+              "locator": "Appendix C.1 Figure 5 및 두 질문·답"
+            }
+          ],
+          "applies_to": [
+            "BERT-E02"
+          ]
+        },
+        {
+          "id": "BERT-QA06-C01",
+          "kind": "settings",
+          "question": "그래프의 가로·세로축은 각각 무엇인가?",
+          "pass_if": "가로축은 천 단위 사전학습 스텝 수, 세로축은 해당 체크포인트를 미세조정한 뒤의 MNLI dev 정확도다.",
+          "zero_if": "다른 조건의 설정으로 바꾸거나 적용 단위·절차가 틀리면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 16,
+              "locator": "Appendix C.1 Figure 5 및 두 질문·답"
+            }
+          ],
+          "applies_to": [
+            "BERT-E02"
+          ]
+        }
+      ]
+    }
+  ]
+}

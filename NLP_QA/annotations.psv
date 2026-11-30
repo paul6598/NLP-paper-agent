@@ -1,0 +1,54 @@
+# P|key|title|domain|finding
+# E|id|question|conditions (;)|units|protocol/boundary
+# V|id|page|locator|file or - for text|TSV header;selected rows (comma-separated) or text synopsis
+# Q|experiment|kind|axis|label|origin A/C|evidence IDs|claim|grader question|expected answer
+P|bat|BAT: Learning to Reason about Spatial Sounds with Large Language Models|공간 오디오|분류·방향 오차의 절충과 혼합 음원에서의 관계 추론은 서로 다른 수준의 실험이다.
+E|1|종류 손실의 가중치가 인코더의 두 지각 과제를 함께 개선하는가?|λ1 변화;λ2·λ3 고정|Spatial-AST 분류·방향|가중치 스윕을 하나의 설계로 묶고, 최종 LLM 관계 QA와 분리한다.
+V|F2|13|Appendix E Figure 2 및 Loss Weights 단락|figure2.svg|λ1에 따른 분류 mAP와 방향 MAE; 각각 클수록, 작을수록 좋음. 오른쪽 MAE 축은 위 10°·아래 20°의 역축이다.
+Q|1|analysis|figure|supported|A|F2|분류 손실의 비중을 높이면 분류 점수와 방향 오차가 함께 증가하는 경향이 있다.|가중치 스윕에서 두 지표가 보이는 방향은?|λ1 증가에 따라 mAP는 좋아지지만 MAE도 커져 방향 추정은 나빠진다. MAE는 역축으로 표시되므로 지표값 증가와 곡선의 시각적 상승을 구분해야 한다.
+Q|1|claim_link|quality|insufficient|C|F2|선택한 λ1은 실제 바이노럴 녹음에서도 두 과제에 최적인 가중치다.|저자가 이 가중치를 선택한 이유와 선택의 한계는?|저자는 분류를 우선해 높은 mAP를 택했다. 합성 장면의 절충 곡선은 실측 녹음에서의 공동 최적값을 확인하지 않는다.
+Q|1|settings|logic|contradicted|C|F2|Figure 2에서 세 손실 가중치를 동시에 변화시켰다.|가중치 스윕에서 변화시킨 항과 고정한 항은?|λ1을 변화시키고 λ2=1, λ3=2를 고정했다. 후속 설정은 λ1=1250이다.
+E|2|바이노럴 입력·단계 학습은 E형 관계 질문에 도움이 되는가?|전체 3단계;단일 단계;질문만|SpatialSoundQA E형|동일 QA 체계의 입력·커리큘럼 변형을 비교하며 인코더 MAE와 분리한다.
+V|T4|8|Table 4 Reasoning Type E, BA ↑|table4.csv|condition,direction_pct,distance_pct,average_pct;one_stage_binaural,65.12,81.98,73.55;three_stage_binaural,69.77,84.01,76.89;prompt_only,58.28,50.67,54.48
+V|S2|6|Table 2 curriculum|–|A/B 단일 지각에서 C/D를 추가하고 마지막에 E형 관계를 추가한다. 단계별 278K/514K/872K는 각 단계 입력 규모다.
+Q|2|analysis|table|contradicted|C|T4|76.89%는 E형 방향 질문만의 정확도다.|대표 BA를 방향과 거리로 분해하면?|방향 69.77%, 거리 84.01%의 평균이 76.89%다. 방향 단독 점수가 아니다.
+Q|2|claim_link|logic|supported|A|T4,S2|지각에서 관계 추론으로 진행한 BAT가 최종 단계만 학습한 BAT보다 높은 평균 BA를 보였다.|어떤 비교가 커리큘럼의 효용을 뒷받침하는가?|같은 바이노럴 입력에서 평균 BA가 73.55%에서 76.89%로 3.34%p 높다. 이 근거의 범위는 E형 이진 관계 QA다.
+Q|2|settings|logic|supported|C|S2|두 번째 단계에는 아직 E형이 없다.|어느 단계에서 혼합 음원의 관계 질문을 학습하는가?|II는 A–D이고 III에서 A–E가 된다. II의 C/D는 혼합 음원별 지각이지 관계 질문 E가 아니다.
+P|dspast|DSpAST: Disentangled Representations for Spatial Audio Reasoning with Large Language Models|공간 표현 학습|인코더 방향 오차 개선과 과제별 게이트 차이는 관찰되지만, 표현의 통계적 독립성까지 검증하지는 않는다.
+E|1|다중 과제 인코더의 특징 선택은 과제에 따라 다른가?|SED;DP;DoAE|테스트 세트의 특징 게이트|동일 인코더의 세 분기 평균을 비교한다. LLM의 답변 정확도와 다르다.
+V|F2|3|Figure 2, §4.1.3; 설명은 p.4 첫 문장에 계속|fig2.svg|가로축 분기, 세로축 평균 특징 어텐션. GCC-PHAT는 SED에서 거의 무시되고 거리·방향 분기에서 더 강조된다.
+V|S2|2|§3.2 Feature Attention|–|시간·주파수 축을 평균한 뒤 sigmoid 게이트를 입력 특징에 곱한다. 토큰 간 self-attention이 아니다.
+Q|1|analysis|figure|supported|A|F2|테스트 평균에서 GCC-PHAT의 가중치는 SED보다 DP·DoAE 분기에서 크다.|그림이 보여주는 과제별 특징 선택의 예는?|GCC-PHAT 막대가 SED에서는 거의 0이고 공간 과제 분기에서는 더 높다. 정확한 좌표를 추측할 필요는 없다.
+Q|1|claim_link|quality|insufficient|C|F2,S2|평균 게이트 차이는 세 분기 표현의 통계적 독립성을 입증한다.|분리 표현이라는 주장을 이 그림이 어디까지 지지하는가?|과제별로 다른 특징을 강조한다는 근거다. 게이트 평균은 표현 간 통계적 의존성을 검사한 값이 아니다.
+Q|1|settings|logic|contradicted|C|S2,F2|이 평균 막대는 위치별 토큰 간 self-attention 확률이다.|게이트가 정의되는 단위는?|분기마다 입력 특징 맵별 sigmoid 가중치를 쓴다. 시간·주파수를 평균하고 전체 테스트 샘플의 게이트를 집계한 것으로 토큰 간 확률이 아니다.
+E|2|인코더 교체 효과가 BAT 관계 QA에도 남는가?|SpatialAST;DSpAST;단일·다단계|SpatialSoundQA Type E|동일 BAT 학습 방식끼리 인코더를 비교한다. 인코더 사전학습 성능과 분리한다.
+V|T3|4|Table 3, Type E BAcc 및 §4.2|table3.csv|encoder,training,direction_pct,distance_pct,avg_pct;SpatialAST,single,67.53,80.56,74.04;DSpAST,single,72.52,82.91,77.71;SpatialAST,multi,69.81,80.29,75.05;DSpAST,multi,71.63,81.21,76.42
+Q|2|analysis|table|supported|C|T3|단일 단계끼리의 평균 BA 차이는 3.67%p다.|같은 학습 방식에서 인코더를 바꾸면 평균 BA는?|74.04%에서 77.71%로 올라 3.67%p 차이다. 75.05%는 다단계 기준선이다.
+Q|2|claim_link|logic|contradicted|C|T3|DSpAST에서도 다단계 BAT가 단일 단계보다 우수하다.|커리큘럼 효과에 어떤 예외가 있는가?|DSpAST에서는 평균 BA가 다단계 76.42%, 단일 77.71%다. 여기서는 단계 수 증가가 개선을 보장하지 않는다.
+Q|2|settings|logic|supported|C|T3|Type E는 예/아니오 관계 판단을 평가한다.|표에서 E형 평균의 측정 절차는?|방향 및 거리의 이진 관계 답변 정확도를 보고한다. 방향 8영역의 지각 정답률이나 거리 오류율이 아니다.
+P|owl|OWL: Geometry-Aware Spatial Reasoning for Audio Large Language Models|기하 감독 오디오 추론|SAGE 손실 제거와 OWL의 관계 QA를 구분하면, 초록의 최대 이득을 평균 효과로 오독하지 않는다.
+E|1|SAGE의 기하 감독은 위치 추정 오차를 줄이는가?|오디오 손실만;기하 손실 결합|BiDepth SELD|같은 표 안의 손실 제거를 사용한다. 학습 데이터가 다른 타 인코더 비교와 분리한다.
+V|T5|9|Table 5 Loss component ablation, §6.3|table5.csv|condition,mAP_pct,ER20_pct,MAE_deg,DER_pct;audio_only,49.75,36.89,26.32,17.11;eta2_0.01,49.81,28.13,21.67,14.32
+V|S6|8|§6.2 SAGE performance on SELD|–|테스트 시에는 바이노럴 오디오만 사용하며 깊이는 학습 보조 감독으로 사용한다.
+Q|1|analysis|table|contradicted|C|T5|동일 SAGE 손실 제거 비교에서 평균 각도 오차가 약 11° 줄었다.|오디오 손실만 쓴 행에 대한 MAE 차이는?|26.32°에서 21.67°로 4.65° 감소했다. 다른 모델·학습조건의 약 11°와 구분한다.
+Q|1|claim_link|quality|insufficient|C|T5,S6|이 결과는 모든 실제 방에서 깊이 감독의 이득 크기가 같음을 보인다.|기하 감독의 효과를 어디까지 일반화할 수 있는가?|BiDepth에서 각도·거리 오차가 감소한다. 시뮬레이션의 오차 감소만으로 실제 방 전체에서 같은 크기의 개선을 보장할 수 없다.
+Q|1|settings|logic|supported|A|S6|테스트 시에는 깊이 영상을 별도 입력하지 않는다.|학습·추론에서 깊이 정보 사용은 어떻게 다른가?|기하 감독은 학습에만 쓰고 테스트에는 바이노럴 오디오를 사용한다.
+E|2|CoT가 BiDepth의 설명 포함 관계 판단에 주는 이득은?|BAT;OWL w/o CoT;OWL w CoT|BiDepth Type III 및 IV|같은 비교의 두 QA 유형은 결과 열로 묶는다. 다른 데이터셋 전이 결과와 혼합하지 않는다.
+V|T3|8|Table 3, Type III·IV BA|table3.csv|model,typeIII_BA_pct,typeIV_BA_pct;BAT,69.46,61.29;OWL_without_CoT,74.29,65.27;OWL_with_CoT,77.89,76.53
+V|T1|6|Table 1 및 §5.1 CoT curriculum|–|3단계의 Type IV는 이중 음원 250K이다. 2단계는 Type III 300K이다.
+Q|2|analysis|table|supported|C|T3|Type IV에서 CoT 유무에 따른 OWL 차이는 11.26%p다.|BAT가 아닌 OWL 자체 제거 실험을 계산하면?|CoT 없음 65.27%, 있음 76.53%로 11.26%p 상승한다.
+Q|2|claim_link|logic|contradicted|C|T3|BAT 대비 최대 약 25%는 Type IV에서 25%p 상승했다는 뜻이다.|최대 향상의 분모와 단위는?|61.29%에서 76.53%로 15.24%p, BAT를 분모로 약 24.9% 상대 향상이다. 전체 평균도 아니다.
+Q|2|settings|logic|supported|C|T1|CoT 설명을 학습시키는 최종 단계는 이중 음원 Type IV를 쓴다.|최종 단계의 자료 유형과 규모는?|이중 음원 Type IV 250K를 쓴다. 300K는 앞 단계의 Type III다.
+P|aura|AURA: Auditory Spatial Intelligence via a Unified Representation from a General-Audio Encoder through Complete Alignment|오디오–언어 정렬|같은 방향의 두 소리에서 높은 정확도와, 서로 반대 방향의 특정 음원을 찾아내는 능력은 별개다.
+E|1|장면 감독과 좌우 차이 슬롯이 음원별 위치 결합에 함께 필요한가?|4/6 슬롯;답만/장면 감독|SSQA 이중 음원의 같은 편·반대편 질문|2×2 실험과 축별 하위집단은 같은 모델 예측을 분해한 것이다.
+V|F4|11|Figure 4 left/right, §5.3; 수치 해석 p.12|fig4.svg|빈 표식은 두 음원이 같은 쪽, 채운 표식은 반대쪽이다. 반대편에서는 결합 개입이 개별 개입보다 우수하다.
+V|S5|12|§5.3 stratified results|–|반대편 좌우 정확도: 장면 감독만 53.4%, 차이 슬롯만 50.0%, 두 개입 70.4%. 같은 편의 슬롯 단독 94.9%, 결합 89.0%.
+Q|1|analysis|figure|supported|A|F4,S5|반대편 좌우 질문에서는 두 개입을 결합한 조건이 개별 개입보다 높다.|좌우 패널에서 채운 표식의 순서와 의미는?|서로 반대편인 음원에서 결합 조건 70.4%가 감독만 53.4%, 슬롯만 50.0%를 넘는다. 같은 편의 빈 표식 점수와 섞지 않는다.
+Q|1|claim_link|quality|insufficient|C|F4,S5|같은 편 94.9%만으로 질문에 지정된 음원을 올바로 식별했다고 볼 수 있다.|음원 속성 결합을 검사하려면 어떤 층화가 필요한가?|두 음원 모두 같은 쪽이면 어느 음원을 따라도 답이 맞는다. 반대편 질문에서의 표적 방향 판별을 따로 봐야 한다.
+Q|1|settings|logic|contradicted|C|F4|그림의 빈 표식은 두 음원이 좌우 반대편인 사례다.|마커와 음원 배치가 어떻게 대응하는가?|빈 표식은 같은 편, 채운 표식은 반대편이다. 축별 배치에 따라 평가 샘플을 나눈다.
+E|2|최종 AURA의 이득은 모든 지각·관계 지표에 동일한가?|BAT;DSpAST-BAT†;AURA|SpatialSoundQA 시스템 비교|최종 모델 비교는 인터페이스·감독을 통제한 2×2 실험과 별개다.
+V|T2|15|Table 2 single/dual DoA, distance relation BA|table2.csv|model,single_DoA_pct,dual_DoA_pct,distance_BA_pct;BAT,72.28,36.64,71.35;DSpAST-BAT_dagger,80.84,37.90,47.72;AURA,73.58,48.21,70.65
+V|S7|16|§7.1 Baselines|–|DSpAST-BAT†는 공개 인코더를 사용해 SSQA에서 한 epoch 학습한 로컬 재구성 모델이다.
+Q|2|analysis|table|supported|C|T2,S7|이중 음원 DoA에서 AURA는 재구성 DSpAST-BAT보다 10.31%p 높다.|† 조건을 포함해 비교값은?|AURA 48.21%와 해당 논문 재구성 모델 37.90%의 차이다. 원 DSpAST 논문이 보고한 전체 시스템 점수와의 차이가 아니다.
+Q|2|claim_link|logic|contradicted|C|T2|AURA는 단일 음원 DoA와 거리 관계에서도 비교 모델을 전부 앞선다.|이중 음원 성과가 일반화되지 않는 열은?|단일 DoA에서 DSpAST-BAT† 80.84%가 AURA 73.58%보다 높다. 거리 BA에서도 BAT 71.35%가 AURA 70.65%보다 높다.
+Q|2|settings|logic|supported|A|S7|† 모델은 저자들이 공개 인코더로 다시 학습했다.|비교 모델의 체크포인트 출처와 학습량은?|완성된 DSpAST-BAT 체크포인트가 아니라 공개 인코더 기반 로컬 재구성이며 SSQA에서 1 epoch 학습했다.

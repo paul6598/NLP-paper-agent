@@ -1,0 +1,4 @@
+model,QNLI_dev_acc_pct,SQuAD1.1_dev_F1
+BERT_BASE,88.4,88.5
+No_NSP,84.9,87.9
+LTR_No_NSP,84.3,77.8

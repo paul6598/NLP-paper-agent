@@ -1,0 +1,29 @@
+[
+  {
+    "eid": "dspast:F2",
+    "kind": "figure",
+    "locator": "PDF p.3, Figure 2, §4.1.3; 설명은 p.4 첫 문장에 계속",
+    "pdf_page": 3,
+    "source_url": "https://arxiv.org/pdf/2509.13927v2#page=3",
+    "file": "corpus/dspast/fig2.svg",
+    "excerpt_note": "가로축 분기, 세로축 평균 특징 어텐션. GCC-PHAT는 SED에서 거의 무시되고 거리·방향 분기에서 더 강조된다."
+  },
+  {
+    "eid": "dspast:S2",
+    "kind": "text",
+    "locator": "PDF p.2, §3.2 Feature Attention",
+    "pdf_page": 2,
+    "source_url": "https://arxiv.org/pdf/2509.13927v2#page=2",
+    "file": "corpus/dspast/S2.md",
+    "excerpt_note": "시간·주파수 축을 평균한 뒤 sigmoid 게이트를 입력 특징에 곱한다. 토큰 간 self-attention이 아니다."
+  },
+  {
+    "eid": "dspast:T3",
+    "kind": "table",
+    "locator": "PDF p.4, Table 3, Type E BAcc 및 §4.2",
+    "pdf_page": 4,
+    "source_url": "https://arxiv.org/pdf/2509.13927v2#page=4",
+    "file": "corpus/dspast/table3.csv",
+    "excerpt_note": "원문 일부 행·열 수기 전사; CSV의 단위·조건 참조"
+  }
+]

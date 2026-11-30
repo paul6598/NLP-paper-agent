@@ -1,0 +1,55 @@
+{
+  "repository": "https://github.com/paul6598/NLP-paper-agent",
+  "commit": "ed5d1644460571373d4bea15517b0d42ccfa8778",
+  "verified_date": "2026-11-30",
+  "files": [
+    {
+      "local_file": "data/audio/metadata.json",
+      "source_url": "https://raw.githubusercontent.com/paul6598/NLP-paper-agent/ed5d1644460571373d4bea15517b0d42ccfa8778/data/audio/metadata.json",
+      "sha256": "cebb3a51704682d8ae1fd685e24a39f40ea8fb47a42be74a1ddd3d2bb3443a07",
+      "exact_bytes_match": true
+    },
+    {
+      "local_file": "data/audio/inventory_reference.json",
+      "source_url": "https://raw.githubusercontent.com/paul6598/NLP-paper-agent/ed5d1644460571373d4bea15517b0d42ccfa8778/data/audio/inventory_reference.json",
+      "sha256": "8cc27acf5b0d62fb071e4e3934c295772f7c6d0bcb3abb356e027c2dc6558d73",
+      "exact_bytes_match": true
+    },
+    {
+      "local_file": "data/audio/evaluation_draft.jsonl",
+      "source_url": "https://raw.githubusercontent.com/paul6598/NLP-paper-agent/ed5d1644460571373d4bea15517b0d42ccfa8778/data/audio/evaluation_draft.jsonl",
+      "sha256": "b621f39b3b8417cbabaaa980110c245f317af27d771ace4cdf1286889de40dba",
+      "exact_bytes_match": true
+    },
+    {
+      "local_file": "data/audio/evaluation_revised.jsonl",
+      "source_url": "https://raw.githubusercontent.com/paul6598/NLP-paper-agent/ed5d1644460571373d4bea15517b0d42ccfa8778/data/audio/evaluation_revised.jsonl",
+      "sha256": "172e6c4eea1b09fa6fb01299c25edcaf149cceaa415d66902f822506276db45a",
+      "exact_bytes_match": true
+    },
+    {
+      "local_file": "data/audio/scorecard.json",
+      "source_url": "https://raw.githubusercontent.com/paul6598/NLP-paper-agent/ed5d1644460571373d4bea15517b0d42ccfa8778/data/audio/scorecard.json",
+      "sha256": "6583f7e4fefc8cb760132788c9f84cd4bd631bea0015e4d0dc6d9f69fd1cae24",
+      "exact_bytes_match": true
+    },
+    {
+      "local_file": "data/audio/coverage_audit.json",
+      "source_url": "https://raw.githubusercontent.com/paul6598/NLP-paper-agent/ed5d1644460571373d4bea15517b0d42ccfa8778/data/audio/coverage_audit.json",
+      "sha256": "7f3ecf55f58634f198d378a46837037e83128732b37810151c6a2ac872513902",
+      "exact_bytes_match": true
+    },
+    {
+      "local_file": "data/EVALUATION_PROTOCOL.md",
+      "source_url": "https://raw.githubusercontent.com/paul6598/NLP-paper-agent/ed5d1644460571373d4bea15517b0d42ccfa8778/data/EVALUATION_PROTOCOL.md",
+      "sha256": "5a5d94e8bad6b555e1f390dd06c0341646a371c1f0371926be15caa77cf123fb",
+      "exact_bytes_match": true
+    },
+    {
+      "local_file": "data/CRITERIA_AUDIT_20261130.md",
+      "source_url": "https://raw.githubusercontent.com/paul6598/NLP-paper-agent/ed5d1644460571373d4bea15517b0d42ccfa8778/data/CRITERIA_AUDIT_20261130.md",
+      "sha256": "2ef1871e82749435fba0901cb33e91e8aef06c4ec949bcf906783dd60d1d1f76",
+      "exact_bytes_match": true
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "eid": "rainbow:F1",
+    "kind": "figure",
+    "locator": "PDF p.1, Figure 1 (Rainbow 및 DQN), Analysis p.5",
+    "pdf_page": 1,
+    "source_url": "https://arxiv.org/pdf/1710.02298v1#page=1",
+    "file": "corpus/rainbow/figure1.pdf",
+    "excerpt_note": "가로축 백만 프레임, 세로축 인간 정규화 점수 중앙값. 저자 캡션의 7M/44M 비교와 5점 이동 평균."
+  },
+  {
+    "eid": "rainbow:S4",
+    "kind": "text",
+    "locator": "PDF p.4, Experimental Methods, Evaluation Methodology",
+    "pdf_page": 4,
+    "source_url": "https://arxiv.org/pdf/1710.02298v1#page=4",
+    "file": "corpus/rainbow/S4.md",
+    "excerpt_note": "게임별 무작위 점수는 0%, 평균 인간 전문가 점수는 100%에 맞춘다. 게임별 정규화 후 57개 중앙값을 계산한다."
+  },
+  {
+    "eid": "rainbow:T2",
+    "kind": "table",
+    "locator": "PDF p.5, Table 2 Median normalized scores of best snapshots",
+    "pdf_page": 5,
+    "source_url": "https://arxiv.org/pdf/1710.02298v1#page=5",
+    "file": "corpus/rainbow/table2.csv",
+    "excerpt_note": "원문 일부 행·열 수기 전사; CSV의 단위·조건 참조"
+  }
+]

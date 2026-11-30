@@ -1,0 +1,81 @@
+[
+  {
+    "qid": "owl-01",
+    "paper": "owl",
+    "axis": "table",
+    "label": "contradicted",
+    "origin": "constructed",
+    "claim": "동일 SAGE 손실 제거 비교에서 평균 각도 오차가 약 11° 줄었다.",
+    "question": "오디오 손실만 쓴 행에 대한 MAE 차이는?",
+    "answer": "26.32°에서 21.67°로 4.65° 감소했다. 다른 모델·학습조건의 약 11°와 구분한다.",
+    "evidence": [
+      "owl:T5"
+    ]
+  },
+  {
+    "qid": "owl-02",
+    "paper": "owl",
+    "axis": "quality",
+    "label": "insufficient",
+    "origin": "constructed",
+    "claim": "이 결과는 모든 실제 방에서 깊이 감독의 이득 크기가 같음을 보인다.",
+    "question": "기하 감독의 효과를 어디까지 일반화할 수 있는가?",
+    "answer": "BiDepth에서 각도·거리 오차가 감소한다. 시뮬레이션의 오차 감소만으로 실제 방 전체에서 같은 크기의 개선을 보장할 수 없다.",
+    "evidence": [
+      "owl:T5",
+      "owl:S6"
+    ]
+  },
+  {
+    "qid": "owl-03",
+    "paper": "owl",
+    "axis": "logic",
+    "label": "supported",
+    "origin": "author_paraphrase",
+    "claim": "테스트 시에는 깊이 영상을 별도 입력하지 않는다.",
+    "question": "학습·추론에서 깊이 정보 사용은 어떻게 다른가?",
+    "answer": "기하 감독은 학습에만 쓰고 테스트에는 바이노럴 오디오를 사용한다.",
+    "evidence": [
+      "owl:S6"
+    ]
+  },
+  {
+    "qid": "owl-04",
+    "paper": "owl",
+    "axis": "table",
+    "label": "supported",
+    "origin": "constructed",
+    "claim": "Type IV에서 CoT 유무에 따른 OWL 차이는 11.26%p다.",
+    "question": "BAT가 아닌 OWL 자체 제거 실험을 계산하면?",
+    "answer": "CoT 없음 65.27%, 있음 76.53%로 11.26%p 상승한다.",
+    "evidence": [
+      "owl:T3"
+    ]
+  },
+  {
+    "qid": "owl-05",
+    "paper": "owl",
+    "axis": "logic",
+    "label": "contradicted",
+    "origin": "constructed",
+    "claim": "BAT 대비 최대 약 25%는 Type IV에서 25%p 상승했다는 뜻이다.",
+    "question": "최대 향상의 분모와 단위는?",
+    "answer": "61.29%에서 76.53%로 15.24%p, BAT를 분모로 약 24.9% 상대 향상이다. 전체 평균도 아니다.",
+    "evidence": [
+      "owl:T3"
+    ]
+  },
+  {
+    "qid": "owl-06",
+    "paper": "owl",
+    "axis": "logic",
+    "label": "supported",
+    "origin": "constructed",
+    "claim": "CoT 설명을 학습시키는 최종 단계는 이중 음원 Type IV를 쓴다.",
+    "question": "최종 단계의 자료 유형과 규모는?",
+    "answer": "이중 음원 Type IV 250K를 쓴다. 300K는 앞 단계의 Type III다.",
+    "evidence": [
+      "owl:T1"
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "title": "BAT: Learning to Reason about Spatial Sounds with Large Language Models",
+  "domain": "공간 오디오",
+  "finding": "분류·방향 오차의 절충과 혼합 음원에서의 관계 추론은 서로 다른 수준의 실험이다.",
+  "key": "bat",
+  "id": "2402.01591v4",
+  "source_url": "https://arxiv.org/pdf/2402.01591v4",
+  "pdf": "corpus/bat/paper.pdf",
+  "sha256": "22df7830742b7d3828ca279839f8ea1151d2b04c2b565a27f5fc348772c29d44"
+}

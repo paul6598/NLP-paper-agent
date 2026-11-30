@@ -1,0 +1,29 @@
+[
+  {
+    "eid": "bat:F2",
+    "kind": "figure",
+    "locator": "PDF p.13, Appendix E Figure 2 및 Loss Weights 단락",
+    "pdf_page": 13,
+    "source_url": "https://arxiv.org/pdf/2402.01591v4#page=13",
+    "file": "corpus/bat/figure2.svg",
+    "excerpt_note": "λ1에 따른 분류 mAP와 방향 MAE; 각각 클수록, 작을수록 좋음. 오른쪽 MAE 축은 위 10°·아래 20°의 역축이다."
+  },
+  {
+    "eid": "bat:T4",
+    "kind": "table",
+    "locator": "PDF p.8, Table 4 Reasoning Type E, BA ↑",
+    "pdf_page": 8,
+    "source_url": "https://arxiv.org/pdf/2402.01591v4#page=8",
+    "file": "corpus/bat/table4.csv",
+    "excerpt_note": "원문 일부 행·열 수기 전사; CSV의 단위·조건 참조"
+  },
+  {
+    "eid": "bat:S2",
+    "kind": "text",
+    "locator": "PDF p.6, Table 2 curriculum",
+    "pdf_page": 6,
+    "source_url": "https://arxiv.org/pdf/2402.01591v4#page=6",
+    "file": "corpus/bat/S2.md",
+    "excerpt_note": "A/B 단일 지각에서 C/D를 추가하고 마지막에 E형 관계를 추가한다. 단계별 278K/514K/872K는 각 단계 입력 규모다."
+  }
+]

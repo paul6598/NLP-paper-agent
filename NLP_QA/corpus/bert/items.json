@@ -1,0 +1,81 @@
+[
+  {
+    "qid": "bert-01",
+    "paper": "bert",
+    "axis": "table",
+    "label": "supported",
+    "origin": "author_paraphrase",
+    "claim": "NSP를 제거한 양방향 모델은 원형보다 QNLI 개발 정확도가 낮다.",
+    "question": "QNLI에서 같은 BERT Base의 차이는?",
+    "answer": "88.4%에서 84.9%로 3.5%p 하락한다. SQuAD F1 열을 QNLI 정확도로 읽지 않는다.",
+    "evidence": [
+      "bert:T5"
+    ]
+  },
+  {
+    "qid": "bert-02",
+    "paper": "bert",
+    "axis": "quality",
+    "label": "insufficient",
+    "origin": "constructed",
+    "claim": "이 표만으로 NSP가 모든 언어·코퍼스에서 반드시 개선을 낸다고 말할 수 있다.",
+    "question": "이 제거 실험에서 정당한 결론 범위는?",
+    "answer": "이 사전학습 데이터·Base 구성·측정 과제에서의 기여를 보인다. 다른 언어·코퍼스를 바꾸는 외적 타당성 검사는 아니다.",
+    "evidence": [
+      "bert:T5",
+      "bert:S5"
+    ]
+  },
+  {
+    "qid": "bert-03",
+    "paper": "bert",
+    "axis": "logic",
+    "label": "contradicted",
+    "origin": "constructed",
+    "claim": "No NSP는 왼쪽 문맥만 읽도록 바꾼 조건이다.",
+    "question": "두 제거 조건이 어떻게 다른가?",
+    "answer": "No NSP는 양방향 MLM에서 NSP만 제거한다. 왼쪽 문맥 제약을 적용한 것은 별도의 LTR & No NSP다.",
+    "evidence": [
+      "bert:S5"
+    ]
+  },
+  {
+    "qid": "bert-04",
+    "paper": "bert",
+    "axis": "figure",
+    "label": "supported",
+    "origin": "author_paraphrase",
+    "claim": "BERT Base를 500K보다 1M 스텝까지 사전학습한 후 MNLI에 미세조정하면 정확도가 더 높다.",
+    "question": "체크포인트 두 구간과 개선 방향은?",
+    "answer": "500K 대비 1M 스텝의 MNLI dev 정확도가 약 1%p 높다. 그림에서 더 정밀한 소수점 좌표를 추정할 필요는 없다.",
+    "evidence": [
+      "bert:F5"
+    ]
+  },
+  {
+    "qid": "bert-05",
+    "paper": "bert",
+    "axis": "logic",
+    "label": "contradicted",
+    "origin": "constructed",
+    "claim": "MLM의 수렴이 조금 느리다는 해석은 LTR의 절대 MNLI 정확도가 더 높다는 뜻이다.",
+    "question": "수렴 속도와 절대 성능은 같은 결론인가?",
+    "answer": "아니다. 저자는 수렴 속도는 MLM이 약간 느리지만 절대 MNLI 정확도는 초기부터 대체로 MLM이 앞선다고 구분한다.",
+    "evidence": [
+      "bert:F5"
+    ]
+  },
+  {
+    "qid": "bert-06",
+    "paper": "bert",
+    "axis": "logic",
+    "label": "supported",
+    "origin": "constructed",
+    "claim": "Figure 5는 사전학습 k스텝 체크포인트에서 미세조정한 결과를 비교한다.",
+    "question": "그래프의 가로·세로축은 각각 무엇인가?",
+    "answer": "가로축은 천 단위 사전학습 스텝 수, 세로축은 해당 체크포인트를 미세조정한 뒤의 MNLI dev 정확도다.",
+    "evidence": [
+      "bert:F5"
+    ]
+  }
+]

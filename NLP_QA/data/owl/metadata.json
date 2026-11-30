@@ -1,0 +1,20 @@
+{
+  "schema_version": "paper-evaluation-v2",
+  "paper_id": "owl",
+  "input_mode": "pdf_only_end_to_end",
+  "split": "candidate_not_frozen",
+  "annotation_status": "assistant_draft",
+  "human_author": null,
+  "human_reviewer": null,
+  "pdf_sha256": "4813ae88dd827c2bff273ddd49609835bd94afb92b73f4ce1587e304ed8a391f",
+  "local_pdf": "data/owl/paper.pdf",
+  "pdf_page_count": 25,
+  "source_binding_ready": true,
+  "inventory_coverage_complete": false,
+  "result_setting_coverage": "selected_checks_not_exhaustive",
+  "source_note": "https://arxiv.org/pdf/2509.26140v1",
+  "known_gaps": [
+    "수록하지 않은 본문·부록 실험을 포함해 실험 경계를 독립 검토하기 전에는 발견 P/R/F1 산출 금지.",
+    "팀원 독립 원문 검수 전"
+  ]
+}

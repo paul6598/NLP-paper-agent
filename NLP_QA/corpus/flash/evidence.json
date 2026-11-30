@@ -1,0 +1,47 @@
+[
+  {
+    "eid": "flash:T1",
+    "kind": "table",
+    "locator": "PDF p.7, §4.1 Table 1 Training time of BERT-large",
+    "pdf_page": 7,
+    "source_url": "https://arxiv.org/pdf/2205.14135v2#page=7",
+    "file": "corpus/flash/table1.csv",
+    "excerpt_note": "원문 일부 행·열 수기 전사; CSV의 단위·조건 참조"
+  },
+  {
+    "eid": "flash:F3",
+    "kind": "figure",
+    "locator": "PDF p.9, Figure 3 right memory / left runtime; §4.3 p.9–10",
+    "pdf_page": 9,
+    "source_url": "https://arxiv.org/pdf/2205.14135v2#page=9",
+    "file": "corpus/flash/attention_benchmarks.pdf",
+    "excerpt_note": "가로축 시퀀스 길이, 왼쪽은 순·역전파 시간, 오른쪽은 메모리. 원문에서 dense FlashAttention 메모리는 선형, 시간은 이차 증가로 해석한다."
+  },
+  {
+    "eid": "flash:S4",
+    "kind": "text",
+    "locator": "PDF p.10, §4.3 Runtime / Memory Footprint",
+    "pdf_page": 10,
+    "source_url": "https://arxiv.org/pdf/2205.14135v2#page=10",
+    "file": "corpus/flash/S4.md",
+    "excerpt_note": "저자는 exact FlashAttention의 런타임은 길이에 이차로 증가하고 메모리는 선형 증가한다고 설명한다. block-sparse 변형과 구분한다."
+  },
+  {
+    "eid": "flash:E6A",
+    "kind": "text",
+    "locator": "PDF p.30, Appendix E.6 Setup",
+    "pdf_page": 30,
+    "source_url": "https://arxiv.org/pdf/2205.14135v2#page=30",
+    "file": "corpus/flash/E6A.md",
+    "excerpt_note": "40GB A100 한 장, 8 heads·head dimension 64·batch size 16. 시간 측정에서 dropout=0.1과 길이 N−20에서 N 사이 padding mask를 사용하며 100회 평균을 낸다."
+  },
+  {
+    "eid": "flash:E6B",
+    "kind": "text",
+    "locator": "PDF p.31, Appendix E.6, Table 8 및 Setup 계속",
+    "pdf_page": 31,
+    "source_url": "https://arxiv.org/pdf/2205.14135v2#page=31",
+    "file": "corpus/flash/E6B.md",
+    "excerpt_note": "메모리는 forward+backward에서 dropout과 masking 없이 측정한다. BlockSparse·Longformer·BigBird 기준선은 라이브러리 문제로 backward masking을 적용하지 않았다는 예외가 있다."
+  }
+]

@@ -1,0 +1,7 @@
+# 원문 자료와 로컬 PR 작업 파일은 공개하지 않는다.
+*.pdf
+*.svg
+*.tex
+__pycache__/
+*.pyc
+.delivery/

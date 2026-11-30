@@ -1,0 +1,81 @@
+[
+  {
+    "qid": "bat-01",
+    "paper": "bat",
+    "axis": "figure",
+    "label": "supported",
+    "origin": "author_paraphrase",
+    "claim": "분류 손실의 비중을 높이면 분류 점수와 방향 오차가 함께 증가하는 경향이 있다.",
+    "question": "가중치 스윕에서 두 지표가 보이는 방향은?",
+    "answer": "λ1 증가에 따라 mAP는 좋아지지만 MAE도 커져 방향 추정은 나빠진다. MAE는 역축으로 표시되므로 지표값 증가와 곡선의 시각적 상승을 구분해야 한다.",
+    "evidence": [
+      "bat:F2"
+    ]
+  },
+  {
+    "qid": "bat-02",
+    "paper": "bat",
+    "axis": "quality",
+    "label": "insufficient",
+    "origin": "constructed",
+    "claim": "선택한 λ1은 실제 바이노럴 녹음에서도 두 과제에 최적인 가중치다.",
+    "question": "저자가 이 가중치를 선택한 이유와 선택의 한계는?",
+    "answer": "저자는 분류를 우선해 높은 mAP를 택했다. 합성 장면의 절충 곡선은 실측 녹음에서의 공동 최적값을 확인하지 않는다.",
+    "evidence": [
+      "bat:F2"
+    ]
+  },
+  {
+    "qid": "bat-03",
+    "paper": "bat",
+    "axis": "logic",
+    "label": "contradicted",
+    "origin": "constructed",
+    "claim": "Figure 2에서 세 손실 가중치를 동시에 변화시켰다.",
+    "question": "가중치 스윕에서 변화시킨 항과 고정한 항은?",
+    "answer": "λ1을 변화시키고 λ2=1, λ3=2를 고정했다. 후속 설정은 λ1=1250이다.",
+    "evidence": [
+      "bat:F2"
+    ]
+  },
+  {
+    "qid": "bat-04",
+    "paper": "bat",
+    "axis": "table",
+    "label": "contradicted",
+    "origin": "constructed",
+    "claim": "76.89%는 E형 방향 질문만의 정확도다.",
+    "question": "대표 BA를 방향과 거리로 분해하면?",
+    "answer": "방향 69.77%, 거리 84.01%의 평균이 76.89%다. 방향 단독 점수가 아니다.",
+    "evidence": [
+      "bat:T4"
+    ]
+  },
+  {
+    "qid": "bat-05",
+    "paper": "bat",
+    "axis": "logic",
+    "label": "supported",
+    "origin": "author_paraphrase",
+    "claim": "지각에서 관계 추론으로 진행한 BAT가 최종 단계만 학습한 BAT보다 높은 평균 BA를 보였다.",
+    "question": "어떤 비교가 커리큘럼의 효용을 뒷받침하는가?",
+    "answer": "같은 바이노럴 입력에서 평균 BA가 73.55%에서 76.89%로 3.34%p 높다. 이 근거의 범위는 E형 이진 관계 QA다.",
+    "evidence": [
+      "bat:T4",
+      "bat:S2"
+    ]
+  },
+  {
+    "qid": "bat-06",
+    "paper": "bat",
+    "axis": "logic",
+    "label": "supported",
+    "origin": "constructed",
+    "claim": "두 번째 단계에는 아직 E형이 없다.",
+    "question": "어느 단계에서 혼합 음원의 관계 질문을 학습하는가?",
+    "answer": "II는 A–D이고 III에서 A–E가 된다. II의 C/D는 혼합 음원별 지각이지 관계 질문 E가 아니다.",
+    "evidence": [
+      "bat:S2"
+    ]
+  }
+]

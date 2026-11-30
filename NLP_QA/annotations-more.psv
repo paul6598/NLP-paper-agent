@@ -1,0 +1,75 @@
+P|motion|Spatial Audio Question Answering and Reasoning on Dynamic Source Movements|동적 공간 오디오 QA|Table 3과 Table 4에는 본문의 소폭 개선·엄격한 순위 표현과 맞지 않는 감소 및 동률이 있다. 분리 마스크 효과는 음원이 겹치는지에 따라 달라진다.
+E|1|마스킹과 Thinking이 질문 형태 및 중첩 조건별 정확도를 어떻게 바꾸는가?|Thinking/Non-Thinking;NoMask/AGM/GT|동적 음원 QA|질문 유형별 비교와 중첩별 결과를 같은 평가의 분해로 본다.
+V|T3|7|Table 3 NoMask, Thinking over non-thinking 단락|table3.csv|question_type,thinking_pct,non_thinking_pct;Yes_No,72.1,72.6;Open,41.0,41.2;Multiple_Choice,53.1,50.4
+V|T4|7|Table 4 Accuracy by overlap, thinking mode|table4.csv|overlap,NoMask_pct,AGM_pct,GT_pct;no,55.0,56.4,57.9;yes,53.7,53.7,54.3
+V|S7|7|§6 Thinking over non-thinking 및 Accuracy by overlap|–|저자는 NoMask Yes/No와 Open에서 소폭 개선이라 쓰고, 중첩 여부와 무관하게 NoMask<AGM<GT라 기술한다. 같은 쪽 표의 수치와 대조할 것.
+Q|1|analysis|table|contradicted|A|T3,S7|NoMask에서 Thinking은 Yes/No와 Open의 정확도를 각각 소폭 높인다.|본문의 개선 서술을 같은 표의 두 열과 대조하면?|Thinking−Non-Thinking은 Yes/No −0.5%p, Open −0.2%p로 감소한다. MC는 +2.7%p로 증가한다. 앞의 두 유형에서는 원문 서술과 표의 부호가 반대다.
+Q|1|claim_link|logic|contradicted|A|T4,S7|Thinking에서 중첩 장면도 NoMask보다 AGM이 엄격하게 높다.|분리 효과를 주장할 때 어떤 동률을 포함해야 하는가?|중첩 장면에서 NoMask와 AGM은 모두 53.7%, GT는 54.3%다. 비중첩에서는 AGM이 1.4%p 앞선다. 중첩 장면의 엄격 부등호는 표와 맞지 않는다.
+Q|1|settings|logic|supported|C|T4|Table 4는 Thinking 모드의 중첩 여부를 나눈 표다.|Table 4에서 고정된 모드와 변화시킨 조건은?|Thinking으로 고정하고, 음원 중첩 여부별로 NoMask·AGM·GT 정확도를 비교한다.
+E|2|합성 QA의 답·추론·근거 품질을 사람이 어떻게 평가했는가?|답 정확성;추론 품질;근거성|무작위 합성 QA 표본|모델의 QA 정답률과 합성 데이터의 사람 평정을 분리한다.
+V|T1|4|§3.1.3 Table 1 Human evaluation|table1.csv|metric,mean_rating_1_to_5;Answer Accuracy,4.93;Reasoning Quality,4.94;Groundedness,4.97
+Q|2|analysis|table|supported|A|T1|사람 평정에서 Groundedness의 평균이 4.97로 가장 높다.|세 평균은 어떤 척도의 값인가?|5점 척도에서 답 정확성 4.93, 추론 품질 4.94, 근거성 4.97이다. 백분율 정답률이 아니다.
+Q|2|claim_link|quality|insufficient|C|T1|이 사람 평정만으로 모델이 실제 녹음에서 97%의 정확도로 답한다고 결론 내릴 수 있다.|합성 데이터 품질 근거가 뒷받침하지 않는 것은?|평가 대상은 합성 질문·답의 품질이다. 실제 녹음에서 모델을 실행해 정답률을 측정한 실험이 아니다.
+Q|2|settings|logic|supported|A|T1|사람 평가는 무작위 200개 샘플을 대상으로 했다.|평가 주체·표집·범위를 복원하면?|합성 QA에서 무작위로 고른 200개를 사람이 1–5로 평정했다. 생성 답변에 대한 자동 Judge 평가와 구분한다.
+P|bert|BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding|언어 이해|사전학습 목표 제거와 사전학습 길이 실험은 서로 다른 질문이다. downstream dev 정확도를 사전학습 손실과 혼동하면 안 된다.
+E|1|NSP 제거와 LTR 조건은 개발 세트 성능에 어떤 영향을 주는가?|BERT Base;No NSP;LTR and No NSP|GLUE dev 및 SQuAD 1.1 dev|사전학습 목표 비교. 모델 크기 스윕과 분리한다.
+V|T5|8|Table 5, §5.1 Effect of Pre-training Tasks|table5.csv|model,QNLI_dev_acc_pct,SQuAD1.1_dev_F1;BERT_BASE,88.4,88.5;No_NSP,84.9,87.9;LTR_No_NSP,84.3,77.8
+V|S5|8|§5.1 No NSP and LTR definitions|–|No NSP는 양방향 MLM을 유지한다. LTR & No NSP는 사전학습과 미세조정에서 왼쪽 문맥만 사용한다.
+Q|1|analysis|table|supported|A|T5|NSP를 제거한 양방향 모델은 원형보다 QNLI 개발 정확도가 낮다.|QNLI에서 같은 BERT Base의 차이는?|88.4%에서 84.9%로 3.5%p 하락한다. SQuAD F1 열을 QNLI 정확도로 읽지 않는다.
+Q|1|claim_link|quality|insufficient|C|T5,S5|이 표만으로 NSP가 모든 언어·코퍼스에서 반드시 개선을 낸다고 말할 수 있다.|이 제거 실험에서 정당한 결론 범위는?|이 사전학습 데이터·Base 구성·측정 과제에서의 기여를 보인다. 다른 언어·코퍼스를 바꾸는 외적 타당성 검사는 아니다.
+Q|1|settings|logic|contradicted|C|S5|No NSP는 왼쪽 문맥만 읽도록 바꾼 조건이다.|두 제거 조건이 어떻게 다른가?|No NSP는 양방향 MLM에서 NSP만 제거한다. 왼쪽 문맥 제약을 적용한 것은 별도의 LTR & No NSP다.
+E|2|미세조정 전 사전학습 스텝 수가 MNLI 개발 성능을 바꾸는가?|MLM;LTR;checkpoint step|MNLI dev|각 사전학습 체크포인트를 미세조정한다. 단일 학습 중 dev 곡선과 구분한다.
+V|F5|16|Appendix C.1 Figure 5 및 두 질문·답|fig5.svg|가로축 사전학습 스텝(천 단위), 세로축 미세조정 후 MNLI dev 정확도. 저자는 500K에서 1M으로 늘리면 거의 1%p 이득이라고 기술한다.
+Q|2|analysis|figure|supported|A|F5|BERT Base를 500K보다 1M 스텝까지 사전학습한 후 MNLI에 미세조정하면 정확도가 더 높다.|체크포인트 두 구간과 개선 방향은?|500K 대비 1M 스텝의 MNLI dev 정확도가 약 1%p 높다. 그림에서 더 정밀한 소수점 좌표를 추정할 필요는 없다.
+Q|2|claim_link|logic|contradicted|C|F5|MLM의 수렴이 조금 느리다는 해석은 LTR의 절대 MNLI 정확도가 더 높다는 뜻이다.|수렴 속도와 절대 성능은 같은 결론인가?|아니다. 저자는 수렴 속도는 MLM이 약간 느리지만 절대 MNLI 정확도는 초기부터 대체로 MLM이 앞선다고 구분한다.
+Q|2|settings|logic|supported|C|F5|Figure 5는 사전학습 k스텝 체크포인트에서 미세조정한 결과를 비교한다.|그래프의 가로·세로축은 각각 무엇인가?|가로축은 천 단위 사전학습 스텝 수, 세로축은 해당 체크포인트를 미세조정한 뒤의 MNLI dev 정확도다.
+P|resnet|Deep Residual Learning for Image Recognition|영상 인식|같은 깊이·파라미터 비교와 18→34층 깊이 비교를 구분한다. 그림의 center crop과 표의 10-crop도 동일 측정이 아니다.
+E|1|깊이를 늘릴 때 plain과 residual 네트워크의 오류가 같은 방향으로 움직이는가?|18층/34층;plain/ResNet|ImageNet validation|훈련 곡선과 최종 top-1 결과는 같은 깊이 비교의 보조 시각·평가 뷰로 묶는다.
+V|T2|5|Table 2 Top-1 error, ImageNet validation|table2.csv|depth,plain_top1_error_pct,ResNet_top1_error_pct;18,27.94,27.88;34,28.54,25.03
+V|F4|5|Figure 4 left plain/right ResNet; §4.1|fig4.pdf|가로축 반복 횟수, 세로축 오류율. 얇은 선 훈련 오차, 굵은 선 중앙 crop 검증 오차.
+V|S4|5|§4.1 first residual comparison, option A|–|첫 비교에는 identity shortcut을 쓰고 차원이 증가하면 0으로 패딩한다. 같은 깊이의 plain에 비해 추가 파라미터가 없다.
+Q|1|analysis|table|contradicted|C|T2|깊이를 18에서 34로 늘리면 plain도 ResNet도 top-1 오류율이 감소한다.|깊이 변화의 부호는 두 구조에서 어떻게 다른가?|plain 27.94→28.54%는 악화, ResNet 27.88→25.03%는 개선이다. 정확도가 아니라 오류율이다.
+Q|1|analysis|figure|supported|A|F4|왼쪽 패널의 얇은 훈련 곡선은 깊은 plain의 최적화 어려움을 보여준다.|훈련과 검증 곡선을 구별해 설명하면?|왼쪽 plain-34의 훈련 오차가 plain-18보다 높게 남는다. 얇은 선은 훈련, 굵은 선은 중앙 crop 검증이다. 검증에서만 발생한 현상은 아니다.
+Q|1|claim_link|quality|insufficient|C|F4,S4|이 훈련 곡선만으로 모든 구조에서 모든 깊이에 잔차 연결의 이득이 보장된다.|degradation 해석을 어디까지 지지하는가?|ImageNet의 18/34층과 해당 최적화 조건에서 residual의 이득을 지지한다. 모든 깊이·데이터셋에 대한 보장은 아니다.
+Q|1|settings|logic|contradicted|C|S4|Table 2의 34층 ResNet은 projection shortcut의 추가 파라미터로 plain을 이겼다.|첫 비교에서 차원이 증가할 때 어떤 shortcut을 사용했는가?|option A의 identity와 zero-padding을 사용한다. 같은 깊이의 plain 대비 추가 파라미터가 없다.
+Q|1|settings|logic|supported|C|T2,F4|표의 최종 검증과 그림의 굵은 선은 crop 집계가 다르다.|Figure 4와 Table 2의 검증 절차는?|Figure 4 굵은 선은 center crop 검증 오류이고 Table 2는 10-crop top-1 검증 오류다. 그래프 좌표가 표 마지막 자리와 같을 필요는 없다.
+Q|1|claim_link|logic|supported|C|T2,S4|같은 34층에서 residual의 개선은 단순한 층 수 증가로 설명되지 않는다.|동일 깊이 비교가 추가로 통제하는 것은?|34층에서 plain 28.54%, residual 25.03%로 3.51%p 차이다. 깊이를 고정하고 추가 파라미터 없는 shortcut을 쓴 설계다.
+P|linear|Are Transformers Effective for Time Series Forecasting?|시계열 예측|최고 선형 변형의 Transformer 대비 개선은 개별 변형 또는 단순 Repeat 대비 일관된 우위를 뜻하지 않는다.
+E|1|다변량 예측에서 선형 모델군과 비교 기준의 차이는?|Linear;NLinear;DLinear;FEDformer;Repeat|Exchange·ETTh1의 특정 horizon|같은 벤치마크의 지표/시계열별 예외는 개별 실험으로 중복 계산하지 않는다.
+V|T2|5|Table 2 Exchange 96 및 ETTh1 720, MSE ↓|table2.csv|dataset,horizon,Linear_MSE,NLinear_MSE,DLinear_MSE,FEDformer_MSE,Repeat_MSE;Exchange,96,0.082,0.089,0.081,0.148,0.081;ETTh1,720,0.624,0.440,0.472,0.506,1.339
+V|S5|4|§5.1 compared methods 및 §5.2 quantitative results|–|Repeat는 마지막 관측값 반복이다. 저자는 LTSF-Linear 모델군과 기존 Transformer 기반 방법을 비교한다.
+Q|1|analysis|table|contradicted|C|T2|ETTh1 720에서 세 선형 모델은 각각 FEDformer보다 MSE가 낮다.|모델군의 최고값과 각 모델의 결과가 일치하는가?|NLinear 0.440, DLinear 0.472는 0.506보다 낮지만 Linear 0.624는 높다. 모델군의 best와 개별 변형은 다르다.
+Q|1|claim_link|logic|contradicted|C|T2,S5|Exchange 96의 최저 선형 MSE는 Repeat보다 엄격하게 작다.|선형 기준선의 강점을 해석할 때 포함할 동률은?|DLinear와 Repeat는 0.081로 동률이다. Transformer보다 좋은 것과 모든 단순 기준선보다 좋은 것은 다르다.
+Q|1|settings|logic|supported|C|T2,S5|Repeat는 과거 마지막 값을 예측 기간 내내 반복하는 대조군이다.|이 기준선과 평가 지표의 방향은?|마지막 관측값을 반복하고 MSE는 작을수록 좋다. 학습된 선형 모델로 분류하지 않는다.
+E|2|과거 입력 길이를 늘릴 때 장기 예측 오차는 어떻게 변하는가?|look-back L 스윕;모델군 비교|Traffic·Electricity, 720-step|예측 길이를 고정하고 과거 창을 조작한다. Table 2의 horizon 스윕과 분리한다.
+V|F4|6|Figure 4(a) Traffic; §5.3 논의는 p.5|traffic_720.pdf|가로축 look-back 길이, 세로축 MSE. 출력 길이 720인 Traffic 패널만 발췌.
+V|S4|5|§5.3 마지막 단락 (look-back sweep)|–|L을 24에서 720까지 변화시키고 T=720에서 비교. 저자는 긴 입력에서 선형 모델들의 전반적인 개선과 기존 Transformer의 악화 또는 정체를 논한다.
+Q|2|analysis|figure|supported|A|F4,S4|Traffic의 720-step 예측에서 과거 창을 길게 주면 선형 모델들의 MSE가 전반적으로 낮아진다.|Traffic 패널의 추세와 오차 방향은?|긴 과거 창에서 선형 계열 곡선은 대체로 더 낮은 MSE를 보인다. 모든 인접한 두 점에서의 엄격한 단조 감소까지 요구하지 않는다.
+Q|2|claim_link|quality|insufficient|C|F4,S4|Traffic 패널 하나가 모든 Transformer가 긴 과거의 시간 순서를 잃는 인과 기제를 입증한다.|그래프가 직접 관찰한 것과 해석은 어떻게 다른가?|고정 horizon의 모델별 예측 오차 변화가 직접 측정값이다. 전체 아키텍처의 순서 정보 손실을 직접 측정하거나 원인을 분리한 그래프가 아니다.
+Q|2|settings|logic|supported|C|F4,S4|Figure 4(a)에서 예측 기간은 고정되고 입력 창만 변한다.|실험의 독립변수와 고정값은?|look-back 길이 L이 가로축에서 변하며, Traffic의 출력 horizon T는 720 step으로 고정된다.
+P|rainbow|Rainbow: Combining Improvements in Deep Reinforcement Learning|강화학습|57개 게임의 중앙값을 게임별 우승률로 해석하면 결론이 달라진다. 학습 중 측정과 best snapshot 재평가도 구분해야 한다.
+E|1|훈련 데이터 효율에서 Rainbow가 DQN 계열을 언제 따라잡는가?|Rainbow;DQN;발표된 기준선|57 Atari 게임의 정규화 점수 중앙값|학습 중 주기적으로 평가하는 곡선. 훈련 후 선택된 snapshot을 다시 평가하는 설계와 구분한다.
+V|F1|1|Figure 1 (Rainbow 및 DQN), Analysis p.5|figure1.pdf|가로축 백만 프레임, 세로축 인간 정규화 점수 중앙값. 저자 캡션의 7M/44M 비교와 5점 이동 평균.
+V|S4|4|Experimental Methods, Evaluation Methodology|–|게임별 무작위 점수는 0%, 평균 인간 전문가 점수는 100%에 맞춘다. 게임별 정규화 후 57개 중앙값을 계산한다.
+Q|1|analysis|figure|supported|A|F1|Rainbow는 약 7M 프레임에 DQN의 최종 성능 수준에 이른다.|7M과 44M은 각각 무엇에 대한 비교인가?|57게임 중앙값에서 약 7M은 DQN의 최종 수준, 44M 이내는 비교한 기준선들의 최고 최종 수준을 넘어서는 시점이다. 모든 게임의 개별 시점이 아니다.
+Q|1|claim_link|quality|insufficient|C|F1,S4|중앙값 곡선의 우위만으로 57개 게임 각각에서 Rainbow가 DQN보다 높다고 결론 낼 수 있다.|집계 수준이 허용하는 결론은?|중앙값 기준의 표본 효율 개선을 지지한다. 중앙값 하나는 게임별 개선·악화의 분포를 결정하지 않는다.
+Q|1|settings|logic|contradicted|C|F1,S4|세로축은 인간 점수를 넘긴 게임 수다.|Figure 1의 정규화와 집계는?|각 게임에서 무작위=0%, 인간 전문가 평균=100%로 점수를 환산한 뒤 중앙값을 낸다. 게임 수나 승률이 아니다.
+E|2|선택한 최고 snapshot의 시작 상태에 따라 성능이 달라지는가?|no-op starts;human starts|57게임, best snapshots|두 시작 프로토콜에서 학습 종료 후 선택된 snapshot을 평가한다.
+V|T2|5|Table 2 Median normalized scores of best snapshots|table2.csv|agent,no_op_median_pct,human_starts_median_pct;DQN,79,68;Distributional_DQN,164,125;Rainbow,223,153
+Q|2|analysis|table|supported|A|T2|Rainbow의 중앙값은 두 시작 조건에서 모두 Distributional DQN보다 높다.|조건별 비교값은?|no-op에서 223% 대 164%, human starts에서 153% 대 125%다. 같은 조건끼리 비교한다.
+Q|2|claim_link|logic|contradicted|C|T2|153%는 no-op starts, 223%는 human starts에서의 Rainbow 점수다.|시작 상태를 바꾸어도 결과 해석이 같은가?|대응이 반대다. no-op 223%, human starts 153%로 시작 프로토콜에 따라 집계 점수가 다르다.
+Q|2|settings|logic|supported|A|S4,T2|no-op starts에서는 에피소드 시작에 최대 30번의 무행동을 삽입한다.|두 재평가 프로토콜의 시작 상태는?|no-op은 시작에 무작위로 최대 30 no-op을 넣고, human starts는 인간 전문가 궤적 초기 부분에서 뽑은 상태에서 시작한다.
+P|flash|FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness|GPU 시스템|학습 전체 시간과 attention 커널의 시간·메모리는 서로 다른 측정이다. exact 구현과 block-sparse 근사 변형을 구분한다.
+E|1|BERT-large 단일 노드 학습에서 목표 정확도에 이르는 시간이 단축되는가?|Nvidia MLPerf 1.1;FlashAttention|동일 초기화의 BERT-large|최종 정확도 우열이 아니라 같은 목표까지의 경과 시간을 비교한다.
+V|T1|7|§4.1 Table 1 Training time of BERT-large|table1.csv|implementation,mean_minutes,reported_plusminus_minutes;Nvidia_MLPerf_1.1,20.0,1.5;FlashAttention,17.4,1.4
+Q|1|analysis|table|supported|A|T1|동일 목표에서 FlashAttention의 평균 학습 시간은 17.4분으로 더 짧다.|학습 전체 시간의 절대 차이와 기준값은?|기준 20.0분에서 17.4분으로 2.6분 줄었다. 시간 감소율은 13%이며 속도비 20.0/17.4는 약 1.15다.
+Q|1|claim_link|quality|insufficient|C|T1|Table 1의 단축은 BERT 최종 정확도가 15%p 높아졌다는 증거다.|이 실험이 논문의 어떤 주장을 검사하는가?|동일 목표에 도달하기까지 더 빠르다는 근거다. 최종 정확도 차이는 측정하지 않았다.
+Q|1|settings|logic|contradicted|C|T1|Table 1의 시간은 1개 GPU에서 단 한 번 실행한 값이다.|자원·반복·종료 기준은?|8개 A100, 10회 평균이며 masked LM 정확도 72.0%가 종료 기준이다. 두 구현은 같은 MLPerf 초기화에서 시작한다.
+E|2|시퀀스 길이에 따른 attention 단위 비용은 어떻게 변하는가?|표준 exact;FlashAttention;근사·희소 기준선|forward+backward 시간과 attention 메모리|동일 커널 벤치마크의 두 패널을 묶고 end-to-end BERT와 분리한다.
+V|F3|9|Figure 3 right memory / left runtime; §4.3 p.9–10|attention_benchmarks.pdf|가로축 시퀀스 길이, 왼쪽은 순·역전파 시간, 오른쪽은 메모리. 원문에서 dense FlashAttention 메모리는 선형, 시간은 이차 증가로 해석한다.
+V|S4|10|§4.3 Runtime / Memory Footprint|–|저자는 exact FlashAttention의 런타임은 길이에 이차로 증가하고 메모리는 선형 증가한다고 설명한다. block-sparse 변형과 구분한다.
+V|E6A|30|Appendix E.6 Setup|–|40GB A100 한 장, 8 heads·head dimension 64·batch size 16. 시간 측정에서 dropout=0.1과 길이 N−20에서 N 사이 padding mask를 사용하며 100회 평균을 낸다.
+V|E6B|31|Appendix E.6, Table 8 및 Setup 계속|–|메모리는 forward+backward에서 dropout과 masking 없이 측정한다. BlockSparse·Longformer·BigBird 기준선은 라이브러리 문제로 backward masking을 적용하지 않았다는 예외가 있다.
+Q|2|analysis|figure|supported|A|F3,S4|오른쪽 패널에서 FlashAttention의 메모리 사용량은 길이에 대해 선형으로 증가한다.|두 패널의 세로축과 관찰 결과는?|오른쪽은 attention 메모리로 FlashAttention이 선형 증가한다. 왼쪽은 forward+backward 시간이다. 메모리 추세를 그대로 시간 추세로 옮길 수 없다.
+Q|2|claim_link|logic|contradicted|C|F3,S4|dense exact FlashAttention은 시퀀스 길이에 대해 런타임도 선형이다.|IO 절감은 시간 복잡도 해석에 어떤 제약을 두는가?|표준 exact 기준선보다 빠르지만 dense 런타임은 길이에 대해 이차로 증가한다. 메모리 개선이나 희소 변형의 결과를 dense 시간에 적용하면 안 된다.
+Q|2|settings|logic|supported|A|F3,E6A,E6B|Figure 3을 위한 커널 벤치마크는 단일 40GB A100에서 수행했다.|BERT 전체 학습과 다른 장비 및 두 패널의 측정 조건은?|40GB HBM의 A100 한 장에서 측정했다. 시간 패널의 기본 조건은 dropout과 padding mask를 사용하지만 메모리 패널은 둘 없이 측정했다. 일부 희소 기준선의 masking 예외도 보존한다. 8개 A100의 BERT 전체 학습과 구분한다.

@@ -1,0 +1,195 @@
+{
+  "schema_version": "paper-scorecard-v1",
+  "paper_id": "linear",
+  "rubric_revision": "2026-11-30",
+  "checks_file": "evaluation_revised.jsonl",
+  "annotation_status": "assistant_draft",
+  "inventory_review_status": "assistant_draft",
+  "pdf_sha256": "97abddd1821cc72942c8d7ddde7e99466bb91f1bddc37c2b54e0e97be7b5be1b",
+  "inventory_sha256": "59712cfe8337455160871cdfcebf105a012a38e1ae5d62f37cc03a7dfc94536b",
+  "checks_sha256": "a0290f36771b383325098c2eb3ecb492594c6bfe2010fa1a97c6272566125a5b",
+  "distinct_criteria": 6,
+  "experiments": [
+    {
+      "id": "LINEAR-E01",
+      "question": "다변량 예측에서 선형 모델군과 비교 기준의 차이는?",
+      "varied_conditions": [
+        "Linear",
+        "NLinear",
+        "DLinear",
+        "FEDformer",
+        "Repeat"
+      ],
+      "evaluation_units": [
+        "Exchange·ETTh1의 특정 horizon"
+      ],
+      "protocol": "같은 벤치마크의 지표/시계열별 예외는 개별 실험으로 중복 계산하지 않는다.",
+      "boundary_rule": "같은 벤치마크의 지표/시계열별 예외는 개별 실험으로 중복 계산하지 않는다.",
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "Table 2 Exchange 96 및 ETTh1 720, MSE ↓"
+        },
+        {
+          "pdf_page": 4,
+          "locator": "§5.1 compared methods 및 §5.2 quantitative results"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "LINEAR-QA01-C01",
+          "kind": "analysis",
+          "question": "모델군의 최고값과 각 모델의 결과가 일치하는가?",
+          "pass_if": "NLinear 0.440, DLinear 0.472는 0.506보다 낮지만 Linear 0.624는 높다. 모델군의 best와 개별 변형은 다르다.",
+          "zero_if": "비교값·단위·부호·실험 조건을 바꾸거나 비교를 누락하면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 5,
+              "locator": "Table 2 Exchange 96 및 ETTh1 720, MSE ↓"
+            }
+          ],
+          "applies_to": [
+            "LINEAR-E01"
+          ]
+        },
+        {
+          "id": "LINEAR-QA02-C01",
+          "kind": "claim_link",
+          "question": "선형 기준선의 강점을 해석할 때 포함할 동률은?",
+          "pass_if": "DLinear와 Repeat는 0.081로 동률이다. Transformer보다 좋은 것과 모든 단순 기준선보다 좋은 것은 다르다.",
+          "zero_if": "주장과 결과의 연결이 없거나 명시한 범위를 넘어 일반화하면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 5,
+              "locator": "Table 2 Exchange 96 및 ETTh1 720, MSE ↓"
+            },
+            {
+              "pdf_page": 4,
+              "locator": "§5.1 compared methods 및 §5.2 quantitative results"
+            }
+          ],
+          "applies_to": [
+            "LINEAR-E01"
+          ]
+        },
+        {
+          "id": "LINEAR-QA03-C01",
+          "kind": "settings",
+          "question": "이 기준선과 평가 지표의 방향은?",
+          "pass_if": "마지막 관측값을 반복하고 MSE는 작을수록 좋다. 학습된 선형 모델로 분류하지 않는다.",
+          "zero_if": "다른 조건의 설정으로 바꾸거나 적용 단위·절차가 틀리면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 5,
+              "locator": "Table 2 Exchange 96 및 ETTh1 720, MSE ↓"
+            },
+            {
+              "pdf_page": 4,
+              "locator": "§5.1 compared methods 및 §5.2 quantitative results"
+            }
+          ],
+          "applies_to": [
+            "LINEAR-E01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LINEAR-E02",
+      "question": "과거 입력 길이를 늘릴 때 장기 예측 오차는 어떻게 변하는가?",
+      "varied_conditions": [
+        "look-back L 스윕",
+        "모델군 비교"
+      ],
+      "evaluation_units": [
+        "Traffic·Electricity, 720-step"
+      ],
+      "protocol": "예측 길이를 고정하고 과거 창을 조작한다. Table 2의 horizon 스윕과 분리한다.",
+      "boundary_rule": "예측 길이를 고정하고 과거 창을 조작한다. Table 2의 horizon 스윕과 분리한다.",
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Figure 4(a) Traffic; §5.3 논의는 p.5"
+        },
+        {
+          "pdf_page": 5,
+          "locator": "§5.3 마지막 단락 (look-back sweep)"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "LINEAR-QA04-C01",
+          "kind": "analysis",
+          "question": "Traffic 패널의 추세와 오차 방향은?",
+          "pass_if": "긴 과거 창에서 선형 계열 곡선은 대체로 더 낮은 MSE를 보인다. 모든 인접한 두 점에서의 엄격한 단조 감소까지 요구하지 않는다.",
+          "zero_if": "비교값·단위·부호·실험 조건을 바꾸거나 비교를 누락하면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "Figure 4(a) Traffic; §5.3 논의는 p.5"
+            },
+            {
+              "pdf_page": 5,
+              "locator": "§5.3 마지막 단락 (look-back sweep)"
+            }
+          ],
+          "applies_to": [
+            "LINEAR-E02"
+          ]
+        },
+        {
+          "id": "LINEAR-QA05-C01",
+          "kind": "claim_link",
+          "question": "그래프가 직접 관찰한 것과 해석은 어떻게 다른가?",
+          "pass_if": "고정 horizon의 모델별 예측 오차 변화가 직접 측정값이다. 전체 아키텍처의 순서 정보 손실을 직접 측정하거나 원인을 분리한 그래프가 아니다.",
+          "zero_if": "주장과 결과의 연결이 없거나 명시한 범위를 넘어 일반화하면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "Figure 4(a) Traffic; §5.3 논의는 p.5"
+            },
+            {
+              "pdf_page": 5,
+              "locator": "§5.3 마지막 단락 (look-back sweep)"
+            }
+          ],
+          "applies_to": [
+            "LINEAR-E02"
+          ]
+        },
+        {
+          "id": "LINEAR-QA06-C01",
+          "kind": "settings",
+          "question": "실험의 독립변수와 고정값은?",
+          "pass_if": "look-back 길이 L이 가로축에서 변하며, Traffic의 출력 horizon T는 720 step으로 고정된다.",
+          "zero_if": "다른 조건의 설정으로 바꾸거나 적용 단위·절차가 틀리면 0점.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "Figure 4(a) Traffic; §5.3 논의는 p.5"
+            },
+            {
+              "pdf_page": 5,
+              "locator": "§5.3 마지막 단락 (look-back sweep)"
+            }
+          ],
+          "applies_to": [
+            "LINEAR-E02"
+          ]
+        }
+      ]
+    }
+  ]
+}

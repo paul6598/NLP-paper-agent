@@ -1,0 +1,24 @@
+{
+  "schema_version": "paper-evaluation-v2",
+  "paper_id": "audio",
+  "input_mode": "pdf_only_end_to_end",
+  "split": "candidate_not_frozen",
+  "annotation_status": "assistant_draft",
+  "human_author": null,
+  "human_reviewer": null,
+  "pdf_sha256": "3884323c4cdd8736f9651a07c0cca3cb6cd262ba2e92c9ed509982ac5a78efaf",
+  "local_pdf": "data/audio/paper.pdf",
+  "source_note": "판본/공개 URL은 data/README.md. local_pdf는 프로젝트 루트 기준 경로. PDF SHA256을 입력 manifest와 대조.",
+  "inventory_coverage_complete": true,
+  "result_setting_coverage": "selected_checks_not_exhaustive",
+  "known_gaps": [
+    "assistant 작성 전체 목록 초안: 실험 경계/수치/claim 연결을 사람이 교차 검토해야 함.",
+    "결과·설정 기준은 주요 요건의 표본이며 모든 사실의 전수 정답은 아님.",
+    "새 reference를 사용한 Agent 실행 및 독립 judge 평가 미수행."
+  ],
+  "history_note": "v1 문항은 archive/evaluation_v1.jsonl로 보존. HLAS/CALM은 기존 출력을 본 뒤 기준을 보완했으므로 독립 test가 아니다.",
+  "pdf_page_count": 21,
+  "source_binding_ready": true,
+  "source_review_method": "local_pdf_text_with_table_and_caption_crosscheck",
+  "audit_record": "coverage_audit.json"
+}
