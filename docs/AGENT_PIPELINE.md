@@ -74,10 +74,12 @@ flowchart TD
 
 | 산출물 | 확인할 내용 |
 |---|---|
-| `inspection.md` | 논문 개요, 실험 목차, 비교 설계·절차, 핵심 결과, 해석 범위, 추가 확인 사항 |
+| `inspection.md` | 논문 개요, 실험 목차, 비교 설계·절차, 핵심 결과, 주장 연결, 해석 범위, 재현 설정, 추가 확인 사항 |
 | `inspection.json` | `paper_id`, `inventory`, 실험별 처리 기록 `experiments`, 전체 `run_status` |
 | `experiments/E001.json` 등 | 실험 정의, 결과·설정·인용, 처리 상태, 제공한 텍스트 페이지와 이미지, 도구 이력 |
 | `stages/*.json` 및 `calls/*.json` | 논리 단계별 실제 프롬프트·응답과 요청 캐시. `run_status.json`에서 논리 호출과 실제 요청·캐시 사용 횟수를 확인한다. |
+
+Markdown은 저장된 분석 JSON에서 코드가 만든다. 실제 인용에 쓰인 블록과 이미지 ID는 JSON에서 확인할 수 있다.
 
 모델 기본값은 OpenRouter의 `nvidia/nemotron-3.5-super-vl:free`다. 목록과 실험 분석의 요청은 `temperature=0`, `max_tokens=10000`을 사용한다. PDF 해시와 프롬프트·모델·이미지·생성 설정을 포함한 요청이 같고 같은 출력 폴더에 성공 응답이 있으면 재사용한다. 새 호출을 비교할 때는 이러한 조건을 고정한다.
 

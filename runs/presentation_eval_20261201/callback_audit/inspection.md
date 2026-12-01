@@ -36,39 +36,14 @@ Bertrand \& Mullainathan (2004) 현장 실험: 가짜 이력서에 백인풍/아
 
 전체 샘플에서 백인풍 이름 이력서의 콜백률은 9.65%로 아프리카계 미국인풍 이름 6.45%보다 3.20%p(50%) 높으며 p=0.0000로 유의하다. 도시별로 Chicago(8.06% vs 5.40%, p=0.0057)와 Boston(11.63% vs 7.76%, p=0.0023) 모두 유의한 격차가 있다. 성별/직종별로는 Females(9.89% vs 6.63%, p=0.0003), Females administrative(10.46% vs 6.55%, p=0.0003)에서 유의하나 Females sales(8.37% vs 6.83%, p=0.3523)와 Males(8.87% vs 5.83%, p=0.0513)에서는 유의 수준 미달 또는 경계적이다. 고용주-광고 수준에서는 Equal treatment 88.13%, Whites favored 8.39%, African-Americans favored 3.48%로 대칭성 검정 p\<0.0000이다. 백인 이름 효과는 약 8년 추가 경력과 동등하다는 보조적 관점이 있다.
 
-<details>
-<summary>논문에 명시된 재현 설정</summary>
-
-- **이력서 품질 수준** · 고품질 2부, 저품질 2부 (shared) · p006\_b004, p006\_b005
-- **이름 인종 배정** · 고품질 1부와 저품질 1부에 아프리카계 미국인풍 이름, 나머지 고품질 1부와 저품질 1부에 백인풍 이름 무작위 배정 (shared) · p006\_b004, p006\_b005
-- **성별 이름 사용 규칙** · 세일즈 직종은 남녀 이름 모두 사용, 행정/사무직은 거의 전적으로 여성 이름 사용 (shared) · p006\_b004, p006\_b005
-- **전화번호 배정** · 인종/성별/도시/이력서 품질 셀별 동일한 가상 전화번호 사용 (shared) · p006\_b004, p006\_b005
-- **우편 주소 배정** · 보스턴과 시카고 5자리 우편번호별 최대 3개 주소, 이력서 전체에 무작위 배정 (shared) · p006\_b003
-- **이메일 주소 배정** · 도시별 4개 중립 이메일 주소, 대부분 고품질 이력서에 추가 (shared) · p006\_b003
-- **서식 및 커버레터** · 글꼴, 레이아웃, 커버레터 스타일 무작위 선택 (shared) · p006\_b004, p006\_b005
-- **발송 방식** · 팩스(일부 우편) (shared) · p006\_b004, p006\_b005
-- **수집 기간** · 2001년 7월\~2002년 1월 (Boston) · p006\_b009
-- **수집 기간** · 2001년 7월\~2002년 5월 (Chicago) · p006\_b009
-- **광고 출처** · The Boston Globe와 The Chicago Tribune 일요일판 구인 광고 (shared) · p006\_b009
-- **직종 범주** · 세일즈, 행정 지원, 사무, 고객 서비스 (shared) · p006\_b009
-- **광고 제외 기준** · 지원자가 전화하거나 직접 방문하도록 요구하는 광고 제외 (shared) · p006\_b009
-- **콜백 측정 정의** · 전화 또는 이메일 회신으로 인터뷰 초청 여부 측정, 고용주 메시지 내용으로 이력서-광고 쌍에 매칭 (shared) · p006\_b008
-- **측정 불가 결과** · 가상 주소로 인한 우편 연락은 측정 불가 (shared) · p006\_b007
-- **이메일 회신 비율** · 매우 적음 (shared) · p006\_b008
-- **동일 광고 내 동일 이름 중복 금지** · 하나의 광고에 동일한 이름을 가진 이력서 여러 부 발송 금지 (shared) · p006\_b009
-- **광고당 이력서 발송 수** · 대부분 4부(고품질 2, 저품질 2), 이력서 은행에 적합한 이력서가 부족한 경우 2부 (shared) · p006\_b008
-- **평등 고용주 명시 여부 기록** · 광고가 'Equal Opportunity Employer'를 명시하는지 기록 (shared) · p006\_b009
-
-</details>
-
 ### 이 실험이 뒷받침하는 주장
 
 - **이름의 인종적 음성만으로 콜백 격차가 설명되며, 백인 이름은 약 8년 추가 경력과 동등한 효과를 가진다.**
   - 전체 샘플 White 9.65% vs African-American 6.45%, 차이 3.20%p(50%), p=0.0000; 백인 이름 효과 ≈ 8년 추가 경력.
-  - 실험 결과는 이름 조작만으로 50% 콜백 격차가 발생함을 보여주며, Table 5 경험 계수를 통해 약 8년 경력과 동등하다고 벤치마크한다. 이는 인과적 귀인을 강화하지만, 이름과 인종의 혼동 가능성은 Section IV에서 논의된다. · p002\_b004, p008\_b004
+  - 실험 결과는 이름 조작만으로 50% 콜백 격차가 발생함을 보여주며, Table 5 경험 계수를 통해 약 8년 경력과 동등하다고 벤치마크한다. 이는 인과적 귀인을 강화하지만, 이름과 인종의 혼동 가능성은 Section IV에서 논의된다.
 - **고용주-광고 수준에서 백인 선호가 아프리카계 미국인 선호보다 통계적으로 유의하게 높다.**
   - Equal treatment 88.13%, Whites favored 8.39%, African-Americans favored 3.48%, p\<0.0000.
-  - 광고 단위 대칭성 검정 결과 Whites favored 8.39% vs African-Americans favored 3.48%, p\<0.0000로 백인 선호가 더 빈번함을 뒷받침한다. · p009\_b001, p009\_b004
+  - 광고 단위 대칭성 검정 결과 Whites favored 8.39% vs African-Americans favored 3.48%, p\<0.0000로 백인 선호가 더 빈번함을 뒷받침한다.
 
 ### 결과 해석과 적용 범위
 
@@ -76,6 +51,28 @@ Bertrand \& Mullainathan (2004) 현장 실험: 가짜 이력서에 백인풍/아
   - 우편 연락은 가상 주소로 측정 불가하므로 콜백 결과에 포함되지 않으며, 이는 결과 측정의 한계로 남는다.
 - **해석 범위** · 결과 측정은 콜백으로 한정되며 채용/임금 결과는 측정 불가.
   - 콜백은 인터뷰 초청을 측정할 뿐 최종 채용이나 임금 격차로 일반화할 수 없으며, 이는 연구 결과의 적용 범위를 제한한다.
+
+### 논문에 명시된 재현 설정
+
+- **이력서 품질 수준** · 고품질 2부, 저품질 2부 (shared)
+- **이름 인종 배정** · 고품질 1부와 저품질 1부에 아프리카계 미국인풍 이름, 나머지 고품질 1부와 저품질 1부에 백인풍 이름 무작위 배정 (shared)
+- **성별 이름 사용 규칙** · 세일즈 직종은 남녀 이름 모두 사용, 행정/사무직은 거의 전적으로 여성 이름 사용 (shared)
+- **전화번호 배정** · 인종/성별/도시/이력서 품질 셀별 동일한 가상 전화번호 사용 (shared)
+- **우편 주소 배정** · 보스턴과 시카고 5자리 우편번호별 최대 3개 주소, 이력서 전체에 무작위 배정 (shared)
+- **이메일 주소 배정** · 도시별 4개 중립 이메일 주소, 대부분 고품질 이력서에 추가 (shared)
+- **서식 및 커버레터** · 글꼴, 레이아웃, 커버레터 스타일 무작위 선택 (shared)
+- **발송 방식** · 팩스(일부 우편) (shared)
+- **수집 기간** · 2001년 7월\~2002년 1월 (Boston)
+- **수집 기간** · 2001년 7월\~2002년 5월 (Chicago)
+- **광고 출처** · The Boston Globe와 The Chicago Tribune 일요일판 구인 광고 (shared)
+- **직종 범주** · 세일즈, 행정 지원, 사무, 고객 서비스 (shared)
+- **광고 제외 기준** · 지원자가 전화하거나 직접 방문하도록 요구하는 광고 제외 (shared)
+- **콜백 측정 정의** · 전화 또는 이메일 회신으로 인터뷰 초청 여부 측정, 고용주 메시지 내용으로 이력서-광고 쌍에 매칭 (shared)
+- **측정 불가 결과** · 가상 주소로 인한 우편 연락은 측정 불가 (shared)
+- **이메일 회신 비율** · 매우 적음 (shared)
+- **동일 광고 내 동일 이름 중복 금지** · 하나의 광고에 동일한 이름을 가진 이력서 여러 부 발송 금지 (shared)
+- **광고당 이력서 발송 수** · 대부분 4부(고품질 2, 저품질 2), 이력서 은행에 적합한 이력서가 부족한 경우 2부 (shared)
+- **평등 고용주 명시 여부 기록** · 광고가 'Equal Opportunity Employer'를 명시하는지 기록 (shared)
 
 ### 추가 확인이 필요한 사항
 
@@ -96,29 +93,14 @@ Bertrand \& Mullainathan (2004) 현장 실험: 가짜 이력서에 백인풍/아
 
 주관적 품질 측정에서 백인 이름은 저품질 8.50%에서 고품질 10.79%로 콜백이 2.29%p(27% 상대 증가, p=0.0557) 상승한 반면, 아프리카계 미국인 이름은 6.19%에서 6.70%로 0.51%p(8% 상대 증가, p=0.6084, 유의하지 않) 상승에 그침. 인종 간 콜백 수익률 격차가 크나, 백인 효과는 경계적 유의성이고 아프리카계 미국인 효과는 유의하지 않으며 인종 간 직접 차이 검정은 보고되지 않음.
 
-<details>
-<summary>논문에 명시된 재현 설정</summary>
-
-- **광고당 발송 이력서 수** · 4(고품질 2개, 저품질 2개) 개 (shared) · p009\_b005, p009\_b008
-- **분석 샘플** · 전체 4,870개(White 2,435, African-American 2,435) 이력서 (shared) · p010\_b001, p010\_b002, p010\_b003, p010\_b004, p010\_b005, p010\_b006, p010\_b007, p010\_b008, p010\_b009, p010\_b010, p010\_b011, p010\_b012, p010\_b013, p010\_b014, p010\_b015, p010\_b016
-- **발송 이력서 수** · 1,223 개 (White 고품질) · p011\_b001, p011\_b006
-- **발송 이력서 수** · 1,212 개 (White 저품질) · p011\_b001, p011\_b006
-- **발송 이력서 수** · 1,223 개 (African-American 고품질) · p011\_b001, p011\_b006
-- **발송 이력서 수** · 1,212 개 (African-American 저품질) · p011\_b001, p011\_b006
-- **품질 분류 기준** · Section II 주관적 품질 분류(Table 3: 경력, 고용 공백, 재학 중 근무, 군 경험, 이메일, 수상, 컴퓨터 기술, 특수 기술 등) (shared) · p009\_b005, p010\_b001, p010\_b002, p010\_b003, p010\_b004, p010\_b005, p010\_b006, p010\_b007, p010\_b008, p010\_b009, p010\_b010, p010\_b011, p010\_b012, p010\_b013, p010\_b014, p010\_b015, p010\_b016
-- **통계 검정** · 인종 내 품질 그룹 간 비율 등가 검정(귀무가설: 품질 간 콜백률 동일) (shared) · p011\_b001, p011\_b006
-- **보고 지표** · 콜백률(%), 고/저 비율, 차이(백분율 포인트), p-값 (shared) · p011\_b001, p011\_b006
-
-</details>
-
 ### 이 실험이 뒷받침하는 주장
 
 - **아프리카계 미국인 지원자는 백인 지원자보다 유사한 자격 증명의 개선에 대해 콜백 증가 폭이 훨씬 작다**
   - 지원됨(기술적 격차 큼, 통계적 직접 비교는 미보고)
-  - 주관적 품질 측정(Panel A)에서 백인은 저품질 8.50%에서 고품질 10.79%로 2.29%p(p=0.0557) 증가한 반면, 아프리카계 미국인은 6.19%에서 6.70%로 0.51%p(p=0.6084, 유의하지 않) 증가하여 수익률 격차가 존재함을 시사한다. 단 백인 효과는 p=0.0557로 경계적 유의성만 보이고 아프리카계 미국인 효과는 유의하지 않아 인종 간 차이의 통계적 직접 검정은 보고되지 않았다. · p011\_b001, p011\_b006
+  - 주관적 품질 측정(Panel A)에서 백인은 저품질 8.50%에서 고품질 10.79%로 2.29%p(p=0.0557) 증가한 반면, 아프리카계 미국인은 6.19%에서 6.70%로 0.51%p(p=0.6084, 유의하지 않) 증가하여 수익률 격차가 존재함을 시사한다. 단 백인 효과는 p=0.0557로 경계적 유의성만 보이고 아프리카계 미국인 효과는 유의하지 않아 인종 간 차이의 통계적 직접 검정은 보고되지 않았다.
 - **주관적 품질 분류는 Section II에서 설명된 이력서 특성에 기반한다**
   - 방법 선택 확인됨
-  - Table 3에 따르면 고품질 이력서는 경력 약 1년 더 많음, 고용 공백 적음, 재학 중 근무 및 군 경험 더 많음, 이메일·수상·컴퓨터·특수 기술 보유 비율이 더 높음. 이름 무작위 배정으로 인종 간 이력서 특성 차이는 없음. · p009\_b005, p010\_b001, p010\_b002, p010\_b003, p010\_b004, p010\_b005, p010\_b006, p010\_b007, p010\_b008, p010\_b009, p010\_b010, p010\_b011, p010\_b012, p010\_b013, p010\_b014, p010\_b015, p010\_b016
+  - Table 3에 따르면 고품질 이력서는 경력 약 1년 더 많음, 고용 공백 적음, 재학 중 근무 및 군 경험 더 많음, 이메일·수상·컴퓨터·특수 기술 보유 비율이 더 높음. 이름 무작위 배정으로 인종 간 이력서 특성 차이는 없음.
 
 ### 결과 해석과 적용 범위
 
@@ -128,6 +110,18 @@ Bertrand \& Mullainathan (2004) 현장 실험: 가짜 이력서에 백인풍/아
   - 백인 품질 효과는 p=0.0557로 5% 수준에서 경계적 유의성만 보이며, 아프리카계 미국인 효과는 유의하지 않음. 따라서 '인종 간 수익률 격차'는 기술적으로 크지만 통계적 직접 비교 증거는 제한적임.
 - **미확인 사항** · Section II의 주관적 품질 분류 세부 기준이 본 페이지에서 완전히 기술되지 않음.
   - 주관적 품질 분류의 구체적 절차(누가, 어떻게, 어떤 기준으로 고/저를 판정했는지)는 Table 3의 특성 목록 외에 상세히 명시되지 않음.
+
+### 논문에 명시된 재현 설정
+
+- **광고당 발송 이력서 수** · 4(고품질 2개, 저품질 2개) 개 (shared)
+- **분석 샘플** · 전체 4,870개(White 2,435, African-American 2,435) 이력서 (shared)
+- **발송 이력서 수** · 1,223 개 (White 고품질)
+- **발송 이력서 수** · 1,212 개 (White 저품질)
+- **발송 이력서 수** · 1,223 개 (African-American 고품질)
+- **발송 이력서 수** · 1,212 개 (African-American 저품질)
+- **품질 분류 기준** · Section II 주관적 품질 분류(Table 3: 경력, 고용 공백, 재학 중 근무, 군 경험, 이메일, 수상, 컴퓨터 기술, 특수 기술 등) (shared)
+- **통계 검정** · 인종 내 품질 그룹 간 비율 등가 검정(귀무가설: 품질 간 콜백률 동일) (shared)
+- **보고 지표** · 콜백률(%), 고/저 비율, 차이(백분율 포인트), p-값 (shared)
 
 ### 추가 확인이 필요한 사항
 
@@ -148,37 +142,11 @@ Bertrand \& Mullainathan (2004) 현장 실험: 가짜 이력서에 백인풍/아
 
 예측 품질 고/저 그룹 간 콜백률 차이는 백인 6.42%p(p=0.0000), 아프리카계 미국인 3.23%p(p=0.0104)로 두 인종 모두 유의미하게 양수이나, 백인의 고/저 비율(1.89)이 아프리카계 미국인(1.60)보다 높아 인종 간 수익률 격차가 존재한다.
 
-<details>
-<summary>논문에 명시된 재현 설정</summary>
-
-- **예측 품질 추정용 표본 비율** · 1/3 (random subsample) (shared) · p011\_b006, p011\_b009
-- **예측 콜백 산출 및 고/저 분류 대상 표본 비율** · 2/3 (remaining resumes) (shared) · p011\_b006, p011\_b009
-- **고/저 품질 분류 기준** · 예측 콜백의 중간값(median) (shared) · p011\_b006, p011\_b009
-- **추정 모형** · probit regression of callback dummy (shared) · p011\_b006, p011\_b009
-- **회귀 통제 변수** · 이력서 특성(Table 3), 성별 더미, 도시 더미, 6개 직종 더미, 채용 공고 직무 요구 사항 더미 벡터 (shared) · p011\_b006, p011\_b009
-- **검정 방법** · 인종 내 품질 그룹 간 비율 검정(test of proportion) (shared) · p011\_b006, p011\_b009
-- **White 발송 이력서 수** · 816 (예측 고품질(상위 중간값)) · p011\_b004, p011\_b006
-- **White 발송 이력서 수** · 822 (예측 저품질(하위 중간값)) · p011\_b004, p011\_b006
-- **African-American 발송 이력서 수** · 814 (예측 고품질(상위 중간값)) · p011\_b004, p011\_b006
-- **African-American 발송 이력서 수** · 819 (예측 저품질(하위 중간값)) · p011\_b004, p011\_b006
-- **White 콜백률** · 13.60 % (예측 고품질(상위 중간값)) · p011\_b004, p011\_b006
-- **White 콜백률** · 7.18 % (예측 저품질(하위 중간값)) · p011\_b004, p011\_b006
-- **African-American 콜백률** · 8.60 % (예측 고품질(상위 중간값)) · p011\_b004, p011\_b006
-- **African-American 콜백률** · 5.37 % (예측 저품질(하위 중간값)) · p011\_b004, p011\_b006
-- **White 콜백률 차이** · 6.42 percentage points (예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값)) · p011\_b004, p011\_b006
-- **White p-value** · 0.0000 (예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값)) · p011\_b004, p011\_b006
-- **White 고/저 비율** · 1.89 (예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값)) · p011\_b004, p011\_b006
-- **African-American 콜백률 차이** · 3.23 percentage points (예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값)) · p011\_b004, p011\_b006
-- **African-American p-value** · 0.0104 (예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값)) · p011\_b004, p011\_b006
-- **African-American 고/저 비율** · 1.60 (예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값)) · p011\_b004, p011\_b006
-
-</details>
-
 ### 이 실험이 뒷받침하는 주장
 
 - **예측 품질 분류에서도 백인은 고품질 대비 저품질에서 콜백률이 유의미하게 상승하며(7.18% → 13.60%, 차이 6.42%p, p=0.0000), 아프리카계 미국인도 유의미하게 상승하나(5.37% → 8.60%, 차이 3.23%p, p=0.0104) 백인보다 수익률이 낮다(비율 1.89 vs 1.60).**
   - White: 7.18% → 13.60%, diff 6.42%p (p=0.0000), ratio 1.89; African-American: 5.37% → 8.60%, diff 3.23%p (p=0.0104), ratio 1.60.
-  - Panel B 결과는 주관적 품질(Panel A)과 질적으로 유사하게 나타나며, 인종 간 품질 수익률 격차가 예측 품질 측정에서도 유지됨을 보여준다. 단, 이는 관찰적 현장실험 결과이며 인종 간 차이의 인과적 원인을 단독으로 입증하지는 않는다. · p011\_b004, p011\_b006, p011\_b009
+  - Panel B 결과는 주관적 품질(Panel A)과 질적으로 유사하게 나타나며, 인종 간 품질 수익률 격차가 예측 품질 측정에서도 유지됨을 보여준다. 단, 이는 관찰적 현장실험 결과이며 인종 간 차이의 인과적 원인을 단독으로 입증하지는 않는다.
 
 ### 결과 해석과 적용 범위
 
@@ -186,6 +154,29 @@ Bertrand \& Mullainathan (2004) 현장 실험: 가짜 이력서에 백인풍/아
   - 표본 크기(괄호 내 수치)는 메모에서 명시되지만, 비율 검정의 표준오차나 신뢰구간은 보고되지 않아 효과 크기의 정밀도를 직접 평가하기 어렵다.
 - **해석 범위** · 예측 품질은 직접 관찰된 속성이 아닌 추정된 예측 콜백에 의존함.
   - 예측 품질은 1/3 표본으로 추정된 probit 계수를 기반으로 한 모델 기반 분류이므로, 주관적 품질 분류와는 다른 측정 오차 구조를 가질 수 있다.
+
+### 논문에 명시된 재현 설정
+
+- **예측 품질 추정용 표본 비율** · 1/3 (random subsample) (shared)
+- **예측 콜백 산출 및 고/저 분류 대상 표본 비율** · 2/3 (remaining resumes) (shared)
+- **고/저 품질 분류 기준** · 예측 콜백의 중간값(median) (shared)
+- **추정 모형** · probit regression of callback dummy (shared)
+- **회귀 통제 변수** · 이력서 특성(Table 3), 성별 더미, 도시 더미, 6개 직종 더미, 채용 공고 직무 요구 사항 더미 벡터 (shared)
+- **검정 방법** · 인종 내 품질 그룹 간 비율 검정(test of proportion) (shared)
+- **White 발송 이력서 수** · 816 (예측 고품질(상위 중간값))
+- **White 발송 이력서 수** · 822 (예측 저품질(하위 중간값))
+- **African-American 발송 이력서 수** · 814 (예측 고품질(상위 중간값))
+- **African-American 발송 이력서 수** · 819 (예측 저품질(하위 중간값))
+- **White 콜백률** · 13.60 % (예측 고품질(상위 중간값))
+- **White 콜백률** · 7.18 % (예측 저품질(하위 중간값))
+- **African-American 콜백률** · 8.60 % (예측 고품질(상위 중간값))
+- **African-American 콜백률** · 5.37 % (예측 저품질(하위 중간값))
+- **White 콜백률 차이** · 6.42 percentage points (예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값))
+- **White p-value** · 0.0000 (예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값))
+- **White 고/저 비율** · 1.89 (예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값))
+- **African-American 콜백률 차이** · 3.23 percentage points (예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값))
+- **African-American p-value** · 0.0104 (예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값))
+- **African-American 고/저 비율** · 1.60 (예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값))
 
 ### 추가 확인이 필요한 사항
 
@@ -208,36 +199,14 @@ Bertrand \& Mullainathan (2004) 현장 실험: 가짜 이력서에 백인풍/아
 
 전체 표본(probit, n=4,870): 이메일 0.02, 명예 0.05, 특별 기술 0.05 양의 유의; 경험 1년당 약 0.4%p 증가; 컴퓨터 기술 -0.02, 고용 공백 0.02(반직관적). White 전용(n=2,435): 경험 1년당 약 0.7%p, 이메일 0.03, 명예 0.06, 특별 기술 0.06으로 효과가 더 큼. African-American 전용(n=2,435): 모든 특성 효과 통계적으로 무의미(특별 기술 0.04 제외), 예측 콜백 표준편차 0.037(White 0.062 대비 낮음). 특성 효과 모두 영인 검정: 전체 p\<0.0001, White p\<0.0001, AA p=0.0080.
 
-<details>
-<summary>논문에 명시된 재현 설정</summary>
-
-- **종속 변수** · 콜백 더미(Callback Dummy) (전체 표본) · p012\_b009
-- **추정 방법** · probit 회귀 (전체 표본) · p012\_b009
-- **보고되는 효과 단위** · 연속 변수는 추정 한계 변화량, 더미 변수는 추정 이산 변화량 (전체 표본) · p012\_b009
-- **추가 통제 변수** · 도시 더미, 성별 더미, 6개 직종 더미, 고용 광고에 명시된 직무 요구 사항 더미 벡터 (전체 표본) · p012\_b009
-- **표준 오차 클러스터링 단위** · 고용주 광고(employment-ad) 수준 (전체 표본) · p012\_b009
-- **표본 크기** · 4,870 이력서 (전체 표본) · p012\_b001
-- **표본 크기** · 2,435 이력서 (White 이름 전용) · p012\_b001
-- **표본 크기** · 2,435 이력서 (African-American 이름 전용) · p012\_b001
-- **경험 변수 스케일** · Years of experience (\*10) \*10 (전체 표본) · p012\_b001
-- **경험 제곱 변수 스케일** · Years of experience^2 (\*100) \*100 (전체 표본) · p012\_b001
-- **공동 영인 검정 통계량** · 54.50 (p=0.0000) 카이제곱 (전체 표본) · p012\_b001
-- **공동 영인 검정 통계량** · 57.59 (p=0.0000) 카이제곱 (White 이름 전용) · p012\_b001
-- **공동 영인 검정 통계량** · 23.85 (p=0.0080) 카이제곱 (African-American 이름 전용) · p012\_b001
-- **예측 콜백 표준편차** · 0.047 (전체 표본) · p012\_b001
-- **예측 콜백 표준편차** · 0.062 (White 이름 전용) · p012\_b001
-- **예측 콜백 표준편차** · 0.037 (African-American 이름 전용) · p012\_b001
-
-</details>
-
 ### 이 실험이 뒷받침하는 주장
 
 - **이력서 특성 계수가 인종에 따라 다르며, 백인 지원자에게 더 강하고 아프리카계 미국인 지원자에게는 약하다는 주장**
   - 지원함(부분적: AA 특별 기술 예외)
-  - 표본 전체에서 이메일·명예·특별 기술이 양의 유의 효과를 보이고 경험 1년당 약 0.4%p 증가하는 반면, White 전용에서는 경험 1년당 약 0.7%p로 더 크고 이메일·명예·특별 기술 효과도 더 큼. African-American 전용에서는 모든 효과가 통계적으로 유의하지 않으며(특별 기술 제외), 예측 콜백 표준편차가 0.037로 White의 0.062보다 현저히 낮아 인종에 따른 이질적 효과를 뒷받침함. 단, AA 특별 기술 계수 0.04는 유의하므로 '모든 효과 무의미'는 아님. · p012\_b001, p012\_b009
+  - 표본 전체에서 이메일·명예·특별 기술이 양의 유의 효과를 보이고 경험 1년당 약 0.4%p 증가하는 반면, White 전용에서는 경험 1년당 약 0.7%p로 더 크고 이메일·명예·특별 기술 효과도 더 큼. African-American 전용에서는 모든 효과가 통계적으로 유의하지 않으며(특별 기술 제외), 예측 콜백 표준편차가 0.037로 White의 0.062보다 현저히 낮아 인종에 따른 이질적 효과를 뒷받침함. 단, AA 특별 기술 계수 0.04는 유의하므로 '모든 효과 무의미'는 아님.
 - **고용주 광고 수준 클러스터링 표준 오차와 도시·성별·직종·직무 요구 사항 더미를 포함한 probit 회귀 방법 선택**
   - 방법 일치함.
-  - Table 5 노트에 명시된 분석 프로토콜 그대로 실행됨. 모든 열에 동일한 통제 변수와 클러스터링 적용. · p012\_b009
+  - Table 5 노트에 명시된 분석 프로토콜 그대로 실행됨. 모든 열에 동일한 통제 변수와 클러스터링 적용.
 
 ### 결과 해석과 적용 범위
 
@@ -245,6 +214,25 @@ Bertrand \& Mullainathan (2004) 현장 실험: 가짜 이력서에 백인풍/아
   - 표본 전체에서 경험 제곱항 계수는 음(-0.02)이지만 경험 효과는 선형 근사치(0.4%p)로만 서술되어 있어 비선형 효과의 정확한 정점이나 유의 수준은 표에서 직접 확인 불가.
 - **해석 범위** · AA 전용에서 특별 기술만 유의, 나머지 특성은 모두 무의미.
   - African-American 전용 열에서 특별 기술 계수 0.04(표준 오차 0.01)는 유의하므로, '모든 효과가 통계적으로 유의하지 않다'는 서술은 특별 기술을 예외로 한 경우에만 정확함.
+
+### 논문에 명시된 재현 설정
+
+- **종속 변수** · 콜백 더미(Callback Dummy) (전체 표본)
+- **추정 방법** · probit 회귀 (전체 표본)
+- **보고되는 효과 단위** · 연속 변수는 추정 한계 변화량, 더미 변수는 추정 이산 변화량 (전체 표본)
+- **추가 통제 변수** · 도시 더미, 성별 더미, 6개 직종 더미, 고용 광고에 명시된 직무 요구 사항 더미 벡터 (전체 표본)
+- **표준 오차 클러스터링 단위** · 고용주 광고(employment-ad) 수준 (전체 표본)
+- **표본 크기** · 4,870 이력서 (전체 표본)
+- **표본 크기** · 2,435 이력서 (White 이름 전용)
+- **표본 크기** · 2,435 이력서 (African-American 이름 전용)
+- **경험 변수 스케일** · Years of experience (\*10) \*10 (전체 표본)
+- **경험 제곱 변수 스케일** · Years of experience^2 (\*100) \*100 (전체 표본)
+- **공동 영인 검정 통계량** · 54.50 (p=0.0000) 카이제곱 (전체 표본)
+- **공동 영인 검정 통계량** · 57.59 (p=0.0000) 카이제곱 (White 이름 전용)
+- **공동 영인 검정 통계량** · 23.85 (p=0.0080) 카이제곱 (African-American 이름 전용)
+- **예측 콜백 표준편차** · 0.047 (전체 표본)
+- **예측 콜백 표준편차** · 0.062 (White 이름 전용)
+- **예측 콜백 표준편차** · 0.037 (African-American 이름 전용)
 
 ### 추가 확인이 필요한 사항
 
@@ -267,33 +255,17 @@ Bertrand \& Mullainathan (2004) 현장 실험: 가짜 이력서에 백인풍/아
 
 지역 특성 주 효과: 백인 비율(0.020, SE 0.012), 대학 졸업자 비율(0.054, SE 0.022), Log(1인당 소득)(0.018, SE 0.007) 모두 양수이며, 대학 졸업자 비율 10%p 증가 시 콜백 확률이 0.54%p 증가함. 인종 상호작용: 아프리카계 미국인 더미와의 상호작용 계수는 백인 비율 -0.000(SE 0.024), 대학 졸업자 비율 -0.002(SE 0.048), 소득 0.008(SE 0.015)로 모두 통계적으로 유의하지 않으며, 아프리카계 미국인이 더 나은 지역에서 더 큰 혜택을 받는다는 증거는 없음. 소득 상호작용은 경제적으로 더 의미 있는 크기이나 통계적 유의성은 부족함.
 
-<details>
-<summary>논문에 명시된 재현 설정</summary>
-
-- **종속 변수** · 콜백 더미 (shared) · p013\_b001, p013\_b009
-- **회귀 모형** · probit 회귀(경계 효과 보고) (shared) · p013\_b009, p013\_b013
-- **표준오차 클러스터링 단위** · 고용 광고(employment-ad) 수준 (shared) · p013\_b009, p013\_b013
-- **포함된 고정 효과** · 도시 더미만 포함 (열 1, 3, 5) · p013\_b009, p013\_b013
-- **포함된 고정 효과 및 상호작용** · 도시 더미, 도시 더미 × 인종 더미 상호작용, 아프리카계 미국인 더미 (열 2, 4, 6) · p013\_b009, p013\_b013, p013\_b014
-- **우편번호 특성** · Fraction Whites (열 1, 2) · p013\_b003, p013\_b006
-- **우편번호 특성** · Fraction college or more (열 3, 4) · p013\_b003, p013\_b006
-- **우편번호 특성** · Log(per capita income) (열 5, 6) · p013\_b005, p013\_b006
-- **상호작용 항** · 우편번호 특성 × 아프리카계 미국인 이름 더미 (열 2, 4, 6) · p013\_b007, p013\_b008
-- **아프리카계 미국인 이름 더미 주 효과** · 포함(열 2: -0.031, SE 0.015; 열 4: -0.031, SE 0.013; 열 6: -0.112, SE 0.152) (열 2, 4, 6) · p013\_b008
-
-</details>
-
 ### 이 실험이 뒷받침하는 주장
 
 - **지역 특성(백인 비율, 대학 졸업자 비율, 소득)이 높을수록 콜백 확률이 증가한다(예: 대학 졸업자 비율 10%p 증가 시 0.54%p 증가).**
   - 지원
-  - 지원: 표 6 열 1·3·5의 주 효과 계수가 모두 양수이며, 대학 졸업자 비율은 0.054(표준오차 0.022)로 유의미함. · p013\_b006, p013\_b010, p013\_b017
+  - 지원: 표 6 열 1·3·5의 주 효과 계수가 모두 양수이며, 대학 졸업자 비율은 0.054(표준오차 0.022)로 유의미함.
 - **아프리카계 미국인 지원자가 백인보다 더 나은 지역에서 더 큰 혜택을 받지 못한다(상호작용 계수 작고 유의하지 않).**
   - 지원
-  - 지원: 표 6 열 2·4·6의 상호작용 계수는 -0.000(0.024), -0.002(0.048), 0.008(0.015)로 모두 통계적으로 유의하지 않으며, 본문에서도 '통계적으로 무의미'라고 명시함. · p013\_b007, p013\_b008, p013\_b014
+  - 지원: 표 6 열 2·4·6의 상호작용 계수는 -0.000(0.024), -0.002(0.048), 0.008(0.015)로 모두 통계적으로 유의하지 않으며, 본문에서도 '통계적으로 무의미'라고 명시함.
 - **소득 수준이 인종 간 콜백 격차에 경제적으로 의미 있는 효과를 주지만 통계적으로 유의하지는 않다.**
   - 부분 지원
-  - 부분 지원/불확실성: 소득 상호작용 계수 0.008(표준오차 0.015)은 경제적으로 더 의미 있는 크기이나 p-값이 유의 수준에 미달함. · p013\_b008, p013\_b014
+  - 부분 지원/불확실성: 소득 상호작용 계수 0.008(표준오차 0.015)은 경제적으로 더 의미 있는 크기이나 p-값이 유의 수준에 미달함.
 
 ### 결과 해석과 적용 범위
 
@@ -305,6 +277,19 @@ Bertrand \& Mullainathan (2004) 현장 실험: 가짜 이력서에 백인풍/아
   - 표 6에 p-값, 신뢰구간, 표본 크기, 로그 우도 등이 보고되지 않아 유의성 판정은 표준오차에 의존할 수밖에 없음.
 - **보고상 확인 사항** · 표 6에 관측 수나 샘플 크기 정보가 없음.
   - 표 6의 열별 관측 수, 수렴 여부, 의사사용 샘플 크기 등이 보고되지 않음.
+
+### 논문에 명시된 재현 설정
+
+- **종속 변수** · 콜백 더미 (shared)
+- **회귀 모형** · probit 회귀(경계 효과 보고) (shared)
+- **표준오차 클러스터링 단위** · 고용 광고(employment-ad) 수준 (shared)
+- **포함된 고정 효과** · 도시 더미만 포함 (열 1, 3, 5)
+- **포함된 고정 효과 및 상호작용** · 도시 더미, 도시 더미 × 인종 더미 상호작용, 아프리카계 미국인 더미 (열 2, 4, 6)
+- **우편번호 특성** · Fraction Whites (열 1, 2)
+- **우편번호 특성** · Fraction college or more (열 3, 4)
+- **우편번호 특성** · Log(per capita income) (열 5, 6)
+- **상호작용 항** · 우편번호 특성 × 아프리카계 미국인 이름 더미 (열 2, 4, 6)
+- **아프리카계 미국인 이름 더미 주 효과** · 포함(열 2: -0.031, SE 0.015; 열 4: -0.031, SE 0.013; 열 6: -0.112, SE 0.152) (열 2, 4, 6)
 
 ### 추가 확인이 필요한 사항
 
@@ -328,95 +313,26 @@ Bertrand \& Mullainathan (2004) 현장 실험: 가짜 이력서에 백인풍/아
 
 구인 요건 행들(Any requirement 0.023, Experience 0.011, Computer skills 0.000, Communication skills -0.000, Organization skills 0.028, Education -0.031, Total number 0.002)은 모두 표준 오차 범위 내에 있으며 일관된 경제적 패턴을 보이지 않음. 고용주 특성 행들(Equal opportunity employer -0.013, Federal contractor -0.035, Log(employment) -0.001, 소유권 형태 세 범주 모두 유의하지 않음, Fraction African-Americans in zip code 0.117) 역시 체계적인 설명력을 보이지 않으며, 연방 계약자와 지역 아프리카계 미국인 비율만 경계적 유의성을 보임. 요약: 어떤 요건이나 고용주 특성도 인종 간 콜백 격차를 체계적으로 설명하지 못함.
 
-<details>
-<summary>논문에 명시된 재현 설정</summary>
-
-- **샘플 범위** · 모든 발송 이력서(N=4,870), 단 고용주 특성 행은 이용 가능한 관측 수에 따라 다름 이력서 (shared) · p014\_b013
-- **회귀 모형** · 별도 probit 회귀(행별) (shared) · p014\_b013
-- **종속 변수** · 콜백 더미 (shared) · p014\_b013
-- **기본 설명 변수** · 아프리카계 미국인 이름 더미, 해당 구인 요건/고용주 특성 더미, 두 항의 상호작용 (shared) · p014\_b013
-- **보고 대상** · 상호작용 항의 한계 효과(콜백 확률 변화) (shared) · p014\_b013
-- **표준 오차 클러링 단위** · 고용 광고 수준 (shared) · p014\_b013
-- **샘플 평균** · 0.79 (Any requirement? (Y=1)) · p014\_b004
-- **표준 편차** · 0.41 (Any requirement? (Y=1)) · p014\_b004
-- **상호작용 항 한계 효과** · 0.023 (Any requirement? (Y=1)) · p014\_b004
-- **표준 오차** · 0.015 (Any requirement? (Y=1)) · p014\_b004
-- **샘플 평균** · 0.44 (Experience? (Y=1)) · p014\_b004
-- **표준 편차** · 0.49 (Experience? (Y=1)) · p014\_b004
-- **상호작용 항 한계 효과** · 0.011 (Experience? (Y=1)) · p014\_b004
-- **표준 오차** · 0.013 (Experience? (Y=1)) · p014\_b004
-- **샘플 평균** · 0.44 (Computer skills? (Y=1)) · p014\_b004
-- **표준 편차** · 0.50 (Computer skills? (Y=1)) · p014\_b004
-- **상호작용 항 한계 효과** · 0.000 (Computer skills? (Y=1)) · p014\_b004
-- **표준 오차** · 0.013 (Computer skills? (Y=1)) · p014\_b004
-- **샘플 평균** · 0.12 (Communication skills? (Y=1)) · p014\_b004
-- **표준 편차** · 0.33 (Communication skills? (Y=1)) · p014\_b004
-- **상호작용 항 한계 효과** · -0.000 (Communication skills? (Y=1)) · p014\_b004
-- **표준 오차** · 0.015 (Communication skills? (Y=1)) · p014\_b004
-- **샘플 평균** · 0.07 (Organization skills? (Y=1)) · p014\_b004
-- **표준 편차** · 0.26 (Organization skills? (Y=1)) · p014\_b004
-- **상호작용 항 한계 효과** · 0.028 (Organization skills? (Y=1)) · p014\_b004
-- **표준 오차** · 0.029 (Organization skills? (Y=1)) · p014\_b004
-- **샘플 평균** · 0.11 (Education? (Y=1)) · p014\_b004
-- **표준 편차** · 0.31 (Education? (Y=1)) · p014\_b004
-- **상호작용 항 한계 효과** · -0.031 (Education? (Y=1)) · p014\_b004
-- **표준 오차** · 0.017 (Education? (Y=1)) · p014\_b004
-- **샘플 평균** · 1.18 (Total number of requirements) · p014\_b004
-- **표준 편차** · 0.93 (Total number of requirements) · p014\_b004
-- **상호작용 항 한계 효과** · 0.002 (Total number of requirements) · p014\_b004
-- **표준 오차** · 0.006 (Total number of requirements) · p014\_b004
-- **샘플 평균** · 0.29 (Equal opportunity employer? (Y=1)) · p014\_b008
-- **표준 편차** · 0.45 (Equal opportunity employer? (Y=1)) · p014\_b008
-- **상호작용 항 한계 효과** · -0.013 (Equal opportunity employer? (Y=1)) · p014\_b008
-- **표준 오차** · 0.012 (Equal opportunity employer? (Y=1)) · p014\_b008
-- **샘플 평균** · 0.11 (Federal contractor? (Y=1)) · p014\_b008
-- **표준 편차** · 0.32 (Federal contractor? (Y=1)) · p014\_b008
-- **관측 수** · 3,102 (Federal contractor? (Y=1)) · p014\_b008
-- **상호작용 항 한계 효과** · -0.035 (Federal contractor? (Y=1)) · p014\_b008
-- **표준 오차** · 0.016 (Federal contractor? (Y=1)) · p014\_b008
-- **샘플 평균** · 5.74 (Log(employment)) · p014\_b009
-- **표준 편차** · 1.74 (Log(employment)) · p014\_b009
-- **관측 수** · 1,690 (Log(employment)) · p014\_b009
-- **상호작용 항 한계 효과** · -0.001 (Log(employment)) · p014\_b009
-- **표준 오차** · 0.005 (Log(employment)) · p014\_b009
-- **샘플 평균** · 0.74 (Ownership status: Privately held) · p014\_b010
-- **상호작용 항 한계 효과** · 0.011 (Ownership status: Privately held) · p014\_b010
-- **표준 오차** · 0.019 (Ownership status: Privately held) · p014\_b010
-- **샘플 평균** · 0.15 (Ownership status: Publicly traded) · p014\_b010
-- **상호작용 항 한계 효과** · -0.025 (Ownership status: Publicly traded) · p014\_b010
-- **표준 오차** · 0.015 (Ownership status: Publicly traded) · p014\_b010
-- **샘플 평균** · 0.11 (Ownership status: Not-for-profit) · p014\_b010
-- **상호작용 항 한계 효과** · 0.025 (Ownership status: Not-for-profit) · p014\_b010
-- **표준 오차** · 0.042 (Ownership status: Not-for-profit) · p014\_b010
-- **관측 수** · 2,878 (Ownership status) · p014\_b010
-- **샘플 평균** · 0.08 (Fraction African-Americans in employer's zip code) · p014\_b012
-- **표준 편차** · 0.15 (Fraction African-Americans in employer's zip code) · p014\_b012
-- **관측 수** · 1,918 (Fraction African-Americans in employer's zip code) · p014\_b012
-- **상호작용 항 한계 효과** · 0.117 (Fraction African-Americans in employer's zip code) · p014\_b012
-- **표준 오차** · 0.062 (Fraction African-Americans in employer's zip code) · p014\_b012
-
-</details>
-
 ### 이 실험이 뒷받침하는 주장
 
 - **각 행은 별도의 probit 회귀: 콜백 더미를 아프리카계 미국인 이름 더미, 해당 특성 더미, 두 항의 상호작용으로 회귀하고 상호작용 항의 한계 효과를 보고함**
   - 표 7의 13개 행 각각에 대해 상호작용 항 한계 효과와 클러링 보정 표준 오차가 보고됨.
-  - 설계 설명은 표 7 노트와 본문에서 직접 확인됨. · p014\_b013, p014\_b015
+  - 설계 설명은 표 7 노트와 본문에서 직접 확인됨.
 - **구인 요건(경험, 컴퓨터 기술, 교육 등)과 인종 간 콜백 격차 사이에 체계적 경제적 패턴이 없으며 모든 추정치가 통계적으로 약함**
   - 요건 행들의 상호작용 계수는 경제적으로 일관된 패턴 없이 통계적으로 약음.
-  - 저자 요약과 표 7 수치가 일치함. 경험 0.011(SE 0.013), 컴퓨터 기술 0.000(SE 0.013), 교육 -0.031(SE 0.017) 등은 유의하지 않음. · p015\_b004, p014\_b004
+  - 저자 요약과 표 7 수치가 일치함. 경험 0.011(SE 0.013), 컴퓨터 기술 0.000(SE 0.013), 교육 -0.031(SE 0.017) 등은 유의하지 않음.
 - **Equal Opportunity Employer와 연방 계약자가 아프리카계 미국인을 더 우대하지 않으며, 연방 계약자는 인종 격차가 더 크게 나타남(경계적 유의)**
   - Equal opportunity employer -0.013(SE 0.012), 연방 계약자 -0.035(SE 0.016, N=3,102).
-  - 저자 해석은 표 7의 부호 방향(-0.013, -0.035)과 일치하나, Equal Opportunity Employer는 유의하지 않음. · p015\_b005, p014\_b008
+  - 저자 해석은 표 7의 부호 방향(-0.013, -0.035)과 일치하나, Equal Opportunity Employer는 유의하지 않음.
 - **고용주 규모(Log(employment))에 따른 차별적 처우 차이는 없음**
   - 규모 -0.001(SE 0.005), 무의미.
-  - 표 7의 -0.001(SE 0.005, N=1,690)은 무의미함. · p015\_b005, p014\_b009
+  - 표 7의 -0.001(SE 0.005, N=1,690)은 무의미함.
 - **소유권 형태(영리/비영리 등)에 따른 인종 격차 차이는 시끄러움(추정 불확실)**
   - 소유권 형태 행들 모두 통계적으로 유의하지 않음.
-  - 비영리 0.025(SE 0.042)는 매우 노이즈가 큼. 영리/비상장 0.011(SE 0.019), 상장 -0.025(SE 0.015)도 유의하지 않음. · p015\_b005, p014\_b010
+  - 비영리 0.025(SE 0.042)는 매우 노이즈가 큼. 영리/비상장 0.011(SE 0.019), 상장 -0.025(SE 0.015)도 유의하지 않음.
 - **고용주 지역 아프리카계 미국인 비율이 인종 격차에 미치는 효과는 경계적 유의하나 크기가 극히 작음**
   - 지역 아프리카계 미국인 비율 0.117(SE 0.062).
-  - 표 7의 0.117(SE 0.062, N=1,918)은 경계적 유의이나, 저자 요약(결과 요약)에서는 '효과 극히 작음'으로 서술되어 해석에 유보가 필요함. · p014\_b012
+  - 표 7의 0.117(SE 0.062, N=1,918)은 경계적 유의이나, 저자 요약(결과 요약)에서는 '효과 극히 작음'으로 서술되어 해석에 유보가 필요함.
 
 ### 결과 해석과 적용 범위
 
@@ -426,6 +342,72 @@ Bertrand \& Mullainathan (2004) 현장 실험: 가짜 이력서에 백인풍/아
   - 저자들은 '통계적으로 약함', '체계적 관계 없음'이라고 결론내렸으나, 연방 계약자(-0.035, SE 0.016)와 지역 아프리카계 미국인 비율(0.117, SE 0.062)은 경계적 유의 수준(p\<0.1 부근)으로, 무의미하다고 단정하기 어려운 여지가 있음. 특히 지역 비율 계수는 효과 크기 해석이 모호함(저자 본문에서는 '극히 작음'이라고 서술).
 - **미확인 사항** · 각 행별 probit 회귀의 실제 분석 샘플 크기가 불분명함.
   - 표 7에 보고된 N은 샘플 평균/표준편차 계산에 사용된 관측 수인지, 각 probit 회귀에 실제로 사용된 관측 수인지 명확히 구분되지 않음(예: 결측치로 인한 회귀 샘플 축소 여부).
+
+### 논문에 명시된 재현 설정
+
+- **샘플 범위** · 모든 발송 이력서(N=4,870), 단 고용주 특성 행은 이용 가능한 관측 수에 따라 다름 이력서 (shared)
+- **회귀 모형** · 별도 probit 회귀(행별) (shared)
+- **종속 변수** · 콜백 더미 (shared)
+- **기본 설명 변수** · 아프리카계 미국인 이름 더미, 해당 구인 요건/고용주 특성 더미, 두 항의 상호작용 (shared)
+- **보고 대상** · 상호작용 항의 한계 효과(콜백 확률 변화) (shared)
+- **표준 오차 클러링 단위** · 고용 광고 수준 (shared)
+- **샘플 평균** · 0.79 (Any requirement? (Y=1))
+- **표준 편차** · 0.41 (Any requirement? (Y=1))
+- **상호작용 항 한계 효과** · 0.023 (Any requirement? (Y=1))
+- **표준 오차** · 0.015 (Any requirement? (Y=1))
+- **샘플 평균** · 0.44 (Experience? (Y=1))
+- **표준 편차** · 0.49 (Experience? (Y=1))
+- **상호작용 항 한계 효과** · 0.011 (Experience? (Y=1))
+- **표준 오차** · 0.013 (Experience? (Y=1))
+- **샘플 평균** · 0.44 (Computer skills? (Y=1))
+- **표준 편차** · 0.50 (Computer skills? (Y=1))
+- **상호작용 항 한계 효과** · 0.000 (Computer skills? (Y=1))
+- **표준 오차** · 0.013 (Computer skills? (Y=1))
+- **샘플 평균** · 0.12 (Communication skills? (Y=1))
+- **표준 편차** · 0.33 (Communication skills? (Y=1))
+- **상호작용 항 한계 효과** · -0.000 (Communication skills? (Y=1))
+- **표준 오차** · 0.015 (Communication skills? (Y=1))
+- **샘플 평균** · 0.07 (Organization skills? (Y=1))
+- **표준 편차** · 0.26 (Organization skills? (Y=1))
+- **상호작용 항 한계 효과** · 0.028 (Organization skills? (Y=1))
+- **표준 오차** · 0.029 (Organization skills? (Y=1))
+- **샘플 평균** · 0.11 (Education? (Y=1))
+- **표준 편차** · 0.31 (Education? (Y=1))
+- **상호작용 항 한계 효과** · -0.031 (Education? (Y=1))
+- **표준 오차** · 0.017 (Education? (Y=1))
+- **샘플 평균** · 1.18 (Total number of requirements)
+- **표준 편차** · 0.93 (Total number of requirements)
+- **상호작용 항 한계 효과** · 0.002 (Total number of requirements)
+- **표준 오차** · 0.006 (Total number of requirements)
+- **샘플 평균** · 0.29 (Equal opportunity employer? (Y=1))
+- **표준 편차** · 0.45 (Equal opportunity employer? (Y=1))
+- **상호작용 항 한계 효과** · -0.013 (Equal opportunity employer? (Y=1))
+- **표준 오차** · 0.012 (Equal opportunity employer? (Y=1))
+- **샘플 평균** · 0.11 (Federal contractor? (Y=1))
+- **표준 편차** · 0.32 (Federal contractor? (Y=1))
+- **관측 수** · 3,102 (Federal contractor? (Y=1))
+- **상호작용 항 한계 효과** · -0.035 (Federal contractor? (Y=1))
+- **표준 오차** · 0.016 (Federal contractor? (Y=1))
+- **샘플 평균** · 5.74 (Log(employment))
+- **표준 편차** · 1.74 (Log(employment))
+- **관측 수** · 1,690 (Log(employment))
+- **상호작용 항 한계 효과** · -0.001 (Log(employment))
+- **표준 오차** · 0.005 (Log(employment))
+- **샘플 평균** · 0.74 (Ownership status: Privately held)
+- **상호작용 항 한계 효과** · 0.011 (Ownership status: Privately held)
+- **표준 오차** · 0.019 (Ownership status: Privately held)
+- **샘플 평균** · 0.15 (Ownership status: Publicly traded)
+- **상호작용 항 한계 효과** · -0.025 (Ownership status: Publicly traded)
+- **표준 오차** · 0.015 (Ownership status: Publicly traded)
+- **샘플 평균** · 0.11 (Ownership status: Not-for-profit)
+- **상호작용 항 한계 효과** · 0.025 (Ownership status: Not-for-profit)
+- **표준 오차** · 0.042 (Ownership status: Not-for-profit)
+- **관측 수** · 2,878 (Ownership status)
+- **샘플 평균** · 0.08 (Fraction African-Americans in employer's zip code)
+- **표준 편차** · 0.15 (Fraction African-Americans in employer's zip code)
+- **관측 수** · 1,918 (Fraction African-Americans in employer's zip code)
+- **상호작용 항 한계 효과** · 0.117 (Fraction African-Americans in employer's zip code)
+- **표준 오차** · 0.062 (Fraction African-Americans in employer's zip code)
 
 ### 추가 확인이 필요한 사항
 
@@ -449,39 +431,14 @@ Bertrand \& Mullainathan (2004) 현장 실험: 가짜 이력서에 백인풍/아
 
 네 성별·인종 그룹 모두에서 이름별 콜백률과 어머니 학력(고등학교 이상 비율)의 스어만 순위 상관이 음수이며 통계적으로 유의하지 않음(White female r=-0.318, p=0.404; AA female r=-0.383, p=0.309; White male r=-0.0251, p=0.949; AA male r=-0.595, p=0.120). 사회적 배경 가설이 예측하는 양의 상관과 반대 방향이며, 이름 간 콜백률 차이는 작은 표본 크기로 우연일 수 있어 이름 효과 동일성 영가설을 기각하기 어려움.
 
-<details>
-<summary>논문에 명시된 재현 설정</summary>
-
-- **Data source** · Massachusetts birth certificate data (shared) · p017\_b006, p018\_b013, p018\_b014
-- **Birth years** · 1970 to 1986 (shared) · p017\_b006, p018\_b013
-- **Mother education definition** · percent of babies born with that name whose mother had at least completed a high school degree (shared) · p018\_b012, p018\_b014
-- **Imputation rule for small education-name cells** · when fewer than 10 births with education data are recorded in a particular education-name cell, impute five births (shared) · p018\_b016
-- **Imputed names** · Latonya (African-American female), Rasheed and Hakim (African-American male) (shared) · p018\_b016
-- **Dropped name** · Tremayne (too few births with available education data) (African-American male) · p018\_b016
-- **Name ranking within group** · ranked by increasing callback rate within each race-gender group (shared) · p018\_b012
-- **Correlation statistic** · Spearman rank order correlation between callback rate and mother education within each race-gender group (shared) · p018\_b012
-- **Significance test** · p-value for the test of independence (shared) · p018\_b012
-- **Spearman correlation** · -0.318 (White female) · p018\_b006
-- **p-value** · 0.404 (White female) · p018\_b006
-- **Spearman correlation** · -0.383 (African-American female) · p018\_b006
-- **p-value** · 0.309 (African-American female) · p018\_b006
-- **Spearman correlation** · -0.0251 (White male) · p018\_b011
-- **p-value** · 0.949 (White male) · p018\_b011
-- **Spearman correlation** · -0.595 (African-American male) · p018\_b011
-- **p-value** · 0.120 (African-American male) · p018\_b011
-- **Observations per female name cell** · about 200 (shared) · p019\_b001
-- **Observations per male name cell** · about 70 (shared) · p019\_b001
-
-</details>
-
 ### 이 실험이 뒷받침하는 주장
 
 - **사회적 배경 가설은 이름과 어머니 학력 간 양의 상관을 예측한다**
   - 실측 상관은 모두 음수(White female -0.318, AA female -0.383, White male -0.0251, AA male -0.595)로 가설 예측과 반대 방향이며, p-values(0.404, 0.309, 0.949, 0.120)는 표준 유의수준에서 독립 기각이 어려움(AA 남성은 p=0.120로 10% 수준에서 거의 기각 가능). 따라서 사회적 배경만으로 인종 격차를 설명하기 어렵다는 주장에 부분적 지지.
-  - Table 8의 마지막 행에서 각 성별·인종 그룹별 콜백률과 어머니 학력의 스어만 순위 상관을 보고하며, 사회적 배경 가설은 양의 상관을 예측한다고 명시함. · p019\_b006
+  - Table 8의 마지막 행에서 각 성별·인종 그룹별 콜백률과 어머니 학력의 스어만 순위 상관을 보고하며, 사회적 배경 가설은 양의 상관을 예측한다고 명시함.
 - **이름 간 콜백률 변동은 표본 크기 작음으로 우연일 수 있다**
   - Table 8의 상관 결과와 함께 이름 수준 효과의 통계적 불확실성을 뒷받침하는 보조적 관점.
-  - 이름별 셀당 관측 수가 여성 약 200건, 남성 약 70건으로 작아 우연에 의한 변동 가능성을 시사하며, 프로빗 회귀로 이름 효과 동일성 영가설을 기각할 수 없었다고 보충 설명함. · p019\_b001, p019\_b002
+  - 이름별 셀당 관측 수가 여성 약 200건, 남성 약 70건으로 작아 우연에 의한 변동 가능성을 시사하며, 프로빗 회귀로 이름 효과 동일성 영가설을 기각할 수 없었다고 보충 설명함.
 
 ### 결과 해석과 적용 범위
 
@@ -491,6 +448,28 @@ Bertrand \& Mullainathan (2004) 현장 실험: 가짜 이력서에 백인풍/아
   - Tremayne은 데이터 부족으로 제외되었고, Latonya·Rasheed·Hakim은 셀 관측 수 10 미반 시 5건 할당 규칙으로 보간됨. 여성 이름당 약 200건, 남성 이름당 약 70건의 작은 표본 크기로 이름 간 콜백률 차이의 통계적 검정력이 제한됨.
 - **미확인 사항** · 대체 데이터 세트 결과의 정량적 내용은 제공되지 않음.
   - 캘리포니아 출생 데이터(1989\~2000)를 사용한 결과가 질적으로 유사하다고만 언급되며, 구체적 수치나 상관 계수는 보고되지 않음.
+
+### 논문에 명시된 재현 설정
+
+- **Data source** · Massachusetts birth certificate data (shared)
+- **Birth years** · 1970 to 1986 (shared)
+- **Mother education definition** · percent of babies born with that name whose mother had at least completed a high school degree (shared)
+- **Imputation rule for small education-name cells** · when fewer than 10 births with education data are recorded in a particular education-name cell, impute five births (shared)
+- **Imputed names** · Latonya (African-American female), Rasheed and Hakim (African-American male) (shared)
+- **Dropped name** · Tremayne (too few births with available education data) (African-American male)
+- **Name ranking within group** · ranked by increasing callback rate within each race-gender group (shared)
+- **Correlation statistic** · Spearman rank order correlation between callback rate and mother education within each race-gender group (shared)
+- **Significance test** · p-value for the test of independence (shared)
+- **Spearman correlation** · -0.318 (White female)
+- **p-value** · 0.404 (White female)
+- **Spearman correlation** · -0.383 (African-American female)
+- **p-value** · 0.309 (African-American female)
+- **Spearman correlation** · -0.0251 (White male)
+- **p-value** · 0.949 (White male)
+- **Spearman correlation** · -0.595 (African-American male)
+- **p-value** · 0.120 (African-American male)
+- **Observations per female name cell** · about 200 (shared)
+- **Observations per male name cell** · about 70 (shared)
 
 ### 추가 확인이 필요한 사항
 
@@ -513,38 +492,11 @@ Bertrand \& Mullainathan (2004) 현장 실험: 가짜 이력서에 백인풍/아
 
 Appendix Table A1에 따르면, 백인 여성 이름(Allison, Anne, Carrie, Emily, Jill, Laurie, Kristen, Meredith, Sarah)의 L(W)/L(B)는 모두 ∞이고 인식률(Perception White)은 0.852\~0.963 범위이며, 이 이름들이 백인 여성 전체 출생의 3.8%를 차지한다. 흑인 여성 이름(Aisha, Ebony, Keisha, Kenya, Lakisha, Latonya, Latoya, Tamika, Tanisha)의 L(B)/L(W)는 116\~284 또는 ∞이고 인식률(Perception Black)은 0.9\~1.0이며, 출생 비중은 7.1%이다. 백인 남성 이름(Brad, Brendan, Geoffrey, Greg, Brett, Jay, Matthew, Neil, Todd)의 L(W)/L(B)는 모두 ∞이고 인식률은 0.654\~1.0이며, 출생 비중은 1.7%이다. 흑인 남성 이름(Darnell, Hakim, Jamal, Jermaine, Kareem, Leroy, Rasheed, Tremayne, Tyrone)의 L(B)/L(W)는 44.5\~∞이고 인식률은 0.897\~0.967이며, 출생 비중은 3.1%이다. 전반적으로 가능도 비율과 설문 인식률이 높은 일치를 보이나 Brendan(0.667), Neil(0.654)처럼 예외도 존재하며, 각주 18에 따르면 Maurice와 Jerome은 빈도상 독특한 흑인 이름임에도 설문에서 예상 인종으로 인식되지 않아 제외되었다.
 
-<details>
-<summary>논문에 명시된 재현 설정</summary>
-
-- **출생 증명서 데이터 지역 및 기간** · 매사추세츠주, 1974\~1979년 출생아 (shared) · p005\_b008, p005\_b005, p022\_b014
-- **설문 응답자 수** · 30 명/이름 (shared) · p005\_b003, p022\_b014
-- **설문 응답 선택지** · White, African-American, Other, Cannot Tell (shared) · p005\_b003, p022\_b014
-- **가능도 비율 계산 기준** · 한 이름이 해당 인종 아기에게 붙을 가능성을 다른 인종 아기에게 붙을 가능성으로 나눈 값 (shared) · p005\_b008, p005\_b009, p022\_b014
-- **데이터 검열 규칙** · 인종/이름 셀 출생아 수가 5명 미만이면 검열(0인지 검열된 셀인지 불명) (shared) · p005\_b009, p022\_b014
-- **이름 목록** · Allison, Anne, Carrie, Emily, Jill, Laurie, Kristen, Meredith, Sarah (White female) · p022\_b001, p022\_b014
-- **L(W)/L(B) 가능도 비율** · ∞ (모든 이름) (White female) · p022\_b001, p022\_b014
-- **Perception White 인식률** · Allison 0.926, Anne 0.962, Carrie 0.923, Emily 0.925, Jill 0.889, Laurie 0.963, Kristen 0.963, Meredith 0.926, Sarah 0.852 (White female) · p022\_b001, p022\_b014
-- **해당 인종 전체 출생 비중** · 3.8 percent (White female) · p022\_b001, p022\_b014
-- **이름 목록** · Aisha, Ebony, Keisha, Kenya, Lakisha, Latonya, Latoya, Tamika, Tanisha (African-American female) · p022\_b001, p022\_b014
-- **L(B)/L(W) 가능도 비율** · Aisha 209, Ebony ∞, Keisha 116, Kenya ∞, Lakisha ∞, Latonya ∞, Latoya ∞, Tamika 284, Tanisha ∞ (African-American female) · p022\_b001, p022\_b014
-- **Perception Black 인식률** · Aisha 0.97, Ebony 0.9, Keisha 0.93, Kenya 0.967, Lakisha 0.967, Latonya 1, Latoya 1, Tamika 1, Tanisha 1 (African-American female) · p022\_b001, p022\_b014
-- **해당 인종 전체 출생 비중** · 7.1 percent (African-American female) · p022\_b001, p022\_b014
-- **이름 목록** · Brad, Brendan, Geoffrey, Greg, Brett, Jay, Matthew, Neil, Todd (White male) · p022\_b001, p022\_b014
-- **L(W)/L(B) 가능도 비율** · ∞ (모든 이름) (White male) · p022\_b001, p022\_b014
-- **Perception White 인식률** · Brad 1, Brendan 0.667, Geoffrey 0.731, Greg 1, Brett 0.923, Jay 0.926, Matthew 0.888, Neil 0.654, Todd 0.926 (White male) · p022\_b001, p022\_b014
-- **해당 인종 전체 출생 비중** · 1.7 percent (White male) · p022\_b001, p022\_b014
-- **이름 목록** · Darnell, Hakim, Jamal, Jermaine, Kareem, Leroy, Rasheed, Tremayne, Tyrone (African-American male) · p022\_b001, p022\_b014
-- **L(B)/L(W) 가능도 비율** · Darnell ∞, Hakim 257, Jamal 90.5, Jermaine ∞, Kareem ∞, Leroy 44.5, Rasheed ∞, Tremayne ∞, Tyrone 62.5 (African-American male) · p022\_b001, p022\_b014
-- **Perception Black 인식률** · Darnell 0.967, Hakim 0.933, Jamal 0.967, Jermaine 1, Kareem 0.967, Leroy 0.933, Rasheed 0.931, Tremayne 0.897, Tyrone 0.900 (African-American male) · p022\_b001, p022\_b014
-- **해당 인종 전체 출생 비중** · 3.1 percent (African-American male) · p022\_b001, p022\_b014
-
-</details>
-
 ### 이 실험이 뒷받침하는 주장
 
 - **백인풍/흑인풍 이름의 인종 구별 가능성을 매사추세츠 출생 증명서(1974\~1979) 빈도 비율과 시카고 현장 설문 인식률로 검증하여 실험 이름을 선정한다**
   - Table A1에 4개 성별·인종 그룹별 이름, 가능도 비율, 인식률, 출생 비중이 보고됨. 백인 여성 3.8%, 흑인 여성 7.1%, 백인 남성 1.7%, 흑인 남성 3.1%.
-  - Table A1은 모든 백인 여성/남성 이름의 L(W)/L(B)가 ∞이고 인식률이 높게 나타나며, 흑인 여성/남성 이름도 L(B)/L(W)가 매우 높고 인식률이 높게 나타나 이름 선택 기준을 뒷받침한다. 다만 Brendan(0.667), Neil(0.654), Maurice/Jerome(각주 18)처럼 예상 인종으로 인식되지 않는 예외가 있어 일부 이름은 제외되거나 주의가 필요하다. · p005\_b001, p005\_b003, p005\_b005, p022\_b001, p022\_b014
+  - Table A1은 모든 백인 여성/남성 이름의 L(W)/L(B)가 ∞이고 인식률이 높게 나타나며, 흑인 여성/남성 이름도 L(B)/L(W)가 매우 높고 인식률이 높게 나타나 이름 선택 기준을 뒷받침한다. 다만 Brendan(0.667), Neil(0.654), Maurice/Jerome(각주 18)처럼 예상 인종으로 인식되지 않는 예외가 있어 일부 이름은 제외되거나 주의가 필요하다.
 
 ### 결과 해석과 적용 범위
 
@@ -554,6 +506,30 @@ Appendix Table A1에 따르면, 백인 여성 이름(Allison, Anne, Carrie, Emil
   - 설문 인식률이 1.0에 가까운 이름도 있지만 Brendan(0.667), Neil(0.654)처럼 현저히 낮은 이름도 있으며, Maurice와 Jerome은 빈도상 독특한 흑인 이름이지만 설문에서 예상 인종으로 인식되지 않아 제외되었다고 각주 18에서 밝히고 있다. 이는 이름 기반 인종 신호가 완벽하지 않음을 시사한다.
 - **미확인 사항** · 설문 세부 절차(응답자 섭외 방법, 설문지 문항 순서 등)가 보고되지 않음.
   - 설문 응답자 모집 장소, 인구통계, 응답 방식 등 시카고 공공장소 설문의 세부 실행 프로토콜은 본문과 Table A1에서 명시되지 않았다.
+
+### 논문에 명시된 재현 설정
+
+- **출생 증명서 데이터 지역 및 기간** · 매사추세츠주, 1974\~1979년 출생아 (shared)
+- **설문 응답자 수** · 30 명/이름 (shared)
+- **설문 응답 선택지** · White, African-American, Other, Cannot Tell (shared)
+- **가능도 비율 계산 기준** · 한 이름이 해당 인종 아기에게 붙을 가능성을 다른 인종 아기에게 붙을 가능성으로 나눈 값 (shared)
+- **데이터 검열 규칙** · 인종/이름 셀 출생아 수가 5명 미만이면 검열(0인지 검열된 셀인지 불명) (shared)
+- **이름 목록** · Allison, Anne, Carrie, Emily, Jill, Laurie, Kristen, Meredith, Sarah (White female)
+- **L(W)/L(B) 가능도 비율** · ∞ (모든 이름) (White female)
+- **Perception White 인식률** · Allison 0.926, Anne 0.962, Carrie 0.923, Emily 0.925, Jill 0.889, Laurie 0.963, Kristen 0.963, Meredith 0.926, Sarah 0.852 (White female)
+- **해당 인종 전체 출생 비중** · 3.8 percent (White female)
+- **이름 목록** · Aisha, Ebony, Keisha, Kenya, Lakisha, Latonya, Latoya, Tamika, Tanisha (African-American female)
+- **L(B)/L(W) 가능도 비율** · Aisha 209, Ebony ∞, Keisha 116, Kenya ∞, Lakisha ∞, Latonya ∞, Latoya ∞, Tamika 284, Tanisha ∞ (African-American female)
+- **Perception Black 인식률** · Aisha 0.97, Ebony 0.9, Keisha 0.93, Kenya 0.967, Lakisha 0.967, Latonya 1, Latoya 1, Tamika 1, Tanisha 1 (African-American female)
+- **해당 인종 전체 출생 비중** · 7.1 percent (African-American female)
+- **이름 목록** · Brad, Brendan, Geoffrey, Greg, Brett, Jay, Matthew, Neil, Todd (White male)
+- **L(W)/L(B) 가능도 비율** · ∞ (모든 이름) (White male)
+- **Perception White 인식률** · Brad 1, Brendan 0.667, Geoffrey 0.731, Greg 1, Brett 0.923, Jay 0.926, Matthew 0.888, Neil 0.654, Todd 0.926 (White male)
+- **해당 인종 전체 출생 비중** · 1.7 percent (White male)
+- **이름 목록** · Darnell, Hakim, Jamal, Jermaine, Kareem, Leroy, Rasheed, Tremayne, Tyrone (African-American male)
+- **L(B)/L(W) 가능도 비율** · Darnell ∞, Hakim 257, Jamal 90.5, Jermaine ∞, Kareem ∞, Leroy 44.5, Rasheed ∞, Tremayne ∞, Tyrone 62.5 (African-American male)
+- **Perception Black 인식률** · Darnell 0.967, Hakim 0.933, Jamal 0.967, Jermaine 1, Kareem 0.967, Leroy 0.933, Rasheed 0.931, Tremayne 0.897, Tyrone 0.900 (African-American male)
+- **해당 인종 전체 출생 비중** · 3.1 percent (African-American male)
 
 ### 추가 확인이 필요한 사항
 
@@ -577,29 +553,14 @@ Appendix Table A1에 따르면, 백인 여성 이름(Allison, Anne, Carrie, Emil
 
 네 성별·인종 그룹(White female, African-American female, White male, African-American male) 모두에서 이름별 콜백률 순위와 이름 빈도 순위 간 체계적인 양의 상관이 발견되지 않음. 따라서 아프리카계 미국인 이름이 단순히 낯설거나 기이해서 차별받는다는 설명은 지지되지 않음.
 
-<details>
-<summary>논문에 명시된 재현 설정</summary>
-
-- **이름 그룹의 전체 출생 비중** · 3.8 percent % (White female) · p022\_b001, p022\_b014
-- **이름 그룹의 전체 출생 비중** · 7.1 percent % (African-American female) · p022\_b001, p022\_b014
-- **이름 그룹의 전체 출생 비중** · 1.7 percent % (White male) · p022\_b001, p022\_b014
-- **이름 그룹의 전체 출생 비중** · 3.1 percent % (African-American male) · p022\_b001, p022\_b014
-- **분석 단위** · 개별 이름 (shared) · p019\_b004
-- **비교 대상 연습** · Table 8과 유사한 연습 (shared) · p019\_b004
-- **측정 지표** · 이름별 콜백률과 이름 빈도 간의 순위 상관(rank-order correlation) (shared) · p019\_b004
-- **이름 빈도 자료 출처 및 기간** · 매사추세츠주 출생, 1974\~1979년 (shared) · p022\_b014
-- **이름 빈도 지표 정의** · 해당 인종 그룹 내 모든 출생에서 해당 이름들이 차지하는 비중(proportion of all births in that race group) (shared) · p022\_b014
-
-</details>
-
 ### 이 실험이 뒷받침하는 주장
 
 - **아프리카계 미국인 이름이 단순히 낯설어서(기이해서) 차별받는다는 설명**
   - 체계적인 양의 상관 없음(유의미한 양의 상관 없음).
-  - 이름별 콜백률과 이름 빈도 간 순위 상관이 체계적으로 양이 아님(유의미한 양의 상관 없음), 따라서 기이함/낯섦 혼동 변인이 인종 격차를 설명하지 못함. · p019\_b004
+  - 이름별 콜백률과 이름 빈도 간 순위 상관이 체계적으로 양이 아님(유의미한 양의 상관 없음), 따라서 기이함/낯섦 혼동 변인이 인종 격차를 설명하지 못함.
 - **선택된 아프리카계 미국인 이름은 해당 인종 집단 내에서 특히 드문 이름이 아님**
   - Table A1에 개별 이름의 출생 비중과 인식 확률이 보고됨.
-  - Table A1의 이름별 출생 비중(아프리카계 미국인 여성 7.1%, 남성 3.1%)과 인식률을 근거로 제시. · p019\_b004, p022\_b014
+  - Table A1의 이름별 출생 비중(아프리카계 미국인 여성 7.1%, 남성 3.1%)과 인식률을 근거로 제시.
 
 ### 결과 해석과 적용 범위
 
@@ -607,6 +568,18 @@ Appendix Table A1에 따르면, 백인 여성 이름(Allison, Anne, Carrie, Emil
   - 개별 이름별 콜백률 수치와 개별 이름 빈도 수치, 그리고 각 성별·인종 그룹별 순위 상관 계수(p-value 등)는 보고되지 않아 정밀한 효과 크기나 유의성을 확인할 수 없음.
 - **해석 범위** · 빈도 측정 범위와 시점이 제한적임.
   - 이름 빈도는 매사추세츠주 1974\~1979년 출생 자료 기반의 비중이며, 실제 채용 담당자가 접하는 이름 친숙도와 완전히 동일하지 않을 수 있음.
+
+### 논문에 명시된 재현 설정
+
+- **이름 그룹의 전체 출생 비중** · 3.8 percent % (White female)
+- **이름 그룹의 전체 출생 비중** · 7.1 percent % (African-American female)
+- **이름 그룹의 전체 출생 비중** · 1.7 percent % (White male)
+- **이름 그룹의 전체 출생 비중** · 3.1 percent % (African-American male)
+- **분석 단위** · 개별 이름 (shared)
+- **비교 대상 연습** · Table 8과 유사한 연습 (shared)
+- **측정 지표** · 이름별 콜백률과 이름 빈도 간의 순위 상관(rank-order correlation) (shared)
+- **이름 빈도 자료 출처 및 기간** · 매사추세츠주 출생, 1974\~1979년 (shared)
+- **이름 빈도 지표 정의** · 해당 인종 그룹 내 모든 출생에서 해당 이름들이 차지하는 비중(proportion of all births in that race group) (shared)
 
 ### 추가 확인이 필요한 사항
 
@@ -631,32 +604,17 @@ Appendix Table A1에 따르면, 백인 여성 이름(Allison, Anne, Carrie, Emil
 
 운송·통신을 제외한 모든 직업·산업 범주에서 백인/아프리카계 미국인 간 양의 콜백 격차가 관찰됨. 직업 평균 수입과 콜백 격차 간 체계적 관계 없음. 산업별 콜백 격차와 산업 간 임금 격차 간 관계 없음. 모든 범주에서 격차가 동일하다는 영가설을 기각할 수 없음.
 
-<details>
-<summary>논문에 명시된 재현 설정</summary>
-
-- **직업 범주 수** · 6 개 (shared) · p015\_b006, p016\_b003
-- **직업 범주 목록** · 경영자/관리자; 행정 감독자; 영업 대표; 영업 직원; 비서/법률 보조; 사무직 (shared) · p015\_b006
-- **산업 범주 수** · 6 개 (shared) · p016\_b003
-- **산업 범주 목록** · 제조; 운송/통신; 도소매; 금융/보험/부동산; 비즈니스/개인 서비스; 보건/교육/사회 서비스 (shared) · p016\_b003
-- **임금 격차 기준 연도/출처** · 1990 Census-based measures (shared) · p016\_b003
-- **임금 격차 측정 대상** · 직업 및 산업 수입; White/African-American 임금 격차 (shared) · p016\_b003
-- **분류 단위** · 고용 광고(직업·산업 분류 가능 건) (shared) · p016\_b003
-- **영가설** · 모든 직업·산업 범주에서 인종 간 콜백 격차가 동일함 (shared) · p016\_b005
-- **예외 범주** · 운송/통신(양의 격차 미관찰) (shared) · p016\_b005
-
-</details>
-
 ### 이 실험이 뒷받침하는 주장
 
 - **직업·산업별 콜백 격차는 1990 Census 기준 직업·산업 수입 및 백인/아프리카계 미국인 임금 격차와 관련이 있다(또는 관련이 없다)**
   - 직업 수입과 콜백 격차 간 체계적 관계 없음; 산업별 격차와 산업 간 임금 격차 간 관계 없음; 모든 범주에서 격차가 동일하다는 영가설 기각 불가
-  - 실험 결과는 직업 수입 및 산업 간 임금 격차와의 체계적 관계를 찾지 못했으며, 모든 범주에서 격차가 동일하다는 영가설을 기각할 수 없다고 보고함. 이는 임금 격차와의 연관성을 뒷받침하지 않음. · p016\_b003, p016\_b005
+  - 실험 결과는 직업 수입 및 산업 간 임금 격차와의 체계적 관계를 찾지 못했으며, 모든 범주에서 격차가 동일하다는 영가설을 기각할 수 없다고 보고함. 이는 임금 격차와의 연관성을 뒷받침하지 않음.
 - **모든 직업·산업 범주에서 백인/아프리카계 미국인 간 양의 콜백 격차가 존재한다**
   - 운송·통신 제외 모든 직업·산업 범주에서 백인/아프리카계 미국인 양의 콜백 격차
-  - 운송·통신을 제외한 모든 직업·산업 범주에서 양의 격차가 관찰됨. 운송·통신은 예외로 명시됨. · p016\_b005
+  - 운송·통신을 제외한 모든 직업·산업 범주에서 양의 격차가 관찰됨. 운송·통신은 예외로 명시됨.
 - **직업·산업 범주별 콜백 격차는 동질적이다(모든 범주에서 동일)**
   - 모든 범주에서 격차가 동일하다는 영가설 기각 불가
-  - 격차가 범주 간에 다소 변동하지만, 영가설(격차가 모든 범주에서 동일)을 기각할 수 없음. 동질성을 입증하지는 못함. · p016\_b005
+  - 격차가 범주 간에 다소 변동하지만, 영가설(격차가 모든 범주에서 동일)을 기각할 수 없음. 동질성을 입증하지는 못함.
 
 ### 결과 해석과 적용 범위
 
@@ -664,6 +622,18 @@ Appendix Table A1에 따르면, 백인 여성 이름(Allison, Anne, Carrie, Emil
   - 범주별 콜백 격차의 구체적 수치, 표본 크기, 유의 수준, 신뢰구간 등은 본문에서 보고되지 않음. 미공개 부록(Appendix)에 있다고 언급됨.
 - **해석 범위** · 운송·통신을 제외한 모든 직업·산업 범주에서 양의 콜백 격차.
   - 운송·통신 범주는 양의 격차 예외로 명시되어, '모든 범주'라는 일반화에 제한이 있음.
+
+### 논문에 명시된 재현 설정
+
+- **직업 범주 수** · 6 개 (shared)
+- **직업 범주 목록** · 경영자/관리자; 행정 감독자; 영업 대표; 영업 직원; 비서/법률 보조; 사무직 (shared)
+- **산업 범주 수** · 6 개 (shared)
+- **산업 범주 목록** · 제조; 운송/통신; 도소매; 금융/보험/부동산; 비즈니스/개인 서비스; 보건/교육/사회 서비스 (shared)
+- **임금 격차 기준 연도/출처** · 1990 Census-based measures (shared)
+- **임금 격차 측정 대상** · 직업 및 산업 수입; White/African-American 임금 격차 (shared)
+- **분류 단위** · 고용 광고(직업·산업 분류 가능 건) (shared)
+- **영가설** · 모든 직업·산업 범주에서 인종 간 콜백 격차가 동일함 (shared)
+- **예외 범주** · 운송/통신(양의 격차 미관찰) (shared)
 
 ### 추가 확인이 필요한 사항
 
@@ -688,26 +658,14 @@ Appendix Table A1에 따르면, 백인 여성 이름(Allison, Anne, Carrie, Emil
 
 고용주 우편번호의 아프리카계 미국인 비율이 높을수록 아프리카계 미국인 이름 이력서의 콜백 확률이 소폭 증가하는 양의 상호작용 효과(0.117, SE 0.062, N=1,918)가 경계적 유의 수준에서 관찰되나, 효과 크기는 극히 작음. 도시별로 재추정한 미보고 결과에서는 두 도시 모두 점추정치가 양수이나 통계적 유의는 시카고에서만 확인된다고 서술됨(수치 미보고).
 
-<details>
-<summary>논문에 명시된 재현 설정</summary>
-
-- **샘플 정의** · 발송 이력서 중 고용주 위치(우편번호) 확인 가능한 하위 샘플 (N = 1,918); 전체 발송 이력서 N=4,870 중 이 행에 한해 제한 이력서 (고용주 우편번호의 아프리카계 미국인 비율 행(Table 7 마지막 행)) · p014\_b010, p014\_b012, p014\_b013, p014\_b014, p014\_b015, p014\_b016
-- **회귀 모형** · 콜백 더미를 종속 변수로 하는 별도 프로빗 회귀; 독립 변수: 아프리카계 미국인 이름 더미, 해당 특성 더미, 해당 특성 × 아프리카계 미국인 이름 상호작용 항 (고용주 우편번호의 아프리카계 미국인 비율 행(Table 7 마지막 행)) · p014\_b013, p014\_b014, p014\_b015, p014\_b016
-- **보고 계수** · 상호작용 항에 대한 추정 확률 변화(marginal effect on callbacks for African-American names) (고용주 우편번호의 아프리카계 미국인 비율 행(Table 7 마지막 행)) · p014\_b013, p014\_b014, p014\_b015, p014\_b016
-- **표준오차 보정** · 고용 광고 수준(clustering at the employment-ad level)에서 군집화된 표준오차 (고용주 우편번호의 아프리카계 미국인 비율 행(Table 7 마지막 행)) · p014\_b013
-- **고용주 우편번호의 아프리카계 미국인 비율 표본 통계량** · 평균 0.08, 표준편차 0.15 (고용주 우편번호의 아프리카계 미국인 비율 행(Table 7 마지막 행)) · p014\_b010, p014\_b012
-- **도시별 재추정 단위** · 도시별로 별도 회귀 재추정(구체적 도시명·수치 미보고; 시카고에서만 통계적 유의라고 서술) 도시 (도시별 재추정(미보고)) · p016\_b007
-
-</details>
-
 ### 이 실험이 뒷받침하는 주장
 
-- **고용주 우편번호의 아프리카계 미국인 비율이 인종 간 콜백 격차에 미치는 한계 효과는 양수이며 경계적 유의(p014\_b012: 0.117, SE 0.062, N=1,918)하지만 극히 작음**
+- **고용주 우편번호의 아프리카계 미국인 비율이 인종 간 콜백 격차에 미치는 한계 효과는 양수이며 경계적 유의(PDF 14쪽: 0.117, SE 0.062, N=1,918)하지만 극히 작음**
   - 0.117 (SE 0.062), 경계적 유의, 효과 크기 극히 작음
-  - Table 7 마지막 행의 보고된 회귀 결과는 고용주 위치가 아프리카계 미국인 콜백 확률에 미치는 상호작용 항 효과를 0.117로 추정하며, 본문에서는 'marginally significant'かつ'extremely small'이라고 서술함. · p014\_b010, p014\_b012, p016\_b007
+  - Table 7 마지막 행의 보고된 회귀 결과는 고용주 위치가 아프리카계 미국인 콜백 확률에 미치는 상호작용 항 효과를 0.117로 추정하며, 본문에서는 'marginally significant'かつ'extremely small'이라고 서술함.
 - **도시별 재추정(미보고)에서는 두 도시 모두 점추정치가 양수이나 통계적 유의는 시카고에서만 확인됨**
   - 수치 미보고; 시카고만 통계적 유의(서술 기준)
-  - 본문 p016\_b007은 보고되지 않은 도시별 재추정 결과를 서술만 하고 수치나 도시명을 구체적으로 제시하지 않음. 시카고에서만 유의하다는 주장은 표본 외 미보고 분석에 의존하므로 재현·검증 불가. · p016\_b007
+  - 본문 PDF 16쪽은 보고되지 않은 도시별 재추정 결과를 서술만 하고 수치나 도시명을 구체적으로 제시하지 않음. 시카고에서만 유의하다는 주장은 표본 외 미보고 분석에 의존하므로 재현·검증 불가.
 
 ### 결과 해석과 적용 범위
 
@@ -716,6 +674,15 @@ Appendix Table A1에 따르면, 백인 여성 이름(Allison, Anne, Carrie, Emil
 - **해석 범위** · 고용주 위치 변수의 marginal effect 0.117(SE 0.062)은 경계적 유의이며 본문에서 'extremely small'로 서술됨.
   - Table 7의 한계 효과는 별도 프로빗 회귀 각각의 상호작용 항 marginal effect이며, 인종 간 격차 전체를 설명하는 인과 효과로 해석할 수 없음. 효과 크기 0.117은 표준편차 0.15인 변수에 대한 marginal effect로, 실제 콜백률 변화는 매우 작음.
 
+### 논문에 명시된 재현 설정
+
+- **샘플 정의** · 발송 이력서 중 고용주 위치(우편번호) 확인 가능한 하위 샘플 (N = 1,918); 전체 발송 이력서 N=4,870 중 이 행에 한해 제한 이력서 (고용주 우편번호의 아프리카계 미국인 비율 행(Table 7 마지막 행))
+- **회귀 모형** · 콜백 더미를 종속 변수로 하는 별도 프로빗 회귀; 독립 변수: 아프리카계 미국인 이름 더미, 해당 특성 더미, 해당 특성 × 아프리카계 미국인 이름 상호작용 항 (고용주 우편번호의 아프리카계 미국인 비율 행(Table 7 마지막 행))
+- **보고 계수** · 상호작용 항에 대한 추정 확률 변화(marginal effect on callbacks for African-American names) (고용주 우편번호의 아프리카계 미국인 비율 행(Table 7 마지막 행))
+- **표준오차 보정** · 고용 광고 수준(clustering at the employment-ad level)에서 군집화된 표준오차 (고용주 우편번호의 아프리카계 미국인 비율 행(Table 7 마지막 행))
+- **고용주 우편번호의 아프리카계 미국인 비율 표본 통계량** · 평균 0.08, 표준편차 0.15 (고용주 우편번호의 아프리카계 미국인 비율 행(Table 7 마지막 행))
+- **도시별 재추정 단위** · 도시별로 별도 회귀 재추정(구체적 도시명·수치 미보고; 시카고에서만 통계적 유의라고 서술) 도시 (도시별 재추정(미보고))
+
 ### 추가 확인이 필요한 사항
 
 - 도시별 재추정의 정확한 점추정치, 표준오차, p값, 포함 도시 목록(시카고 외 타 도시), 표본 크기
@@ -723,7 +690,7 @@ Appendix Table A1에 따르면, 백인 여성 이름(Allison, Anne, Carrie, Emil
 
 ## 논문 분석 범위와 한계
 
-- Table 2(광고 수준 분포)는 Table 1과 동일한 발송 데이터를 재분석한 것이나 분석 단위가 이력서에서 광고로 달라 독립적 결과 지표로 간주하여 별도 outcome으로 분리함. Table 4 Panel A와 Panel B는 품질 분류 기준이 다르므로 별도 비교로 분리함. Table 7의 각 행은 별도 probit 회귀이지만 동일한 설계 블록(p014\_b001)을 공유하므로 한 설계 내 여러 outcome으로 통합함. 이름별 분석(Table 8, 이름 빈도)은 표본 크기가 작아 음의 결과가 많음. 부록 미보고 분석(고용주 위치 도시별 재추정 등)은 텍스트에서만 언급되며 수치 접근이 제한됨.
+- Table 2(광고 수준 분포)는 Table 1과 동일한 발송 데이터를 재분석한 것이나 분석 단위가 이력서에서 광고로 달라 독립적 결과 지표로 간주하여 별도 outcome으로 분리함. Table 4 Panel A와 Panel B는 품질 분류 기준이 다르므로 별도 비교로 분리함. Table 7의 각 행은 별도 probit 회귀이지만 동일한 설계 블록을 공유하므로 한 설계 내 여러 outcome으로 통합함. 이름별 분석(Table 8, 이름 빈도)은 표본 크기가 작아 음의 결과가 많음. 부록 미보고 분석(고용주 위치 도시별 재추정 등)은 텍스트에서만 언급되며 수치 접근이 제한됨.
 
 ---
 

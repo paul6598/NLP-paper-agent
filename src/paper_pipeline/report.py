@@ -23,11 +23,30 @@ STATUS = {
 }
 FINDINGS = {'reporting_gap': '보고상 확인 사항', 'scope_limitation': '해석 범위', 'unknown': '미확인 사항'}
 PUNCTUATION = re.compile(r'([\\`*_{}\[\]<>|!#&~$])')
+EVIDENCE_ID = r'(?:p(?P<text_page>\d{3,})\\?_b\d{3,}|image:(?:page_(?P<image_page>\d{3,})|[A-Za-z0-9_-]+))'
+INLINE_EVIDENCE = re.compile(rf'(?<![A-Za-z0-9_])`?{EVIDENCE_ID}`?(?![A-Za-z0-9_])(?P<particle>[은는이가을를과와])?')
+REFERENCE = r'`?(?:p\d{3,}\\?_b\d{3,}|image:[A-Za-z0-9_-]+)`?'
+REFERENCES = rf'{REFERENCE}(?:\s*[,;/·–—~]\s*{REFERENCE})*'
+CITATION_GROUP = re.compile(rf'\(\s*{REFERENCES}\s*\)|\[\s*{REFERENCES}\s*\]')
+PAGE_PARTICLE = str.maketrans('는가를와', '은이을과')
+IMAGE_PARTICLE = str.maketrans('은이을과', '는가를와')
+
+
+def evidence_label(match):
+    page = match['text_page'] or match['image_page']
+    particle = match['particle'] or ''
+    if page:
+        return f'PDF {int(page)}쪽' + particle.translate(PAGE_PARTICLE)
+    return '확대 이미지' + particle.translate(IMAGE_PARTICLE)
 
 
 def plain(value):
     """Render model text without treating it as report markup."""
-    return PUNCTUATION.sub(r'\\\1', ' '.join(str(value or '').split()))
+    text = CITATION_GROUP.sub('', str(value or ''))
+    text = INLINE_EVIDENCE.sub(evidence_label, text)
+    text = re.sub(r'(\d+)쪽\s+PDF \1쪽', r'\1쪽', text)
+    text = re.sub(r'\s+([.,;:!?。])(?=\s|$)', r'\1', text)
+    return PUNCTUATION.sub(r'\\\1', ' '.join(text.split()))
 
 
 def render(inspection):
@@ -77,21 +96,12 @@ def render(inspection):
         key_results = plain(analysis.get('key_results')) or plain(analysis.get('summary'))
         if key_results:
             lines.extend(['### 핵심 결과', '', key_results, ''])
-        if analysis.get('settings') and 'unit' in analysis['settings'][0]:
-            lines.extend(['<details>', '<summary>논문에 명시된 재현 설정</summary>', ''])
-            for setting in analysis['settings']:
-                quantity = ' '.join(filter(None, (setting['value'], setting['unit'])))
-                refs = ', '.join(setting['evidence_ids'])
-                lines.append(f'- **{plain(setting["name"])}** · {plain(quantity)}'
-                             f' ({plain(setting["applies_to"])}) · {plain(refs)}')
-            lines.extend(['', '</details>', ''])
         if analysis.get('claim_links'):
             lines.extend(['### 이 실험이 뒷받침하는 주장', ''])
             for link in analysis['claim_links']:
-                refs = ', '.join(link['evidence_ids'])
                 lines.extend([f'- **{plain(link["claim"])}**',
                               f'  - {plain(link["result"])}',
-                              f'  - {plain(link["interpretation"])} · {plain(refs)}'])
+                              f'  - {plain(link["interpretation"])}'])
             lines.append('')
         if analysis.get('findings'):
             lines.extend(['### 결과 해석과 적용 범위', ''])
@@ -99,6 +109,13 @@ def render(inspection):
                 label = FINDINGS.get(row['category'], row['category'])
                 lines.extend([f'- **{plain(label)}** · {plain(row["observation"])}',
                               f'  - {plain(row["interpretation"])}'])
+            lines.append('')
+        if analysis.get('settings') and 'unit' in analysis['settings'][0]:
+            lines.extend(['### 논문에 명시된 재현 설정', ''])
+            for setting in analysis['settings']:
+                quantity = ' '.join(filter(None, (setting['value'], setting['unit'])))
+                lines.append(f'- **{plain(setting["name"])}** · {plain(quantity)}'
+                             f' ({plain(setting["applies_to"])})')
             lines.append('')
         if analysis.get('unresolved'):
             lines.extend(['### 추가 확인이 필요한 사항', '',

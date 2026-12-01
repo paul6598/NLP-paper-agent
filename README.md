@@ -16,7 +16,7 @@ PYTHONPATH=src python -m paper_pipeline.agent \
 
 | 출력 | 내용 |
 |---|---|
-| `inspection.md` | 먼저 열 보고서. 논문 개요, 실험 목차, 핵심 결과, 주장 연결, 접어서 볼 수 있는 재현 설정 |
+| `inspection.md` | 먼저 열 보고서. 논문 개요, 실험 목차, 핵심 결과, 주장 연결, 해석 범위, 재현 설정 |
 | `inspection.json` | 지표별 결과, 설정값·적용 범위, 근거 ID, 탐색 기록 |
 | `inventory.json` | 분석 단계가 발견한 비교 설계와 관련 페이지 |
 | `stages/`, `experiments/`, `run_status.json` | 요청·응답, 실험별 결과, 호출·캐시 및 실패 상태 |

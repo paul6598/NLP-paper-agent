@@ -63,11 +63,15 @@ class AgentFlowTests(unittest.TestCase):
         self.assertNotIn('[p002_b000]',c.users[1])
         self.assertNotIn('[p001_b000]',c.users[2])
 
-    def test_final_report_keeps_narrative_and_collapses_reproduction_settings(self):
+    def test_final_report_puts_reproduction_settings_after_interpretation(self):
         result = analysis('E001', 'p001_b000')
         result['settings'] = [{'name': 'Optimizer', 'value': 'AdamW', 'unit': '',
                                'applies_to': 'A', 'evidence_ids': ['p001_b000']}]
         result['summary'] = 'Duplicate summary text.'
+        result['key_results'] = 'Reported (p001_b000, `image:page_001`).'
+        result['claim_links'] = [{'claim': 'A improves accuracy.', 'result': 'A scored higher.',
+                                  'interpretation': 'p001_b000에서 확인했다. p001_b000는 테스트 결과를 보여준다.',
+                                  'evidence_ids': ['p001_b000']}]
         result['findings'] = [{'category': 'scope_limitation', 'observation': 'One test split.',
                                'interpretation': 'Scope limited to that split.', 'evidence_ids': ['p001_b000']}]
         result['unresolved'] = ['The seed count needs checking.']
@@ -85,9 +89,14 @@ class AgentFlowTests(unittest.TestCase):
         self.assertNotIn('Duplicate summary text.', report)
         self.assertNotIn('결과 출처', report)
         self.assertNotIn('| 지표 |', report)
-        self.assertIn('<details>', report)
-        self.assertIn('Optimizer', report)
-        self.assertIn(r'p001\_b000', report)
+        settings = '### 논문에 명시된 재현 설정'
+        self.assertLess(report.index('### 결과 해석과 적용 범위'), report.index(settings))
+        self.assertLess(report.index(settings), report.index('### 추가 확인이 필요한 사항'))
+        self.assertIn('- **Optimizer** · AdamW (A)', report)
+        self.assertIn('PDF 1쪽에서 확인했다.', report)
+        self.assertIn('PDF 1쪽은 테스트 결과를 보여준다.', report)
+        self.assertIn('\nReported.\n', report)
+        self.assertNotRegex(report, r'p001\\?_b000|image:page_001|</?(?:details|summary)>')
         saved = json.loads((self.out / 'inspection.json').read_text())['experiments'][0]['analysis']
         self.assertEqual(saved, result)
         self.assertEqual(client.requests, 3)
