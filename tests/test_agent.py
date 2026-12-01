@@ -24,7 +24,8 @@ def inventory():
 
 def analysis(eid, ref, action='finish'):
     return {'experiment_id': eid, 'summary': 'Result.', 'conditions': 'Specified.', 'metrics': ['accuracy'],
-        'key_results': 'Reported.', 'evidence_ids': [ref], 'settings': [], 'findings': [], 'unresolved': [],
+        'key_results': 'Reported.', 'evidence_ids': [ref], 'settings': [], 'claim_links': [],
+        'findings': [], 'unresolved': [],
         'metric_results': [{'metric': 'accuracy', 'result': 'Reported.', 'evidence_ids': [ref]}],
         'next_action': {'tool': action, 'query': 'optimizer' if action=='search_paper' else '',
                         'pages': [], 'bbox': [], 'reason': 'Verify missing setup.' if action!='finish' else 'Done.'}}
@@ -62,9 +63,9 @@ class AgentFlowTests(unittest.TestCase):
         self.assertNotIn('[p002_b000]',c.users[1])
         self.assertNotIn('[p001_b000]',c.users[2])
 
-    def test_final_report_keeps_narrative_and_leaves_details_in_json(self):
+    def test_final_report_keeps_narrative_and_collapses_reproduction_settings(self):
         result = analysis('E001', 'p001_b000')
-        result['settings'] = [{'name': 'Optimizer', 'value': 'AdamW | lr', 'status': 'confirmed',
+        result['settings'] = [{'name': 'Optimizer', 'value': 'AdamW', 'unit': '',
                                'applies_to': 'A', 'evidence_ids': ['p001_b000']}]
         result['summary'] = 'Duplicate summary text.'
         result['findings'] = [{'category': 'scope_limitation', 'observation': 'One test split.',
@@ -84,8 +85,9 @@ class AgentFlowTests(unittest.TestCase):
         self.assertNotIn('Duplicate summary text.', report)
         self.assertNotIn('결과 출처', report)
         self.assertNotIn('| 지표 |', report)
-        self.assertNotIn('Optimizer', report)
-        self.assertNotIn('p001_b000', report)
+        self.assertIn('<details>', report)
+        self.assertIn('Optimizer', report)
+        self.assertIn(r'p001\_b000', report)
         saved = json.loads((self.out / 'inspection.json').read_text())['experiments'][0]['analysis']
         self.assertEqual(saved, result)
         self.assertEqual(client.requests, 3)
@@ -170,7 +172,7 @@ class AgentFlowTests(unittest.TestCase):
         self.m['pages'][2]['blocks'].insert(0, {'source_id': 'p003_b001', 'text': 'A\nLearning Curves'})
         planned = inventory()
         first, second = planned['experiments']
-        second['design'].update(varied_conditions=['B', 'A'], protocol='Evaluate error on the same checkpoints')
+        second['design'].update(varied_conditions=['B', 'A'], protocol=first['design']['protocol'])
         second['result_evidence'][0]['label'] = 'error'
         curve = copy.deepcopy(first)
         curve['design']['anchor_id'] = 'p003_b000'
@@ -201,6 +203,18 @@ class AgentFlowTests(unittest.TestCase):
         self.assertIn('인용 검증 실패', section)
         self.assertNotIn('### 핵심 결과', section)
 
+    def test_unsourced_optional_finding_does_not_invalidate_cited_results(self):
+        result = analysis('E001', 'p001_b000')
+        result['findings'] = [{'category': 'reporting_gap', 'observation': 'Unconfirmed',
+                               'interpretation': 'Cannot verify', 'evidence_ids': []}]
+        client = FakeClient({'inventory': inventory(), 'E001_step_0': result,
+                             'E002_step_0': analysis('E002', 'p002_b000')})
+        run_agent(self.m, self.out, client)
+        saved = json.loads((self.out/'experiments/E001.json').read_text())
+        self.assertEqual(saved['status'], 'finished')
+        self.assertEqual(saved['analysis']['findings'], [])
+        self.assertEqual(saved['tool_history'][0]['excluded_unsourced_findings'], 1)
+
     def test_requested_search_supplies_new_evidence_and_counts_one_extra_call(self):
         c=FakeClient({'inventory':inventory(),'E001_step_0':analysis('E001','p001_b000','search_paper'),
             'E001_step_1':analysis('E001','p003_b000'),'E002_step_0':analysis('E002','p002_b000')})
@@ -229,18 +243,35 @@ class AgentFlowTests(unittest.TestCase):
 
     def test_out_of_page_zoom_is_rejected(self):
         with self.assertRaisesRegex(ValueError,'bbox'):
-            execute_tool({'tool':'zoom','pages':[1],'bbox':[0,0,700,900]},self.m,self.out,{1},'zoom')
+            execute_tool({'tool':'zoom','pages':[1],'bbox':[0,0,1100,900]},self.m,self.out,{1},'zoom')
 
     def test_zoom_renders_requested_region_without_an_llm_call(self):
         with pymupdf.open() as pdf:
             pdf.new_page(width=600, height=800).insert_text((60, 80), 'visual evidence')
             pdf.save(self.m['pdf_path'])
-        pages, images, trace = execute_tool({'tool':'zoom','pages':[1],'bbox':[40,40,300,180]},
+        pages, images, trace = execute_tool({'tool':'zoom','pages':[1],'bbox':[40,40,900,180]},
                                            self.m,self.out,{1},'E001_zoom')
         self.assertEqual(pages,[1])
         self.assertEqual(images[0]['id'],'image:E001_zoom')
         self.assertTrue(Path(images[0]['path']).is_file())
-        self.assertEqual(trace['bbox'],[40,40,300,180])
+        self.assertEqual(trace['bbox'],[40,40,900,180])
+
+    def test_can_read_a_missing_image_even_if_its_text_was_supplied(self):
+        planned = inventory()
+        planned['experiments'][0].update(setup_pages=[3], visual_pages=[3])
+        client = FakeClient({'inventory': planned, 'E001_step_0': analysis('E001', 'p001_b000'),
+                             'E001_step_1': analysis('E001', 'p003_b000'),
+                             'E002_step_0': analysis('E002', 'p002_b000')})
+        self.assertEqual(run_agent(self.m, self.out, client, image_limit=0)['r'], 1)
+        self.assertIn('image:page_003', client.users[2])
+
+    def test_distinct_protocols_in_one_section_are_not_merged(self):
+        self.m['pages'][0]['blocks'].insert(0, {'source_id': 'p001_b001', 'text': '4.1\nMain Results'})
+        planned = inventory()
+        planned['experiments'][1]['design'].update(varied_conditions=['A', 'B'], protocol='Another test split')
+        client = FakeClient({'inventory': planned, 'E001_step_0': analysis('E001', 'p001_b000'),
+                             'E002_step_0': analysis('E002', 'p002_b000')})
+        self.assertEqual(run_agent(self.m, self.out, client)['n'], 2)
 
 
 if __name__=='__main__':unittest.main()

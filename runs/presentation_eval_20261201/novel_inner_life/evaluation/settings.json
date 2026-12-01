@@ -1,0 +1,825 @@
+{
+  "scope": "reported-settings-v1",
+  "annotation_status": "assistant_draft",
+  "end_to_end": {
+    "tp": 8,
+    "fp": 57,
+    "fn": 37,
+    "precision": 0.12307692307692308,
+    "recall": 0.17777777777777778,
+    "f1": 0.14545454545454545
+  },
+  "matched_experiments": {
+    "tp": 8,
+    "fp": 28,
+    "fn": 37,
+    "precision": 0.2222222222222222,
+    "recall": 0.17777777777777778,
+    "f1": 0.19753086419753085
+  },
+  "rows": [
+    {
+      "gold_id": "LIT-E01",
+      "prediction_id": "E001",
+      "status": "recheck_budget_exhausted",
+      "matched": [
+        {
+          "setting_id": "LIT-S005",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p005_b003"
+            ],
+            "name": "유병률 정의",
+            "unit": "",
+            "value": "각 내면 생활 동사 인스턴스 수 / 해당 소설의 모든 동사 인스턴스 수"
+          }
+        },
+        {
+          "setting_id": "LIT-S009",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p004_b003"
+            ],
+            "name": "ELTeC 레벨",
+            "unit": "",
+            "value": "level 2 (XML, TEI 인코딩, POS 태깅)"
+          }
+        },
+        {
+          "setting_id": "LIT-S010",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p004_b002"
+            ],
+            "name": "코퍼스 수",
+            "unit": "개",
+            "value": "10"
+          }
+        },
+        {
+          "setting_id": "LIT-S011",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p004_b002"
+            ],
+            "name": "연대 범위",
+            "unit": "년",
+            "value": "1840–1920"
+          }
+        },
+        {
+          "setting_id": "LIT-S015",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p005_b013",
+              "p005_b019"
+            ],
+            "name": "유의 임계치",
+            "unit": "",
+            "value": "p < 0.05"
+          }
+        },
+        {
+          "setting_id": "LIT-S023",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p005_b019"
+            ],
+            "name": "통계 검정",
+            "unit": "",
+            "value": "Mann-Whitney U-test (SciPy 구현, 비모수적)"
+          }
+        },
+        {
+          "setting_id": "LIT-S025",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p005_b019"
+            ],
+            "name": "비교 구간: 이전기",
+            "unit": "년",
+            "value": "1840–1869"
+          }
+        },
+        {
+          "setting_id": "LIT-S026",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p005_b019"
+            ],
+            "name": "비교 구간: 후기",
+            "unit": "년",
+            "value": "1890–1919"
+          }
+        }
+      ],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p004_b002"
+          ],
+          "name": "포함 언어",
+          "unit": "",
+          "value": "영어, 프랑스어, 독일어, 헝가리어, 노르웨이어, 포르투갈어, 루마니아어, 세르비아어, 슬로베니아어, 스페인어"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p004_b002"
+          ],
+          "name": "코퍼스당 소설 수",
+          "unit": "편",
+          "value": "100"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b003"
+          ],
+          "name": "분석 범주",
+          "unit": "",
+          "value": "모든 6개 카테고리 합산 및 각 카테고리별 개별 분석"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b006"
+          ],
+          "name": "시각화 1: 산점도 회귀선 차수",
+          "unit": "",
+          "value": "2차 다항 회귀 (poly2)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b008"
+          ],
+          "name": "시각화 2: 상자그룹 단위",
+          "unit": "10년",
+          "value": "연대별 분포"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "시각화 3: 밀도도표 비교 구간",
+          "unit": "",
+          "value": "이전기 1840–1870 vs 후기 1890–1920 (본문); 검정 구간 1840–1869 vs 1890–1919 (각주)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b018"
+          ],
+          "name": "동사 선택 절차",
+          "unit": "",
+          "value": "언어별 도메인 전문가가 6개 카테고리 각각에서 가장 빈번한 동사 3개 선택"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b018"
+          ],
+          "name": "정규화 기준",
+          "unit": "",
+          "value": "전체 동사 수 대비 내면 생활 동사 비율"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b006"
+          ],
+          "name": "정전성 변수",
+          "unit": "",
+          "value": "인쇄 부수 기반 이진 카테고리"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b006"
+          ],
+          "name": "저자 성별 변수",
+          "unit": "",
+          "value": "3클래스 시스템"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p004_b008",
+            "p004_b013",
+            "p004_b014",
+            "p004_b015",
+            "p004_b016",
+            "p004_b017",
+            "p004_b018",
+            "p004_b019",
+            "p004_b020",
+            "p004_b021"
+          ],
+          "name": "언어별 작품 수",
+          "unit": "편",
+          "value": "Deu 100, Eng 100, Fra 100, Hun 100, Nor 58, Por 100, Rom 100, Slv 100, Spa 100"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p004_b009",
+            "p004_b013",
+            "p004_b014",
+            "p004_b015",
+            "p004_b016",
+            "p004_b017",
+            "p004_b018",
+            "p004_b019",
+            "p004_b020",
+            "p004_b021"
+          ],
+          "name": "재인쇄 분포 (빈번/드묾)",
+          "unit": "",
+          "value": "Deu 48/46, Eng 32/68, Fra 44/56, Hun 32/67, Nor 32/26, Por 26/60, Rom 24/76, Slv 48/52, Spa 46/54"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p004_b010",
+            "p004_b013",
+            "p004_b014",
+            "p004_b015",
+            "p004_b016",
+            "p004_b017",
+            "p004_b018",
+            "p004_b019",
+            "p004_b020",
+            "p004_b021"
+          ],
+          "name": "단어 수",
+          "unit": "단어",
+          "value": "Deu 12,738,842, Eng 12,227,703, Fra 8,712,219, Hun 6,948,590, Nor 3,686,837, Por 6,799,385, Rom 5,951,910, Slv 5,682,120, Spa 8,737,928"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p004_b010",
+            "p004_b013",
+            "p004_b014",
+            "p004_b015",
+            "p004_b016",
+            "p004_b017",
+            "p004_b018",
+            "p004_b019",
+            "p004_b020",
+            "p004_b021"
+          ],
+          "name": "단어 대비 내면 생활 동사 비율",
+          "unit": "%",
+          "value": "Deu 2.4, Eng 1.39, Fra 1.95, Hun 1.69, Nor 2.27, Por 1.7, Rom 3.87, Slv 1.98, Spa 1.57"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p004_b011",
+            "p004_b013",
+            "p004_b014",
+            "p004_b015",
+            "p004_b016",
+            "p004_b017",
+            "p004_b018",
+            "p004_b019",
+            "p004_b020",
+            "p004_b021"
+          ],
+          "name": "내면 생활 동사 절대 빈도",
+          "unit": "회",
+          "value": "Deu 306,040, Eng 170,431, Fra 169,719, Hun 117,661, Nor 83,794, Por 115,427, Rom 230,260, Slv 112,436, Spa 137,050"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "LIT-S001",
+        "LIT-S002",
+        "LIT-S003",
+        "LIT-S004",
+        "LIT-S006",
+        "LIT-S007",
+        "LIT-S008",
+        "LIT-S012",
+        "LIT-S013",
+        "LIT-S014",
+        "LIT-S024"
+      ]
+    },
+    {
+      "gold_id": "LIT-E02",
+      "prediction_id": "E003",
+      "status": "finished",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "name": "정전성 분류 기준",
+          "value": "이진 카테고리(정전/비정전), ELTeC 메타데이터의 재인쇄 횟수 기반",
+          "unit": "",
+          "applies_to": "정전성 하위집단 분할(모든 10개 언어 코퍼스)",
+          "evidence_ids": [
+            "p006_b006"
+          ]
+        },
+        {
+          "name": "성별 분류 기준",
+          "value": "3클래스 시스템(저자 성별), ELTeC 메타데이터",
+          "unit": "",
+          "applies_to": "성별 하위집단 분할(모든 10개 언어 코퍼스)",
+          "evidence_ids": [
+            "p006_b006"
+          ]
+        },
+        {
+          "name": "분석 기간",
+          "value": "1840–1920",
+          "unit": "년",
+          "applies_to": "10개 ELTeC 언어 코퍼스 전체",
+          "evidence_ids": [
+            "p006_b003"
+          ]
+        },
+        {
+          "name": "평가 단위",
+          "value": "10개 ELTeC 언어 코퍼스",
+          "unit": "개 언어",
+          "applies_to": "정전성 및 성별 하위집단 추세 비교",
+          "evidence_ids": [
+            "p006_b002"
+          ]
+        },
+        {
+          "name": "추세 표현 방식",
+          "value": "이차 다항식 회귀선(second-order polynomial regression line)",
+          "unit": "",
+          "applies_to": "상대 빈도 시계열 추세 시각화",
+          "evidence_ids": [
+            "p006_b001"
+          ]
+        }
+      ],
+      "false_negative_setting_ids": [
+        "LIT-S001",
+        "LIT-S002",
+        "LIT-S003",
+        "LIT-S004",
+        "LIT-S005",
+        "LIT-S006",
+        "LIT-S007",
+        "LIT-S008",
+        "LIT-S009",
+        "LIT-S010",
+        "LIT-S011",
+        "LIT-S016",
+        "LIT-S017",
+        "LIT-S018"
+      ]
+    },
+    {
+      "gold_id": "LIT-E03",
+      "prediction_id": "E004",
+      "status": "recheck_budget_exhausted",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b004",
+            "p006_b005"
+          ],
+          "name": "코퍼스",
+          "unit": "편",
+          "value": "프랑스 확장 코퍼스(ELTeC-fra_1750-2000), 1,086편"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b004",
+            "p006_b008"
+          ],
+          "name": "비교 기간(초기)",
+          "unit": "연도",
+          "value": "1750–1799"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b004",
+            "p006_b008"
+          ],
+          "name": "비교 기간(후기)",
+          "unit": "연도",
+          "value": "1950–1999"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b008"
+          ],
+          "name": "통계 검정",
+          "unit": "",
+          "value": "Mann-Whitney U-test"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b004"
+          ],
+          "name": "분석 대상 범주",
+          "unit": "",
+          "value": "전체 내면 생활 동사 및 정동(affect) 범주(별도 분석)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b001"
+          ],
+          "name": "회귀선 모형",
+          "unit": "",
+          "value": "2차 다항 회귀선(second-order polynomial regression line)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b004",
+            "p007_b001"
+          ],
+          "name": "시각화",
+          "unit": "",
+          "value": "산점도 및 2차 다항 회귀선(Figure 2)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b005"
+          ],
+          "name": "추가 분석 언어",
+          "unit": "",
+          "value": "독일어, 포르투갈어(확장 코퍼스, 추세 미발견)"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "LIT-S001",
+        "LIT-S002",
+        "LIT-S003",
+        "LIT-S004",
+        "LIT-S005",
+        "LIT-S006",
+        "LIT-S007",
+        "LIT-S008",
+        "LIT-S019",
+        "LIT-S020",
+        "LIT-S021",
+        "LIT-S022"
+      ]
+    },
+    {
+      "gold_id": null,
+      "prediction_id": "E002",
+      "status": "finished",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "name": "분석 단위",
+          "value": "언어 기반 코퍼스 내 개별 소설",
+          "unit": "",
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b003"
+          ]
+        },
+        {
+          "name": "유병률(prevalence) 정의",
+          "value": "각 내면 동사 인스턴스 수 / 해당 소설의 모든 동사 인스턴스 수",
+          "unit": "비율(무차원)",
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b003"
+          ]
+        },
+        {
+          "name": "분석 모드 (a)",
+          "value": "모든 6개 범주를 합쳐 분석",
+          "unit": "",
+          "applies_to": "전체 분석 조건",
+          "evidence_ids": [
+            "p005_b003"
+          ]
+        },
+        {
+          "name": "분석 모드 (b)",
+          "value": "6개 범주 각각을 개별적으로 분석",
+          "unit": "",
+          "applies_to": "개별 범주 조건: 지각, 생리, 정동, 의지와 능력, 인지, 도덕 판단과 의무",
+          "evidence_ids": [
+            "p005_b003"
+          ]
+        },
+        {
+          "name": "시각화 1: 산점도",
+          "value": "출판 연도 대비 내면 생활 동사 유병률, 2차 다항 회귀선으로 시계열 추세(상승/하강) 표시",
+          "unit": "",
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b006"
+          ]
+        },
+        {
+          "name": "시각화 2: 상자그림",
+          "value": "10년 단위 내면 생활 동사 유병률 분포 요약",
+          "unit": "10년",
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b008"
+          ]
+        },
+        {
+          "name": "시각화 3: 밀도도표 및 유의성 검정",
+          "value": "이전기(1840–1870)와 후기(1890–1920) 분포 중첩도; Mann–Whitney U-test로 1840–1869 vs 1890–1919 비교, p<0.05 임계값",
+          "unit": "p<0.05",
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013",
+            "p005_b019"
+          ]
+        },
+        {
+          "name": "동사 범주 목록",
+          "value": "지각, 생리, 정동, 의지와 능력, 인지, 도덕 판단과 의무",
+          "unit": "",
+          "applies_to": "개별 범주 조건",
+          "evidence_ids": [
+            "p005_b007",
+            "p005_b009",
+            "p005_b010",
+            "p005_b011",
+            "p005_b012",
+            "p005_b014"
+          ]
+        },
+        {
+          "name": "평가 코퍼스",
+          "value": "10개 ELTeC 언어 코퍼스",
+          "unit": "",
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b002"
+          ]
+        }
+      ],
+      "false_negative_setting_ids": []
+    },
+    {
+      "gold_id": null,
+      "prediction_id": "E005",
+      "status": "finished",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "name": "코퍼스/데이터셋",
+          "value": "ger_1760-1920 (독일 확장/직통 코퍼스)",
+          "unit": "",
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p004_b024",
+            "p006_b005"
+          ]
+        },
+        {
+          "name": "분석 기간",
+          "value": "1760–1920",
+          "unit": "",
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p004_b024"
+          ]
+        },
+        {
+          "name": "작품 수",
+          "value": "1147",
+          "unit": "편",
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p004_b024"
+          ]
+        },
+        {
+          "name": "총 워드 수",
+          "value": "114,208,981",
+          "unit": "단어",
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p004_b024"
+          ]
+        },
+        {
+          "name": "단어 대비 내면 생활 동사 비율",
+          "value": "0.82",
+          "unit": "%",
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p004_b024"
+          ]
+        },
+        {
+          "name": "내면 생활 동사 절대 빈도",
+          "value": "933,488",
+          "unit": "회",
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p004_b024"
+          ]
+        },
+        {
+          "name": "분석 프로토콜",
+          "value": "메인 분석과 동일한 분석 수행(시간 경과에 따른 상대 빈도, 2차 다항 회귀선; Mann-Whitney U-test로 기간 간 분포 비교)",
+          "unit": "",
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b001",
+            "p006_b004",
+            "p006_b008"
+          ]
+        }
+      ],
+      "false_negative_setting_ids": []
+    },
+    {
+      "gold_id": null,
+      "prediction_id": "E006",
+      "status": "finished",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "name": "코퍼스/언어",
+          "value": "포르투갈 확장 코퍼스(por_1840-1949)",
+          "unit": "",
+          "applies_to": "포르투갈 확장 코퍼스(1840–1949)",
+          "evidence_ids": [
+            "p004_b023"
+          ]
+        },
+        {
+          "name": "작품 수",
+          "value": "233",
+          "unit": "편",
+          "applies_to": "포르투갈 확장 코퍼스(1840–1949)",
+          "evidence_ids": [
+            "p004_b023"
+          ]
+        },
+        {
+          "name": "시간 범위",
+          "value": "1840–1949",
+          "unit": "년",
+          "applies_to": "포르투갈 확장 코퍼스(1840–1949)",
+          "evidence_ids": [
+            "p004_b023"
+          ]
+        },
+        {
+          "name": "단어 수(워드 카운트)",
+          "value": "14,882,964",
+          "unit": "단어",
+          "applies_to": "포르투갈 확장 코퍼스(1840–1949)",
+          "evidence_ids": [
+            "p004_b023"
+          ]
+        },
+        {
+          "name": "내면 생활 동사 비율(단어 대비 %)",
+          "value": "1.65",
+          "unit": "%",
+          "applies_to": "포르투갈 확장 코퍼스(1840–1949)",
+          "evidence_ids": [
+            "p004_b023"
+          ]
+        },
+        {
+          "name": "내면 생활 동사 절대 빈도",
+          "value": "245,334",
+          "unit": "회",
+          "applies_to": "포르투갈 확장 코퍼스(1840–1949)",
+          "evidence_ids": [
+            "p004_b023"
+          ]
+        },
+        {
+          "name": "재인쇄 횟수 분포(frequent/rare)",
+          "value": "n/a",
+          "unit": "",
+          "applies_to": "포르투갈 확장 코퍼스(1840–1949)",
+          "evidence_ids": [
+            "p004_b023"
+          ]
+        },
+        {
+          "name": "분석 대상",
+          "value": "모든 내면 생활 동사(전체 동사 합계)",
+          "unit": "",
+          "applies_to": "공동(shared)",
+          "evidence_ids": [
+            "p006_b001",
+            "p006_b002"
+          ]
+        },
+        {
+          "name": "추세 표현 방식",
+          "value": "2차 다항 회귀선(second-order polynomial regression line)",
+          "unit": "",
+          "applies_to": "공동(shared), Figure 1",
+          "evidence_ids": [
+            "p006_b001"
+          ]
+        },
+        {
+          "name": "추가 세분 분석(동사 카테고리별)",
+          "value": "개별 동사 카테고리별 추세 검토",
+          "unit": "",
+          "applies_to": "공동(shared)",
+          "evidence_ids": [
+            "p006_b002"
+          ]
+        },
+        {
+          "name": "추가 세분 분석(정전성·성별)",
+          "value": "ELTeC 정전성(재인쇄 횟수 기반 이진 범주) 및 저자 성별(3클래스) 기준 divergence 검토",
+          "unit": "",
+          "applies_to": "공동(shared)",
+          "evidence_ids": [
+            "p006_b002",
+            "p006_b006"
+          ]
+        },
+        {
+          "name": "통계 검정(확장 코퍼스 간 기간 비교)",
+          "value": "Mann-Whitney U-test, 기간 1750–1799 vs 1950–1999 분포 비교",
+          "unit": "",
+          "applies_to": "프랑스 확장 코퍼스(대조 참고), p006_b008",
+          "evidence_ids": [
+            "p006_b008"
+          ]
+        },
+        {
+          "name": "확장 코퍼스 분석 대상 언어",
+          "value": "프랑스어, 독일어, 포르투갈어(더 넓은 연대 범위 데이터 사용 가능 언어)",
+          "unit": "",
+          "applies_to": "공동(shared), 확장 코퍼스 분석",
+          "evidence_ids": [
+            "p006_b004"
+          ]
+        }
+      ],
+      "false_negative_setting_ids": []
+    }
+  ],
+  "paper_id": "novel_inner_life",
+  "scorecard_sha256": "92e9cd42597a00fff2866a94919ef7e0b2e6fe0505fed1f8d478aaac0f2e3959",
+  "discovery": {
+    "paper_id": "novel_inner_life",
+    "status": "development_draft",
+    "metric_scope": "experiment_discovery_one_to_one",
+    "tp": 3,
+    "fp": 3,
+    "fn": 0,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666,
+    "matches": [
+      {
+        "prediction_id": "E001",
+        "gold_id": "LIT-E01"
+      },
+      {
+        "prediction_id": "E003",
+        "gold_id": "LIT-E02"
+      },
+      {
+        "prediction_id": "E004",
+        "gold_id": "LIT-E03"
+      }
+    ],
+    "false_positive_ids": [
+      "E002",
+      "E005",
+      "E006"
+    ],
+    "false_negative_ids": [],
+    "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+    "reference_sha256": "d76346bf002531f2d4c9ef4187f220d661c6f6aea268de8e0e190b5e3d3d6946",
+    "prediction_sha256": "7a81a4e8a62ec0752fcde76ec5ca907c2e2cdfa785fda8e52761ac5bbb7004a2",
+    "pdf_sha256": "949f8e9901c1230da2fe39adbf7db735447ce4eddbe83efd7bc103b64eefe3f6",
+    "alignment_sha256": "8f412c39ad8bf64f8e511b630caa6cb5130fddc84f3476ecd174367490e758be"
+  }
+}

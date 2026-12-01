@@ -1,0 +1,1172 @@
+{
+  "paper_id": "attention",
+  "scorecard_sha256": "816b9893228df0a03099df84733ef21e5436cd8d178d8dc5620dc2c55c1008eb",
+  "alignment_sha256": "ee0ffad90101f083a058e01c1675719edac2be7675d9eaf9545e1c7ab8be6d98",
+  "pdf_sha256": "d87d482d5ae7960e2e43d7dd6d21377e60e73e8fce1bf2a01aff7aca8a08c537",
+  "cases": [
+    {
+      "gold_id": "ATTN-E01",
+      "question": "Transformer는 WMT 2014 EN–DE·EN–FR에서 기존 모델 대비 번역 품질과 훈련 비용이 어떤가?",
+      "prediction_id": "E001",
+      "status": "direct_review",
+      "analysis_sha256": "851c548a3eeba9d3d718b6492e688d77d1270eefd87e0c4b7f3be7785695377a",
+      "role_points": 1,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "표의 품질·훈련 비용을 사용해 높은 번역 성능과 낮은 훈련 비용 주장을 함께 뒷받침한다.",
+        "excerpt_ids": [
+          "A041",
+          "A042",
+          "A043",
+          "A002"
+        ],
+        "agent_source_ids": [
+          "p008_b000",
+          "p008_b010",
+          "p008_b012"
+        ],
+        "reference_source_ids": [
+          "p008_b000",
+          "p008_b010",
+          "p008_b012"
+        ]
+      },
+      "guards": {},
+      "criteria": [
+        {
+          "id": "ATTN-E01-R01-C01",
+          "kind": "analysis",
+          "pass_if": "newstest2014 EN–DE Transformer big은 28.4 BLEU로 Table 2의 종전 최고 ConvS2S ensemble 26.36보다 약 2 BLEU 높다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "Table 2의 EN–DE 큰 모델 28.4, ConvS2S 앙상블 26.36과 약 2점 차이를 확인했다.",
+          "excerpt_ids": [
+            "A002",
+            "A029",
+            "A030",
+            "A037",
+            "A038"
+          ],
+          "agent_source_ids": [
+            "p008_b010",
+            "p008_b012"
+          ],
+          "reference_source_ids": [
+            "p008_b010",
+            "p008_b012"
+          ]
+        },
+        {
+          "id": "ATTN-E01-R02-C01",
+          "kind": "analysis",
+          "pass_if": "EN–FR Transformer big은 41.0 BLEU로 기존 단일 모델 MoE 40.56보다 높고, 표의 ConvS2S ensemble 41.29보다는 낮다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "EN–FR 41.0이 MoE 40.56보다 높고 앙상블 41.29보다 낮다.",
+          "excerpt_ids": [
+            "A002",
+            "A017",
+            "A018",
+            "A029",
+            "A030",
+            "A037",
+            "A038"
+          ],
+          "agent_source_ids": [
+            "p008_b007",
+            "p008_b010",
+            "p008_b012"
+          ],
+          "reference_source_ids": [
+            "p008_b007",
+            "p008_b010",
+            "p008_b012"
+          ]
+        },
+        {
+          "id": "ATTN-E01-R03-C01",
+          "kind": "analysis",
+          "pass_if": "Table 2의 Transformer big 훈련 비용 추정치는 2.3×10^19 FLOPs로, EN–FR 단일 MoE의 1.2×10^20 FLOPs보다 낮다. 추정 훈련 FLOPs를 배포 추론 비용으로 바꾸지 않는다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "2.3e19와 MoE 1.2e20을 각각 훈련 FLOPs로 제시했다.",
+          "excerpt_ids": [
+            "A002",
+            "A019",
+            "A020",
+            "A039",
+            "A040"
+          ],
+          "agent_source_ids": [
+            "p008_b007",
+            "p008_b012"
+          ],
+          "reference_source_ids": [
+            "p008_b007",
+            "p008_b012"
+          ]
+        },
+        {
+          "id": "ATTN-E01-L01-C01",
+          "kind": "claim_link",
+          "pass_if": "두 WMT 번역 결과를 순환·합성곱 없는 attention 기반 구조가 번역을 높은 품질과 비교적 낮은 보고 훈련 비용으로 수행할 수 있다는 근거에 연결한다. EN–FR의 우위 범위는 기존 단일 모델이다.",
+          "points": 0,
+          "verdict": "missing",
+          "reason": "번역 품질과 비용 해석은 있으나 recurrence와 convolution을 제거한 구조 선택에 대한 근거로 명시적으로 연결하지 않았다.",
+          "excerpt_ids": [
+            "A041",
+            "A042",
+            "A043"
+          ],
+          "agent_source_ids": [
+            "p008_b000",
+            "p008_b010"
+          ],
+          "reference_source_ids": [
+            "p008_b000",
+            "p008_b010"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A002": {
+          "field": "key_results",
+          "text": "EN-DE: Transformer big(28.4 BLEU)이 모든 이전 단일 모델 및 앙상블을 2.0 BLEU 이상 상회하며 신기술 달성; base(27.3)도 모든 경쟁 모델 상회. 학습 비용: big(2.3·10^19 FLOPs), base(3.3·10^18 FLOPs)로 경쟁 모델(최대 1.1·10^21)보다 현저히 낮음. EN-FR: Transformer big(41.0 BLEU)이 모든 이전 단일 모델을 상회하며 이전 최신 단일 모델 비용의 1/4 미만; 앙상블 ConvS2S(41.29)보다는 약간 낮음. base(38.1)는 일부 단일 모델보다 낮음. 추론: 빔 크기 4, 길이 패널티 0.6, 최대 출력 길이 입력+50, 체크포인트 평균화(베이스 5개, 빅 20개), 라벨 스무딩 0.1.",
+          "source_ids": [
+            "p008_b000",
+            "p008_b001",
+            "p008_b002",
+            "p008_b003",
+            "p008_b004",
+            "p008_b005",
+            "p008_b006",
+            "p008_b007",
+            "p008_b008",
+            "p008_b009",
+            "p008_b010",
+            "p008_b011",
+            "p008_b012",
+            "p008_b013",
+            "p008_b014",
+            "p008_b015",
+            "p008_b016",
+            "p008_b017",
+            "p008_b018"
+          ]
+        },
+        "A017": {
+          "field": "metric_results[7].metric",
+          "text": "BLEU",
+          "source_ids": [
+            "p008_b000",
+            "p008_b001",
+            "p008_b002",
+            "p008_b003",
+            "p008_b004",
+            "p008_b005",
+            "p008_b006",
+            "p008_b007",
+            "p008_b008",
+            "p008_b009",
+            "p008_b010",
+            "p008_b011",
+            "p008_b012",
+            "p008_b013",
+            "p008_b014",
+            "p008_b015",
+            "p008_b016",
+            "p008_b017",
+            "p008_b018"
+          ]
+        },
+        "A018": {
+          "field": "metric_results[7].result",
+          "text": "EN-DE 26.03, EN-FR 40.56",
+          "source_ids": [
+            "p008_b000",
+            "p008_b001",
+            "p008_b002",
+            "p008_b003",
+            "p008_b004",
+            "p008_b005",
+            "p008_b006",
+            "p008_b007",
+            "p008_b008",
+            "p008_b009",
+            "p008_b010",
+            "p008_b011",
+            "p008_b012",
+            "p008_b013",
+            "p008_b014",
+            "p008_b015",
+            "p008_b016",
+            "p008_b017",
+            "p008_b018"
+          ]
+        },
+        "A019": {
+          "field": "metric_results[8].metric",
+          "text": "Training Cost (FLOPs)",
+          "source_ids": [
+            "p008_b000",
+            "p008_b001",
+            "p008_b002",
+            "p008_b003",
+            "p008_b004",
+            "p008_b005",
+            "p008_b006",
+            "p008_b007",
+            "p008_b008",
+            "p008_b009",
+            "p008_b010",
+            "p008_b011",
+            "p008_b012",
+            "p008_b013",
+            "p008_b014",
+            "p008_b015",
+            "p008_b016",
+            "p008_b017",
+            "p008_b018"
+          ]
+        },
+        "A020": {
+          "field": "metric_results[8].result",
+          "text": "EN-DE 2.0·10^19, EN-FR 1.2·10^20",
+          "source_ids": [
+            "p008_b000",
+            "p008_b001",
+            "p008_b002",
+            "p008_b003",
+            "p008_b004",
+            "p008_b005",
+            "p008_b006",
+            "p008_b007",
+            "p008_b008",
+            "p008_b009",
+            "p008_b010",
+            "p008_b011",
+            "p008_b012",
+            "p008_b013",
+            "p008_b014",
+            "p008_b015",
+            "p008_b016",
+            "p008_b017",
+            "p008_b018"
+          ]
+        },
+        "A029": {
+          "field": "metric_results[13].metric",
+          "text": "BLEU",
+          "source_ids": [
+            "p008_b000",
+            "p008_b001",
+            "p008_b002",
+            "p008_b003",
+            "p008_b004",
+            "p008_b005",
+            "p008_b006",
+            "p008_b007",
+            "p008_b008",
+            "p008_b009",
+            "p008_b010",
+            "p008_b011",
+            "p008_b012",
+            "p008_b013",
+            "p008_b014",
+            "p008_b015",
+            "p008_b016",
+            "p008_b017",
+            "p008_b018"
+          ]
+        },
+        "A030": {
+          "field": "metric_results[13].result",
+          "text": "EN-DE 26.36, EN-FR 41.29",
+          "source_ids": [
+            "p008_b000",
+            "p008_b001",
+            "p008_b002",
+            "p008_b003",
+            "p008_b004",
+            "p008_b005",
+            "p008_b006",
+            "p008_b007",
+            "p008_b008",
+            "p008_b009",
+            "p008_b010",
+            "p008_b011",
+            "p008_b012",
+            "p008_b013",
+            "p008_b014",
+            "p008_b015",
+            "p008_b016",
+            "p008_b017",
+            "p008_b018"
+          ]
+        },
+        "A037": {
+          "field": "metric_results[17].metric",
+          "text": "BLEU",
+          "source_ids": [
+            "p008_b000",
+            "p008_b001",
+            "p008_b002",
+            "p008_b003",
+            "p008_b004",
+            "p008_b005",
+            "p008_b006",
+            "p008_b007",
+            "p008_b008",
+            "p008_b009",
+            "p008_b010",
+            "p008_b011",
+            "p008_b012",
+            "p008_b013",
+            "p008_b014",
+            "p008_b015",
+            "p008_b016",
+            "p008_b017",
+            "p008_b018"
+          ]
+        },
+        "A038": {
+          "field": "metric_results[17].result",
+          "text": "EN-DE 28.4, EN-FR 41.0",
+          "source_ids": [
+            "p008_b000",
+            "p008_b001",
+            "p008_b002",
+            "p008_b003",
+            "p008_b004",
+            "p008_b005",
+            "p008_b006",
+            "p008_b007",
+            "p008_b008",
+            "p008_b009",
+            "p008_b010",
+            "p008_b011",
+            "p008_b012",
+            "p008_b013",
+            "p008_b014",
+            "p008_b015",
+            "p008_b016",
+            "p008_b017",
+            "p008_b018"
+          ]
+        },
+        "A039": {
+          "field": "metric_results[18].metric",
+          "text": "Training Cost (FLOPs)",
+          "source_ids": [
+            "p008_b000",
+            "p008_b001",
+            "p008_b002",
+            "p008_b003",
+            "p008_b004",
+            "p008_b005",
+            "p008_b006",
+            "p008_b007",
+            "p008_b008",
+            "p008_b009",
+            "p008_b010",
+            "p008_b011",
+            "p008_b012",
+            "p008_b013",
+            "p008_b014",
+            "p008_b015",
+            "p008_b016",
+            "p008_b017",
+            "p008_b018"
+          ]
+        },
+        "A040": {
+          "field": "metric_results[18].result",
+          "text": "EN-DE/EN-FR 통합 2.3·10^19 (열 구분 없음)",
+          "source_ids": [
+            "p008_b000",
+            "p008_b001",
+            "p008_b002",
+            "p008_b003",
+            "p008_b004",
+            "p008_b005",
+            "p008_b006",
+            "p008_b007",
+            "p008_b008",
+            "p008_b009",
+            "p008_b010",
+            "p008_b011",
+            "p008_b012",
+            "p008_b013",
+            "p008_b014",
+            "p008_b015",
+            "p008_b016",
+            "p008_b017",
+            "p008_b018"
+          ]
+        },
+        "A041": {
+          "field": "claim_links[0].claim",
+          "text": "Table 2 캡션: Transformer가 이전 최신 모델보다 BLEU 점수가 더 좋으며 학습 비용은 그 일부에 불과함",
+          "source_ids": [
+            "p008_b000",
+            "p008_b001",
+            "p008_b002",
+            "p008_b003",
+            "p008_b004",
+            "p008_b005",
+            "p008_b006",
+            "p008_b007",
+            "p008_b008",
+            "p008_b009",
+            "p008_b010",
+            "p008_b011",
+            "p008_b012",
+            "p008_b013",
+            "p008_b014",
+            "p008_b015",
+            "p008_b016",
+            "p008_b017",
+            "p008_b018"
+          ]
+        },
+        "A042": {
+          "field": "claim_links[0].interpretation",
+          "text": "Table 2 수치로 직접 뒷받침됨. EN-DE에서 base(27.3)와 big(28.4)이 모든 단일 모델 및 앙상블을 상회하며, EN-FR에서 big(41.0)은 모든 단일 모델을 상회하고 앙상블(41.29)과 유사함. 학습 비용도 base(3.3·10^18)와 big(2.3·10^19)이 경쟁 모델보다 현저히 낮음.",
+          "source_ids": [
+            "p008_b000",
+            "p008_b001",
+            "p008_b002",
+            "p008_b003",
+            "p008_b004",
+            "p008_b005",
+            "p008_b006",
+            "p008_b007",
+            "p008_b008",
+            "p008_b009",
+            "p008_b010",
+            "p008_b011",
+            "p008_b012",
+            "p008_b013",
+            "p008_b014",
+            "p008_b015",
+            "p008_b016",
+            "p008_b017",
+            "p008_b018"
+          ]
+        },
+        "A043": {
+          "field": "claim_links[0].result",
+          "text": "Table 2의 모든 모델 행에 대한 BLEU 및 FLOPs 수치.",
+          "source_ids": [
+            "p008_b000",
+            "p008_b001",
+            "p008_b002",
+            "p008_b003",
+            "p008_b004",
+            "p008_b005",
+            "p008_b006",
+            "p008_b007",
+            "p008_b008",
+            "p008_b009",
+            "p008_b010",
+            "p008_b011",
+            "p008_b012",
+            "p008_b013",
+            "p008_b014",
+            "p008_b015",
+            "p008_b016",
+            "p008_b017",
+            "p008_b018"
+          ]
+        }
+      }
+    },
+    {
+      "gold_id": "ATTN-E02",
+      "question": "계산량을 유지하는 설정에서 attention head 수가 번역 품질에 어떤 영향을 주는가?",
+      "prediction_id": "E002",
+      "status": "direct_review",
+      "analysis_sha256": "da4227442ff6e379a09b1e01715c07f0ce4f2b86f8ee9e8128fd5d1e32a0626b",
+      "role_points": 2,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "표 3(A)의 실제 결과를 단일·다중 헤드와 과도한 증가의 비교에 연결했다.",
+        "excerpt_ids": [
+          "A109",
+          "A110",
+          "A111"
+        ],
+        "agent_source_ids": [
+          "p008_b021",
+          "p009_b003",
+          "p009_b004"
+        ],
+        "reference_source_ids": [
+          "p008_b021",
+          "p009_b003",
+          "p009_b004"
+        ]
+      },
+      "guards": {},
+      "criteria": [
+        {
+          "id": "ATTN-E02-R01-C01",
+          "kind": "analysis",
+          "pass_if": "dev BLEU는 h=1에서 24.9, h=8 base 및 h=16에서 25.8, h=32에서 25.4다. 표에 h=2는 없다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "base, 1·16·32 헤드의 BLEU가 맞고 2 헤드를 결과로 넣지 않았다.",
+          "excerpt_ids": [
+            "A002",
+            "A003",
+            "A004",
+            "A011",
+            "A012",
+            "A019",
+            "A020",
+            "A023",
+            "A024"
+          ],
+          "agent_source_ids": [
+            "p009_b002",
+            "p009_b003",
+            "p009_b004"
+          ],
+          "reference_source_ids": [
+            "p009_b002",
+            "p009_b003",
+            "p009_b004"
+          ]
+        },
+        {
+          "id": "ATTN-E02-L01-C01",
+          "kind": "claim_link",
+          "pass_if": "이 dev 비교에서 single-head보다 중간 multi-head 설정이 좋지만 head 수를 계속 늘리면 BLEU가 떨어질 수 있다. head당 차원도 함께 조절한 설계이므로 head 수의 독립 효과나 8의 유일 최적을 주장하지 않는다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "중간 헤드 수의 우위와 과다 증가 때 하락을 설명했고 head별 차원 조절도 해당 결과에 명시했다. 8만 최적이라고 하지 않았다.",
+          "excerpt_ids": [
+            "A109",
+            "A110",
+            "A111",
+            "A011",
+            "A012",
+            "A019",
+            "A020",
+            "A023",
+            "A024"
+          ],
+          "agent_source_ids": [
+            "p008_b021",
+            "p009_b003",
+            "p009_b004"
+          ],
+          "reference_source_ids": [
+            "p008_b021",
+            "p009_b003",
+            "p009_b004"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A002": {
+          "field": "key_results",
+          "text": "베이스 모델(BLEU 25.8, PPL 4.92) 대비: (A) h=1일 때 BLEU 24.9(0.9 하락), h=4일 때 25.5, h=16일 때 25.8(동등), h=32일 때 25.4; (B) dk=16일 때 25.1, dk=32일 때 25.4; (C) N=2일 때 23.7, N=4일 때 25.3, N=8일 때 25.5, dff=1024·dk128·dv128일 때 26.0, dff=4096일 때 26.2; (D) Pdrop=0.0일 때 24.6, Pdrop=0.2일 때 25.5, εls=0.0일 때 25.3, εls=0.2일 때 25.7; (E) 학습된 위치 임베딩 BLEU 25.7(베이스 25.8과 거의 동일). big 모델은 BLEU 26.4, params 213M, steps 300K.",
+          "source_ids": [
+            "p008_b019",
+            "p008_b020",
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A003": {
+          "field": "metric_results[0].metric",
+          "text": "BLEU (dev)",
+          "source_ids": [
+            "p008_b019",
+            "p008_b020",
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A004": {
+          "field": "metric_results[0].result",
+          "text": "25.8",
+          "source_ids": [
+            "p008_b019",
+            "p008_b020",
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A011": {
+          "field": "metric_results[4].metric",
+          "text": "BLEU (dev) h=1, dk=512, dv=512",
+          "source_ids": [
+            "p008_b019",
+            "p008_b020",
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A012": {
+          "field": "metric_results[4].result",
+          "text": "24.9",
+          "source_ids": [
+            "p008_b019",
+            "p008_b020",
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A019": {
+          "field": "metric_results[8].metric",
+          "text": "BLEU (dev) h=16, dk=32, dv=32",
+          "source_ids": [
+            "p008_b019",
+            "p008_b020",
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A020": {
+          "field": "metric_results[8].result",
+          "text": "25.8",
+          "source_ids": [
+            "p008_b019",
+            "p008_b020",
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A023": {
+          "field": "metric_results[10].metric",
+          "text": "BLEU (dev) h=32, dk=16, dv=16",
+          "source_ids": [
+            "p008_b019",
+            "p008_b020",
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A024": {
+          "field": "metric_results[10].result",
+          "text": "25.4",
+          "source_ids": [
+            "p008_b019",
+            "p008_b020",
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A109": {
+          "field": "claim_links[0].claim",
+          "text": "Table 3 rows (A): 단일 헤드 어텐션은 최적 설정보다 0.9 BLEU 낮으며, 헤드 수가 너무 많아도 품질이 저하된다 (p008_b021).",
+          "source_ids": [
+            "p008_b019",
+            "p008_b020",
+            "p008_b021",
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A110": {
+          "field": "claim_links[0].interpretation",
+          "text": "실험 결과 h=1일 때 BLEU 24.9(베이스 25.8 대비 0.9 하락), h=16일 때 25.8로 동등, h=32일 때 25.4로 소폭 하락하여 주장과 일치한다.",
+          "source_ids": [
+            "p008_b019",
+            "p008_b020",
+            "p008_b021",
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A111": {
+          "field": "claim_links[0].result",
+          "text": "지원함",
+          "source_ids": [
+            "p008_b019",
+            "p008_b020",
+            "p008_b021",
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010"
+          ]
+        }
+      }
+    },
+    {
+      "gold_id": "ATTN-E03",
+      "question": "head 조건을 유지한 채 attention key 폭만 줄이면 번역 결과가 변하는가?",
+      "prediction_id": null,
+      "status": "missed_experiment",
+      "role_points": 0,
+      "role_core": {
+        "verdict": "missed_experiment",
+        "reason": "합의한 일대일 실험 목록에서 대응된 별도 분석이 없다."
+      },
+      "criteria": [
+        {
+          "id": "ATTN-E03-R01-C01",
+          "kind": "analysis",
+          "pass_if": "d_k=64 base, 32, 16의 dev BLEU는 각각 25.8, 25.4, 25.1로 작아진다.",
+          "points": 0,
+          "verdict": "missed_experiment",
+          "reason": "대응된 실험 분석이 없어 0점으로 계산한다."
+        },
+        {
+          "id": "ATTN-E03-L01-C01",
+          "kind": "claim_link",
+          "pass_if": "해당 dev 설정에서 작은 key 폭이 BLEU를 악화시켰음을 attention compatibility 용량의 근거로 연결한다. 대체 compatibility 함수를 실제 비교한 결과로 표현하지 않는다.",
+          "points": 0,
+          "verdict": "missed_experiment",
+          "reason": "대응된 실험 분석이 없어 0점으로 계산한다."
+        }
+      ]
+    },
+    {
+      "gold_id": "ATTN-E04",
+      "question": "모델 깊이·폭을 바꾸면 번역 dev BLEU가 어떻게 달라지는가?",
+      "prediction_id": null,
+      "status": "missed_experiment",
+      "role_points": 0,
+      "role_core": {
+        "verdict": "missed_experiment",
+        "reason": "합의한 일대일 실험 목록에서 대응된 별도 분석이 없다."
+      },
+      "criteria": [
+        {
+          "id": "ATTN-E04-R01-C01",
+          "kind": "analysis",
+          "pass_if": "d_ff 1024/2048(base)/4096의 dev BLEU는 25.4/25.8/26.2다.",
+          "points": 0,
+          "verdict": "missed_experiment",
+          "reason": "대응된 실험 분석이 없어 0점으로 계산한다."
+        },
+        {
+          "id": "ATTN-E04-R02-C01",
+          "kind": "analysis",
+          "pass_if": "N=2/6(base)/8의 dev BLEU는 23.7/25.8/25.5라서 층 수에 따라 BLEU가 단조 증가하지 않았다.",
+          "points": 0,
+          "verdict": "missed_experiment",
+          "reason": "대응된 실험 분석이 없어 0점으로 계산한다."
+        },
+        {
+          "id": "ATTN-E04-L01-C01",
+          "kind": "claim_link",
+          "pass_if": "이 EN–DE dev에서 더 넓은 FFN은 BLEU를 높였지만 6층에서 8층으로 깊게 한 결과는 하락했다는 범위에서 크기와 성능의 관계를 연결한다.",
+          "points": 0,
+          "verdict": "missed_experiment",
+          "reason": "대응된 실험 분석이 없어 0점으로 계산한다."
+        }
+      ]
+    },
+    {
+      "gold_id": "ATTN-E05",
+      "question": "dropout과 label smoothing을 바꾸면 번역 dev BLEU와 PPL은 어떻게 달라지는가?",
+      "prediction_id": null,
+      "status": "missed_experiment",
+      "role_points": 0,
+      "role_core": {
+        "verdict": "missed_experiment",
+        "reason": "합의한 일대일 실험 목록에서 대응된 별도 분석이 없다."
+      },
+      "criteria": [
+        {
+          "id": "ATTN-E05-R01-C01",
+          "kind": "analysis",
+          "pass_if": "P_drop 0에서는 dev BLEU 24.6, base 0.1에서는 25.8이다.",
+          "points": 0,
+          "verdict": "missed_experiment",
+          "reason": "대응된 실험 분석이 없어 0점으로 계산한다."
+        },
+        {
+          "id": "ATTN-E05-R02-C01",
+          "kind": "analysis",
+          "pass_if": "ε_ls=0과 0.1의 dev BLEU는 각각 25.3과 25.8이며 wordpiece PPL은 각각 4.67과 4.92다. smoothing을 쓰면 PPL은 높아지고 BLEU는 높다.",
+          "points": 0,
+          "verdict": "missed_experiment",
+          "reason": "대응된 실험 분석이 없어 0점으로 계산한다."
+        },
+        {
+          "id": "ATTN-E05-L01-C01",
+          "kind": "claim_link",
+          "pass_if": "미사용 대비 dropout 사용의 BLEU 개선과 label smoothing의 BLEU·PPL trade-off를 각각 방법 선택 근거에 연결한다. 모든 지표가 함께 개선됐다고 쓰지 않는다.",
+          "points": 0,
+          "verdict": "missed_experiment",
+          "reason": "대응된 실험 분석이 없어 0점으로 계산한다."
+        }
+      ]
+    },
+    {
+      "gold_id": "ATTN-E06",
+      "question": "sinusoidal positional encoding과 학습형 positional embedding의 번역 품질이 다른가?",
+      "prediction_id": "E004",
+      "status": "direct_review",
+      "analysis_sha256": "237fd1086b88bf5c26e3c368ff5a2471431b1916dbf6de3791fb5cf2a80bc371",
+      "role_points": 2,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "학습형 위치 임베딩 대체 결과로 두 방식의 성능이 비슷하다는 주장을 설명했다.",
+        "excerpt_ids": [
+          "A011",
+          "A012",
+          "A013"
+        ],
+        "agent_source_ids": [
+          "p009_b009",
+          "p009_b010"
+        ],
+        "reference_source_ids": [
+          "p009_b009",
+          "p009_b010"
+        ]
+      },
+      "guards": {},
+      "criteria": [
+        {
+          "id": "ATTN-E06-R01-C01",
+          "kind": "analysis",
+          "pass_if": "sinusoidal base와 learned의 dev BLEU는 25.8과 25.7이며 wordpiece PPL은 둘 다 4.92다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "25.8/25.7 BLEU와 두 PPL 4.92를 정확히 대응했다.",
+          "excerpt_ids": [
+            "A002",
+            "A003",
+            "A004",
+            "A005",
+            "A006",
+            "A007",
+            "A008",
+            "A009",
+            "A010"
+          ],
+          "agent_source_ids": [
+            "p009_b002",
+            "p009_b009"
+          ],
+          "reference_source_ids": [
+            "p009_b002",
+            "p009_b009"
+          ]
+        },
+        {
+          "id": "ATTN-E06-L01-C01",
+          "kind": "claim_link",
+          "pass_if": "Table 3(E)는 동일 dev 번역에서 두 방식의 거의 같은 품질을 보였다. 더 긴 시퀀스에 외삽할 가능성은 sinusoidal 선택 동기이며 이 표에서 측정하지 않았다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "동일 dev에서 거의 같은 결과와 긴 문장 외삽은 선택 동기라는 점을 구분했다.",
+          "excerpt_ids": [
+            "A011",
+            "A012",
+            "A013",
+            "A017",
+            "A018",
+            "A019",
+            "A020",
+            "A021",
+            "A022"
+          ],
+          "agent_source_ids": [
+            "p006_b007",
+            "p009_b009",
+            "p009_b010"
+          ],
+          "reference_source_ids": [
+            "p006_b007",
+            "p009_b009",
+            "p009_b010"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A002": {
+          "field": "key_results",
+          "text": "사인usoidal 위치 인코딩(base: BLEU 25.8, PPL 4.92)과 학습된 위치 임베딩(행 E: BLEU 25.7, PPL 4.92)이 WMT 2014 EN-DE 개발 세트 newstest2013에서 거의 동일한 성능을 보임. BLEU 차이는 0.1점, PPL은 동일함.",
+          "source_ids": [
+            "p006_b007",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A003": {
+          "field": "metric_results[0].metric",
+          "text": "BLEU (dev)",
+          "source_ids": [
+            "p006_b007",
+            "p009_b002",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A004": {
+          "field": "metric_results[0].result",
+          "text": "25.8",
+          "source_ids": [
+            "p006_b007",
+            "p009_b002",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A005": {
+          "field": "metric_results[1].metric",
+          "text": "PPL (dev)",
+          "source_ids": [
+            "p006_b007",
+            "p009_b002",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A006": {
+          "field": "metric_results[1].result",
+          "text": "4.92",
+          "source_ids": [
+            "p006_b007",
+            "p009_b002",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A007": {
+          "field": "metric_results[2].metric",
+          "text": "BLEU (dev)",
+          "source_ids": [
+            "p006_b007",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A008": {
+          "field": "metric_results[2].result",
+          "text": "25.7",
+          "source_ids": [
+            "p006_b007",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A009": {
+          "field": "metric_results[3].metric",
+          "text": "PPL (dev)",
+          "source_ids": [
+            "p006_b007",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A010": {
+          "field": "metric_results[3].result",
+          "text": "4.92",
+          "source_ids": [
+            "p006_b007",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A011": {
+          "field": "claim_links[0].claim",
+          "text": "사인usoidal 위치 인코딩 대신 학습된 위치 임베딩을 사용해도 결과가 거의 동일하다 (Table 3 행 E, Section 6.2 본문)",
+          "source_ids": [
+            "p006_b007",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A012": {
+          "field": "claim_links[0].interpretation",
+          "text": "본문은 행 (E)에서 사인usoidal을 학습된 위치 임베딩으로 교체했을 때 base 모델과 'nearly identical results'를 얻었다고 명시함. 수치상 BLEU 25.8 vs 25.7, PPL 4.92 vs 4.92로 차이가 미미하여 claim을 지지함.",
+          "source_ids": [
+            "p006_b007",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A013": {
+          "field": "claim_links[0].result",
+          "text": "학습된 위치 임베딩: PPL 4.92, BLEU 25.7; 사인usoidal 베이스: PPL 4.92, BLEU 25.8. 두 결과가 거의 동일함.",
+          "source_ids": [
+            "p006_b007",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A017": {
+          "field": "findings[1].category",
+          "text": "scope_limitation",
+          "source_ids": [
+            "p006_b007",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A018": {
+          "field": "findings[1].interpretation",
+          "text": "결과는 WMT 2014 EN-DE 개발 세트 newstest2013에서만 측정되었으며, 테스트 세트나 더 긴 시퀀스 외삽 성능은 이 행에서 직접 보고되지 않음.",
+          "source_ids": [
+            "p006_b007",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A019": {
+          "field": "findings[1].observation",
+          "text": "평가 단위가 개발 세트 newstest2013에 한정됨.",
+          "source_ids": [
+            "p006_b007",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A020": {
+          "field": "findings[2].category",
+          "text": "unknown",
+          "source_ids": [
+            "p006_b007",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A021": {
+          "field": "findings[2].interpretation",
+          "text": "저자는 외삽 가능성을 이유로 사인usoidal을 선택했지만, 행 (E)에서는 외삽 성능 비교 결과가 보고되지 않음.",
+          "source_ids": [
+            "p006_b007",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        "A022": {
+          "field": "findings[2].observation",
+          "text": "학습된 임베딩의 긴 시퀀스 외삽 결과 부재.",
+          "source_ids": [
+            "p006_b007",
+            "p009_b009",
+            "p009_b010"
+          ]
+        }
+      }
+    }
+  ],
+  "stats": {
+    "experiments": 6,
+    "experiment_result_mean": 0.5,
+    "role_mean_out_of_2": 0.8333333333333334,
+    "criterion_verdicts": {
+      "pass": 7,
+      "missing": 1,
+      "missed_experiment": 8
+    },
+    "cases_with_output": 3
+  }
+}

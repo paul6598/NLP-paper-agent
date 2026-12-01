@@ -1,0 +1,201 @@
+{
+  "experiment": {
+    "question": "Does CALM smoothly interpolate between semantically connected motions (sprint to crouching idle)?",
+    "comparison": "Latent interpolation demonstration within CALM",
+    "evidence_ids": [
+      "p006_b013",
+      "p007_b004"
+    ],
+    "design": {
+      "anchor_id": "p006_b013",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "sprint encoding",
+        "crouching idle encoding",
+        "interpolated encodings over time"
+      ],
+      "evaluation_units": [
+        "time steps in interpolation"
+      ],
+      "protocol": "Encode 'sprint' and 'crouching idle' motions; linearly interpolate between their latents over time; condition the low-level policy on the interpolated latents and observe motion transition."
+    },
+    "result_evidence": [
+      {
+        "label": "Figure 3e interpolation from sprinting to crouching-idle",
+        "role": "outcome",
+        "pages": [
+          7
+        ]
+      }
+    ],
+    "setup_pages": [
+      6
+    ],
+    "visual_pages": [
+      7
+    ],
+    "source_questions": [
+      "Does CALM smoothly interpolate between semantically connected motions (sprint to crouching idle)?"
+    ],
+    "result_pages": [
+      7
+    ],
+    "experiment_id": "E008"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "CALM smoothly transitions between sprint and crouching idle, decreasing both speed and height while continuously performing a form of walking motion.",
+        "evidence_ids": [
+          "p006_b013",
+          "p007_b004"
+        ],
+        "interpretation": "The authors' qualitative claim is directly supported by Figure 3e and its accompanying graph, which show continuous frame-by-frame transition and monotonic decreases in velocity and height across the interpolation parameter from 0.0 to 1.0. No statistical test or quantitative metric is reported for this demonstration.",
+        "result": "Figure 3e shows a continuous sequence of humanoid frames transitioning from sprinting to crouching idle, with the graph below showing velocity dropping from ~6 to ~0 and height dropping as the interpolation parameter goes from 0.0 to 1.0."
+      }
+    ],
+    "conditions": "interpolation parameter from sprint encoding (0.0) to crouching idle encoding (1.0)",
+    "evidence_ids": [
+      "p006_b013",
+      "p007_b004"
+    ],
+    "experiment_id": "E008",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p006_b013",
+          "p007_b004"
+        ],
+        "interpretation": "The paper provides only a qualitative demonstration (Figure 3e) with no reported quantitative metric, statistical test, or exact numeric values for speed/height at specific interpolation points. The graph axes lack precise tick labels for the height curve, so exact values cannot be extracted.",
+        "observation": "No quantitative outcome values are reported for the interpolation; only visual/qualitative description is given."
+      }
+    ],
+    "key_results": "CALM produces a continuous, human-like transition from sprinting to crouching idle as the latent interpolation parameter moves from 0.0 to 1.0, with speed and height decreasing while the character maintains a walking-like motion throughout.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p006_b013",
+          "p007_b004"
+        ],
+        "metric": "qualitative transition smoothness",
+        "result": "Smooth continuous transition from sprinting to crouching idle; speed decreases from ~6 to ~0 and height decreases over interpolation parameter 0.0 to 1.0; motion remains walking-like throughout."
+      },
+      {
+        "evidence_ids": [
+          "p006_b013",
+          "p007_b004"
+        ],
+        "metric": "semantic latent structure",
+        "result": "Interpolation between semantically connected motions yields intermediate walking motions rather than artifacts or abrupt switches."
+      }
+    ],
+    "metrics": [
+      "qualitative transition smoothness",
+      "semantic latent structure"
+    ],
+    "next_action": {
+      "bbox": [
+        80,
+        290,
+        920,
+        370
+      ],
+      "pages": [
+        7
+      ],
+      "query": "Figure 3e graph axes and curves",
+      "reason": "The graph in Figure 3e shows velocity and height curves over the interpolation parameter, but exact axis labels and values are not fully legible in the supplied full-page image. Zooming into the graph region could confirm whether precise numeric values or axis labels are present that would allow recording exact metric values.",
+      "tool": "zoom"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b006"
+        ],
+        "name": "encoder architecture",
+        "unit": "",
+        "value": "standard MLP mapping E(M) ↦ z"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b006"
+        ],
+        "name": "policy input head",
+        "unit": "",
+        "value": "additional input head H(z) for latent parsing, followed by MLP π(s, H(z)) ↦ a"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b006"
+        ],
+        "name": "action dimension",
+        "unit": "",
+        "value": "a∈R31"
+      },
+      {
+        "applies_to": "sprint encoding",
+        "evidence_ids": [
+          "p006_b013"
+        ],
+        "name": "source motion",
+        "unit": "",
+        "value": "sprint"
+      },
+      {
+        "applies_to": "crouching idle encoding",
+        "evidence_ids": [
+          "p006_b013"
+        ],
+        "name": "source motion",
+        "unit": "",
+        "value": "crouching idle"
+      },
+      {
+        "applies_to": "interpolated encodings over time",
+        "evidence_ids": [
+          "p006_b013",
+          "p007_b004"
+        ],
+        "name": "interpolation parameter range",
+        "unit": "",
+        "value": "0.0 to 1.0"
+      },
+      {
+        "applies_to": "interpolated encodings over time",
+        "evidence_ids": [
+          "p006_b013"
+        ],
+        "name": "interpolation method",
+        "unit": "",
+        "value": "linear interpolation between encodings over time"
+      },
+      {
+        "applies_to": "interpolated encodings over time",
+        "evidence_ids": [
+          "p006_b013"
+        ],
+        "name": "conditioning target",
+        "unit": "",
+        "value": "low-level policy conditioned on interpolated latents"
+      }
+    ],
+    "summary": "The experiment demonstrates qualitative latent-space interpolation in CALM between sprint and crouching idle. Figure 3e shows continuous frame transitions with decreasing speed and height across the interpolation parameter 0.0–1.0, supporting the authors' claim of smooth semantic interpolation. No quantitative metrics or exact values are reported beyond the visual demonstration.",
+    "unresolved": [
+      "exact numeric values of velocity and height at specific interpolation points (graph axes not precisely labeled in supplied image)",
+      "whether interpolation is explicitly linear or another schedule (text says 'interpolate between their encodings over time' without specifying linear)"
+    ]
+  },
+  "text_coverage_pages": [
+    6,
+    7
+  ],
+  "image_ids": [
+    "image:page_007"
+  ],
+  "tool_history": []
+}

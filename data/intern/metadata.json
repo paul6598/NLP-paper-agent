@@ -21,5 +21,6 @@
   "pdf_page_count": 27,
   "source_binding_ready": true,
   "source_review_method": "local_pdf_text_with_table_and_caption_crosscheck",
-  "audit_record": "coverage_audit.json"
+  "audit_record": "archive/coverage_audit_before_source_review.json",
+  "rubric_revision": "2026-11-30-source-reviewed"
 }

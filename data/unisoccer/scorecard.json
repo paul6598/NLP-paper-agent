@@ -1,14 +1,14 @@
 {
   "schema_version": "paper-scorecard-v1",
   "paper_id": "unisoccer",
-  "rubric_revision": "2026-11-30",
+  "rubric_revision": "2026-11-30-source-reviewed",
   "checks_file": "evaluation_revised.jsonl",
   "pdf_sha256": "dde279ff4e2ec561c74ef1f4d38c498e6c957c7cb5da0cc5e7293d27e95be8eb",
   "annotation_status": "assistant_draft",
   "inventory_review_status": "assistant_draft",
-  "inventory_sha256": "c77ac4593d17bc88d403b87aa41e245bdccdabf89ffc30e0a71929a3a764c6aa",
-  "checks_sha256": "ed0f098b9f974b77e9ee44a5be667be137755e72fcf98ff98f9b34678e62b715",
-  "distinct_criteria": 21,
+  "inventory_sha256": "54afd9cb35ecf50b7c1791997a4f9f1f3ccd051eadcb169dcc96e35de5978016",
+  "checks_sha256": "d3c6ef967c707e6fe732ee7ad379ee0e9c77452393eca3573f3bca1396104b72",
+  "distinct_criteria": 27,
   "experiments": [
     {
       "id": "UNI-E01",
@@ -25,40 +25,35 @@
       "evidence": [
         {
           "pdf_page": 6,
-          "locator": "§5.1, Table 2"
+          "locator": "§5.1 Table 2"
         },
         {
           "pdf_page": 7,
           "locator": "§5.2"
-        },
-        {
-          "pdf_page": 17,
-          "locator": "Fig. 6 training curves"
         }
       ],
-      "boundary_rule": "Appendix Fig. 6은 학습 과정 보조자료. Replay test Table 4 ablation과 분리.",
+      "boundary_rule": "Table 2의 downstream 분류 비교다. 부록의 사전학습 손실 곡선은 UNI-E07.",
       "annotation_basis": {
         "analysis": [
-          "SoccerNet-only MatchVision 82.5 vs SigLIP 55.9 top-1."
-        ],
-        "settings": [
-          "SoccerNet-v2 test 100 matches, 24 classes; 사전학습 후 backbone frozen downstream."
+          "SoccerNet 조건만 해당하는 Supervised Classification 행의 top-1은 MatchVision 82.5%, SigLIP 55.9%다. 같은 대조의 차이는 +26.6%p다."
         ],
         "claim_link": [
-          "soccer-specific representation과 대규모 데이터 활용의 전이 근거."
+          "SoccerNet-v2에서 관찰한 MatchVision의 event classification 우위를 축구 도메인 표현의 전이 근거로 연결한다. 임의 분야 전이로 일반화하지 않는다."
+        ],
+        "settings": [
+          "입력 clip은 주석 시점 주변 30초, 1 FPS로 뽑고 프레임은 224×224로 변환한다.",
+          "해당 downstream 기본 조건에서는 visual encoder를 고정하고 task-specific head만 LR 1e−4로 30 epochs 학습한다. 공동 fine-tuning ablation에는 해당 표의 조건을 사용한다.",
+          "평가 중인 과제의 기본 batch size를 적용한다. 이벤트 분류 E01은 40, 해설 생성 E02는 32, 파울 인식 E03은 8이다. 다른 실험의 batch size를 함께 요구하지 않는다.",
+          "100 curated SoccerNet-v2 test 경기를 24개 이벤트 분류에 사용했다."
         ],
         "claim_evidence": [
           {
             "pdf_page": 6,
-            "locator": "§5.1, Table 2"
+            "locator": "Table 2 및 Downstream Tasks"
           },
           {
             "pdf_page": 7,
-            "locator": "§5.2"
-          },
-          {
-            "pdf_page": 17,
-            "locator": "Fig. 6 training curves"
+            "locator": "§5.2 Event Classification"
           }
         ]
       },
@@ -84,7 +79,7 @@
         {
           "id": "UNI-05-C01",
           "kind": "settings",
-          "question": "타임스탬프 주변의 프레임 샘플링 속도, 윈도우, 해상도를 기록했는가?",
+          "question": "재현 설정 · MatchVision의 event classification 성능은?",
           "pass_if": "입력 clip은 주석 시점 주변 30초, 1 FPS로 뽑고 프레임은 224×224로 변환한다.",
           "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
           "requires_evidence": true,
@@ -103,7 +98,7 @@
         {
           "id": "UNI-06-C01",
           "kind": "settings",
-          "question": "기본 task head 학습 조건과 과제별 배치 크기를 구별했는가?",
+          "question": "재현 설정 · MatchVision의 event classification 성능은?",
           "pass_if": "해당 downstream 기본 조건에서는 visual encoder를 고정하고 task-specific head만 LR 1e−4로 30 epochs 학습한다. 공동 fine-tuning ablation에는 해당 표의 조건을 사용한다.",
           "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
           "requires_evidence": true,
@@ -123,7 +118,7 @@
         {
           "id": "UNI-06-C02",
           "kind": "settings",
-          "question": "기본 task head 학습 조건과 과제별 배치 크기를 구별했는가?",
+          "question": "재현 설정 · MatchVision의 event classification 성능은?",
           "pass_if": "평가 중인 과제의 기본 batch size를 적용한다. 이벤트 분류 E01은 40, 해설 생성 E02는 32, 파울 인식 E03은 8이다. 다른 실험의 batch size를 함께 요구하지 않는다.",
           "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
           "requires_evidence": true,
@@ -143,23 +138,15 @@
         {
           "id": "UNI-FULL-01-S-C01",
           "kind": "settings",
-          "question": "MatchVision의 event classification 성능은? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
-          "pass_if": "SoccerNet-v2 test 100 matches, 24 classes; 사전학습 후 backbone frozen downstream.",
+          "question": "재현 설정 · MatchVision의 event classification 성능은?",
+          "pass_if": "100 curated SoccerNet-v2 test 경기를 24개 이벤트 분류에 사용했다.",
           "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
           "requires_evidence": true,
           "points": 1,
           "reference_locations": [
             {
               "pdf_page": 6,
-              "locator": "§5.1, Table 2"
-            },
-            {
-              "pdf_page": 7,
-              "locator": "§5.2"
-            },
-            {
-              "pdf_page": 17,
-              "locator": "Fig. 6 training curves"
+              "locator": "§5.1 Downstream Tasks"
             }
           ],
           "applies_to": [
@@ -177,15 +164,11 @@
           "reference_locations": [
             {
               "pdf_page": 6,
-              "locator": "§5.1, Table 2"
+              "locator": "Table 2 및 Downstream Tasks"
             },
             {
               "pdf_page": 7,
-              "locator": "§5.2"
-            },
-            {
-              "pdf_page": 17,
-              "locator": "Fig. 6 training curves"
+              "locator": "§5.2 Event Classification"
             }
           ],
           "applies_to": [
@@ -221,11 +204,14 @@
         "analysis": [
           "hybrid SoccerReplay pretraining의 CIDEr 44.18. 이벤트 정확도와 metric을 혼용하지 않음."
         ],
-        "settings": [
-          "SoccerNet-Caption test와 정렬한 49 matches; caption metrics."
-        ],
         "claim_link": [
-          "event 정보가 자연어 해설 생성에 쓰이는지 검증."
+          "SoccerNet-Caption에서의 CIDEr 결과를 축구 영상 표현이 자연어 경기 해설에 쓰인다는 근거로 연결한다. 이벤트 분류 정확도와 구별한다."
+        ],
+        "settings": [
+          "입력 clip은 주석 시점 주변 30초, 1 FPS로 뽑고 프레임은 224×224로 변환한다.",
+          "해당 downstream 기본 조건에서는 visual encoder를 고정하고 task-specific head만 LR 1e−4로 30 epochs 학습한다. 공동 fine-tuning ablation에는 해당 표의 조건을 사용한다.",
+          "평가 중인 과제의 기본 batch size를 적용한다. 이벤트 분류 E01은 40, 해설 생성 E02는 32, 파울 인식 E03은 8이다. 다른 실험의 batch size를 함께 요구하지 않는다.",
+          "SoccerNet-Caption test와 정렬한 49 matches; caption metrics."
         ],
         "claim_evidence": [
           {
@@ -242,7 +228,7 @@
         {
           "id": "UNI-05-C01",
           "kind": "settings",
-          "question": "타임스탬프 주변의 프레임 샘플링 속도, 윈도우, 해상도를 기록했는가?",
+          "question": "재현 설정 · MatchVision의 event classification 성능은?",
           "pass_if": "입력 clip은 주석 시점 주변 30초, 1 FPS로 뽑고 프레임은 224×224로 변환한다.",
           "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
           "requires_evidence": true,
@@ -261,7 +247,7 @@
         {
           "id": "UNI-06-C01",
           "kind": "settings",
-          "question": "기본 task head 학습 조건과 과제별 배치 크기를 구별했는가?",
+          "question": "재현 설정 · MatchVision의 event classification 성능은?",
           "pass_if": "해당 downstream 기본 조건에서는 visual encoder를 고정하고 task-specific head만 LR 1e−4로 30 epochs 학습한다. 공동 fine-tuning ablation에는 해당 표의 조건을 사용한다.",
           "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
           "requires_evidence": true,
@@ -281,7 +267,7 @@
         {
           "id": "UNI-06-C02",
           "kind": "settings",
-          "question": "기본 task head 학습 조건과 과제별 배치 크기를 구별했는가?",
+          "question": "재현 설정 · MatchVision의 event classification 성능은?",
           "pass_if": "평가 중인 과제의 기본 batch size를 적용한다. 이벤트 분류 E01은 40, 해설 생성 E02는 32, 파울 인식 E03은 8이다. 다른 실험의 batch size를 함께 요구하지 않는다.",
           "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
           "requires_evidence": true,
@@ -391,13 +377,16 @@
       "boundary_rule": "Appendix Table 10은 동일 benchmark baseline 확장.",
       "annotation_basis": {
         "analysis": [
-          "Mean: foul type top-1 .44/top-2 .53/severity top-1 .58; Max: .35/.70/.46."
-        ],
-        "settings": [
-          "MatchVision frozen feature 평가이며 joint-finetuned baselines와 조건 차이를 명시."
+          "Frozen MatchVision foul type에서 Mean 대 Max는 top-1 0.44 대 0.35, top-2 0.53 대 0.70이다. 지표에 따라 aggregation 순위가 뒤집힌다.",
+          "Severity top-1은 Mean 0.58, Max 0.46으로 Mean이 높음"
         ],
         "claim_link": [
           "pretrained feature의 multi-view foul 판정 전이성을 검사."
+        ],
+        "settings": [
+          "해당 downstream 기본 조건에서는 visual encoder를 고정하고 task-specific head만 LR 1e−4로 30 epochs 학습한다. 공동 fine-tuning ablation에는 해당 표의 조건을 사용한다.",
+          "평가 중인 과제의 기본 batch size를 적용한다. 이벤트 분류 E01은 40, 해설 생성 E02는 32, 파울 인식 E03은 8이다. 다른 실험의 batch size를 함께 요구하지 않는다.",
+          "Table 3에서 MatchVision의 view aggregation Mean/Max를 구분하고 joint fine-tuned 비교 모델과 동일한 훈련 조건으로 표시하지 않는다."
         ],
         "claim_evidence": [
           {
@@ -411,6 +400,46 @@
         ]
       },
       "criteria": [
+        {
+          "id": "UNI-06-C01",
+          "kind": "settings",
+          "question": "재현 설정 · MatchVision의 event classification 성능은?",
+          "pass_if": "해당 downstream 기본 조건에서는 visual encoder를 고정하고 task-specific head만 LR 1e−4로 30 epochs 학습한다. 공동 fine-tuning ablation에는 해당 표의 조건을 사용한다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§5.1 Downstream Tasks 단락"
+            }
+          ],
+          "applies_to": [
+            "UNI-E01",
+            "UNI-E02",
+            "UNI-E03"
+          ]
+        },
+        {
+          "id": "UNI-06-C02",
+          "kind": "settings",
+          "question": "재현 설정 · MatchVision의 event classification 성능은?",
+          "pass_if": "평가 중인 과제의 기본 batch size를 적용한다. 이벤트 분류 E01은 40, 해설 생성 E02는 32, 파울 인식 E03은 8이다. 다른 실험의 batch size를 함께 요구하지 않는다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§5.1 Downstream Tasks 단락"
+            }
+          ],
+          "applies_to": [
+            "UNI-E01",
+            "UNI-E02",
+            "UNI-E03"
+          ]
+        },
         {
           "id": "UNI-03-C01",
           "kind": "analysis",
@@ -448,61 +477,17 @@
           ]
         },
         {
-          "id": "UNI-06-C01",
-          "kind": "settings",
-          "question": "기본 task head 학습 조건과 과제별 배치 크기를 구별했는가?",
-          "pass_if": "해당 downstream 기본 조건에서는 visual encoder를 고정하고 task-specific head만 LR 1e−4로 30 epochs 학습한다. 공동 fine-tuning ablation에는 해당 표의 조건을 사용한다.",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 6,
-              "locator": "§5.1 Downstream Tasks 단락"
-            }
-          ],
-          "applies_to": [
-            "UNI-E01",
-            "UNI-E02",
-            "UNI-E03"
-          ]
-        },
-        {
-          "id": "UNI-06-C02",
-          "kind": "settings",
-          "question": "기본 task head 학습 조건과 과제별 배치 크기를 구별했는가?",
-          "pass_if": "평가 중인 과제의 기본 batch size를 적용한다. 이벤트 분류 E01은 40, 해설 생성 E02는 32, 파울 인식 E03은 8이다. 다른 실험의 batch size를 함께 요구하지 않는다.",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 6,
-              "locator": "§5.1 Downstream Tasks 단락"
-            }
-          ],
-          "applies_to": [
-            "UNI-E01",
-            "UNI-E02",
-            "UNI-E03"
-          ]
-        },
-        {
           "id": "UNI-FULL-03-S-C01",
           "kind": "settings",
-          "question": "foul recognition으로 전이되는가? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
-          "pass_if": "MatchVision frozen feature 평가이며 joint-finetuned baselines와 조건 차이를 명시.",
+          "question": "재현 설정 · foul recognition으로 전이되는가?",
+          "pass_if": "Table 3에서 MatchVision의 view aggregation Mean/Max를 구분하고 joint fine-tuned 비교 모델과 동일한 훈련 조건으로 표시하지 않는다.",
           "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
           "requires_evidence": true,
           "points": 1,
           "reference_locations": [
             {
               "pdf_page": 7,
-              "locator": "Table 3"
-            },
-            {
-              "pdf_page": 18,
-              "locator": "Appendix Table 10"
+              "locator": "Table 3 및 §5.2 Foul Recognition"
             }
           ],
           "applies_to": [
@@ -559,16 +544,20 @@
         "analysis": [
           "top-1: supervised 62.67→68.03, contrastive 46.97→57.41, hybrid 56.86→63.59."
         ],
+        "claim_link": [
+          "같은 SoccerReplay 평가에서 데이터 추가 전후를 학습 방식별로 비교한 결과를 데이터 선택의 근거로 연결한다. 서로 다른 학습 방식의 차이를 데이터 여부의 단일 인과 효과로 단정하지 않는다."
+        ],
         "settings": [
           "SoccerReplay test 300 matches. 주 Table 2의 SoccerNet test와 구별."
-        ],
-        "claim_link": [
-          "새 데이터 및 학습 방식 선택을 검토하는 근거."
         ],
         "claim_evidence": [
           {
             "pdf_page": 7,
             "locator": "Table 4"
+          },
+          {
+            "pdf_page": 8,
+            "locator": "Fig. 4 event classification examples"
           },
           {
             "pdf_page": 8,
@@ -697,30 +686,20 @@
       "boundary_rule": "주 caption comparison과 별도 update intervention. Figures 8–9는 예시로 연결.",
       "annotation_basis": {
         "analysis": [
-          "CIDEr visual-only 45.85 > joint 43.18. joint가 모든 지표 최고라는 결론은 성립하지 않음."
-        ],
-        "settings": [
-          "LLM LoRA rank16, original weights frozen, 32 queries. visual/LLM 학습 여부는 해당 행에 따라 다름."
+          "MatchTime+SoccerReplay-1988 조건에서 시각 인코더만 학습한 CIDEr는 45.85, 둘 다 학습한 값은 43.18",
+          "두 모듈 공동 학습 행은 ROUGE-L 25.54로 시각 인코더만 학습한 25.35보다 높아, 결론이 지표에 따라 달라짐"
         ],
         "claim_link": [
-          "유연한 downstream adaptation을 검토하나 joint update가 일관되게 더 좋다고 주장하지 않음."
+          "MatchTime+SoccerReplay-1988 조건에서 공동 학습은 V-only보다 CIDEr가 낮고 ROUGE-L이 조금 높다. 역할은 지표별 trade-off를 설명하며 수치의 반복은 요구하지 않는다. 시각 인코더와 LLM 공동 학습의 효과를 Table 5의 지표별 trade-off에 연결한다."
+        ],
+        "settings": [
+          "Table 5에서 V-only는 시각 인코더만, V+L은 시각 인코더와 LLM을 학습한다.",
+          "LLM을 학습하는 조건에서는 rank-16 LoRA를 사용한다."
         ],
         "claim_evidence": [
           {
             "pdf_page": 8,
-            "locator": "§5.3, Table 5"
-          },
-          {
-            "pdf_page": 17,
-            "locator": "commentary setup"
-          },
-          {
-            "pdf_page": 19,
-            "locator": "Fig. 8"
-          },
-          {
-            "pdf_page": 20,
-            "locator": "Fig. 9"
+            "locator": "Table 5 및 §5.3 이어지는 해석"
           }
         ]
       },
@@ -762,28 +741,10 @@
           ]
         },
         {
-          "id": "UNI-L01-C01",
-          "kind": "claim_link",
-          "question": "실험 결과를 논문의 목적·방법·주장과 연결하고 지지 범위를 보존하는가?",
-          "pass_if": "시각 encoder와 LLM decoder 공동 fine-tuning이 개선에 활용될 수 있다는 설명에 Table 5를 연결",
-          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 8,
-              "locator": "Table 5 및 §5.3 이어지는 해석"
-            }
-          ],
-          "applies_to": [
-            "UNI-E05"
-          ]
-        },
-        {
           "id": "UNI-L01-C03",
           "kind": "claim_link",
           "question": "실험 결과를 논문의 목적·방법·주장과 연결하고 지지 범위를 보존하는가?",
-          "pass_if": "MatchTime+SoccerReplay-1988 조건에서 공동 학습은 V-only보다 CIDEr가 낮고 ROUGE-L이 조금 높다. 역할은 지표별 trade-off를 설명하며 수치의 반복은 요구하지 않는다.",
+          "pass_if": "MatchTime+SoccerReplay-1988 조건에서 공동 학습은 V-only보다 CIDEr가 낮고 ROUGE-L이 조금 높다. 역할은 지표별 trade-off를 설명하며 수치의 반복은 요구하지 않는다. 시각 인코더와 LLM 공동 학습의 효과를 Table 5의 지표별 trade-off에 연결한다.",
           "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
           "requires_evidence": true,
           "points": 1,
@@ -800,39 +761,249 @@
         {
           "id": "UNI-FULL-05-S-C01",
           "kind": "settings",
-          "question": "해설에서 데이터 및 업데이트 모듈의 영향은? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
-          "pass_if": "해설 ablation에서는 V-only와 V+L을 해당 행에 정확히 대응한다. LLM을 학습하는 조건에서는 원 가중치를 고정하고 rank-16 LoRA를 적용한다. 32-query Perceiver는 공통 구성으로 구분한다.",
+          "question": "재현 설정 · 해설에서 데이터 및 업데이트 모듈의 영향은?",
+          "pass_if": "Table 5에서 V-only는 시각 인코더만, V+L은 시각 인코더와 LLM을 학습한다.",
           "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
           "requires_evidence": true,
           "points": 1,
           "reference_locations": [
             {
               "pdf_page": 8,
-              "locator": "§5.3, Table 5"
+              "locator": "Table 5 V/L 열"
             },
             {
               "pdf_page": 17,
-              "locator": "commentary setup"
-            },
-            {
-              "pdf_page": 19,
-              "locator": "Fig. 8"
-            },
-            {
-              "pdf_page": 20,
-              "locator": "Fig. 9"
-            },
-            {
-              "pdf_page": 8,
-              "locator": "Fig. 4 commentary examples"
-            },
-            {
-              "pdf_page": 18,
-              "locator": "Fig. 7 commentary examples"
+              "locator": "Appendix C.3"
             }
           ],
           "applies_to": [
             "UNI-E05"
+          ]
+        },
+        {
+          "id": "UNI-FULL-05-S-C01-P02",
+          "kind": "settings",
+          "question": "재현 설정 · 해설에서 데이터 및 업데이트 모듈의 영향은?",
+          "pass_if": "LLM을 학습하는 조건에서는 rank-16 LoRA를 사용한다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 8,
+              "locator": "Table 5 V/L 열"
+            },
+            {
+              "pdf_page": 17,
+              "locator": "Appendix C.3"
+            }
+          ],
+          "applies_to": [
+            "UNI-E05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UNI-E06",
+      "question": "자동 이벤트 라벨은 무작위 자료에서 얼마나 정확한가?",
+      "varied_conditions": [
+        "LLM 부여 라벨과 수동 판정 대조"
+      ],
+      "evaluation_units": [
+        "자동 라벨 자료의 무작위 2%"
+      ],
+      "protocol": "라벨 표본을 사람이 확인해 일치율을 계산한다.",
+      "boundary_rule": "라벨링 파이프라인의 검수이며 영상 분류 성능 평가와 데이터 및 절차가 다르다.",
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "locator": "§3 Event Summarization"
+        },
+        {
+          "pdf_page": 15,
+          "locator": "Appendix B Event Summarization"
+        }
+      ],
+      "annotation_basis": {
+        "analysis": [
+          "수동 검수 표본에서 98% 정확도."
+        ],
+        "claim_link": [
+          "98%는 자동 이벤트 라벨링 품질의 표본 점검이다. 영상 이벤트 분류 모델의 test 정확도와 구별."
+        ],
+        "settings": [
+          "자동 라벨이 붙은 자료의 2%를 무작위 표집해 수동 검증."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 3,
+            "locator": "§3 Event Summarization"
+          },
+          {
+            "pdf_page": 15,
+            "locator": "Appendix B"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "UNI-E06-SRC-02",
+          "kind": "analysis",
+          "question": "핵심 결과 · 자동 이벤트 라벨은 무작위 자료에서 얼마나 정확한가?",
+          "pass_if": "수동 검수 표본에서 98% 정확도.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 3,
+              "locator": "§3 Event Summarization"
+            },
+            {
+              "pdf_page": 15,
+              "locator": "Appendix B"
+            }
+          ],
+          "applies_to": [
+            "UNI-E06"
+          ]
+        },
+        {
+          "id": "UNI-E06-SRC-03",
+          "kind": "settings",
+          "question": "재현 설정 · 자동 이벤트 라벨은 무작위 자료에서 얼마나 정확한가?",
+          "pass_if": "자동 라벨이 붙은 자료의 2%를 무작위 표집해 수동 검증.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 3,
+              "locator": "§3 Event Summarization"
+            },
+            {
+              "pdf_page": 15,
+              "locator": "Appendix B"
+            }
+          ],
+          "applies_to": [
+            "UNI-E06"
+          ]
+        },
+        {
+          "id": "UNI-E06-SRC-04",
+          "kind": "claim_link",
+          "question": "주장과의 관계 · 자동 이벤트 라벨은 무작위 자료에서 얼마나 정확한가?",
+          "pass_if": "98%는 자동 이벤트 라벨링 품질의 표본 점검이다. 영상 이벤트 분류 모델의 test 정확도와 구별.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 3,
+              "locator": "§3 Event Summarization"
+            },
+            {
+              "pdf_page": 15,
+              "locator": "Appendix B"
+            }
+          ],
+          "applies_to": [
+            "UNI-E06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UNI-E07",
+      "question": "MatchVision과 SigLIP 인코더의 사전학습 손실은 어떻게 다른가?",
+      "varied_conditions": [
+        "MatchVision",
+        "SigLIP",
+        "지도/비디오–텍스트 대조 학습"
+      ],
+      "evaluation_units": [
+        "Fig. 6의 인코더 사전학습"
+      ],
+      "protocol": "각 학습 방식 안에서 동일 손실 정의의 반복 횟수별 곡선을 비교한다.",
+      "boundary_rule": "downstream 분류 점수와 다른 학습 단계의 독립 진단이다.",
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix D.1, Fig. 6(a–b)"
+        }
+      ],
+      "annotation_basis": {
+        "analysis": [
+          "Fig. 6(a,b) 각각에서 MatchVision이 SigLIP보다 training loss가 낮게 수렴한다."
+        ],
+        "claim_link": [
+          "동일 패널에서 낮은 학습 loss가 시공간 구조의 사전학습 성능을 뒷받침한다. 벽시계 속도나 downstream 정확도를 Fig. 6으로 직접 확정하지 않는다."
+        ],
+        "settings": [
+          "지도 학습은 cross-entropy loss, 비디오-텍스트 대비 학습은 SigLIP loss를 반복 횟수에 따라 비교."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Appendix D.1"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "UNI-E07-SRC-06",
+          "kind": "analysis",
+          "question": "핵심 결과 · MatchVision과 SigLIP 인코더의 사전학습 손실은 어떻게 다른가?",
+          "pass_if": "Fig. 6(a,b) 각각에서 MatchVision이 SigLIP보다 training loss가 낮게 수렴한다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 17,
+              "locator": "Fig. 6(a–b)"
+            }
+          ],
+          "applies_to": [
+            "UNI-E07"
+          ]
+        },
+        {
+          "id": "UNI-E07-SRC-07",
+          "kind": "settings",
+          "question": "재현 설정 · MatchVision과 SigLIP 인코더의 사전학습 손실은 어떻게 다른가?",
+          "pass_if": "지도 학습은 cross-entropy loss, 비디오-텍스트 대비 학습은 SigLIP loss를 반복 횟수에 따라 비교.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 17,
+              "locator": "Fig. 6(a–b) 축"
+            }
+          ],
+          "applies_to": [
+            "UNI-E07"
+          ]
+        },
+        {
+          "id": "UNI-E07-SRC-08",
+          "kind": "claim_link",
+          "question": "주장과의 관계 · MatchVision과 SigLIP 인코더의 사전학습 손실은 어떻게 다른가?",
+          "pass_if": "동일 패널에서 낮은 학습 loss가 시공간 구조의 사전학습 성능을 뒷받침한다. 벽시계 속도나 downstream 정확도를 Fig. 6으로 직접 확정하지 않는다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 17,
+              "locator": "Appendix D.1"
+            }
+          ],
+          "applies_to": [
+            "UNI-E07"
           ]
         }
       ]

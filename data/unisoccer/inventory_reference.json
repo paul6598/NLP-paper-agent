@@ -22,40 +22,35 @@
       "evidence": [
         {
           "pdf_page": 6,
-          "locator": "§5.1, Table 2"
+          "locator": "§5.1 Table 2"
         },
         {
           "pdf_page": 7,
           "locator": "§5.2"
-        },
-        {
-          "pdf_page": 17,
-          "locator": "Fig. 6 training curves"
         }
       ],
-      "boundary_rule": "Appendix Fig. 6은 학습 과정 보조자료. Replay test Table 4 ablation과 분리.",
+      "boundary_rule": "Table 2의 downstream 분류 비교다. 부록의 사전학습 손실 곡선은 UNI-E07.",
       "annotation_basis": {
         "analysis": [
-          "SoccerNet-only MatchVision 82.5 vs SigLIP 55.9 top-1."
-        ],
-        "settings": [
-          "SoccerNet-v2 test 100 matches, 24 classes; 사전학습 후 backbone frozen downstream."
+          "SoccerNet 조건만 해당하는 Supervised Classification 행의 top-1은 MatchVision 82.5%, SigLIP 55.9%다. 같은 대조의 차이는 +26.6%p다."
         ],
         "claim_link": [
-          "soccer-specific representation과 대규모 데이터 활용의 전이 근거."
+          "SoccerNet-v2에서 관찰한 MatchVision의 event classification 우위를 축구 도메인 표현의 전이 근거로 연결한다. 임의 분야 전이로 일반화하지 않는다."
+        ],
+        "settings": [
+          "입력 clip은 주석 시점 주변 30초, 1 FPS로 뽑고 프레임은 224×224로 변환한다.",
+          "해당 downstream 기본 조건에서는 visual encoder를 고정하고 task-specific head만 LR 1e−4로 30 epochs 학습한다. 공동 fine-tuning ablation에는 해당 표의 조건을 사용한다.",
+          "평가 중인 과제의 기본 batch size를 적용한다. 이벤트 분류 E01은 40, 해설 생성 E02는 32, 파울 인식 E03은 8이다. 다른 실험의 batch size를 함께 요구하지 않는다.",
+          "100 curated SoccerNet-v2 test 경기를 24개 이벤트 분류에 사용했다."
         ],
         "claim_evidence": [
           {
             "pdf_page": 6,
-            "locator": "§5.1, Table 2"
+            "locator": "Table 2 및 Downstream Tasks"
           },
           {
             "pdf_page": 7,
-            "locator": "§5.2"
-          },
-          {
-            "pdf_page": 17,
-            "locator": "Fig. 6 training curves"
+            "locator": "§5.2 Event Classification"
           }
         ]
       }
@@ -86,11 +81,14 @@
         "analysis": [
           "hybrid SoccerReplay pretraining의 CIDEr 44.18. 이벤트 정확도와 metric을 혼용하지 않음."
         ],
-        "settings": [
-          "SoccerNet-Caption test와 정렬한 49 matches; caption metrics."
-        ],
         "claim_link": [
-          "event 정보가 자연어 해설 생성에 쓰이는지 검증."
+          "SoccerNet-Caption에서의 CIDEr 결과를 축구 영상 표현이 자연어 경기 해설에 쓰인다는 근거로 연결한다. 이벤트 분류 정확도와 구별한다."
+        ],
+        "settings": [
+          "입력 clip은 주석 시점 주변 30초, 1 FPS로 뽑고 프레임은 224×224로 변환한다.",
+          "해당 downstream 기본 조건에서는 visual encoder를 고정하고 task-specific head만 LR 1e−4로 30 epochs 학습한다. 공동 fine-tuning ablation에는 해당 표의 조건을 사용한다.",
+          "평가 중인 과제의 기본 batch size를 적용한다. 이벤트 분류 E01은 40, 해설 생성 E02는 32, 파울 인식 E03은 8이다. 다른 실험의 batch size를 함께 요구하지 않는다.",
+          "SoccerNet-Caption test와 정렬한 49 matches; caption metrics."
         ],
         "claim_evidence": [
           {
@@ -129,13 +127,16 @@
       "boundary_rule": "Appendix Table 10은 동일 benchmark baseline 확장.",
       "annotation_basis": {
         "analysis": [
-          "Mean: foul type top-1 .44/top-2 .53/severity top-1 .58; Max: .35/.70/.46."
-        ],
-        "settings": [
-          "MatchVision frozen feature 평가이며 joint-finetuned baselines와 조건 차이를 명시."
+          "Frozen MatchVision foul type에서 Mean 대 Max는 top-1 0.44 대 0.35, top-2 0.53 대 0.70이다. 지표에 따라 aggregation 순위가 뒤집힌다.",
+          "Severity top-1은 Mean 0.58, Max 0.46으로 Mean이 높음"
         ],
         "claim_link": [
           "pretrained feature의 multi-view foul 판정 전이성을 검사."
+        ],
+        "settings": [
+          "해당 downstream 기본 조건에서는 visual encoder를 고정하고 task-specific head만 LR 1e−4로 30 epochs 학습한다. 공동 fine-tuning ablation에는 해당 표의 조건을 사용한다.",
+          "평가 중인 과제의 기본 batch size를 적용한다. 이벤트 분류 E01은 40, 해설 생성 E02는 32, 파울 인식 E03은 8이다. 다른 실험의 batch size를 함께 요구하지 않는다.",
+          "Table 3에서 MatchVision의 view aggregation Mean/Max를 구분하고 joint fine-tuned 비교 모델과 동일한 훈련 조건으로 표시하지 않는다."
         ],
         "claim_evidence": [
           {
@@ -175,16 +176,20 @@
         "analysis": [
           "top-1: supervised 62.67→68.03, contrastive 46.97→57.41, hybrid 56.86→63.59."
         ],
+        "claim_link": [
+          "같은 SoccerReplay 평가에서 데이터 추가 전후를 학습 방식별로 비교한 결과를 데이터 선택의 근거로 연결한다. 서로 다른 학습 방식의 차이를 데이터 여부의 단일 인과 효과로 단정하지 않는다."
+        ],
         "settings": [
           "SoccerReplay test 300 matches. 주 Table 2의 SoccerNet test와 구별."
-        ],
-        "claim_link": [
-          "새 데이터 및 학습 방식 선택을 검토하는 근거."
         ],
         "claim_evidence": [
           {
             "pdf_page": 7,
             "locator": "Table 4"
+          },
+          {
+            "pdf_page": 8,
+            "locator": "Fig. 4 event classification examples"
           },
           {
             "pdf_page": 8,
@@ -237,30 +242,100 @@
       "boundary_rule": "주 caption comparison과 별도 update intervention. Figures 8–9는 예시로 연결.",
       "annotation_basis": {
         "analysis": [
-          "CIDEr visual-only 45.85 > joint 43.18. joint가 모든 지표 최고라는 결론은 성립하지 않음."
-        ],
-        "settings": [
-          "LLM LoRA rank16, original weights frozen, 32 queries. visual/LLM 학습 여부는 해당 행에 따라 다름."
+          "MatchTime+SoccerReplay-1988 조건에서 시각 인코더만 학습한 CIDEr는 45.85, 둘 다 학습한 값은 43.18",
+          "두 모듈 공동 학습 행은 ROUGE-L 25.54로 시각 인코더만 학습한 25.35보다 높아, 결론이 지표에 따라 달라짐"
         ],
         "claim_link": [
-          "유연한 downstream adaptation을 검토하나 joint update가 일관되게 더 좋다고 주장하지 않음."
+          "MatchTime+SoccerReplay-1988 조건에서 공동 학습은 V-only보다 CIDEr가 낮고 ROUGE-L이 조금 높다. 역할은 지표별 trade-off를 설명하며 수치의 반복은 요구하지 않는다. 시각 인코더와 LLM 공동 학습의 효과를 Table 5의 지표별 trade-off에 연결한다."
+        ],
+        "settings": [
+          "Table 5에서 V-only는 시각 인코더만, V+L은 시각 인코더와 LLM을 학습한다.",
+          "LLM을 학습하는 조건에서는 rank-16 LoRA를 사용한다."
         ],
         "claim_evidence": [
           {
             "pdf_page": 8,
-            "locator": "§5.3, Table 5"
+            "locator": "Table 5 및 §5.3 이어지는 해석"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UNI-E06",
+      "question": "자동 이벤트 라벨은 무작위 자료에서 얼마나 정확한가?",
+      "varied_conditions": [
+        "LLM 부여 라벨과 수동 판정 대조"
+      ],
+      "evaluation_units": [
+        "자동 라벨 자료의 무작위 2%"
+      ],
+      "protocol": "라벨 표본을 사람이 확인해 일치율을 계산한다.",
+      "boundary_rule": "라벨링 파이프라인의 검수이며 영상 분류 성능 평가와 데이터 및 절차가 다르다.",
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "locator": "§3 Event Summarization"
+        },
+        {
+          "pdf_page": 15,
+          "locator": "Appendix B Event Summarization"
+        }
+      ],
+      "annotation_basis": {
+        "analysis": [
+          "수동 검수 표본에서 98% 정확도."
+        ],
+        "claim_link": [
+          "98%는 자동 이벤트 라벨링 품질의 표본 점검이다. 영상 이벤트 분류 모델의 test 정확도와 구별."
+        ],
+        "settings": [
+          "자동 라벨이 붙은 자료의 2%를 무작위 표집해 수동 검증."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 3,
+            "locator": "§3 Event Summarization"
           },
+          {
+            "pdf_page": 15,
+            "locator": "Appendix B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UNI-E07",
+      "question": "MatchVision과 SigLIP 인코더의 사전학습 손실은 어떻게 다른가?",
+      "varied_conditions": [
+        "MatchVision",
+        "SigLIP",
+        "지도/비디오–텍스트 대조 학습"
+      ],
+      "evaluation_units": [
+        "Fig. 6의 인코더 사전학습"
+      ],
+      "protocol": "각 학습 방식 안에서 동일 손실 정의의 반복 횟수별 곡선을 비교한다.",
+      "boundary_rule": "downstream 분류 점수와 다른 학습 단계의 독립 진단이다.",
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix D.1, Fig. 6(a–b)"
+        }
+      ],
+      "annotation_basis": {
+        "analysis": [
+          "Fig. 6(a,b) 각각에서 MatchVision이 SigLIP보다 training loss가 낮게 수렴한다."
+        ],
+        "claim_link": [
+          "동일 패널에서 낮은 학습 loss가 시공간 구조의 사전학습 성능을 뒷받침한다. 벽시계 속도나 downstream 정확도를 Fig. 6으로 직접 확정하지 않는다."
+        ],
+        "settings": [
+          "지도 학습은 cross-entropy loss, 비디오-텍스트 대비 학습은 SigLIP loss를 반복 횟수에 따라 비교."
+        ],
+        "claim_evidence": [
           {
             "pdf_page": 17,
-            "locator": "commentary setup"
-          },
-          {
-            "pdf_page": 19,
-            "locator": "Fig. 8"
-          },
-          {
-            "pdf_page": 20,
-            "locator": "Fig. 9"
+            "locator": "Appendix D.1"
           }
         ]
       }
@@ -273,5 +348,6 @@
     "새 reference를 사용한 Agent 실행 및 독립 judge 평가 미수행."
   ],
   "source_binding_ready": true,
-  "coverage_audit": "coverage_audit.json"
+  "coverage_audit": "coverage_audit.json",
+  "rubric_revision": "2026-11-30-source-reviewed"
 }

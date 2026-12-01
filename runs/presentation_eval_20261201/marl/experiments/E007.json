@@ -1,0 +1,171 @@
+{
+  "experiment": {
+    "question": "V-GEPF의 잠재 함수 값이 학습 중 어떻게 변화하는지 단일 런으로 분석한다(잠재 함수 분석).",
+    "comparison": "단일 V-GEPF 런의 잠재 함수 곡선(시간 경과)",
+    "evidence_ids": [
+      "p006_b088",
+      "p006_b091"
+    ],
+    "design": {
+      "anchor_id": "p006_b088",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "V-GEPF 단일 런"
+      ],
+      "evaluation_units": [
+        "GRF 11대11"
+      ],
+      "protocol": "V-GEPF 한 런을 선택해 에포크당 평균 잠재 함수 값을 기록. 기술 선택 후 첫 에포크로 평균과 표준편차 계산 후 정규화(시작점 0). Figure 5에 6개 잠재 함수 순차 선택 곡선."
+    },
+    "result_evidence": [
+      {
+        "label": "학습 중 잠재 함수 곡선(Figure 5)",
+        "role": "outcome",
+        "pages": [
+          6
+        ]
+      }
+    ],
+    "setup_pages": [
+      6
+    ],
+    "visual_pages": [
+      6
+    ],
+    "source_questions": [
+      "V-GEPF의 잠재 함수 값이 학습 중 어떻게 변화하는지 단일 런으로 분석한다(잠재 함수 분석)."
+    ],
+    "result_pages": [
+      6
+    ],
+    "experiment_id": "E007"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [],
+    "conditions": "V-GEPF 단일 런 (GRF 11대11)",
+    "evidence_ids": [
+      "p006_b088",
+      "p006_b091"
+    ],
+    "experiment_id": "E007",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p006_b088",
+          "p006_b091"
+        ],
+        "interpretation": "Figure 5는 6개 잠재 함수 곡선의 시각적 추세만 보여주고, 에포크별 평균/표준편차 수치나 정규화 후 실제 값은 텍스트에 보고되지 않아 정량적 결과를 추출할 수 없다.",
+        "observation": "텍스트는 각 잠재 함수가 상승 추세를 보인다고만 서술하며, 구체적인 수치나 통계적 유의성은 제공하지 않는다."
+      }
+    ],
+    "key_results": "선택된 V-GEPF 한 런에서 에포크당 평균 잠재 함수를 기록하고, 각 스킬 선택 후 첫 에포크의 평균과 표준편차로 정규화해 시작점을 0으로 맞췄다. Figure 5에 따르면 6개 잠재 함수(Attack, Defend, Dribble, Attack, Formation, Dribble)가 순차 선택되며 모두 상승 추세를 보여, VLM이 서로 다른 명령어 하에서 정책 학습을 안내하고 vLLM이 현재 정책의 결점을 보완하기 위해 스킬을 유연하게 적응시킨다고 저자들은 해석한다.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p006_b088",
+          "p006_b091"
+        ],
+        "metric": "에포크당 평균 잠재 함수 값(정규화 후, 시작점 0)",
+        "result": "6개 잠재 함수 각각이 학습 과정에서 상승 추세를 보임(정확한 수치 미제공)"
+      }
+    ],
+    "metrics": [
+      "에포크당 평균 잠재 함수 값"
+    ],
+    "next_action": {
+      "bbox": [
+        560,
+        540,
+        860,
+        700
+      ],
+      "pages": [
+        6
+      ],
+      "query": "Figure 5의 축 수치와 곡선 세부값을 더 정밀하게 읽기 위해 확대",
+      "reason": "Figure 5의 잠재 함수 값 범위와 각 구간의 전환 지점을 정밀히 확인하여 정량적 결과를 보완할 수 있는지 확인하기 위함",
+      "tool": "zoom"
+    },
+    "settings": [
+      {
+        "applies_to": "V-GEPF 단일 런",
+        "evidence_ids": [
+          "p006_b088"
+        ],
+        "name": "선택된 런 수",
+        "unit": "회",
+        "value": "1"
+      },
+      {
+        "applies_to": "V-GEPF 단일 런",
+        "evidence_ids": [
+          "p006_b088"
+        ],
+        "name": "기록 단위",
+        "unit": "에포크",
+        "value": "에포크당 평균 잠재 함수 값"
+      },
+      {
+        "applies_to": "V-GEPF 단일 런",
+        "evidence_ids": [
+          "p006_b088"
+        ],
+        "name": "정규화 기준",
+        "unit": "",
+        "value": "각 스킬 선택 후 첫 에포크의 평균과 표준편차로 정규화, 시작점은 항상 0"
+      },
+      {
+        "applies_to": "V-GEPF 단일 런",
+        "evidence_ids": [
+          "p006_b088",
+          "p006_b091"
+        ],
+        "name": "스킬 선택 주체",
+        "unit": "",
+        "value": "vLLM이 재생된 비디오에 따라 순차 선택"
+      },
+      {
+        "applies_to": "V-GEPF 단일 런",
+        "evidence_ids": [
+          "p006_b090",
+          "p006_b091"
+        ],
+        "name": "선택된 잠재 함수(스킬) 순서",
+        "unit": "",
+        "value": "Attack, Defend, Dribble, Attack, Formation, Dribble"
+      },
+      {
+        "applies_to": "V-GEPF 단일 런",
+        "evidence_ids": [
+          "p006_b088"
+        ],
+        "name": "평가 환경",
+        "unit": "",
+        "value": "GRF 11 vs 11"
+      },
+      {
+        "applies_to": "V-GEPF 단일 런",
+        "evidence_ids": [
+          "p006_b091"
+        ],
+        "name": "훈련 단계 범위",
+        "unit": "Million Steps",
+        "value": "0~24(그림 x축)"
+      }
+    ],
+    "summary": "V-GEPF 한 런의 잠재 함수 곡선을 분석한 결과, 6개 VLM 기반 잠재 함수가 순차 선택되며 모두 상승 추세를 보였다. 저자는 이를 VLM이 서로 다른 명령어 하에서 정책 학습을 안내하고, vLLM이 현재 정책의 결점을 보완하기 위해 스킬을 유연하게 적응시킨다고 해석한다. 단, 정량적 수치(평균/표준편차 값, 정규화 후 실제 수치)는 보고되지 않아 시각적 추세만 확인 가능하다.",
+    "unresolved": [
+      "Figure 5의 실제 y축 수치 범위와 각 구간별 평균/표준편차 값",
+      "잠재 함수 분석이 11 vs 11 easy와 hard 중 어느 태스크에서 수행되었는지 명시적 언급 부재"
+    ]
+  },
+  "text_coverage_pages": [
+    6
+  ],
+  "image_ids": [
+    "image:page_006"
+  ],
+  "tool_history": []
+}

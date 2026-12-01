@@ -1,0 +1,194 @@
+{
+  "version": "scorecard-judge-v1.1",
+  "judge_model": "particle-ai/particle-1:free",
+  "generator": "nvidia/nemotron-3.5-super-vl:free",
+  "paper_id": "marl",
+  "run": "/gpfs/home1/paul6598/NLP/team_project/runs/presentation_eval_20261201/marl",
+  "scorecard_sha256": "7bd32aaf7a49fd7a8255b3af8878b23410cf3e087981d9534bcc1a0e26b13cc9",
+  "discovery": {
+    "paper_id": "marl",
+    "status": "development_draft",
+    "metric_scope": "experiment_discovery_one_to_one",
+    "tp": 5,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.7142857142857143,
+    "recall": 1.0,
+    "f1": 0.8333333333333334,
+    "matches": [
+      {
+        "prediction_id": "E001",
+        "gold_id": "MARL-E01"
+      },
+      {
+        "prediction_id": "E004",
+        "gold_id": "MARL-E02"
+      },
+      {
+        "prediction_id": "E005",
+        "gold_id": "MARL-E03"
+      },
+      {
+        "prediction_id": "E006",
+        "gold_id": "MARL-E04"
+      },
+      {
+        "prediction_id": "E007",
+        "gold_id": "MARL-E05"
+      }
+    ],
+    "false_positive_ids": [
+      "E002",
+      "E003"
+    ],
+    "false_negative_ids": [],
+    "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+    "reference_sha256": "5f82ced9ef268ed8f9366e61608ed04a22b7e9e1b52b7dd58d1d30bed28f62c4",
+    "prediction_sha256": "cd8e883479a57ef7751335c4af54ccba3db9ec3b08be1df983d0fd3ffc9a5b86",
+    "pdf_sha256": "1c7d54af463f6a877a7acd95435f357dd9e7945a3d19f950e6fd44da3d542096",
+    "alignment_sha256": "5ed8e09b49b87bb2ac8b503fc76ec873b2b39ec0723809e7898c4201c9432068"
+  },
+  "rubric_revision": "2026-11-30-source-reviewed",
+  "not_scored": {},
+  "scope": "whole_paper",
+  "case_status_counts": {
+    "scored": 5
+  },
+  "end_to_end": {
+    "analysis": {
+      "earned": 3,
+      "resolved_max": 5,
+      "eligible_max": 5,
+      "unresolved": 0
+    },
+    "settings": {
+      "earned": 0,
+      "resolved_max": 0,
+      "eligible_max": 0,
+      "unresolved": 0
+    },
+    "claim_link": {
+      "earned": 2,
+      "resolved_max": 5,
+      "eligible_max": 5,
+      "unresolved": 0
+    },
+    "role_0_to_2": {
+      "earned": 5,
+      "resolved_max": 10,
+      "eligible_max": 10,
+      "unresolved": 0
+    }
+  },
+  "experiment_macro": {
+    "analysis": {
+      "score": 0.6,
+      "lower": 0.6,
+      "upper": 0.6,
+      "experiments": 5,
+      "unresolved_experiments": 0
+    },
+    "settings": {
+      "score": null,
+      "lower": null,
+      "upper": null,
+      "experiments": 0,
+      "unresolved_experiments": 0
+    },
+    "role_0_to_2": {
+      "score": 1,
+      "lower": 1,
+      "upper": 1,
+      "experiments": 5,
+      "unresolved_experiments": 0
+    }
+  },
+  "available_agent_reports": {
+    "analysis": {
+      "earned": 3,
+      "resolved_max": 5,
+      "eligible_max": 5,
+      "unresolved": 0
+    },
+    "settings": {
+      "earned": 0,
+      "resolved_max": 0,
+      "eligible_max": 0,
+      "unresolved": 0
+    },
+    "claim_link": {
+      "earned": 2,
+      "resolved_max": 5,
+      "eligible_max": 5,
+      "unresolved": 0
+    },
+    "role_0_to_2": {
+      "earned": 5,
+      "resolved_max": 10,
+      "eligible_max": 10,
+      "unresolved": 0
+    }
+  },
+  "rows": [
+    {
+      "gold_id": "MARL-E01",
+      "prediction_id": "E001",
+      "criterion_points": {
+        "MARL-02-C01": 0,
+        "MARL-FULL-01-L-C01": 0
+      },
+      "role_points": 0,
+      "status": "scored",
+      "judgment": "MARL-E01.json",
+      "analysis_sha256": "772f5cda93c4e4bac67afdca104d84fc0b40202f538adee779426ec4919f3de1"
+    },
+    {
+      "gold_id": "MARL-E02",
+      "prediction_id": "E004",
+      "criterion_points": {
+        "MARL-03-C02": 1,
+        "MARL-L01-C02": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "MARL-E02.json",
+      "analysis_sha256": "21fada0123178af8c2d8bff943bfdd57e8d18ea1a1ab0ad732d1960d23b73f36"
+    },
+    {
+      "gold_id": "MARL-E03",
+      "prediction_id": "E005",
+      "criterion_points": {
+        "MARL-FULL-03-R-C01": 1,
+        "MARL-FULL-03-L-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "MARL-E03.json",
+      "analysis_sha256": "092de62f09671f5e937ce6adc4c877f48d9f3275ce145f87633fbaa345de80c5"
+    },
+    {
+      "gold_id": "MARL-E04",
+      "prediction_id": "E006",
+      "criterion_points": {
+        "MARL-FULL-04-R-C01": 0,
+        "MARL-FULL-04-L-C01": 0
+      },
+      "role_points": 0,
+      "status": "scored",
+      "judgment": "MARL-E04.json",
+      "analysis_sha256": "835e9ed72e082585ee0dbe443fad8476aa323743d069ff2a48613ea125d256cc"
+    },
+    {
+      "gold_id": "MARL-E05",
+      "prediction_id": "E007",
+      "criterion_points": {
+        "MARL-E05-SRC-02": 1,
+        "MARL-E05-SRC-03": 0
+      },
+      "role_points": 1,
+      "status": "scored",
+      "judgment": "MARL-E05.json",
+      "analysis_sha256": "26fc16fb6303e2f2b7b42a11f71081dc815784418dc60c2d4658f0649d24d0dc"
+    }
+  ]
+}

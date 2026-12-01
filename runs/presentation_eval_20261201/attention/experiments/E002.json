@@ -1,0 +1,1093 @@
+{
+  "experiment": {
+    "question": "Transformer 구성 요소(어텐션 헤드 수/차원, 인코더-디코더 층 수 N, FFN 크기, 드롭아웃, 라벨 스무딩, 위치 인코딩 유형)가 EN-DE 개발 세트 BLEU에 미치는 개별 효과는?",
+    "comparison": "Table 3 아키텍처 변형 행들 vs 베이스 모델(동일 개발 세트 newstest2013, 빔 서치, 체크포인트 평균화 없음)",
+    "evidence_ids": [
+      "p008_b019",
+      "p008_b020",
+      "p008_b021",
+      "p009_b000",
+      "p009_b001",
+      "p009_b002",
+      "p009_b003",
+      "p009_b004",
+      "p009_b005",
+      "p009_b006",
+      "p009_b007",
+      "p009_b008",
+      "p009_b009",
+      "p009_b010"
+    ],
+    "design": {
+      "anchor_id": "p008_b019",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "Table 3 행 (A) 헤드 수 h 및 dk/dv(계산량 고정)",
+        "Table 3 행 (B) 어텐션 키 크기 dk",
+        "Table 3 행 (C) 인코더-디코더 층 수 N",
+        "Table 3 행 (D) 드롭아웃 Pdrop 및 라벨 스무딩 εls",
+        "Table 3 행 (E) 학습된 위치 임베딩 vs 사인usoidal 위치 인코딩"
+      ],
+      "evaluation_units": [
+        "WMT 2014 EN-DE 개발 세트 newstest2013(per-wordpiece PPL, BLEU)"
+      ],
+      "protocol": "베이스 모델에서 한 요인씩 변경하여 newstest2013에서 평가. 빔 서치 사용(6.1절과 동일)하되 체크포인트 평균화는 미적용. Table 3에 미기재 값은 베이스 모델과 동일."
+    },
+    "result_evidence": [
+      {
+        "label": "Table 3 행 (A): 헤드 수/차원 변형 BLEU(24.9~25.8)",
+        "role": "outcome",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "Table 3 행 (B): dk 축소 시 BLEU 하락(25.8→25.1)",
+        "role": "outcome",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "Table 3 행 (C): 층 수 N 증가 시 BLEU 향상(25.3→26.0)",
+        "role": "outcome",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "Table 3 행 (D): 드롭아웃/라벨 스무딩 제거 시 BLEU 하락(25.8→24.6/25.3)",
+        "role": "outcome",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "Table 3 행 (E): 학습된 위치 인코딩 vs 사인usoidal, 거의 동일한 BLEU(25.7 vs 25.8)",
+        "role": "outcome",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "Table 3 base 및 big 모델 BLEU(25.8, 26.4)와 params/학습 스텝",
+        "role": "supporting_view",
+        "pages": [
+          9
+        ]
+      }
+    ],
+    "setup_pages": [
+      8,
+      9
+    ],
+    "visual_pages": [
+      9
+    ],
+    "source_questions": [
+      "Transformer 구성 요소(어텐션 헤드 수/차원, 인코더-디코더 층 수 N, FFN 크기, 드롭아웃, 라벨 스무딩, 위치 인코딩 유형)가 EN-DE 개발 세트 BLEU에 미치는 개별 효과는?"
+    ],
+    "result_pages": [
+      9
+    ],
+    "experiment_id": "E002"
+  },
+  "status": "no_new_evidence",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "Table 3 rows (A): 단일 헤드 어텐션은 최적 설정보다 0.9 BLEU 낮으며, 헤드 수가 너무 많아도 품질이 저하된다 (p008_b021).",
+        "evidence_ids": [
+          "p008_b021",
+          "p009_b003",
+          "p009_b004"
+        ],
+        "interpretation": "실험 결과 h=1일 때 BLEU 24.9(베이스 25.8 대비 0.9 하락), h=16일 때 25.8로 동등, h=32일 때 25.4로 소폭 하락하여 주장과 일치한다.",
+        "result": "지원함"
+      },
+      {
+        "claim": "Table 3 rows (B): 어텐션 키 크기 dk 축소가 모델 품질을 해친다 (p009_b010).",
+        "evidence_ids": [
+          "p009_b005",
+          "p009_b010"
+        ],
+        "interpretation": "dk=16일 때 BLEU 25.1, dk=32일 때 25.4로 베이스(dk=64, 25.8)보다 낮아 주장과 일치한다.",
+        "result": "지원함"
+      },
+      {
+        "claim": "Table 3 rows (C)와 (D): 더 큰 모델이 더 좋으며, 드롭아웃은 오버피팅 방지에 매우 유용하다 (p009_b010).",
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007",
+          "p009_b008",
+          "p009_b009",
+          "p009_b010"
+        ],
+        "interpretation": "N 증가 시 BLEU 23.7→25.5 향상, dff 증가 시 24.5→26.2 향상, 드롭아웃 제거 시 25.8→24.6 하락, 라벨 스무딩 제거 시 25.8→25.3 하락하여 주장과 일치한다.",
+        "result": "지원함"
+      },
+      {
+        "claim": "Table 3 row (E): 학습된 위치 임베딩은 사인usoidal 위치 인코딩과 거의 동일한 결과를 보인다 (p009_b010).",
+        "evidence_ids": [
+          "p009_b009",
+          "p009_b010"
+        ],
+        "interpretation": "BLEU 25.7 vs 25.8로 거의 동일하여 주장과 일치한다.",
+        "result": "지원함"
+      }
+    ],
+    "conditions": "베이스 모델에서 한 요인씩 변경, unlisted values identical to base model, newstest2013 dev set, beam search, no checkpoint averaging",
+    "evidence_ids": [
+      "p008_b019",
+      "p008_b020",
+      "p009_b000",
+      "p009_b001",
+      "p009_b002",
+      "p009_b003",
+      "p009_b004",
+      "p009_b005",
+      "p009_b006",
+      "p009_b007",
+      "p009_b008",
+      "p009_b009",
+      "p009_b010"
+    ],
+    "experiment_id": "E002",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "interpretation": "Table 3 행 (C)의 FFN 크기(dff) 변형 행들이 어떤 N, dmodel, h, dk, dv 설정에서 수행되었는지 명시되지 않아 개별 효과를 정확히 분리하기 어렵다.",
+        "observation": "행 (C)에서 dff=256, 1024, 4096 변형이 여러 행에 혼재되어 있으며, 각 행의 고정되지 않은 하이퍼파라미터가 명시되지 않음."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p009_b000",
+          "p009_b001",
+          "p009_b002"
+        ],
+        "interpretation": "Table 3 결과는 모두 개발 세트 newstest2013에 국한되며, 테스트 세트 newstest2014 성능과는 다를 수 있다.",
+        "observation": "Table 3 캡션: All metrics are on the English-to-German translation development set, newstest2013."
+      }
+    ],
+    "key_results": "베이스 모델(BLEU 25.8, PPL 4.92) 대비: (A) h=1일 때 BLEU 24.9(0.9 하락), h=4일 때 25.5, h=16일 때 25.8(동등), h=32일 때 25.4; (B) dk=16일 때 25.1, dk=32일 때 25.4; (C) N=2일 때 23.7, N=4일 때 25.3, N=8일 때 25.5, dff=1024·dk128·dv128일 때 26.0, dff=4096일 때 26.2; (D) Pdrop=0.0일 때 24.6, Pdrop=0.2일 때 25.5, εls=0.0일 때 25.3, εls=0.2일 때 25.7; (E) 학습된 위치 임베딩 BLEU 25.7(베이스 25.8과 거의 동일). big 모델은 BLEU 26.4, params 213M, steps 300K.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p009_b002"
+        ],
+        "metric": "BLEU (dev)",
+        "result": "25.8"
+      },
+      {
+        "evidence_ids": [
+          "p009_b002"
+        ],
+        "metric": "PPL (dev)",
+        "result": "4.92"
+      },
+      {
+        "evidence_ids": [
+          "p009_b002"
+        ],
+        "metric": "params ×10^6",
+        "result": "65"
+      },
+      {
+        "evidence_ids": [
+          "p009_b002"
+        ],
+        "metric": "train steps",
+        "result": "100K"
+      },
+      {
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "metric": "BLEU (dev) h=1, dk=512, dv=512",
+        "result": "24.9"
+      },
+      {
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "metric": "PPL (dev) h=1, dk=512, dv=512",
+        "result": "5.29"
+      },
+      {
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "metric": "BLEU (dev) h=4, dk=128, dv=128",
+        "result": "25.5"
+      },
+      {
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "metric": "PPL (dev) h=4, dk=128, dv=128",
+        "result": "5.00"
+      },
+      {
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "metric": "BLEU (dev) h=16, dk=32, dv=32",
+        "result": "25.8"
+      },
+      {
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "metric": "PPL (dev) h=16, dk=32, dv=32",
+        "result": "4.91"
+      },
+      {
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "metric": "BLEU (dev) h=32, dk=16, dv=16",
+        "result": "25.4"
+      },
+      {
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "metric": "PPL (dev) h=32, dk=16, dv=16",
+        "result": "5.01"
+      },
+      {
+        "evidence_ids": [
+          "p009_b005"
+        ],
+        "metric": "BLEU (dev) dk=16",
+        "result": "25.1"
+      },
+      {
+        "evidence_ids": [
+          "p009_b005"
+        ],
+        "metric": "PPL (dev) dk=16",
+        "result": "5.16"
+      },
+      {
+        "evidence_ids": [
+          "p009_b005"
+        ],
+        "metric": "params ×10^6 dk=16",
+        "result": "58"
+      },
+      {
+        "evidence_ids": [
+          "p009_b005"
+        ],
+        "metric": "BLEU (dev) dk=32",
+        "result": "25.4"
+      },
+      {
+        "evidence_ids": [
+          "p009_b005"
+        ],
+        "metric": "PPL (dev) dk=32",
+        "result": "5.01"
+      },
+      {
+        "evidence_ids": [
+          "p009_b005"
+        ],
+        "metric": "params ×10^6 dk=32",
+        "result": "60"
+      },
+      {
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "metric": "BLEU (dev) N=2",
+        "result": "23.7"
+      },
+      {
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "metric": "PPL (dev) N=2",
+        "result": "6.11"
+      },
+      {
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "metric": "params ×10^6 N=2",
+        "result": "36"
+      },
+      {
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "metric": "BLEU (dev) N=4",
+        "result": "25.3"
+      },
+      {
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "metric": "PPL (dev) N=4",
+        "result": "5.19"
+      },
+      {
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "metric": "params ×10^6 N=4",
+        "result": "50"
+      },
+      {
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "metric": "BLEU (dev) N=8",
+        "result": "25.5"
+      },
+      {
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "metric": "PPL (dev) N=8",
+        "result": "4.88"
+      },
+      {
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "metric": "params ×10^6 N=8",
+        "result": "80"
+      },
+      {
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "metric": "BLEU (dev) dff=256",
+        "result": "24.5"
+      },
+      {
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "metric": "PPL (dev) dff=256",
+        "result": "5.75"
+      },
+      {
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "metric": "params ×10^6 dff=256",
+        "result": "28"
+      },
+      {
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "metric": "BLEU (dev) dff=1024, dk=128, dv=128",
+        "result": "26.0"
+      },
+      {
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "metric": "PPL (dev) dff=1024, dk=128, dv=128",
+        "result": "4.66"
+      },
+      {
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "metric": "params ×10^6 dff=1024, dk=128, dv=128",
+        "result": "168"
+      },
+      {
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "metric": "BLEU (dev) dff=4096",
+        "result": "25.4"
+      },
+      {
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "metric": "PPL (dev) dff=4096",
+        "result": "5.12"
+      },
+      {
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "metric": "params ×10^6 dff=4096",
+        "result": "53"
+      },
+      {
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "metric": "BLEU (dev) dff=4096 (second row)",
+        "result": "26.2"
+      },
+      {
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "metric": "PPL (dev) dff=4096 (second row)",
+        "result": "4.75"
+      },
+      {
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "metric": "params ×10^6 dff=4096 (second row)",
+        "result": "90"
+      },
+      {
+        "evidence_ids": [
+          "p009_b008",
+          "p009_b009"
+        ],
+        "metric": "BLEU (dev) Pdrop=0.0",
+        "result": "24.6"
+      },
+      {
+        "evidence_ids": [
+          "p009_b008",
+          "p009_b009"
+        ],
+        "metric": "PPL (dev) Pdrop=0.0",
+        "result": "5.77"
+      },
+      {
+        "evidence_ids": [
+          "p009_b008",
+          "p009_b009"
+        ],
+        "metric": "BLEU (dev) Pdrop=0.2",
+        "result": "25.5"
+      },
+      {
+        "evidence_ids": [
+          "p009_b008",
+          "p009_b009"
+        ],
+        "metric": "PPL (dev) Pdrop=0.2",
+        "result": "4.95"
+      },
+      {
+        "evidence_ids": [
+          "p009_b008",
+          "p009_b009"
+        ],
+        "metric": "BLEU (dev) εls=0.0",
+        "result": "25.3"
+      },
+      {
+        "evidence_ids": [
+          "p009_b008",
+          "p009_b009"
+        ],
+        "metric": "PPL (dev) εls=0.0",
+        "result": "4.67"
+      },
+      {
+        "evidence_ids": [
+          "p009_b008",
+          "p009_b009"
+        ],
+        "metric": "BLEU (dev) εls=0.2",
+        "result": "25.7"
+      },
+      {
+        "evidence_ids": [
+          "p009_b008",
+          "p009_b009"
+        ],
+        "metric": "PPL (dev) εls=0.2",
+        "result": "5.47"
+      },
+      {
+        "evidence_ids": [
+          "p009_b009"
+        ],
+        "metric": "BLEU (dev) positional embedding instead of sinusoids",
+        "result": "25.7"
+      },
+      {
+        "evidence_ids": [
+          "p009_b009"
+        ],
+        "metric": "PPL (dev) positional embedding instead of sinusoids",
+        "result": "4.92"
+      },
+      {
+        "evidence_ids": [
+          "p009_b009"
+        ],
+        "metric": "BLEU (dev) big",
+        "result": "26.4"
+      },
+      {
+        "evidence_ids": [
+          "p009_b009"
+        ],
+        "metric": "PPL (dev) big",
+        "result": "4.33"
+      },
+      {
+        "evidence_ids": [
+          "p009_b009"
+        ],
+        "metric": "params ×10^6 big",
+        "result": "213"
+      },
+      {
+        "evidence_ids": [
+          "p009_b009"
+        ],
+        "metric": "train steps big",
+        "result": "300K"
+      }
+    ],
+    "metrics": [
+      "BLEU (dev)",
+      "PPL (dev)",
+      "params ×10^6",
+      "train steps"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        9
+      ],
+      "query": "Table 3 행 (C)의 각 변형에서 고정된 하이퍼파라미터(N, dmodel, h, dk, dv 등) 확인",
+      "reason": "행 (C)의 FFN 크기(dff) 변형들이 어떤 고정 설정에서 수행되었는지 불분명하여 개별 효과 해석에 불확실성이 남아 있음.",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b020",
+          "p009_b000"
+        ],
+        "name": "평가 데이터셋",
+        "unit": "",
+        "value": "WMT 2014 EN-DE 개발 세트 newstest2013"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b020"
+        ],
+        "name": "디코딩 알고리즘",
+        "unit": "",
+        "value": "beam search"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b020"
+        ],
+        "name": "체크포인트 평균화",
+        "unit": "",
+        "value": "미적용"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b000"
+        ],
+        "name": "unlisted values",
+        "unit": "",
+        "value": "베이스 모델과 동일"
+      },
+      {
+        "applies_to": "base",
+        "evidence_ids": [
+          "p009_b001",
+          "p009_b002"
+        ],
+        "name": "N",
+        "unit": "",
+        "value": "6"
+      },
+      {
+        "applies_to": "base",
+        "evidence_ids": [
+          "p009_b001",
+          "p009_b002"
+        ],
+        "name": "dmodel",
+        "unit": "",
+        "value": "512"
+      },
+      {
+        "applies_to": "base",
+        "evidence_ids": [
+          "p009_b001",
+          "p009_b002"
+        ],
+        "name": "dff",
+        "unit": "",
+        "value": "2048"
+      },
+      {
+        "applies_to": "base",
+        "evidence_ids": [
+          "p009_b001",
+          "p009_b002"
+        ],
+        "name": "h",
+        "unit": "",
+        "value": "8"
+      },
+      {
+        "applies_to": "base",
+        "evidence_ids": [
+          "p009_b001",
+          "p009_b002"
+        ],
+        "name": "dk",
+        "unit": "",
+        "value": "64"
+      },
+      {
+        "applies_to": "base",
+        "evidence_ids": [
+          "p009_b001",
+          "p009_b002"
+        ],
+        "name": "dv",
+        "unit": "",
+        "value": "64"
+      },
+      {
+        "applies_to": "base",
+        "evidence_ids": [
+          "p009_b001",
+          "p009_b002"
+        ],
+        "name": "Pdrop",
+        "unit": "",
+        "value": "0.1"
+      },
+      {
+        "applies_to": "base",
+        "evidence_ids": [
+          "p009_b001",
+          "p009_b002"
+        ],
+        "name": "εls",
+        "unit": "",
+        "value": "0.1"
+      },
+      {
+        "applies_to": "base",
+        "evidence_ids": [
+          "p009_b001",
+          "p009_b002"
+        ],
+        "name": "train steps",
+        "unit": "",
+        "value": "100K"
+      },
+      {
+        "applies_to": "row (A) h=1",
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "name": "h",
+        "unit": "",
+        "value": "1"
+      },
+      {
+        "applies_to": "row (A) h=1",
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "name": "dk",
+        "unit": "",
+        "value": "512"
+      },
+      {
+        "applies_to": "row (A) h=1",
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "name": "dv",
+        "unit": "",
+        "value": "512"
+      },
+      {
+        "applies_to": "row (A) h=4",
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "name": "h",
+        "unit": "",
+        "value": "4"
+      },
+      {
+        "applies_to": "row (A) h=4",
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "name": "dk",
+        "unit": "",
+        "value": "128"
+      },
+      {
+        "applies_to": "row (A) h=4",
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "name": "dv",
+        "unit": "",
+        "value": "128"
+      },
+      {
+        "applies_to": "row (A) h=16",
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "name": "h",
+        "unit": "",
+        "value": "16"
+      },
+      {
+        "applies_to": "row (A) h=16",
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "name": "dk",
+        "unit": "",
+        "value": "32"
+      },
+      {
+        "applies_to": "row (A) h=16",
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "name": "dv",
+        "unit": "",
+        "value": "32"
+      },
+      {
+        "applies_to": "row (A) h=32",
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "name": "h",
+        "unit": "",
+        "value": "32"
+      },
+      {
+        "applies_to": "row (A) h=32",
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "name": "dk",
+        "unit": "",
+        "value": "16"
+      },
+      {
+        "applies_to": "row (A) h=32",
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "name": "dv",
+        "unit": "",
+        "value": "16"
+      },
+      {
+        "applies_to": "row (B) dk=16",
+        "evidence_ids": [
+          "p009_b005"
+        ],
+        "name": "dk",
+        "unit": "",
+        "value": "16"
+      },
+      {
+        "applies_to": "row (B) dk=32",
+        "evidence_ids": [
+          "p009_b005"
+        ],
+        "name": "dk",
+        "unit": "",
+        "value": "32"
+      },
+      {
+        "applies_to": "row (C) N=2",
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "name": "N",
+        "unit": "",
+        "value": "2"
+      },
+      {
+        "applies_to": "row (C) N=4",
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "name": "N",
+        "unit": "",
+        "value": "4"
+      },
+      {
+        "applies_to": "row (C) N=8",
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "name": "N",
+        "unit": "",
+        "value": "8"
+      },
+      {
+        "applies_to": "row (C) dff=256",
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "name": "dff",
+        "unit": "",
+        "value": "256"
+      },
+      {
+        "applies_to": "row (C) dff=1024, dk=128, dv=128",
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "name": "dff",
+        "unit": "",
+        "value": "1024"
+      },
+      {
+        "applies_to": "row (C) dff=1024, dk=128, dv=128",
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "name": "dk",
+        "unit": "",
+        "value": "128"
+      },
+      {
+        "applies_to": "row (C) dff=1024, dk=128, dv=128",
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "name": "dv",
+        "unit": "",
+        "value": "128"
+      },
+      {
+        "applies_to": "row (C) dff=4096",
+        "evidence_ids": [
+          "p009_b006",
+          "p009_b007"
+        ],
+        "name": "dff",
+        "unit": "",
+        "value": "4096"
+      },
+      {
+        "applies_to": "row (D) Pdrop=0.0",
+        "evidence_ids": [
+          "p009_b008",
+          "p009_b009"
+        ],
+        "name": "Pdrop",
+        "unit": "",
+        "value": "0.0"
+      },
+      {
+        "applies_to": "row (D) Pdrop=0.2",
+        "evidence_ids": [
+          "p009_b008",
+          "p009_b009"
+        ],
+        "name": "Pdrop",
+        "unit": "",
+        "value": "0.2"
+      },
+      {
+        "applies_to": "row (D) εls=0.0",
+        "evidence_ids": [
+          "p009_b008",
+          "p009_b009"
+        ],
+        "name": "εls",
+        "unit": "",
+        "value": "0.0"
+      },
+      {
+        "applies_to": "row (D) εls=0.2",
+        "evidence_ids": [
+          "p009_b008",
+          "p009_b009"
+        ],
+        "name": "εls",
+        "unit": "",
+        "value": "0.2"
+      },
+      {
+        "applies_to": "row (E)",
+        "evidence_ids": [
+          "p009_b009"
+        ],
+        "name": "위치 인코딩 유형",
+        "unit": "",
+        "value": "learned positional embeddings instead of sinusoids"
+      },
+      {
+        "applies_to": "big",
+        "evidence_ids": [
+          "p009_b009"
+        ],
+        "name": "N",
+        "unit": "",
+        "value": "6"
+      },
+      {
+        "applies_to": "big",
+        "evidence_ids": [
+          "p009_b009"
+        ],
+        "name": "dmodel",
+        "unit": "",
+        "value": "1024"
+      },
+      {
+        "applies_to": "big",
+        "evidence_ids": [
+          "p009_b009"
+        ],
+        "name": "dff",
+        "unit": "",
+        "value": "4096"
+      },
+      {
+        "applies_to": "big",
+        "evidence_ids": [
+          "p009_b009"
+        ],
+        "name": "h",
+        "unit": "",
+        "value": "16"
+      },
+      {
+        "applies_to": "big",
+        "evidence_ids": [
+          "p009_b009"
+        ],
+        "name": "Pdrop",
+        "unit": "",
+        "value": "0.3"
+      },
+      {
+        "applies_to": "big",
+        "evidence_ids": [
+          "p009_b009"
+        ],
+        "name": "train steps",
+        "unit": "",
+        "value": "300K"
+      }
+    ],
+    "summary": "Table 3 아키텍처 변형 실험은 베이스 모델(EN-DE newstest2013 dev, BLEU 25.8)에서 한 요인씩 변경하여 개별 효과를 측정했다. 헤드 수 h는 h=16일 때 베이스와 동등(25.8), h=1일 때 0.9 하락(24.9), h=32일 때 소폭 하락(25.4). dk 축소는 품질 저하(25.1, 25.4). 층 수 N과 FFN 크기 dff 증가는 BLEU 향상(최대 26.2). 드롭아웃 제거 시 24.6, 라벨 스무딩 제거 시 25.3으로 하락. 학습된 위치 임베딩은 사인usoidal과 거의 동일(25.7 vs 25.8). big 모델은 BLEU 26.4.",
+    "unresolved": [
+      "행 (C)의 dff=256, 1024, 4096 변형에서 고정된 N, dmodel, h, dk, dv 값이 명시되지 않음",
+      "행 (C)의 여러 dff 변형 간 어떤 설정이 고정되고 어떤 것이 변경되는지 불분명"
+    ]
+  },
+  "text_coverage_pages": [
+    8,
+    9
+  ],
+  "image_ids": [
+    "image:page_009"
+  ],
+  "tool_history": [
+    {
+      "requested_action": {
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "pages": [
+          9
+        ],
+        "query": "Table 3 행 (C)의 각 변형에서 고정된 하이퍼파라미터(N, dmodel, h, dk, dv 등) 확인",
+        "reason": "행 (C)의 FFN 크기(dff) 변형들이 어떤 고정 설정에서 수행되었는지 불분명하여 개별 효과 해석에 불확실성이 남아 있음.",
+        "tool": "read_pages"
+      },
+      "result": {
+        "tool": "read_pages",
+        "pages": []
+      }
+    }
+  ]
+}

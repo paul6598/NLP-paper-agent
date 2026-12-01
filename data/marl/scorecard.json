@@ -1,14 +1,14 @@
 {
   "schema_version": "paper-scorecard-v1",
   "paper_id": "marl",
-  "rubric_revision": "2026-11-30",
+  "rubric_revision": "2026-11-30-source-reviewed",
   "checks_file": "evaluation_revised.jsonl",
   "pdf_sha256": "1c7d54af463f6a877a7acd95435f357dd9e7945a3d19f950e6fd44da3d542096",
   "annotation_status": "assistant_draft",
   "inventory_review_status": "assistant_draft",
-  "inventory_sha256": "27e797889ae614fbc46ec7ca5a8b4833960a2f8c1182bbbab6a3f4ed2f3af0ba",
-  "checks_sha256": "df4c1c97401975e944d6f6ddb0b9abf062e780417953f37741b37ae6b370ca7e",
-  "distinct_criteria": 18,
+  "inventory_sha256": "5f82ced9ef268ed8f9366e61608ed04a22b7e9e1b52b7dd58d1d30bed28f62c4",
+  "checks_sha256": "fb2ff87dda02c69f3968af1852e4c5d7ba2d8a4549f936f7623ad1dfa18b6b7d",
+  "distinct_criteria": 10,
   "experiments": [
     {
       "id": "MARL-E01",
@@ -23,7 +23,7 @@
       "evaluation_units": [
         "GRF 11v11 easy/hard"
       ],
-      "protocol": "11명 agent를 훈련하여 승률 학습곡선을 비교. 정책 스타일·선택한 한 run의 potential trace·플레이 시각화를 보조 분석으로 연결.",
+      "protocol": "GRF 11v11 easy/hard에서 방법별 승률 학습곡선·정책 스타일을 비교하고 실제 플레이를 부연한다.",
       "evidence": [
         {
           "pdf_page": 5,
@@ -31,25 +31,41 @@
         },
         {
           "pdf_page": 6,
-          "locator": "§5.2–5.3, Figs. 3–5"
+          "locator": "§5.2, Figs. 3–4"
         },
         {
           "pdf_page": 7,
           "locator": "§5.5, Fig. 6"
         }
       ],
-      "boundary_rule": "§5.3은 선택한 주 학습 run의 계측이며 새 훈련 조건을 도입하지 않아 supporting view. Fig. 6은 주 정책의 예시.",
+      "boundary_rule": "Fig. 6은 주 정책의 플레이 예시다. 선택한 한 run의 학습 중 잠재함수 진단은 MARL-E05.",
       "annotation_basis": {
         "analysis": [
-          "easy에서는 일부 baseline이 빠르게 수렴하나 V-GEPF 최종 승률이 높다는 본문 결론을 구별."
-        ],
-        "settings": [
-          "32 workers, 본문 3000 steps/epoch, 300 epochs. Appendix rollout length 3001 표기는 별도 보존."
+          "11v11 Easy에서 일부 baseline이 더 빠르게 수렴하지만 최종 승률은 V-GEPF가 더 높다. Hard에서도 다른 방법의 곡선은 정체하는 반면 최종 승률은 V-GEPF가 더 높다."
         ],
         "claim_link": [
           "승률과 정책 스타일을 인간 상식에 가까운 협동 정책이라는 목적에 연결. radar·선택 영상만으로 사람 상식 전체의 검증이나 유일한 인과 메커니즘이라고 쓰지 않음."
         ],
+        "settings": [
+          "본문의 11v11 설정은 32 workers, worker당 epoch당 3,000 steps, 300 epochs다. 본문의 약 2,800만 steps와 부록 Table 1의 rollout length 3001은 각 표기 단위를 보존한다.",
+          "잠재함수를 평가하는 VLM은 CLIP-RN50",
+          "스킬을 선택하는 vLLM은 MiniCPM-Llama3-V2",
+          "학습 중 스킬은 50 epochs마다 재선택",
+          "주 비교의 방법별 ρ는 V-GEPF 0.5와 MAPPO-xT 0.02다. 부록 sweep에서 검토하는 다른 ρ를 기본값으로 옮기지 않는다."
+        ],
         "claim_evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§5.1"
+          },
+          {
+            "pdf_page": 6,
+            "locator": "§5.2–5.3, Figs. 3–5"
+          },
+          {
+            "pdf_page": 7,
+            "locator": "§5.5, Fig. 6"
+          },
           {
             "pdf_page": 5,
             "locator": "§4.2 목적"
@@ -73,126 +89,6 @@
             {
               "pdf_page": 6,
               "locator": "§5.2와 Figure 3(a),(b)"
-            }
-          ],
-          "applies_to": [
-            "MARL-E01"
-          ]
-        },
-        {
-          "id": "MARL-04-C02",
-          "kind": "settings",
-          "question": "본문이 보고한 worker 수와 학습 종료 조건을 기록했는가?",
-          "pass_if": "본문의 11v11 설정은 32 workers, worker당 epoch당 3,000 steps, 300 epochs다.",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 5,
-              "locator": "§5.1 parallel sampling과 종료 조건"
-            },
-            {
-              "pdf_page": 17,
-              "locator": "Table 1, Rollout length"
-            }
-          ],
-          "applies_to": [
-            "MARL-E01"
-          ]
-        },
-        {
-          "id": "MARL-04-C03",
-          "kind": "settings",
-          "question": "본문이 보고한 worker 수와 학습 종료 조건을 기록했는가?",
-          "pass_if": "본문은 총 학습량을 약 2,800만 steps로 보고한다. Table 1의 rollout length 3001은 별도 표기로 유지하고 두 값이 동일한 정의라고 가정하지 않는다.",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 5,
-              "locator": "§5.1 parallel sampling과 종료 조건"
-            },
-            {
-              "pdf_page": 17,
-              "locator": "Table 1, Rollout length"
-            }
-          ],
-          "applies_to": [
-            "MARL-E01"
-          ]
-        },
-        {
-          "id": "MARL-05-C01",
-          "kind": "settings",
-          "question": "VLM과 상위 모델 및 재선택 간격을 맞게 연결했는가?",
-          "pass_if": "잠재함수를 평가하는 VLM은 CLIP-RN50",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 5,
-              "locator": "§5.1 V-GEPF setup"
-            }
-          ],
-          "applies_to": [
-            "MARL-E01"
-          ]
-        },
-        {
-          "id": "MARL-05-C02",
-          "kind": "settings",
-          "question": "VLM과 상위 모델 및 재선택 간격을 맞게 연결했는가?",
-          "pass_if": "스킬을 선택하는 vLLM은 MiniCPM-Llama3-V2",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 5,
-              "locator": "§5.1 V-GEPF setup"
-            }
-          ],
-          "applies_to": [
-            "MARL-E01"
-          ]
-        },
-        {
-          "id": "MARL-05-C03",
-          "kind": "settings",
-          "question": "VLM과 상위 모델 및 재선택 간격을 맞게 연결했는가?",
-          "pass_if": "학습 중 스킬은 50 epochs마다 재선택",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 5,
-              "locator": "§5.1 V-GEPF setup"
-            }
-          ],
-          "applies_to": [
-            "MARL-E01"
-          ]
-        },
-        {
-          "id": "MARL-06-C01",
-          "kind": "settings",
-          "question": "기본 보상 계수 ρ를 V-GEPF와 MAPPO-xT에 올바르게 배정했는가?",
-          "pass_if": "주 비교의 방법별 ρ는 V-GEPF 0.5와 MAPPO-xT 0.02다. 부록 sweep에서 검토하는 다른 ρ를 기본값으로 옮기지 않는다.",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 17,
-              "locator": "Appendix C.2 Table 1의 마지막 두 행"
-            },
-            {
-              "pdf_page": 17,
-              "locator": "Appendix C.4의 ρ 스윕 소개"
             }
           ],
           "applies_to": [
@@ -263,22 +159,30 @@
       "boundary_rule": "Fig. 4(a)의 MAPPO를 고정 instruction condition으로 쓰지 않는다.",
       "annotation_basis": {
         "analysis": [
-          "고정 지시는 특정 스타일에 치우치고 적응 선택은 더 균형적이라고 해석."
+          "Fig. 4(b)의 adaptive V-GEPF와 Fig. 7의 고정 지시 정책의 radar에서 저자는 adaptive가 더 균형적인 스타일을 보인다고 해석한다. Fig. 4(a)의 MAPPO를 고정 지시 대조군과 뒤섞지 않는다."
+        ],
+        "claim_link": [
+          "adaptive skill 선택의 목표가 고정 지시의 스타일 편향 완화임을 식별하고, 이를 Fig. 4(b)와 Fig. 7의 정책 특성 비교에서 관찰된 균형과 연결한다. radar의 정책 특성 비교는 균형적 스타일에 대한 정성 근거다. win-rate 인과 효과의 크기 또는 사람 상식 전반의 검증으로 확대하지 않는다."
         ],
         "settings": [
           "고정 지시 조건은 attack/defend/dribble/formation. radar 지표는 승률 곡선과 별도."
         ],
-        "claim_link": [
-          "adaptive skill selection 설계의 균형성 목적을 뒷받침하나 최종 승률 개선량을 이 radar에서 읽지 않음."
-        ],
         "claim_evidence": [
           {
-            "pdf_page": 5,
-            "locator": "§4.2"
+            "pdf_page": 6,
+            "locator": "§5.4 및 Fig. 4(b)"
           },
           {
             "pdf_page": 7,
-            "locator": "§5.4"
+            "locator": "§5.4 결론 및 Fig. 7"
+          },
+          {
+            "pdf_page": 6,
+            "locator": "§5.4, Figure 4(b) adaptive V-GEPF"
+          },
+          {
+            "pdf_page": 7,
+            "locator": "Figure 7 고정 지시별 정책과 §5.4 결론"
           }
         ]
       },
@@ -309,7 +213,7 @@
           "id": "MARL-L01-C02",
           "kind": "claim_link",
           "question": "실험 결과를 논문의 목적·방법·주장과 연결하고 지지 범위를 보존하는가?",
-          "pass_if": "adaptive skill 선택의 목표가 고정 지시의 스타일 편향 완화임을 식별하고, 이를 Fig. 4(b)와 Fig. 7의 정책 특성 비교에서 관찰된 균형과 연결한다.",
+          "pass_if": "adaptive skill 선택의 목표가 고정 지시의 스타일 편향 완화임을 식별하고, 이를 Fig. 4(b)와 Fig. 7의 정책 특성 비교에서 관찰된 균형과 연결한다. radar의 정책 특성 비교는 균형적 스타일에 대한 정성 근거다. win-rate 인과 효과의 크기 또는 사람 상식 전반의 검증으로 확대하지 않는다.",
           "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
           "requires_evidence": true,
           "points": 1,
@@ -329,58 +233,6 @@
             {
               "pdf_page": 7,
               "locator": "Figure 7 고정 지시별 정책과 §5.4 결론"
-            }
-          ],
-          "applies_to": [
-            "MARL-E02"
-          ]
-        },
-        {
-          "id": "MARL-L01-C03",
-          "kind": "claim_link",
-          "question": "실험 결과를 논문의 목적·방법·주장과 연결하고 지지 범위를 보존하는가?",
-          "pass_if": "radar의 정책 특성 비교는 균형적 스타일에 대한 정성 근거다. win-rate 인과 효과의 크기 또는 사람 상식 전반의 검증으로 확대하지 않는다.",
-          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 6,
-              "locator": "§5.4 및 Fig. 4(b)"
-            },
-            {
-              "pdf_page": 7,
-              "locator": "§5.4 결론 및 Fig. 7"
-            },
-            {
-              "pdf_page": 6,
-              "locator": "§5.4, Figure 4(b) adaptive V-GEPF"
-            },
-            {
-              "pdf_page": 7,
-              "locator": "Figure 7 고정 지시별 정책과 §5.4 결론"
-            }
-          ],
-          "applies_to": [
-            "MARL-E02"
-          ]
-        },
-        {
-          "id": "MARL-FULL-02-S-C01",
-          "kind": "settings",
-          "question": "적응적 skill 선택과 고정 instruction의 정책 스타일은 어떻게 다른가? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
-          "pass_if": "고정 지시 조건은 attack/defend/dribble/formation. radar 지표는 승률 곡선과 별도.",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 6,
-              "locator": "§5.4, Fig. 4(b)"
-            },
-            {
-              "pdf_page": 7,
-              "locator": "Fig. 7 및 §5.4 결론"
             }
           ],
           "applies_to": [
@@ -416,13 +268,21 @@
         "analysis": [
           "ρ=1은 goal reward보다 potential reward가 지배하고, 0.1도 0.5보다 최종 승률이 낮다고 보고."
         ],
-        "settings": [
-          "스윕은 11v11 hard의 1,0.5,0.1. 기본 비교 선택값은 0.5."
-        ],
         "claim_link": [
           "dense potential과 sparse goal reward 균형을 위한 ρ=0.5 선택 근거. 다른 환경에서도 최적이라는 보장은 없음."
         ],
+        "settings": [
+          "스윕은 11v11 hard의 1,0.5,0.1. 기본 비교 선택값은 0.5."
+        ],
         "claim_evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Appendix C.4 Analysis on Coefficient ρ"
+          },
+          {
+            "pdf_page": 18,
+            "locator": "Fig. 11"
+          },
           {
             "pdf_page": 17,
             "locator": "C.4 보상 균형 설명"
@@ -436,28 +296,6 @@
           "question": "보상계수 ρ 선택은 승률에 어떤 영향을 주는가? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
           "pass_if": "ρ=1은 goal reward보다 potential reward가 지배하고, 0.1도 0.5보다 최종 승률이 낮다고 보고.",
           "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 17,
-              "locator": "Appendix C.4 Analysis on Coefficient ρ"
-            },
-            {
-              "pdf_page": 18,
-              "locator": "Fig. 11"
-            }
-          ],
-          "applies_to": [
-            "MARL-E03"
-          ]
-        },
-        {
-          "id": "MARL-FULL-03-S-C01",
-          "kind": "settings",
-          "question": "보상계수 ρ 선택은 승률에 어떤 영향을 주는가? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
-          "pass_if": "스윕은 11v11 hard의 1,0.5,0.1. 기본 비교 선택값은 0.5.",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
           "requires_evidence": true,
           "points": 1,
           "reference_locations": [
@@ -523,13 +361,13 @@
       "boundary_rule": "11v11과 제어 agent 수·훈련 예산·ρ가 달라 독립 프로토콜. easy/hard는 내부 조건.",
       "annotation_basis": {
         "analysis": [
-          "V-GEPF가 easy/hard 모두 MAPPO보다 높은 승률을 보고. 수치 좌표를 추정하지 않음."
-        ],
-        "settings": [
-          "80 workers, rollout 400, 200 epochs, 6.4M steps, ρ=1. 곡선은 같은 random seed 사용."
+          "Fig. 12의 최종 구간에서 V-GEPF 승률은 MAPPO보다 높고 격차는 hard가 더 크다. Easy 곡선은 학습 중 교차한다."
         ],
         "claim_link": [
-          "줄어든 탐색공간에서도 방법의 유효성이라는 목적에 연결. 11v11의 ρ=0.5를 여기 적용하거나 다중 seed 통계로 해석하지 않음."
+          "counterattack에서 V-GEPF가 MAPPO보다 easy와 hard에서 높은 승률을 얻은 관찰을, 제어 agent 수가 적은 조건에서도 방법이 적용된 근거로 연결한다. 단일 seed 비교의 범위를 넘겨 일반화하지 않는다."
+        ],
+        "settings": [
+          "counterattack은 80 workers, rollout 400, 200 epochs, ρ=1이며 비교 곡선에 동일 random seed를 사용한다. 파생 총량 6.4M steps를 별도로 반드시 적을 필요는 없다."
         ],
         "claim_evidence": [
           {
@@ -542,33 +380,15 @@
         {
           "id": "MARL-FULL-04-R-C01",
           "kind": "analysis",
-          "question": "더 적은 agent를 제어하는 counterattack에서도 V-GEPF가 효과적인가? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
-          "pass_if": "V-GEPF가 easy/hard 모두 MAPPO보다 높은 승률을 보고. 수치 좌표를 추정하지 않음.",
+          "question": "핵심 결과 · 더 적은 agent를 제어하는 counterattack에서도 V-GEPF가 효과적인가?",
+          "pass_if": "Fig. 12의 최종 구간에서 V-GEPF 승률은 MAPPO보다 높고 격차는 hard가 더 크다. Easy 곡선은 학습 중 교차한다.",
           "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
           "requires_evidence": true,
           "points": 1,
           "reference_locations": [
             {
               "pdf_page": 18,
-              "locator": "C.4 Additional Experiments, Fig. 12"
-            }
-          ],
-          "applies_to": [
-            "MARL-E04"
-          ]
-        },
-        {
-          "id": "MARL-FULL-04-S-C01",
-          "kind": "settings",
-          "question": "더 적은 agent를 제어하는 counterattack에서도 V-GEPF가 효과적인가? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
-          "pass_if": "counterattack은 80 workers, rollout 400, 200 epochs, ρ=1이며 비교 곡선에 동일 random seed를 사용한다. 파생 총량 6.4M steps를 별도로 반드시 적을 필요는 없다.",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 18,
-              "locator": "C.4 Additional Experiments, Fig. 12"
+              "locator": "Fig. 12(a–b) 및 직전 단락"
             }
           ],
           "applies_to": [
@@ -594,6 +414,874 @@
           ]
         }
       ]
+    },
+    {
+      "id": "MARL-E05",
+      "question": "vLLM이 선택한 스킬의 potential이 학습 중 어떻게 움직이는가?",
+      "varied_conditions": [
+        "스킬 선택 시점과 구간별 potential"
+      ],
+      "evaluation_units": [
+        "V-GEPF 학습 실행 1회"
+      ],
+      "protocol": "구간별 첫 epoch의 평균·표준편차로 정규화한 potential을 추적한다.",
+      "boundary_rule": "승률·플레이 관찰과 다른 방법으로 내부 신호를 측정한 진단이다.",
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.3, Fig. 5"
+        }
+      ],
+      "annotation_basis": {
+        "analysis": [
+          "Fig. 5에서 선택한 스킬 구간별 potential의 상승 경향을 요약한다. 절대 potential 크기끼리 정책 승률처럼 비교하지 않는다."
+        ],
+        "claim_link": [
+          "선택 구간의 potential 상승은 가이드 신호를 최적화한다는 내부 진단이며, 이 그림만으로 인간적 플레이나 승률 향상의 원인을 분리하지 못한다."
+        ],
+        "settings": [
+          "V-GEPF 한 run에서 구간별 epoch 평균을 기록한다. 매 50 epoch 스킬을 고르고 첫 epoch의 평균·표준편차로 구간별 정규화한 값이다."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§5.3, Fig. 5"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "MARL-E05-SRC-02",
+          "kind": "analysis",
+          "question": "핵심 결과 · vLLM이 선택한 스킬의 potential이 학습 중 어떻게 움직이는가?",
+          "pass_if": "Fig. 5에서 선택한 스킬 구간별 potential의 상승 경향을 요약한다. 절대 potential 크기끼리 정책 승률처럼 비교하지 않는다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§5.3, Fig. 5"
+            }
+          ],
+          "applies_to": [
+            "MARL-E05"
+          ]
+        },
+        {
+          "id": "MARL-E05-SRC-03",
+          "kind": "claim_link",
+          "question": "주장과의 관계 · vLLM이 선택한 스킬의 potential이 학습 중 어떻게 움직이는가?",
+          "pass_if": "선택 구간의 potential 상승은 가이드 신호를 최적화한다는 내부 진단이며, 이 그림만으로 인간적 플레이나 승률 향상의 원인을 분리하지 못한다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§5.3, Fig. 5"
+            }
+          ],
+          "applies_to": [
+            "MARL-E05"
+          ]
+        }
+      ]
     }
-  ]
+  ],
+  "settings_reference_sha256": "41230114913c8465187c78a837f088a7b127e435310fb194cab03ea46a30b5e3",
+  "settings_reference": {
+    "schema_version": "reported-settings-v1",
+    "paper_id": "marl",
+    "annotation_status": "assistant_draft",
+    "coverage_complete": true,
+    "scope": "PDF-explicit configurable settings and concrete protocol choices applied to the reference experiments. Measured outcomes, algebraic derivations, unspecified defaults and unrelated experiments are excluded.",
+    "pdf_sha256": "1c7d54af463f6a877a7acd95435f357dd9e7945a3d19f950e6fd44da3d542096",
+    "inventory_sha256": "5f82ced9ef268ed8f9366e61608ed04a22b7e9e1b52b7dd58d1d30bed28f62c4",
+    "reviewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "source_note": "The paper calls per-worker samples 3,000 but appendix rollout length 3,001; these are separately labeled. Counterattack has its own rollout and worker choices.",
+    "settings": [
+      {
+        "id": "MARL-S001",
+        "name": "network",
+        "value": "MLP",
+        "unit": "",
+        "applies_to": "actor network",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E04",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Appendix table 1, actor"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S002",
+        "name": "hidden layer dimensions",
+        "value": "[256,128,64]",
+        "unit": "",
+        "applies_to": "actor network",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E04",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Appendix table 1, actor"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S003",
+        "name": "activation",
+        "value": "ReLU",
+        "unit": "",
+        "applies_to": "actor network",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E04",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Appendix table 1, actor"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S004",
+        "name": "optimizer",
+        "value": "Adam",
+        "unit": "",
+        "applies_to": "actor network",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E04",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Appendix table 1, actor"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S005",
+        "name": "learning rate",
+        "value": "5e-4",
+        "unit": "",
+        "applies_to": "actor network",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E04",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Appendix table 1, actor"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S006",
+        "name": "network",
+        "value": "MLP",
+        "unit": "",
+        "applies_to": "critic network",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E04",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Appendix table 1, critic"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S007",
+        "name": "hidden layer dimensions",
+        "value": "[256,128,64]",
+        "unit": "",
+        "applies_to": "critic network",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E04",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Appendix table 1, critic"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S008",
+        "name": "activation",
+        "value": "ReLU",
+        "unit": "",
+        "applies_to": "critic network",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E04",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Appendix table 1, critic"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S009",
+        "name": "optimizer",
+        "value": "Adam",
+        "unit": "",
+        "applies_to": "critic network",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E04",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Appendix table 1, critic"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S010",
+        "name": "learning rate",
+        "value": "5e-4",
+        "unit": "",
+        "applies_to": "critic network",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E04",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Appendix table 1, critic"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S011",
+        "name": "batch size",
+        "value": "32",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E04",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Appendix table 1, RL parameters"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S012",
+        "name": "discount factor",
+        "value": "0.995",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E04",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Appendix table 1, RL parameters"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S013",
+        "name": "PPO epochs",
+        "value": "10",
+        "unit": "epoch",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E04",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Appendix table 1, RL parameters"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S014",
+        "name": "GAE lambda",
+        "value": "0.95",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E04",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Appendix table 1, RL parameters"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S015",
+        "name": "PPO clip",
+        "value": "0.2",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E04",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Appendix table 1, RL parameters"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S016",
+        "name": "controlled players",
+        "value": "11",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§5.1 11v11 protocol"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S017",
+        "name": "opponent control",
+        "value": "built-in script",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§5.1 11v11 protocol"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S018",
+        "name": "action space size",
+        "value": "19",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§5.1 11v11 protocol"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S019",
+        "name": "observation access",
+        "value": "shared global state",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§5.1 11v11 protocol"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S020",
+        "name": "episode length limit",
+        "value": "3000",
+        "unit": "step",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§5.1 11v11 protocol"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S021",
+        "name": "environment reward",
+        "value": "on scoring a goal only",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§5.1 11v11 protocol"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S022",
+        "name": "number of workers",
+        "value": "32",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§5.1 11v11 protocol"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S023",
+        "name": "training epochs",
+        "value": "300",
+        "unit": "epoch",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§5.1 11v11 protocol"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S024",
+        "name": "steps sampled per worker per epoch",
+        "value": "3000",
+        "unit": "step",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§5.1 11v11 protocol"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S025",
+        "name": "rollout length",
+        "value": "3001",
+        "unit": "step",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Appendix table 1, rollout length"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S026",
+        "name": "skill reselection interval",
+        "value": "50",
+        "unit": "epoch",
+        "applies_to": "V-GEPF",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§5.1 V-GEPF"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S027",
+        "name": "image encoder",
+        "value": "CLIP-RN50",
+        "unit": "",
+        "applies_to": "V-GEPF",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§5.1 V-GEPF"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S028",
+        "name": "vision-language model",
+        "value": "MiniCPM-Llama3-V2",
+        "unit": "",
+        "applies_to": "V-GEPF",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E03",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§5.1 V-GEPF"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S029",
+        "name": "reward coefficient",
+        "value": "0.5",
+        "unit": "",
+        "applies_to": "V-GEPF",
+        "experiment_ids": [
+          "MARL-E01",
+          "MARL-E02",
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Appendix table 1"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S030",
+        "name": "reward coefficient",
+        "value": "0.02",
+        "unit": "",
+        "applies_to": "MAPPO-xT",
+        "experiment_ids": [
+          "MARL-E01"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Appendix table 1"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S031",
+        "name": "reward coefficient",
+        "value": "[1,0.5,0.1]",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E03"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Analysis on coefficient ρ"
+          }
+        ],
+        "aliases": [
+          "ρ",
+          "rho"
+        ],
+        "unordered": true
+      },
+      {
+        "id": "MARL-S032",
+        "name": "goal reward",
+        "value": "1",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E03"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Analysis on coefficient ρ"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S033",
+        "name": "scenario difficulty",
+        "value": "hard",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E03"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 17,
+            "locator": "Analysis on coefficient ρ"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S034",
+        "name": "number of workers",
+        "value": "80",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E04"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 18,
+            "locator": "Appendix counterattack experiment"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S035",
+        "name": "rollout length",
+        "value": "400",
+        "unit": "step",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E04"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 18,
+            "locator": "Appendix counterattack experiment"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S036",
+        "name": "training epochs",
+        "value": "200",
+        "unit": "epoch",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E04"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 18,
+            "locator": "Appendix counterattack experiment"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S037",
+        "name": "reward coefficient",
+        "value": "1",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E04"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 18,
+            "locator": "Appendix counterattack experiment"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S038",
+        "name": "seed assignment",
+        "value": "same random seed for all curves",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E04"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 18,
+            "locator": "Appendix counterattack experiment"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S039",
+        "name": "controlled players",
+        "value": "4",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E04"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 18,
+            "locator": "Appendix counterattack experiment"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S040",
+        "name": "normalization statistics",
+        "value": "mean and standard deviation",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§5.3 potential analysis"
+          }
+        ]
+      },
+      {
+        "id": "MARL-S041",
+        "name": "normalization reference",
+        "value": "first epoch of each selected skill segment",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "MARL-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§5.3 potential analysis"
+          }
+        ]
+      }
+    ]
+  }
 }

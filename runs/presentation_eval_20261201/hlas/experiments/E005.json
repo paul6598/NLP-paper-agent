@@ -1,0 +1,445 @@
+{
+  "experiment": {
+    "question": "제안된 항i윈드업 손실 항 Eq. (13)이 정책 평균 수익을 높이는가?",
+    "comparison": "항i윈드업 손실 항 포함 vs 미포함(수치 예시)",
+    "evidence_ids": [
+      "p007_b012",
+      "p001_b007",
+      "p008_b029",
+      "p012_b032"
+    ],
+    "design": {
+      "anchor_id": "p007_b012",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "항i윈드업 항 Lµθ 포함 PPO 목적 함수",
+        "항i윈드업 항 미포함"
+      ],
+      "evaluation_units": [
+        "평균 정책 반환(수치 예시)"
+      ],
+      "protocol": "섹션 IV에서 유도된 페널티 함수 P(µ)=max(|µ|−1,0)²를 PPO 서로게이트 목적에 추가. 상수 α=1.5, β=2, dtar=ϵ²(ϵ≈0.1). Algorithm 1에 따라 각 그래디언트 스텝에서 계수 c 적응."
+    },
+    "result_evidence": [
+      {
+        "label": "항i윈드업 항 포함 시 평균 정책 반환 증가(수치 예시에서 입증)",
+        "role": "outcome",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "label": "HLAS-Output-NoAntiWindUp은 행동 평균이 여러 궤적 구간에서 한계 밖으로 drift하여 한계 내로 돌아오지 않으며 성능 저조(Table II: 위도 24.72 deg, 단말 미스 7/1000)",
+        "role": "outcome",
+        "pages": [
+          12
+        ]
+      }
+    ],
+    "setup_pages": [
+      7,
+      8,
+      9
+    ],
+    "visual_pages": [
+      7
+    ],
+    "source_questions": [
+      "제안된 항i윈드업 손실 항 Eq. (13)이 정책 평균 수익을 높이는가?"
+    ],
+    "result_pages": [
+      1,
+      12
+    ],
+    "experiment_id": "E005"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "초록에서 항i윈드업 손실 항 Eq. (13)을 포함하면 수치 예시에서 평균 정책 수익이 증가한다고 주장함",
+        "evidence_ids": [
+          "p001_b007"
+        ],
+        "interpretation": "초록의 일반적 주장이며, 구체적 수치나 통계적 유의성은 제시되지 않음.",
+        "result": "HLAS-Output-NoAntiWindUp은 행동 평균이 여러 궤적 구간에서 한계 밖으로 drift하여 한계 내로 돌아오지 않으며 성능이 저조함(Table II: 위도 24.72 deg, 단말 미스 7/1000). HLAS-Output(항 포함)은 이와 대조적으로 한계 내 행동 평균을 유지함."
+      },
+      {
+        "claim": "섹션 IV에서 페널티 함수 P(µ)=max(|µ|−1,0)²를 PPO 서로게이트 목적에 추가하고, Algorithm 1에 따라 각 그래디언트 스텝에서 계수 c를 적응시킴",
+        "evidence_ids": [
+          "p007_b012",
+          "p008_b029",
+          "p012_b032"
+        ],
+        "interpretation": "방법 선택의 구현 근거이며, 결과 자체가 인과적 효과를 입증하지는 않음.",
+        "result": "항 미포함 변형(HLAS-Output-NoAntiWindUp)은 행동 평균 drift와 성능 저하를 보임."
+      }
+    ],
+    "conditions": "1) 항i윈드업 항 Lµθ 포함 PPO 목적 함수 (HLAS-Output); 2) 항i윈드업 항 미포함 (HLAS-Output-NoAntiWindUp)",
+    "evidence_ids": [
+      "p001_b007",
+      "p007_b012",
+      "p008_b029",
+      "p012_b032"
+    ],
+    "experiment_id": "E005",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p001_b007",
+          "p012_b032"
+        ],
+        "interpretation": "초록은 '수치 예시'에서 평균 수익 증가를 주장하지만, 해당 수치 예시의 구체적 평균 수익 수치나 항 포함/미포함 간 직접 비교 표는 본문에서 명시적으로 제시되지 않음. Table II의 단말 미스 및 위도 결과만 간접적 증거로 사용 가능.",
+        "observation": "평균 정책 반환의 직접 수치 비교가 누락됨."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p012_b032"
+        ],
+        "interpretation": "결과는 우주왕복선 재진입 문제의 HLAS-Output 변형에 한정되며, 다른 태스크나 환경으로 일반화할 수 없음.",
+        "observation": "HLAS-Output-NoAntiWindUp의 행동 평균 drift 및 성능 저하만 보고됨."
+      },
+      {
+        "category": "unknown",
+        "evidence_ids": [
+          "p012_b032"
+        ],
+        "interpretation": "Table II 전체 내용과 항 포함 변형의 평균 정책 반환 정확값이 제공된 텍스트에 없으므로, 항 포함/미포함 간 평균 수익 차이를 정량적으로 비교할 수 없음.",
+        "observation": "평균 정책 반환 수치 누락."
+      },
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p012_b032"
+        ],
+        "interpretation": "행동 평균 drift 관찰은 질적 설명이며, drift 크기나 지속 기간 등 정량적 지표는 제시되지 않음.",
+        "observation": "행동 평균 drift의 정량적 지표 누락."
+      }
+    ],
+    "key_results": "항i윈드업 항 미포함 변형(HLAS-Output-NoAntiWindUp)은 행동 평균이 여러 궤적 구간에서 한계 밖으로 drift하여 한계 내로 돌아오지 않으며 성능이 저조함(Table II: 위도 24.72 deg, 단말 미스 7/1000). 초록에서는 항 포함이 수치 예시에서 평균 정책 수익을 증가시킨다고 주장하나, 평균 정책 반환의 직접 수치 비교는 제공된 텍스트에 누락됨.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p012_b032"
+        ],
+        "metric": "평균 정책 반환(수치 예시)",
+        "result": "직접 수치 미제공(초록 주장만 존재: 항 포함 시 평균 정책 반환 증가). Table II에서 HLAS-Output-NoAntiWindUp은 위도 24.72 deg, 단말 미스 7/1000로 성능 저조함."
+      },
+      {
+        "evidence_ids": [
+          "p012_b032"
+        ],
+        "metric": "행동 평균 한계 준수 여부",
+        "result": "항 미포함 시 행동 평균이 여러 궤적 구간에서 한계 밖으로 drift하여 한계 내로 돌아오지 않음."
+      }
+    ],
+    "metrics": [
+      "평균 정책 반환(수치 예시)",
+      "행동 평균 한계 준수 여부"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        12
+      ],
+      "query": "Table II 전체 내용과 HLAS-Output vs HLAS-Output-NoAntiWindUp의 평균 정책 반환 수치를 확인",
+      "reason": "Table II의 정확한 평균 정책 반환 값과 항 포함/미포함 간 비교 수치가 제공된 텍스트에 누락되어 있으므로, 페이지 12의 Table II 영역을 확대하여 직접 수치를 확인해야 함.",
+      "tool": "zoom"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p007_b002",
+          "p007_b009",
+          "p007_b012",
+          "p007_b013",
+          "p007_b014",
+          "p007_b015",
+          "p007_b016",
+          "p007_b017",
+          "p007_b018",
+          "p007_b019",
+          "p007_b020",
+          "p007_b021",
+          "p007_b022"
+        ],
+        "name": "PPO 서로게이트 목적 함수 항",
+        "unit": "",
+        "value": "L_PPO(θ) = Ê_h[L_clip^h(θ) + C1 L_VF^h(θ) − C2 S[π_θ](s_h) + L_µθ(s_h)]"
+      },
+      {
+        "applies_to": "항i윈드업 항 포함",
+        "evidence_ids": [
+          "p007_b014",
+          "p007_b015",
+          "p007_b016",
+          "p007_b017",
+          "p007_b018",
+          "p007_b019",
+          "p007_b020",
+          "p007_b021",
+          "p007_b022"
+        ],
+        "name": "항i윈드업 손실 항 Lµθ",
+        "unit": "",
+        "value": "L_µθ(s_h) = Ê_h[Σ_{j=1}^{dim(a)} c_j max(|µ_{j,θ}(s_h)| − (1 − ϵ), 0)²]"
+      },
+      {
+        "applies_to": "항i윈드업 항 미포함",
+        "evidence_ids": [
+          "p012_b031"
+        ],
+        "name": "항i윈드업 손실 항 포함 여부",
+        "unit": "",
+        "value": "제거됨(HLAS-Output-NoAntiWindUp)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b029",
+          "p008_b030",
+          "p008_b031",
+          "p008_b032",
+          "p008_b033",
+          "p008_b034",
+          "p008_b035"
+        ],
+        "name": "페널티 함수 P(µ)",
+        "unit": "",
+        "value": "P(µ) = max(|µ| − 1, 0)²"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b008"
+        ],
+        "name": "페널티 계수 적응 상수 α",
+        "unit": "",
+        "value": "1.5"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b008"
+        ],
+        "name": "페널티 계수 적응 상수 β",
+        "unit": "",
+        "value": "2"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b000",
+          "p009_b001",
+          "p009_b002",
+          "p009_b003",
+          "p009_b004",
+          "p009_b005",
+          "p009_b006"
+        ],
+        "name": "목표 편차 dtar",
+        "unit": "",
+        "value": "ϵ², ϵ ≈ 0.1"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b009",
+          "p009_b010",
+          "p009_b011",
+          "p009_b012",
+          "p009_b013",
+          "p009_b014",
+          "p009_b015",
+          "p009_b016",
+          "p009_b017",
+          "p009_b018",
+          "p009_b019",
+          "p009_b020",
+          "p009_b021",
+          "p009_b022",
+          "p009_b023",
+          "p009_b024",
+          "p009_b025",
+          "p009_b026",
+          "p009_b027",
+          "p009_b028"
+        ],
+        "name": "계수 c 적응 알고리즘",
+        "unit": "",
+        "value": "Algorithm 1: 각 그래디언트 스텝에서 d_j = Ê_h[max(|µ_{j,θ}(s_h)| − 1, 0)²] 계산 후 d_j < dtar/α이면 c_j ← c_j/β, d_j > dtar·α이면 c_j ← c_j·β"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b033",
+          "p009_b034",
+          "p009_b035",
+          "p009_b036",
+          "p009_b037",
+          "p009_b038",
+          "p009_b039",
+          "p009_b040",
+          "p009_b041",
+          "p009_b042",
+          "p009_b043",
+          "p009_b044",
+          "p009_b045",
+          "p009_b046",
+          "p009_b047",
+          "p009_b048",
+          "p009_b049",
+          "p009_b050",
+          "p009_b051",
+          "p009_b052",
+          "p009_b053",
+          "p009_b054",
+          "p009_b055",
+          "p009_b056",
+          "p009_b057",
+          "p009_b058"
+        ],
+        "name": "구현 단순화: 단일 계수 c 및 (1−ϵ) 사용",
+        "unit": "",
+        "value": "모든 행동 차원에 대한 합을 경험 평균 내에 합산하여 단일 계수 c 적응; max 함수 내에 (1 − ϵ), ϵ ≈ 0.1 사용"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b028"
+        ],
+        "name": "병렬 환경 인스턴스 수",
+        "unit": "",
+        "value": "6"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b028"
+        ],
+        "name": "환경당 액션 스텝 수",
+        "unit": "",
+        "value": "4096"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b028"
+        ],
+        "name": "최적화 단계 미니배치 크기",
+        "unit": "",
+        "value": "128 액션 스텝"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b028"
+        ],
+        "name": "네트워크 은닉층 구조",
+        "unit": "",
+        "value": "공유 은닉층 2개(각각 256 유닛), 그 후 정책과 가치 함수 간 균등 분할 추가 은닉층 256 유닛"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b028"
+        ],
+        "name": "활성화 함수",
+        "unit": "",
+        "value": "ReLU"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b028"
+        ],
+        "name": "수치 적분 시간 단계 dt",
+        "unit": "s",
+        "value": "2"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p012_b028"
+        ],
+        "name": "할인 인자 γ",
+        "unit": "",
+        "value": "0.9999"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p012_b029",
+          "p012_b030"
+        ],
+        "name": "평가 초기 조건 수",
+        "unit": "",
+        "value": "1000개의 랜덤화된 초기 조건"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p007_b000"
+        ],
+        "name": "추론 시 행동 선택",
+        "unit": "",
+        "value": "결정적 행동 평균만 사용, a = µ_θ(s)"
+      }
+    ],
+    "summary": "제안된 항i윈드업 손실 항 Eq. (13)이 정책 평균 수익을 높이는가? 항 포함 vs 미포함 비교. 항 미포함 변형은 행동 평균 drift 및 성능 저하(위도 24.72 deg, 단말 미스 7/1000)를 보이나, 평균 정책 반환 직접 수치는 누락됨.",
+    "unresolved": [
+      "HLAS-Output(항 포함)의 평균 정책 반환 정확값",
+      "HLAS-Output-NoAntiWindUp의 평균 정책 반환 정확값",
+      "Table II 전체 행/열 내용",
+      "행동 평균 drift의 정량적 크기"
+    ]
+  },
+  "text_coverage_pages": [
+    1,
+    7,
+    8,
+    9,
+    12
+  ],
+  "image_ids": [
+    "image:page_007",
+    "image:E005_step_0_tool"
+  ],
+  "tool_history": [
+    {
+      "requested_action": {
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "pages": [
+          12
+        ],
+        "query": "Table II 전체 내용과 HLAS-Output vs HLAS-Output-NoAntiWindUp의 평균 정책 반환 수치를 확인",
+        "reason": "Table II의 정확한 평균 정책 반환 값과 항 포함/미포함 간 비교 수치가 제공된 텍스트에 누락되어 있으므로, 페이지 12의 Table II 영역을 확대하여 직접 수치를 확인해야 함.",
+        "tool": "zoom"
+      },
+      "result": {
+        "tool": "zoom",
+        "page": 12,
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "image_id": "image:E005_step_0_tool"
+      }
+    }
+  ]
+}

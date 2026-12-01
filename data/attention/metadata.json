@@ -1,0 +1,21 @@
+{
+  "schema_version": "paper-evaluation-v2",
+  "paper_id": "attention",
+  "paper_title": "Attention Is All You Need",
+  "input_mode": "pdf_only_end_to_end",
+  "split": "candidate_not_frozen",
+  "annotation_status": "assistant_draft",
+  "human_author": null,
+  "human_reviewer": null,
+  "pdf_sha256": "d87d482d5ae7960e2e43d7dd6d21377e60e73e8fce1bf2a01aff7aca8a08c537",
+  "local_pdf": "data/attention/paper.pdf",
+  "source_note": "시연에 사용한 NeurIPS 2017 11쪽 게재 PDF와 동일 SHA-256. 이 판본 기준으로 평가한다.",
+  "pdf_page_count": 11,
+  "source_binding_ready": true,
+  "inventory_coverage_complete": true,
+  "result_setting_coverage": "selected_checks_not_exhaustive",
+  "known_gaps": [
+    "게재 PDF 7쪽이 언급하는 attention visualization 부록은 이 11쪽 파일에 포함되지 않는다.",
+    "A단계 독립 작성 및 팀원 교차 검토 전이다."
+  ]
+}

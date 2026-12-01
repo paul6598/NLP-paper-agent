@@ -1,0 +1,1463 @@
+{
+  "scope": "reported-settings-v1",
+  "annotation_status": "assistant_draft",
+  "end_to_end": {
+    "tp": 9,
+    "fp": 104,
+    "fn": 227,
+    "precision": 0.07964601769911504,
+    "recall": 0.038135593220338986,
+    "f1": 0.05157593123209169
+  },
+  "matched_experiments": {
+    "tp": 9,
+    "fp": 70,
+    "fn": 114,
+    "precision": 0.11392405063291139,
+    "recall": 0.07317073170731707,
+    "f1": 0.0891089108910891
+  },
+  "rows": [
+    {
+      "gold_id": "ATTN-E01",
+      "prediction_id": "E001",
+      "status": "recheck_budget_exhausted",
+      "matched": [
+        {
+          "setting_id": "ATTN-S012",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b017"
+            ],
+            "name": "beam size",
+            "unit": "",
+            "value": "4"
+          }
+        },
+        {
+          "setting_id": "ATTN-S013",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b017"
+            ],
+            "name": "length penalty α",
+            "unit": "",
+            "value": "0.6"
+          }
+        },
+        {
+          "setting_id": "ATTN-S014",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b017"
+            ],
+            "name": "maximum output length during inference",
+            "unit": "tokens",
+            "value": "input length + 50"
+          }
+        }
+      ],
+      "false_positive_settings": [
+        {
+          "applies_to": "Transformer base",
+          "evidence_ids": [
+            "p008_b017"
+          ],
+          "name": "checkpoint averaging count",
+          "unit": "checkpoints",
+          "value": "last 5"
+        },
+        {
+          "applies_to": "Transformer big",
+          "evidence_ids": [
+            "p008_b017"
+          ],
+          "name": "checkpoint averaging count",
+          "unit": "checkpoints",
+          "value": "last 20"
+        },
+        {
+          "applies_to": "Transformer base",
+          "evidence_ids": [
+            "p008_b017"
+          ],
+          "name": "checkpoint write interval",
+          "unit": "minutes",
+          "value": "10"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b012"
+          ],
+          "name": "label smoothing ε_ls",
+          "unit": "",
+          "value": "0.1"
+        },
+        {
+          "applies_to": "Transformer big (EN-FR)",
+          "evidence_ids": [
+            "p008_b016"
+          ],
+          "name": "dropout rate P_drop",
+          "unit": "",
+          "value": "0.1"
+        },
+        {
+          "applies_to": "Transformer big (EN-DE, 기본값)",
+          "evidence_ids": [
+            "p008_b016"
+          ],
+          "name": "dropout rate P_drop",
+          "unit": "",
+          "value": "0.3"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b018",
+            "p008_b022"
+          ],
+          "name": "training cost estimation",
+          "unit": "FLOPs",
+          "value": "training time × number of GPUs × sustained single-precision capacity of each GPU"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b022"
+          ],
+          "name": "GPU sustained single-precision capacity (K80)",
+          "unit": "TFLOPS",
+          "value": "2.8"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b022"
+          ],
+          "name": "GPU sustained single-precision capacity (K40)",
+          "unit": "TFLOPS",
+          "value": "3.7"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b022"
+          ],
+          "name": "GPU sustained single-precision capacity (M40)",
+          "unit": "TFLOPS",
+          "value": "6.0"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b022"
+          ],
+          "name": "GPU sustained single-precision capacity (P100)",
+          "unit": "TFLOPS",
+          "value": "9.5"
+        },
+        {
+          "applies_to": "Transformer big (EN-DE)",
+          "evidence_ids": [
+            "p008_b015"
+          ],
+          "name": "training time",
+          "unit": "days",
+          "value": "3.5"
+        },
+        {
+          "applies_to": "Transformer big (EN-DE)",
+          "evidence_ids": [
+            "p008_b015"
+          ],
+          "name": "number of GPUs",
+          "unit": "GPUs",
+          "value": "8"
+        },
+        {
+          "applies_to": "Transformer big (EN-DE)",
+          "evidence_ids": [
+            "p008_b015"
+          ],
+          "name": "GPU type",
+          "unit": "",
+          "value": "P100"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b017"
+          ],
+          "name": "development set for hyperparameter selection",
+          "unit": "",
+          "value": "newstest2013"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b000",
+            "p008_b001",
+            "p008_b002"
+          ],
+          "name": "evaluation test set",
+          "unit": "",
+          "value": "WMT 2014 newstest2014 EN-DE and EN-FR"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "ATTN-S001",
+        "ATTN-S002",
+        "ATTN-S003",
+        "ATTN-S004",
+        "ATTN-S005",
+        "ATTN-S006",
+        "ATTN-S007",
+        "ATTN-S008",
+        "ATTN-S009",
+        "ATTN-S010",
+        "ATTN-S011",
+        "ATTN-S017",
+        "ATTN-S018",
+        "ATTN-S019",
+        "ATTN-S020",
+        "ATTN-S021",
+        "ATTN-S022",
+        "ATTN-S023",
+        "ATTN-S024",
+        "ATTN-S029",
+        "ATTN-S030",
+        "ATTN-S031",
+        "ATTN-S032",
+        "ATTN-S033",
+        "ATTN-S079",
+        "ATTN-S080",
+        "ATTN-S081",
+        "ATTN-S082",
+        "ATTN-S083",
+        "ATTN-S084",
+        "ATTN-S085",
+        "ATTN-S086",
+        "ATTN-S087",
+        "ATTN-S088",
+        "ATTN-S089",
+        "ATTN-S090",
+        "ATTN-S091",
+        "ATTN-S092",
+        "ATTN-S093",
+        "ATTN-S125",
+        "ATTN-S126",
+        "ATTN-S127"
+      ]
+    },
+    {
+      "gold_id": "ATTN-E02",
+      "prediction_id": "E002",
+      "status": "no_new_evidence",
+      "matched": [
+        {
+          "setting_id": "ATTN-S037",
+          "prediction": {
+            "applies_to": "base",
+            "evidence_ids": [
+              "p009_b001",
+              "p009_b002"
+            ],
+            "name": "h",
+            "unit": "",
+            "value": "8"
+          }
+        }
+      ],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b020",
+            "p009_b000"
+          ],
+          "name": "평가 데이터셋",
+          "unit": "",
+          "value": "WMT 2014 EN-DE 개발 세트 newstest2013"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b020"
+          ],
+          "name": "디코딩 알고리즘",
+          "unit": "",
+          "value": "beam search"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b020"
+          ],
+          "name": "체크포인트 평균화",
+          "unit": "",
+          "value": "미적용"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p009_b000"
+          ],
+          "name": "unlisted values",
+          "unit": "",
+          "value": "베이스 모델과 동일"
+        },
+        {
+          "applies_to": "base",
+          "evidence_ids": [
+            "p009_b001",
+            "p009_b002"
+          ],
+          "name": "N",
+          "unit": "",
+          "value": "6"
+        },
+        {
+          "applies_to": "base",
+          "evidence_ids": [
+            "p009_b001",
+            "p009_b002"
+          ],
+          "name": "dmodel",
+          "unit": "",
+          "value": "512"
+        },
+        {
+          "applies_to": "base",
+          "evidence_ids": [
+            "p009_b001",
+            "p009_b002"
+          ],
+          "name": "dff",
+          "unit": "",
+          "value": "2048"
+        },
+        {
+          "applies_to": "base",
+          "evidence_ids": [
+            "p009_b001",
+            "p009_b002"
+          ],
+          "name": "dk",
+          "unit": "",
+          "value": "64"
+        },
+        {
+          "applies_to": "base",
+          "evidence_ids": [
+            "p009_b001",
+            "p009_b002"
+          ],
+          "name": "dv",
+          "unit": "",
+          "value": "64"
+        },
+        {
+          "applies_to": "base",
+          "evidence_ids": [
+            "p009_b001",
+            "p009_b002"
+          ],
+          "name": "Pdrop",
+          "unit": "",
+          "value": "0.1"
+        },
+        {
+          "applies_to": "base",
+          "evidence_ids": [
+            "p009_b001",
+            "p009_b002"
+          ],
+          "name": "εls",
+          "unit": "",
+          "value": "0.1"
+        },
+        {
+          "applies_to": "base",
+          "evidence_ids": [
+            "p009_b001",
+            "p009_b002"
+          ],
+          "name": "train steps",
+          "unit": "",
+          "value": "100K"
+        },
+        {
+          "applies_to": "row (A) h=1",
+          "evidence_ids": [
+            "p009_b003",
+            "p009_b004"
+          ],
+          "name": "h",
+          "unit": "",
+          "value": "1"
+        },
+        {
+          "applies_to": "row (A) h=1",
+          "evidence_ids": [
+            "p009_b003",
+            "p009_b004"
+          ],
+          "name": "dk",
+          "unit": "",
+          "value": "512"
+        },
+        {
+          "applies_to": "row (A) h=1",
+          "evidence_ids": [
+            "p009_b003",
+            "p009_b004"
+          ],
+          "name": "dv",
+          "unit": "",
+          "value": "512"
+        },
+        {
+          "applies_to": "row (A) h=4",
+          "evidence_ids": [
+            "p009_b003",
+            "p009_b004"
+          ],
+          "name": "h",
+          "unit": "",
+          "value": "4"
+        },
+        {
+          "applies_to": "row (A) h=4",
+          "evidence_ids": [
+            "p009_b003",
+            "p009_b004"
+          ],
+          "name": "dk",
+          "unit": "",
+          "value": "128"
+        },
+        {
+          "applies_to": "row (A) h=4",
+          "evidence_ids": [
+            "p009_b003",
+            "p009_b004"
+          ],
+          "name": "dv",
+          "unit": "",
+          "value": "128"
+        },
+        {
+          "applies_to": "row (A) h=16",
+          "evidence_ids": [
+            "p009_b003",
+            "p009_b004"
+          ],
+          "name": "h",
+          "unit": "",
+          "value": "16"
+        },
+        {
+          "applies_to": "row (A) h=16",
+          "evidence_ids": [
+            "p009_b003",
+            "p009_b004"
+          ],
+          "name": "dk",
+          "unit": "",
+          "value": "32"
+        },
+        {
+          "applies_to": "row (A) h=16",
+          "evidence_ids": [
+            "p009_b003",
+            "p009_b004"
+          ],
+          "name": "dv",
+          "unit": "",
+          "value": "32"
+        },
+        {
+          "applies_to": "row (A) h=32",
+          "evidence_ids": [
+            "p009_b003",
+            "p009_b004"
+          ],
+          "name": "h",
+          "unit": "",
+          "value": "32"
+        },
+        {
+          "applies_to": "row (A) h=32",
+          "evidence_ids": [
+            "p009_b003",
+            "p009_b004"
+          ],
+          "name": "dk",
+          "unit": "",
+          "value": "16"
+        },
+        {
+          "applies_to": "row (A) h=32",
+          "evidence_ids": [
+            "p009_b003",
+            "p009_b004"
+          ],
+          "name": "dv",
+          "unit": "",
+          "value": "16"
+        },
+        {
+          "applies_to": "row (B) dk=16",
+          "evidence_ids": [
+            "p009_b005"
+          ],
+          "name": "dk",
+          "unit": "",
+          "value": "16"
+        },
+        {
+          "applies_to": "row (B) dk=32",
+          "evidence_ids": [
+            "p009_b005"
+          ],
+          "name": "dk",
+          "unit": "",
+          "value": "32"
+        },
+        {
+          "applies_to": "row (C) N=2",
+          "evidence_ids": [
+            "p009_b006",
+            "p009_b007"
+          ],
+          "name": "N",
+          "unit": "",
+          "value": "2"
+        },
+        {
+          "applies_to": "row (C) N=4",
+          "evidence_ids": [
+            "p009_b006",
+            "p009_b007"
+          ],
+          "name": "N",
+          "unit": "",
+          "value": "4"
+        },
+        {
+          "applies_to": "row (C) N=8",
+          "evidence_ids": [
+            "p009_b006",
+            "p009_b007"
+          ],
+          "name": "N",
+          "unit": "",
+          "value": "8"
+        },
+        {
+          "applies_to": "row (C) dff=256",
+          "evidence_ids": [
+            "p009_b006",
+            "p009_b007"
+          ],
+          "name": "dff",
+          "unit": "",
+          "value": "256"
+        },
+        {
+          "applies_to": "row (C) dff=1024, dk=128, dv=128",
+          "evidence_ids": [
+            "p009_b006",
+            "p009_b007"
+          ],
+          "name": "dff",
+          "unit": "",
+          "value": "1024"
+        },
+        {
+          "applies_to": "row (C) dff=1024, dk=128, dv=128",
+          "evidence_ids": [
+            "p009_b006",
+            "p009_b007"
+          ],
+          "name": "dk",
+          "unit": "",
+          "value": "128"
+        },
+        {
+          "applies_to": "row (C) dff=1024, dk=128, dv=128",
+          "evidence_ids": [
+            "p009_b006",
+            "p009_b007"
+          ],
+          "name": "dv",
+          "unit": "",
+          "value": "128"
+        },
+        {
+          "applies_to": "row (C) dff=4096",
+          "evidence_ids": [
+            "p009_b006",
+            "p009_b007"
+          ],
+          "name": "dff",
+          "unit": "",
+          "value": "4096"
+        },
+        {
+          "applies_to": "row (D) Pdrop=0.0",
+          "evidence_ids": [
+            "p009_b008",
+            "p009_b009"
+          ],
+          "name": "Pdrop",
+          "unit": "",
+          "value": "0.0"
+        },
+        {
+          "applies_to": "row (D) Pdrop=0.2",
+          "evidence_ids": [
+            "p009_b008",
+            "p009_b009"
+          ],
+          "name": "Pdrop",
+          "unit": "",
+          "value": "0.2"
+        },
+        {
+          "applies_to": "row (D) εls=0.0",
+          "evidence_ids": [
+            "p009_b008",
+            "p009_b009"
+          ],
+          "name": "εls",
+          "unit": "",
+          "value": "0.0"
+        },
+        {
+          "applies_to": "row (D) εls=0.2",
+          "evidence_ids": [
+            "p009_b008",
+            "p009_b009"
+          ],
+          "name": "εls",
+          "unit": "",
+          "value": "0.2"
+        },
+        {
+          "applies_to": "row (E)",
+          "evidence_ids": [
+            "p009_b009"
+          ],
+          "name": "위치 인코딩 유형",
+          "unit": "",
+          "value": "learned positional embeddings instead of sinusoids"
+        },
+        {
+          "applies_to": "big",
+          "evidence_ids": [
+            "p009_b009"
+          ],
+          "name": "N",
+          "unit": "",
+          "value": "6"
+        },
+        {
+          "applies_to": "big",
+          "evidence_ids": [
+            "p009_b009"
+          ],
+          "name": "dmodel",
+          "unit": "",
+          "value": "1024"
+        },
+        {
+          "applies_to": "big",
+          "evidence_ids": [
+            "p009_b009"
+          ],
+          "name": "dff",
+          "unit": "",
+          "value": "4096"
+        },
+        {
+          "applies_to": "big",
+          "evidence_ids": [
+            "p009_b009"
+          ],
+          "name": "h",
+          "unit": "",
+          "value": "16"
+        },
+        {
+          "applies_to": "big",
+          "evidence_ids": [
+            "p009_b009"
+          ],
+          "name": "Pdrop",
+          "unit": "",
+          "value": "0.3"
+        },
+        {
+          "applies_to": "big",
+          "evidence_ids": [
+            "p009_b009"
+          ],
+          "name": "train steps",
+          "unit": "",
+          "value": "300K"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "ATTN-S001",
+        "ATTN-S002",
+        "ATTN-S003",
+        "ATTN-S004",
+        "ATTN-S005",
+        "ATTN-S006",
+        "ATTN-S007",
+        "ATTN-S008",
+        "ATTN-S009",
+        "ATTN-S010",
+        "ATTN-S011",
+        "ATTN-S012",
+        "ATTN-S013",
+        "ATTN-S014",
+        "ATTN-S015",
+        "ATTN-S016",
+        "ATTN-S025",
+        "ATTN-S026",
+        "ATTN-S027",
+        "ATTN-S028",
+        "ATTN-S034",
+        "ATTN-S035",
+        "ATTN-S036",
+        "ATTN-S038",
+        "ATTN-S039",
+        "ATTN-S040",
+        "ATTN-S041",
+        "ATTN-S042",
+        "ATTN-S094",
+        "ATTN-S095",
+        "ATTN-S096",
+        "ATTN-S097",
+        "ATTN-S098",
+        "ATTN-S099",
+        "ATTN-S100",
+        "ATTN-S101",
+        "ATTN-S102",
+        "ATTN-S103",
+        "ATTN-S104",
+        "ATTN-S105",
+        "ATTN-S125",
+        "ATTN-S126",
+        "ATTN-S127"
+      ]
+    },
+    {
+      "gold_id": "ATTN-E03",
+      "prediction_id": null,
+      "status": "missing_analysis",
+      "matched": [],
+      "false_positive_settings": [],
+      "false_negative_setting_ids": [
+        "ATTN-S001",
+        "ATTN-S002",
+        "ATTN-S003",
+        "ATTN-S004",
+        "ATTN-S005",
+        "ATTN-S006",
+        "ATTN-S007",
+        "ATTN-S008",
+        "ATTN-S009",
+        "ATTN-S010",
+        "ATTN-S011",
+        "ATTN-S012",
+        "ATTN-S013",
+        "ATTN-S014",
+        "ATTN-S015",
+        "ATTN-S016",
+        "ATTN-S025",
+        "ATTN-S026",
+        "ATTN-S027",
+        "ATTN-S028",
+        "ATTN-S043",
+        "ATTN-S044",
+        "ATTN-S045",
+        "ATTN-S046",
+        "ATTN-S047",
+        "ATTN-S048",
+        "ATTN-S049",
+        "ATTN-S050",
+        "ATTN-S051",
+        "ATTN-S106",
+        "ATTN-S107",
+        "ATTN-S125",
+        "ATTN-S126",
+        "ATTN-S127"
+      ]
+    },
+    {
+      "gold_id": "ATTN-E04",
+      "prediction_id": null,
+      "status": "missing_analysis",
+      "matched": [],
+      "false_positive_settings": [],
+      "false_negative_setting_ids": [
+        "ATTN-S001",
+        "ATTN-S002",
+        "ATTN-S003",
+        "ATTN-S004",
+        "ATTN-S005",
+        "ATTN-S006",
+        "ATTN-S007",
+        "ATTN-S008",
+        "ATTN-S009",
+        "ATTN-S010",
+        "ATTN-S011",
+        "ATTN-S012",
+        "ATTN-S013",
+        "ATTN-S014",
+        "ATTN-S015",
+        "ATTN-S016",
+        "ATTN-S025",
+        "ATTN-S026",
+        "ATTN-S027",
+        "ATTN-S028",
+        "ATTN-S052",
+        "ATTN-S053",
+        "ATTN-S054",
+        "ATTN-S055",
+        "ATTN-S056",
+        "ATTN-S057",
+        "ATTN-S058",
+        "ATTN-S059",
+        "ATTN-S060",
+        "ATTN-S108",
+        "ATTN-S109",
+        "ATTN-S110",
+        "ATTN-S111",
+        "ATTN-S112",
+        "ATTN-S113",
+        "ATTN-S114",
+        "ATTN-S115",
+        "ATTN-S116",
+        "ATTN-S117",
+        "ATTN-S118",
+        "ATTN-S125",
+        "ATTN-S126",
+        "ATTN-S127"
+      ]
+    },
+    {
+      "gold_id": "ATTN-E05",
+      "prediction_id": null,
+      "status": "missing_analysis",
+      "matched": [],
+      "false_positive_settings": [],
+      "false_negative_setting_ids": [
+        "ATTN-S001",
+        "ATTN-S002",
+        "ATTN-S003",
+        "ATTN-S004",
+        "ATTN-S005",
+        "ATTN-S006",
+        "ATTN-S007",
+        "ATTN-S008",
+        "ATTN-S009",
+        "ATTN-S010",
+        "ATTN-S011",
+        "ATTN-S012",
+        "ATTN-S013",
+        "ATTN-S014",
+        "ATTN-S015",
+        "ATTN-S016",
+        "ATTN-S025",
+        "ATTN-S026",
+        "ATTN-S027",
+        "ATTN-S028",
+        "ATTN-S061",
+        "ATTN-S062",
+        "ATTN-S063",
+        "ATTN-S064",
+        "ATTN-S065",
+        "ATTN-S066",
+        "ATTN-S067",
+        "ATTN-S068",
+        "ATTN-S069",
+        "ATTN-S119",
+        "ATTN-S120",
+        "ATTN-S121",
+        "ATTN-S122",
+        "ATTN-S125",
+        "ATTN-S126",
+        "ATTN-S127"
+      ]
+    },
+    {
+      "gold_id": "ATTN-E06",
+      "prediction_id": "E004",
+      "status": "recheck_budget_exhausted",
+      "matched": [
+        {
+          "setting_id": "ATTN-S071",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p009_b002"
+            ],
+            "name": "d_model",
+            "unit": "",
+            "value": "512"
+          }
+        },
+        {
+          "setting_id": "ATTN-S072",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p009_b002"
+            ],
+            "name": "d_ff",
+            "unit": "",
+            "value": "2048"
+          }
+        },
+        {
+          "setting_id": "ATTN-S074",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p009_b002"
+            ],
+            "name": "d_k",
+            "unit": "",
+            "value": "64"
+          }
+        },
+        {
+          "setting_id": "ATTN-S075",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p009_b002"
+            ],
+            "name": "d_v",
+            "unit": "",
+            "value": "64"
+          }
+        },
+        {
+          "setting_id": "ATTN-S076",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p009_b002"
+            ],
+            "name": "P_drop",
+            "unit": "",
+            "value": "0.1"
+          }
+        }
+      ],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p009_b000",
+            "p009_b002"
+          ],
+          "name": "평가 데이터셋",
+          "unit": "",
+          "value": "WMT 2014 English-to-German development set, newstest2013"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p009_b000"
+          ],
+          "name": "PPL 측정 단위",
+          "unit": "",
+          "value": "per-wordpiece (byte-pair encoding 기준)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p009_b002"
+          ],
+          "name": "N (인코더/디코더 레이어 수)",
+          "unit": "",
+          "value": "6"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p009_b002"
+          ],
+          "name": "h (멀티헤드 수)",
+          "unit": "",
+          "value": "8"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p009_b002"
+          ],
+          "name": "ε_ls (label smoothing)",
+          "unit": "",
+          "value": "0.1"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p009_b002"
+          ],
+          "name": "train steps",
+          "unit": "",
+          "value": "100K"
+        },
+        {
+          "applies_to": "base (사인usoidal)",
+          "evidence_ids": [
+            "p006_b004",
+            "p006_b005",
+            "p009_b002"
+          ],
+          "name": "위치 인코딩 유형",
+          "unit": "",
+          "value": "사인usoidal (sinusoidal), PE(pos,2i)=sin(pos/10000^(2i/d_model)), PE(pos,2i+1)=cos(pos/10000^(2i/d_model))"
+        },
+        {
+          "applies_to": "Table 3 행 (E) (학습된 임베딩)",
+          "evidence_ids": [
+            "p009_b009",
+            "p009_b010"
+          ],
+          "name": "위치 인코딩 유형",
+          "unit": "",
+          "value": "학습된 위치 임베딩 (learned positional embeddings) [8], sinusoidal 대신 사용"
+        },
+        {
+          "applies_to": "Table 3 행 (E)",
+          "evidence_ids": [
+            "p009_b000"
+          ],
+          "name": "나열되지 않은 값",
+          "unit": "",
+          "value": "base 모델과 동일 (Table 3 캡션: Unlisted values are identical to those of the base model)"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "ATTN-S001",
+        "ATTN-S002",
+        "ATTN-S003",
+        "ATTN-S004",
+        "ATTN-S005",
+        "ATTN-S006",
+        "ATTN-S007",
+        "ATTN-S008",
+        "ATTN-S009",
+        "ATTN-S010",
+        "ATTN-S011",
+        "ATTN-S012",
+        "ATTN-S013",
+        "ATTN-S014",
+        "ATTN-S015",
+        "ATTN-S016",
+        "ATTN-S025",
+        "ATTN-S026",
+        "ATTN-S027",
+        "ATTN-S028",
+        "ATTN-S070",
+        "ATTN-S073",
+        "ATTN-S077",
+        "ATTN-S078",
+        "ATTN-S123",
+        "ATTN-S124",
+        "ATTN-S125",
+        "ATTN-S126",
+        "ATTN-S127"
+      ]
+    },
+    {
+      "gold_id": null,
+      "prediction_id": "E003",
+      "status": "recheck_budget_exhausted",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b008"
+          ],
+          "name": "학습 머신",
+          "unit": "",
+          "value": "한 대 머신에 8 NVIDIA P100 GPU"
+        },
+        {
+          "applies_to": "base",
+          "evidence_ids": [
+            "p007_b008"
+          ],
+          "name": "총 학습 스텝",
+          "unit": "스텝",
+          "value": "100,000"
+        },
+        {
+          "applies_to": "base",
+          "evidence_ids": [
+            "p007_b008"
+          ],
+          "name": "총 학습 시간",
+          "unit": "시간",
+          "value": "12"
+        },
+        {
+          "applies_to": "base",
+          "evidence_ids": [
+            "p007_b008"
+          ],
+          "name": "스텝당 시간",
+          "unit": "초",
+          "value": "0.4"
+        },
+        {
+          "applies_to": "big",
+          "evidence_ids": [
+            "p007_b008"
+          ],
+          "name": "총 학습 스텝",
+          "unit": "스텝",
+          "value": "300,000"
+        },
+        {
+          "applies_to": "big",
+          "evidence_ids": [
+            "p007_b008"
+          ],
+          "name": "총 학습 시간",
+          "unit": "일",
+          "value": "3.5"
+        },
+        {
+          "applies_to": "big",
+          "evidence_ids": [
+            "p007_b008"
+          ],
+          "name": "스텝당 시간",
+          "unit": "초",
+          "value": "1.0"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b006"
+          ],
+          "name": "학습 데이터(EN-DE)",
+          "unit": "문장 쌍",
+          "value": "약 4.5 million"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b006"
+          ],
+          "name": "학습 데이터(EN-FR)",
+          "unit": "문장",
+          "value": "36M"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b006"
+          ],
+          "name": "어휘 크기(EN-DE, 공유 소스-타겟)",
+          "unit": "토큰",
+          "value": "약 37000"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b006"
+          ],
+          "name": "어휘 크기(EN-FR, word-piece)",
+          "unit": "단어",
+          "value": "32000"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b006"
+          ],
+          "name": "배치 구성",
+          "unit": "소스 토큰 / 타겟 토큰",
+          "value": "약 25000 소스 토큰과 약 25000 타겟 토큰"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b010"
+          ],
+          "name": "옵티마이저",
+          "unit": "",
+          "value": "Adam"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b010"
+          ],
+          "name": "Adam β1",
+          "unit": "",
+          "value": "0.9"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b010"
+          ],
+          "name": "Adam β2",
+          "unit": "",
+          "value": "0.98"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b010"
+          ],
+          "name": "Adam ε",
+          "unit": "",
+          "value": "10^-9"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b013"
+          ],
+          "name": "warmup_steps",
+          "unit": "스텝",
+          "value": "4000"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b012"
+          ],
+          "name": "라벨 스무딩 ε_ls",
+          "unit": "",
+          "value": "0.1"
+        },
+        {
+          "applies_to": "big(EN-FR)",
+          "evidence_ids": [
+            "p008_b016"
+          ],
+          "name": "드롭아웃 P_drop",
+          "unit": "",
+          "value": "0.1"
+        },
+        {
+          "applies_to": "base",
+          "evidence_ids": [
+            "p007_b016"
+          ],
+          "name": "드롭아웃 P_drop",
+          "unit": "",
+          "value": "0.1"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b017"
+          ],
+          "name": "체크포인트 평균(베이스)",
+          "unit": "개",
+          "value": "마지막 5개(10분 간격)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b017"
+          ],
+          "name": "체크포인트 평균(빅)",
+          "unit": "개",
+          "value": "마지막 20개"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b017"
+          ],
+          "name": "빔 서치 빔 크기",
+          "unit": "",
+          "value": "4"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b017"
+          ],
+          "name": "길이 패널티 α",
+          "unit": "",
+          "value": "0.6"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b017"
+          ],
+          "name": "최대 출력 길이",
+          "unit": "",
+          "value": "입력 길이 + 50"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b018",
+            "p008_b022"
+          ],
+          "name": "FLOPs 추정 공식",
+          "unit": "",
+          "value": "학습 시간 × GPU 수 × GPU 지속 단정밀도 성능"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b022"
+          ],
+          "name": "GPU 지속 단정밀도 성능(K80)",
+          "unit": "TFLOPS",
+          "value": "2.8"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b022"
+          ],
+          "name": "GPU 지속 단정밀도 성능(K40)",
+          "unit": "TFLOPS",
+          "value": "3.7"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b022"
+          ],
+          "name": "GPU 지속 단정밀도 성능(M40)",
+          "unit": "TFLOPS",
+          "value": "6.0"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b022"
+          ],
+          "name": "GPU 지속 단정밀도 성능(P100)",
+          "unit": "TFLOPS",
+          "value": "9.5"
+        }
+      ],
+      "false_negative_setting_ids": []
+    },
+    {
+      "gold_id": null,
+      "prediction_id": "E005",
+      "status": "recheck_budget_exhausted",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "Table 1 이론 분석 (모든 층 유형 공통)",
+          "evidence_ids": [
+            "p006_b000"
+          ],
+          "name": "시퀀스 길이",
+          "unit": "",
+          "value": "n"
+        },
+        {
+          "applies_to": "Table 1 이론 분석 (모든 층 유형 공통)",
+          "evidence_ids": [
+            "p006_b000"
+          ],
+          "name": "표현 차원",
+          "unit": "",
+          "value": "d"
+        },
+        {
+          "applies_to": "Convolutional 층",
+          "evidence_ids": [
+            "p006_b000"
+          ],
+          "name": "컨볼루션 커널 크기",
+          "unit": "",
+          "value": "k"
+        },
+        {
+          "applies_to": "Self-Attention (restricted) 층",
+          "evidence_ids": [
+            "p006_b000"
+          ],
+          "name": "이웃 크기",
+          "unit": "",
+          "value": "r"
+        }
+      ],
+      "false_negative_setting_ids": []
+    },
+    {
+      "gold_id": null,
+      "prediction_id": "E006",
+      "status": "finished",
+      "matched": [],
+      "false_positive_settings": [],
+      "false_negative_setting_ids": []
+    }
+  ],
+  "paper_id": "attention",
+  "scorecard_sha256": "816b9893228df0a03099df84733ef21e5436cd8d178d8dc5620dc2c55c1008eb",
+  "discovery": {
+    "paper_id": "attention",
+    "status": "development_draft",
+    "metric_scope": "experiment_discovery_one_to_one",
+    "tp": 3,
+    "fp": 3,
+    "fn": 3,
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "matches": [
+      {
+        "prediction_id": "E001",
+        "gold_id": "ATTN-E01"
+      },
+      {
+        "prediction_id": "E002",
+        "gold_id": "ATTN-E02"
+      },
+      {
+        "prediction_id": "E004",
+        "gold_id": "ATTN-E06"
+      }
+    ],
+    "false_positive_ids": [
+      "E003",
+      "E005",
+      "E006"
+    ],
+    "false_negative_ids": [
+      "ATTN-E03",
+      "ATTN-E04",
+      "ATTN-E05"
+    ],
+    "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+    "reference_sha256": "ccef30b726a17831107f965d17a81037083c8a7e1da5d57dd00256b9c76f55bd",
+    "prediction_sha256": "424726c262025b150df1b97deb8a8d38845d2c31b6064db8f195a6f58f6b0653",
+    "pdf_sha256": "d87d482d5ae7960e2e43d7dd6d21377e60e73e8fce1bf2a01aff7aca8a08c537",
+    "alignment_sha256": "ee0ffad90101f083a058e01c1675719edac2be7675d9eaf9545e1c7ab8be6d98"
+  }
+}

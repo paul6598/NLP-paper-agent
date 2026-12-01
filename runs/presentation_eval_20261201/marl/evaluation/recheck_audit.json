@@ -1,0 +1,58 @@
+{
+  "initial_settings": {
+    "tp": 4,
+    "fp": 98,
+    "fn": 138,
+    "precision": 0.0392156862745098,
+    "recall": 0.028169014084507043,
+    "f1": 0.03278688524590164
+  },
+  "final_settings": {
+    "tp": 4,
+    "fp": 98,
+    "fn": 138,
+    "precision": 0.0392156862745098,
+    "recall": 0.028169014084507043,
+    "f1": 0.03278688524590164
+  },
+  "cases": [
+    {
+      "prediction_id": "E002",
+      "gold_id": null,
+      "tool_result": {
+        "tool": "zoom",
+        "page": 6,
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "image_id": "image:E002_step_0_tool"
+      },
+      "settings_tp_before": 0,
+      "settings_tp_after": 0,
+      "metric_result_count_before": 2,
+      "metric_result_count_after": 2
+    },
+    {
+      "prediction_id": "E001",
+      "gold_id": "MARL-E01",
+      "tool_result": {
+        "tool": "zoom",
+        "page": 6,
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "image_id": "image:E001_step_0_tool"
+      },
+      "settings_tp_before": 0,
+      "settings_tp_after": 0,
+      "metric_result_count_before": 3,
+      "metric_result_count_after": 3
+    }
+  ]
+}

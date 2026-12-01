@@ -1,0 +1,359 @@
+{
+  "experiment": {
+    "question": "이력서 개별 특성(경력, 이메일, 명예, 특별 기술 등)의 콜백 효과가 인종에 따라 다른가",
+    "comparison": "이력서 특성 계수, 표본 전체 vs White 이름 전용 vs African-American 이름 전용",
+    "evidence_ids": [
+      "p011_b010",
+      "p012_b001",
+      "p012_b009"
+    ],
+    "design": {
+      "anchor_id": "p011_b010",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "전체 표본",
+        "White 이름 전용",
+        "African-American 이름 전용"
+      ],
+      "evaluation_units": [
+        "발송 이력서(전체 4,870; White 2,435; AA 2,435)"
+      ],
+      "protocol": "콜백 더미 종속 변수의 probit 회귀(도시, 성별, 6개 직종 더미, 직무 요구 사항 더미 포함), 고용주 광고 수준 클러스터링 표준 오차, 이산 변수는 이산 변화량 보고, 모든 특성 계수 동시 영인 검정(카이제곱)."
+    },
+    "result_evidence": [
+      {
+        "label": "전체: 이메일·명예·특별 기술 양의 유의, 경험 1년당 약 0.4%p 증가, 컴퓨터 기술 음의·고용 공백 양의(반직관적)",
+        "role": "outcome",
+        "pages": [
+          12
+        ]
+      },
+      {
+        "label": "White 전용: 경험 1년당 약 0.7%p, 이메일·명예·특별 기술 효과 더 큼",
+        "role": "outcome",
+        "pages": [
+          12
+        ]
+      },
+      {
+        "label": "African-American 전용: 모든 효과 통계적으로 유의하지 않(특별 기술 제외), 예측 콜백 표준편차 0.037(White 0.062 대비)",
+        "role": "outcome",
+        "pages": [
+          12
+        ]
+      }
+    ],
+    "setup_pages": [
+      11,
+      12
+    ],
+    "visual_pages": [
+      12
+    ],
+    "source_questions": [
+      "이력서 개별 특성(경력, 이메일, 명예, 특별 기술 등)의 콜백 효과가 인종에 따라 다른가"
+    ],
+    "result_pages": [
+      12
+    ],
+    "experiment_id": "E004"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "이력서 특성 계수가 인종에 따라 다르며, 백인 지원자에게 더 강하고 아프리카계 미국인 지원자에게는 약하다는 주장",
+        "evidence_ids": [
+          "p012_b001",
+          "p012_b009"
+        ],
+        "interpretation": "표본 전체에서 이메일·명예·특별 기술이 양의 유의 효과를 보이고 경험 1년당 약 0.4%p 증가하는 반면, White 전용에서는 경험 1년당 약 0.7%p로 더 크고 이메일·명예·특별 기술 효과도 더 큼. African-American 전용에서는 모든 효과가 통계적으로 유의하지 않으며(특별 기술 제외), 예측 콜백 표준편차가 0.037로 White의 0.062보다 현저히 낮아 인종에 따른 이질적 효과를 뒷받침함. 단, AA 특별 기술 계수 0.04는 유의하므로 '모든 효과 무의미'는 아님.",
+        "result": "지원함(부분적: AA 특별 기술 예외)"
+      },
+      {
+        "claim": "고용주 광고 수준 클러스터링 표준 오차와 도시·성별·직종·직무 요구 사항 더미를 포함한 probit 회귀 방법 선택",
+        "evidence_ids": [
+          "p012_b009"
+        ],
+        "interpretation": "Table 5 노트에 명시된 분석 프로토콜 그대로 실행됨. 모든 열에 동일한 통제 변수와 클러스터링 적용.",
+        "result": "방법 일치함."
+      }
+    ],
+    "conditions": "전체 표본(All resumes), White 이름 전용(White names), African-American 이름 전용(African-American names)",
+    "evidence_ids": [
+      "p011_b010",
+      "p012_b001",
+      "p012_b009"
+    ],
+    "experiment_id": "E004",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "interpretation": "표본 전체에서 경험 제곱항 계수는 음(-0.02)이지만 경험 효과는 선형 근사치(0.4%p)로만 서술되어 있어 비선형 효과의 정확한 정점이나 유의 수준은 표에서 직접 확인 불가.",
+        "observation": "경험 제곱항 계수와 표준 오차는 표에 보고됐으나, 경험 효과의 비선형성 정점이나 유의성 판단 근거는 텍스트에 없음."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "interpretation": "African-American 전용 열에서 특별 기술 계수 0.04(표준 오차 0.01)는 유의하므로, '모든 효과가 통계적으로 유의하지 않다'는 서술은 특별 기술을 예외로 한 경우에만 정확함.",
+        "observation": "AA 전용에서 특별 기술만 유의, 나머지 특성은 모두 무의미."
+      }
+    ],
+    "key_results": "전체 표본(probit, n=4,870): 이메일 0.02, 명예 0.05, 특별 기술 0.05 양의 유의; 경험 1년당 약 0.4%p 증가; 컴퓨터 기술 -0.02, 고용 공백 0.02(반직관적). White 전용(n=2,435): 경험 1년당 약 0.7%p, 이메일 0.03, 명예 0.06, 특별 기술 0.06으로 효과가 더 큼. African-American 전용(n=2,435): 모든 특성 효과 통계적으로 무의미(특별 기술 0.04 제외), 예측 콜백 표준편차 0.037(White 0.062 대비 낮음). 특성 효과 모두 영인 검정: 전체 p<0.0001, White p<0.0001, AA p=0.0080.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "metric": "Years of experience (*10) 계수",
+        "result": "전체 0.07(SE 0.03); White 0.13(SE 0.04); AA 0.02(SE 0.03)"
+      },
+      {
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "metric": "Years of experience^2 (*100) 계수",
+        "result": "전체 -0.02(SE 0.01); White -0.04(SE 0.01); AA -0.00(SE 0.01)"
+      },
+      {
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "metric": "E-mail? (Y=1) 이산 변화량",
+        "result": "전체 0.02(SE 0.01); White 0.03(SE 0.01); AA -0.00(SE 0.02)"
+      },
+      {
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "metric": "Employment holes? (Y=1) 이산 변화량",
+        "result": "전체 0.02(SE 0.01); White 0.03(SE 0.02); AA 0.01(SE 0.01)"
+      },
+      {
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "metric": "Honors? (Y=1) 이산 변화량",
+        "result": "전체 0.05(SE 0.02); White 0.06(SE 0.03); AA 0.03(SE 0.02)"
+      },
+      {
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "metric": "Computer skills? (Y=1) 이산 변화량",
+        "result": "전체 -0.02(SE 0.01); White -0.04(SE 0.02); AA -0.00(SE 0.01)"
+      },
+      {
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "metric": "Special skills? (Y=1) 이산 변화량",
+        "result": "전체 0.05(SE 0.01); White 0.06(SE 0.01); AA 0.04(SE 0.01)"
+      },
+      {
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "metric": "Ho: Resume characteristics effects are all zero (chi-square, p-value)",
+        "result": "전체 54.50(0.0000); White 57.59(0.0000); AA 23.85(0.0080)"
+      },
+      {
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "metric": "Standard deviation of predicted callback",
+        "result": "전체 0.047; White 0.062; AA 0.037"
+      },
+      {
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "metric": "Sample size",
+        "result": "전체 4,870; White 2,435; AA 2,435"
+      }
+    ],
+    "metrics": [
+      "콜백 더미에 대한 probit 한계 변화량(연속 변수) 및 이산 변화량(더미 변수)",
+      "이력서 특성 효과 모두 영인 검정(카이제곱) p-value",
+      "예측 콜백 비율의 표준편차"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        12
+      ],
+      "query": "Table 5 전체 행과 노트, 경험 제곱항 유의성, AA 특별 기술 유의성 확인",
+      "reason": "제공된 이미지 텍스트로 Table 5 수치와 노트를 이미 확인했으나, 경험 제곱항의 통계적 유의성과 AA 특별 기술의 유의성 여부를 원문 이미지에서 재확인하여 불확실성을 해소할 필요가 있음.",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "전체 표본",
+        "evidence_ids": [
+          "p012_b009"
+        ],
+        "name": "종속 변수",
+        "unit": "",
+        "value": "콜백 더미(Callback Dummy)"
+      },
+      {
+        "applies_to": "전체 표본",
+        "evidence_ids": [
+          "p012_b009"
+        ],
+        "name": "추정 방법",
+        "unit": "",
+        "value": "probit 회귀"
+      },
+      {
+        "applies_to": "전체 표본",
+        "evidence_ids": [
+          "p012_b009"
+        ],
+        "name": "보고되는 효과 단위",
+        "unit": "",
+        "value": "연속 변수는 추정 한계 변화량, 더미 변수는 추정 이산 변화량"
+      },
+      {
+        "applies_to": "전체 표본",
+        "evidence_ids": [
+          "p012_b009"
+        ],
+        "name": "추가 통제 변수",
+        "unit": "",
+        "value": "도시 더미, 성별 더미, 6개 직종 더미, 고용 광고에 명시된 직무 요구 사항 더미 벡터"
+      },
+      {
+        "applies_to": "전체 표본",
+        "evidence_ids": [
+          "p012_b009"
+        ],
+        "name": "표준 오차 클러스터링 단위",
+        "unit": "",
+        "value": "고용주 광고(employment-ad) 수준"
+      },
+      {
+        "applies_to": "전체 표본",
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "name": "표본 크기",
+        "unit": "이력서",
+        "value": "4,870"
+      },
+      {
+        "applies_to": "White 이름 전용",
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "name": "표본 크기",
+        "unit": "이력서",
+        "value": "2,435"
+      },
+      {
+        "applies_to": "African-American 이름 전용",
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "name": "표본 크기",
+        "unit": "이력서",
+        "value": "2,435"
+      },
+      {
+        "applies_to": "전체 표본",
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "name": "경험 변수 스케일",
+        "unit": "*10",
+        "value": "Years of experience (*10)"
+      },
+      {
+        "applies_to": "전체 표본",
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "name": "경험 제곱 변수 스케일",
+        "unit": "*100",
+        "value": "Years of experience^2 (*100)"
+      },
+      {
+        "applies_to": "전체 표본",
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "name": "공동 영인 검정 통계량",
+        "unit": "카이제곱",
+        "value": "54.50 (p=0.0000)"
+      },
+      {
+        "applies_to": "White 이름 전용",
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "name": "공동 영인 검정 통계량",
+        "unit": "카이제곱",
+        "value": "57.59 (p=0.0000)"
+      },
+      {
+        "applies_to": "African-American 이름 전용",
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "name": "공동 영인 검정 통계량",
+        "unit": "카이제곱",
+        "value": "23.85 (p=0.0080)"
+      },
+      {
+        "applies_to": "전체 표본",
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "name": "예측 콜백 표준편차",
+        "unit": "",
+        "value": "0.047"
+      },
+      {
+        "applies_to": "White 이름 전용",
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "name": "예측 콜백 표준편차",
+        "unit": "",
+        "value": "0.062"
+      },
+      {
+        "applies_to": "African-American 이름 전용",
+        "evidence_ids": [
+          "p012_b001"
+        ],
+        "name": "예측 콜백 표준편차",
+        "unit": "",
+        "value": "0.037"
+      }
+    ],
+    "summary": "이력서 개별 특성의 콜백 효과가 인종에 따라 다른지 검증. 전체 표본에서는 이메일·명예·특별 기술이 양의 유의 효과, 경험 1년당 약 0.4%p 증가. White 전용에서는 경험 1년당 약 0.7%p로 더 크고 이메일·명예·특별 기술 효과도 더 큼. African-American 전용에서는 모든 효과가 통계적으로 무의미(특별 기술 제외), 예측 콜백 표준편차 0.037(White 0.062 대비 낮음). 인종에 따른 이질적 효과 존재하나 AA 특별 기술은 예외로 유의.",
+    "unresolved": [
+      "경험 제곱항의 통계적 유의성 여부(표에 계수와 SE만 보고, p-value 미제시)",
+      "AA 특별 기술 계수 0.04의 유의성 수준(표에 SE 0.01만 보고, 별도 유의성 표시 없음)"
+    ]
+  },
+  "text_coverage_pages": [
+    11,
+    12
+  ],
+  "image_ids": [
+    "image:page_012"
+  ],
+  "tool_history": []
+}

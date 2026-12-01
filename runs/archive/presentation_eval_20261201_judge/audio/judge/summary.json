@@ -1,0 +1,161 @@
+{
+  "version": "scorecard-judge-v1.1",
+  "judge_model": "particle-ai/particle-1:free",
+  "generator": "nvidia/nemotron-3.5-super-vl:free",
+  "paper_id": "audio",
+  "run": "/gpfs/home1/paul6598/NLP/team_project/runs/presentation_eval_20261201/audio",
+  "scorecard_sha256": "5dfe6ef4ce342c79a926e723a6e292e9d44d4a16843bf210567cef6105fe4a2a",
+  "discovery": {
+    "paper_id": "audio",
+    "status": "development_draft",
+    "metric_scope": "experiment_discovery_one_to_one",
+    "tp": 2,
+    "fp": 6,
+    "fn": 1,
+    "precision": 0.25,
+    "recall": 0.6666666666666666,
+    "f1": 0.36363636363636365,
+    "matches": [
+      {
+        "prediction_id": "E001",
+        "gold_id": "AUDIO-E02"
+      },
+      {
+        "prediction_id": "E002",
+        "gold_id": "AUDIO-E01"
+      }
+    ],
+    "false_positive_ids": [
+      "E003",
+      "E004",
+      "E005",
+      "E006",
+      "E007",
+      "E008"
+    ],
+    "false_negative_ids": [
+      "AUDIO-E03"
+    ],
+    "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+    "reference_sha256": "23c8a3d27bd3758f69aba1c157956500f1506da24599ad90a97f3010272b13ae",
+    "prediction_sha256": "3fbaf429c0850be530967b62d722cece5b40606f0c3e101ad5e882b52df48ed9",
+    "pdf_sha256": "3884323c4cdd8736f9651a07c0cca3cb6cd262ba2e92c9ed509982ac5a78efaf",
+    "alignment_sha256": "94729d5bd8f253170fe422aff4d023cfcc99de7ae06a6e5c5a253a2eb4df614b"
+  },
+  "rubric_revision": "2026-11-30-source-reviewed",
+  "not_scored": {},
+  "scope": "whole_paper",
+  "case_status_counts": {
+    "judge_api_error": 1,
+    "scored": 1,
+    "missed_experiment": 1
+  },
+  "end_to_end": {
+    "analysis": {
+      "earned": 1,
+      "resolved_max": 2,
+      "eligible_max": 9,
+      "unresolved": 7
+    },
+    "settings": {
+      "earned": 0,
+      "resolved_max": 0,
+      "eligible_max": 0,
+      "unresolved": 0
+    },
+    "claim_link": {
+      "earned": 1,
+      "resolved_max": 2,
+      "eligible_max": 3,
+      "unresolved": 1
+    },
+    "role_0_to_2": {
+      "earned": 2,
+      "resolved_max": 4,
+      "eligible_max": 6,
+      "unresolved": 1
+    }
+  },
+  "experiment_macro": {
+    "analysis": {
+      "score": null,
+      "lower": 0.3333333333333333,
+      "upper": 0.6666666666666666,
+      "experiments": 3,
+      "unresolved_experiments": 1
+    },
+    "settings": {
+      "score": null,
+      "lower": null,
+      "upper": null,
+      "experiments": 0,
+      "unresolved_experiments": 0
+    },
+    "role_0_to_2": {
+      "score": null,
+      "lower": 0.6666666666666666,
+      "upper": 1.3333333333333333,
+      "experiments": 3,
+      "unresolved_experiments": 1
+    }
+  },
+  "available_agent_reports": {
+    "analysis": {
+      "earned": 1,
+      "resolved_max": 1,
+      "eligible_max": 8,
+      "unresolved": 7
+    },
+    "settings": {
+      "earned": 0,
+      "resolved_max": 0,
+      "eligible_max": 0,
+      "unresolved": 0
+    },
+    "claim_link": {
+      "earned": 1,
+      "resolved_max": 1,
+      "eligible_max": 2,
+      "unresolved": 1
+    },
+    "role_0_to_2": {
+      "earned": 2,
+      "resolved_max": 2,
+      "eligible_max": 4,
+      "unresolved": 1
+    }
+  },
+  "rows": [
+    {
+      "gold_id": "AUDIO-E01",
+      "prediction_id": "E002",
+      "criterion_points": {},
+      "role_points": null,
+      "status": "judge_api_error",
+      "judgment": "AUDIO-E01.json",
+      "analysis_sha256": "adb422c6174df06c195ec0bd8fe24d6dbfa8c2d980ff631d9a10e97da1f96c31"
+    },
+    {
+      "gold_id": "AUDIO-E02",
+      "prediction_id": "E001",
+      "criterion_points": {
+        "AUDIO-FULL-02-R-C01": 1,
+        "AUDIO-FULL-02-L-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "AUDIO-E02.json",
+      "analysis_sha256": "ae7ab1e1d262202a6269212301a1d8989113247b6f870294087cf8a466a6fc48"
+    },
+    {
+      "gold_id": "AUDIO-E03",
+      "prediction_id": null,
+      "criterion_points": {
+        "AUDIO-E03-SRC-02": 0,
+        "AUDIO-E03-SRC-03": 0
+      },
+      "role_points": 0,
+      "status": "missed_experiment"
+    }
+  ]
+}

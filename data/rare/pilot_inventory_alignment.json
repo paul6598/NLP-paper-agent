@@ -1,0 +1,46 @@
+{
+  "schema_version": "inventory-alignment-v1",
+  "paper_id": "rare",
+  "review_status": "assistant_draft",
+  "reviewer": "assistant",
+  "human_reviewer": null,
+  "reference_sha256": "88bbb7a76396721ff698f506529e0f0fec3b96859d4d6d226235733ef44148c4",
+  "prediction_sha256": "e4095c87188d1e0e805082f8b1026c78ce8786329ceed70e5188829e7c8ab0b2",
+  "pdf_sha256": "cf95127cf01fce9766d179adf42dbf483a9ee714e7c67620042194fc54ebf556",
+  "prediction_path": "runs/archive/rare_agent_design_fixed/inventory.json",
+  "reference_path": "data/rare/inventory_reference.json",
+  "scope_note": "사용자 제공 RARe.pdf와 동일한 SHA-256. 실험 경계 규칙 개발에 사용된 논문이며 기존 출력의 채점은 개발 진단이다.",
+  "decisions": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "RARE-E01",
+      "reason": "Tables 1–3의 세 지표를 같은 여섯 grid 환경 비교로 묶었다."
+    },
+    {
+      "prediction_id": "E002",
+      "gold_id": "RARE-E02",
+      "reason": "Table 4의 네 연속 제어 과제에서 동일 baseline 구성을 식별했다."
+    },
+    {
+      "prediction_id": "E003",
+      "gold_id": "RARE-E03",
+      "reason": "Table 5의 separate critic 및 Expected SARSA backup 비교를 식별했다."
+    },
+    {
+      "prediction_id": "E004",
+      "gold_id": "RARE-E06",
+      "reason": "Appendix F Table 17의 변화 후 windy grid 비교를 식별했다."
+    },
+    {
+      "prediction_id": "E005",
+      "gold_id": "RARE-E04",
+      "reason": "Appendix C Tables 13–14의 별도 dummy workload 시간 계측을 식별했다."
+    },
+    {
+      "prediction_id": "E006",
+      "gold_id": "RARE-E05",
+      "reason": "Table 16에서 추가 두 과제의 TAAC와 RARe-se 비교를 식별했다."
+    }
+  ],
+  "missed_gold": []
+}

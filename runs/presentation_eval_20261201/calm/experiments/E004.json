@@ -1,0 +1,399 @@
+{
+  "experiment": {
+    "question": "Does removing negative samples or latent regularization from CALM pre-training degrade encoder quality, diversity, and accuracy?",
+    "comparison": "Ablation: full CALM vs w/o negative samples vs w/o negative samples and w/o regularization",
+    "evidence_ids": [
+      "p011_b027",
+      "p012_b001",
+      "p012_b002"
+    ],
+    "design": {
+      "anchor_id": "p011_b027",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "full CALM",
+        "w/o negative samples",
+        "w/o negative samples, w/o regularization"
+      ],
+      "evaluation_units": [
+        "motion files / generated motions"
+      ],
+      "protocol": "Train ablated pre-training variants on the same motion dataset; evaluate concentration coefficient (↓), generation score (↑), and accuracy (↑) as in Table 1 metrics."
+    },
+    "result_evidence": [
+      {
+        "label": "Table 3 pre-training ablation results",
+        "role": "outcome",
+        "pages": [
+          12
+        ]
+      }
+    ],
+    "setup_pages": [
+      11,
+      12
+    ],
+    "visual_pages": [
+      12
+    ],
+    "source_questions": [
+      "Does removing negative samples or latent regularization from CALM pre-training degrade encoder quality, diversity, and accuracy?"
+    ],
+    "result_pages": [
+      12
+    ],
+    "experiment_id": "E004"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "Adding each design element (negative samples, latent regularization) further improves generation quality of the model.",
+        "evidence_ids": [
+          "p011_b028",
+          "p011_b029",
+          "p012_b001",
+          "image:page_012"
+        ],
+        "interpretation": "Table 3 shows monotonic improvement across all three metrics as design elements are added: Concentration decreases (0.35 → 0.24 → 0.23), Generation increases (12.8±0.05 → 15.7±0.07 → 19.8±0.11), Accuracy increases (61% → 62% → 78%). This supports the claim, though the gap between full CALM and w/o negative samples is small for Concentration (0.23 vs 0.24).",
+        "result": "Full CALM: Concentration 0.23, Generation 19.8±0.11, Accuracy 78%. w/o negative samples: Concentration 0.24, Generation 15.7±0.07, Accuracy 62%. w/o negative samples, w/o regularization: Concentration 0.35, Generation 12.8±0.05, Accuracy 61%. Both removals degrade all three metrics; removing both degrades most severely."
+      }
+    ],
+    "conditions": "full CALM; w/o negative samples; w/o negative samples, w/o regularization",
+    "evidence_ids": [
+      "p011_b027",
+      "p011_b028",
+      "p011_b029",
+      "p012_b001",
+      "image:page_012"
+    ],
+    "experiment_id": "E004",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p011_b027",
+          "p011_b028",
+          "p011_b029",
+          "p012_b001",
+          "image:page_012"
+        ],
+        "interpretation": "The ablation isolates two design knobs (negative samples, latent regularization) but does not report a separate condition for removing regularization alone, so the individual contribution of regularization cannot be isolated from the combined removal condition.",
+        "observation": "Only three conditions are reported: full CALM, w/o negative samples, and w/o negative samples + w/o regularization. No 'w/o regularization only' row exists in Table 3."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p011_b022",
+          "p011_b023",
+          "p012_b001",
+          "image:page_012"
+        ],
+        "interpretation": "Accuracy is based on human rater classification of generated motions against reference clips (40 motions, 3 per clip), not an automated classifier; Generation score lacks a defined unit in the supplied text.",
+        "observation": "Accuracy reflects human classification agreement; Generation is a scalar score with ± standard error but no explicit unit or formula provided in the ablation text."
+      }
+    ],
+    "key_results": "Removing negative samples degrades all metrics (Concentration 0.23→0.24, Generation 19.8±0.11→15.7±0.07, Accuracy 78%→62%). Removing both negative samples and latent regularization degrades further (Concentration 0.35, Generation 12.8±0.05, Accuracy 61%). The full model achieves the best encoder quality (lowest concentration), diversity (highest generation), and accuracy (78%).",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p012_b001",
+          "image:page_012"
+        ],
+        "metric": "Concentration",
+        "result": "0.23 (lower is better; encoder concentrability coefficient averaged over motion files). Unit: dimensionless ratio."
+      },
+      {
+        "evidence_ids": [
+          "p012_b001",
+          "image:page_012"
+        ],
+        "metric": "Generation",
+        "result": "19.8±0.11 (higher is better; generation score). Unit: score points."
+      },
+      {
+        "evidence_ids": [
+          "p012_b001",
+          "image:page_012"
+        ],
+        "metric": "Accuracy",
+        "result": "78% (higher is better; mean human classification accuracy over generated motions). Unit: percent."
+      },
+      {
+        "evidence_ids": [
+          "p012_b001",
+          "image:page_012"
+        ],
+        "metric": "Concentration",
+        "result": "0.24 (lower is better). Unit: dimensionless ratio."
+      },
+      {
+        "evidence_ids": [
+          "p012_b001",
+          "image:page_012"
+        ],
+        "metric": "Generation",
+        "result": "15.7±0.07 (higher is better). Unit: score points."
+      },
+      {
+        "evidence_ids": [
+          "p012_b001",
+          "image:page_012"
+        ],
+        "metric": "Accuracy",
+        "result": "62% (higher is better). Unit: percent."
+      },
+      {
+        "evidence_ids": [
+          "p012_b001",
+          "image:page_012"
+        ],
+        "metric": "Concentration",
+        "result": "0.35 (lower is better). Unit: dimensionless ratio."
+      },
+      {
+        "evidence_ids": [
+          "p012_b001",
+          "image:page_012"
+        ],
+        "metric": "Generation",
+        "result": "12.8±0.05 (higher is better). Unit: score points."
+      },
+      {
+        "evidence_ids": [
+          "p012_b001",
+          "image:page_012"
+        ],
+        "metric": "Accuracy",
+        "result": "61% (higher is better). Unit: percent."
+      }
+    ],
+    "metrics": [
+      "Concentration (↓)",
+      "Generation (↑)",
+      "Accuracy (↑)"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        10
+      ],
+      "query": "pre-training hyperparameters (learning rate, batch size, epochs, optimizer) for CALM ablation runs",
+      "reason": "Page 11 was already read and contains no explicit pre-training hyperparameters for the ablation; page 10 or earlier sections may contain the pre-training setup shared by the ablation variants.",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b027",
+          "p011_b028",
+          "p011_b029",
+          "p012_b001",
+          "image:page_012"
+        ],
+        "name": "ablation condition",
+        "unit": "",
+        "value": "full CALM"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b027",
+          "p011_b028",
+          "p011_b029",
+          "p012_b001",
+          "image:page_012"
+        ],
+        "name": "ablation condition",
+        "unit": "",
+        "value": "w/o negative samples"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b027",
+          "p011_b028",
+          "p011_b029",
+          "p012_b001",
+          "image:page_012"
+        ],
+        "name": "ablation condition",
+        "unit": "",
+        "value": "w/o negative samples, w/o regularization"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b028",
+          "p012_b001",
+          "image:page_012"
+        ],
+        "name": "removed component",
+        "unit": "",
+        "value": "negative samples from discriminator training"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b028",
+          "p012_b001",
+          "image:page_012"
+        ],
+        "name": "removed component",
+        "unit": "",
+        "value": "latent space regularization term"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b022",
+          "p011_b023",
+          "p012_b001",
+          "image:page_012"
+        ],
+        "name": "reference motions selected for generation evaluation",
+        "unit": "",
+        "value": "40 motions randomly selected from the dataset"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b022",
+          "p011_b023",
+          "p012_b001",
+          "image:page_012"
+        ],
+        "name": "generated motions per reference clip",
+        "unit": "",
+        "value": "3"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b022",
+          "p011_b023",
+          "p012_b001",
+          "image:page_012"
+        ],
+        "name": "initial state sampling",
+        "unit": "",
+        "value": "randomly sampled from the data"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b022",
+          "p011_b023",
+          "p012_b001",
+          "image:page_012"
+        ],
+        "name": "evaluation rater task",
+        "unit": "",
+        "value": "human raters classify each generated motion"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b009",
+          "p011_b010",
+          "p011_b011",
+          "p011_b012",
+          "p011_b013",
+          "p011_b014",
+          "p011_b015",
+          "p011_b016",
+          "p011_b017",
+          "p011_b018",
+          "p011_b019",
+          "p011_b020",
+          "p012_b001",
+          "image:page_012"
+        ],
+        "name": "concentration coefficient formula",
+        "unit": "",
+        "value": "coeff(M) = (sum over Mi,Mj in M of ||E(Mi)-E(Mj)||) / (|M|^2) divided by (sum over Mi in M, Mk in M' of ||E(Mi)-E(Mk)||) / (|M|·|M'|); reported as average over motion files"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p012_b001",
+          "image:page_012"
+        ],
+        "name": "metric direction",
+        "unit": "",
+        "value": "Concentration ↓, Generation ↑, Accuracy ↑"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b027",
+          "p011_b028",
+          "p011_b029",
+          "p012_b001",
+          "image:page_012"
+        ],
+        "name": "evaluation phase",
+        "unit": "",
+        "value": "pre-training phase ablation"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b027",
+          "p011_b028",
+          "p011_b029",
+          "p012_b001",
+          "image:page_012"
+        ],
+        "name": "dataset",
+        "unit": "",
+        "value": "same motion dataset used for pre-training (not further specified in supplied text)"
+      }
+    ],
+    "summary": "Table 3 (page 12) reports pre-training ablation across three conditions. Full CALM achieves Concentration 0.23, Generation 19.8±0.11, Accuracy 78%. Removing negative samples yields 0.24, 15.7±0.07, 62%. Removing both negative samples and latent regularization yields 0.35, 12.8±0.05, 61%. All three metrics degrade monotonically as design elements are removed, supporting the claim that each element improves generation quality. The supplied text does not report pre-training hyperparameters (learning rate, batch size, epochs, optimizer) for these ablation runs, nor a separate 'w/o regularization only' condition.",
+    "unresolved": [
+      "pre-training hyperparameters (learning rate, batch size, number of epochs, optimizer) for the ablation runs are not reported in the supplied text",
+      "exact definition/unit of the Generation score is not provided in the supplied text",
+      "whether the 40-motion / 3-per-clip / human-rater protocol from section C.2 applies identically to the Table 3 ablation is not explicitly confirmed",
+      "no separate condition for removing latent regularization alone is reported, so its individual effect cannot be isolated"
+    ]
+  },
+  "text_coverage_pages": [
+    11,
+    12
+  ],
+  "image_ids": [
+    "image:page_012",
+    "image:page_011"
+  ],
+  "tool_history": [
+    {
+      "requested_action": {
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "pages": [
+          11
+        ],
+        "query": "any training hyperparameters (learning rate, batch size, epochs, optimizer) for the pre-training ablation in Appendix E.1",
+        "reason": "No explicit pre-training hyperparameters for the ablation are visible in the supplied text; page 11 may contain setup details before section E.1.",
+        "tool": "read_pages"
+      },
+      "result": {
+        "tool": "read_pages",
+        "pages": [
+          11
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "experiment": {
+    "question": "Can the CALM low-level controller transition naturally between skills on demand in a long episode?",
+    "comparison": "Sequential skill transitions within a single long CALM episode",
+    "evidence_ids": [
+      "p011_b030",
+      "p013_b001",
+      "p013_b002",
+      "p013_b003",
+      "p013_b004",
+      "p013_b005",
+      "p013_b006"
+    ],
+    "design": {
+      "anchor_id": "p011_b030",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "idle/battle ready",
+        "sprint",
+        "walk slow",
+        "bounce walking",
+        "attack combo",
+        "shield charge",
+        "sword swipe left",
+        "walk backward",
+        "kick",
+        "run forward shield raised",
+        "turn left",
+        "roar hands up",
+        "crouch idle",
+        "crouch walk"
+      ],
+      "evaluation_units": [
+        "3-second motion segments in a single long episode"
+      ],
+      "protocol": "Run the low-level policy on a long episode; every 3 seconds sample a new motion clip from the reference dataset and condition the low-level policy on its latent; record sequential transitions."
+    },
+    "result_evidence": [
+      {
+        "label": "Figure 7 sequential skill transitions",
+        "role": "outcome",
+        "pages": [
+          13
+        ]
+      }
+    ],
+    "setup_pages": [
+      11,
+      12
+    ],
+    "visual_pages": [
+      13
+    ],
+    "source_questions": [
+      "Can the CALM low-level controller transition naturally between skills on demand in a long episode?"
+    ],
+    "result_pages": [
+      13
+    ],
+    "experiment_id": "E005"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "CALM의 저수준 컨트롤러가 자연스럽고 요구에 따라 기술 간 전환을 수행할 수 있다",
+        "evidence_ids": [
+          "p011_b030",
+          "p012_b008",
+          "p013_b006"
+        ],
+        "interpretation": "저자 주장은 p011_b030의 실험 설계 문장과 p012_b008의 'Figure 7에서 에이전트가 복잡한 동작 간 전환을 학습한다'는 진술, 그리고 p013_b006의 Figure 7 캡션(단일 장기 에피소드에서 3초마다 새로운 동작을 샘플링해 순차적으로 수행)에 의해 뒷받침된다. 정량적 성공/실패 지표가 보고되지 않아 지원 정도는 정성적 시연 수준에 국한된다.",
+        "result": "Figure 7의 15개 3초 세그먼트가 단일 장기 에피소드에서 순차적으로 수행된 기술 전환을 시각적으로 보여준다."
+      }
+    ],
+    "conditions": "단일 장기 에피소드에서 3초마다 참조 데이터셋에서 새로운 모션 클립을 샘플링하고 저수준 정책을 해당 잠재 표현으로 조건화하여 순차적 기술 전환을 기록함",
+    "evidence_ids": [
+      "p011_b030",
+      "p012_b004",
+      "p012_b008",
+      "p013_b006"
+    ],
+    "experiment_id": "E005",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p011_b030",
+          "p012_b008",
+          "p013_b006"
+        ],
+        "interpretation": "전환의 자연스러움이나 성공 여부를 정량화한 지표(예: 전환 실패률, 프레임 단위 연속성, 인간 평가 점수)가 보고되지 않았으며, Figure 7은 정성적 시연만 제공한다.",
+        "observation": "Figure 7 캡션과 p012_b008은 전환이 발생했음을 서술하지만, 측정 가능한 결과 수치는 없다."
+      }
+    ],
+    "key_results": "단일 장기 에피소드에서 3초마다 새로운 모션 클립을 샘플링해 저수준 정책을 조건화한 결과, Figure 7에 idle/battle ready, sprint, walk slow, bounce walking, attack combo, shield charge, sword swipe left, walk backward, kick, run forward shield raised, turn left, roar hands up, crouch idle, crouch walk 등 15개 기술이 순차적으로 수행된 시연이 제시되었다. p012_b008은 '에이전트가 복잡한 동작 간 전환을 학습했다'고 서술한다. 정량적 성공/실패 지표는 보고되지 않았다.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p013_b001",
+          "p013_b002",
+          "p013_b003",
+          "p013_b004",
+          "p013_b005",
+          "p013_b006"
+        ],
+        "metric": "시연된 기술(3초 세그먼트)",
+        "result": "15개 기술이 단일 장기 에피소드에서 순차적으로 수행됨: (a) Idle, battle ready; (b) Sprint; (c) Walk slow; (d) Bounce walking; (e) Attack combo; (f) Shield charge; (g) Sword swipe left; (h) Attack combo; (i) Walk backward; (j) Kick; (k) Run forward, shield raised; (l) Turn left; (m) Roar, hands up; (n) Crouch, idle; (o) Crouch, walk"
+      },
+      {
+        "evidence_ids": [
+          "p012_b008"
+        ],
+        "metric": "전환 학습 여부(저자 서술)",
+        "result": "에이전트가 복잡한 동작 간 전환을 학습함(정량적 수치 미제공)"
+      }
+    ],
+    "metrics": [
+      "시연된 기술(3초 세그먼트)",
+      "전환 학습 여부(저자 서술)"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        11
+      ],
+      "query": "E.2 Skill transitions 섹션의 전체 텍스트와 실험 설정(에피소드 길이, 샘플링 간격, 데이터셋, 시드 등)을 확인하기 위해 페이지 11을 다시 읽는다.",
+      "reason": "E.2 섹션의 시작 부분(p011_b030)이 페이지 11 하단에서 잘려 있어, 실험의 구체적 설정(예: 에피소드 길이, 시드, 데이터셋 세부사항)을 누락 없이 확인하기 위해 페이지 11 전체를 재확인해야 한다.",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b030",
+          "p012_b004",
+          "p013_b006"
+        ],
+        "name": "실행 모드",
+        "unit": "",
+        "value": "저수준 정책을 단일 장기 에피소드에서 실행"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b006"
+        ],
+        "name": "모션 클립 샘플링 간격",
+        "unit": "초",
+        "value": "3"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b030",
+          "p012_b004",
+          "p013_b006"
+        ],
+        "name": "조건화 대상",
+        "unit": "",
+        "value": "샘플된 모션 클립의 해당 잠재 표현"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b030",
+          "p012_b004"
+        ],
+        "name": "모션 클립 출처",
+        "unit": "",
+        "value": "참조 데이터셋"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b006"
+        ],
+        "name": "에피소드 구성",
+        "unit": "",
+        "value": "단일 장기 에피소드에서 모션을 순차적으로 수행"
+      },
+      {
+        "applies_to": "idle/battle ready",
+        "evidence_ids": [
+          "p013_b001",
+          "p013_b006"
+        ],
+        "name": "시연 기술",
+        "unit": "",
+        "value": "Idle, battle ready"
+      },
+      {
+        "applies_to": "sprint",
+        "evidence_ids": [
+          "p013_b002",
+          "p013_b006"
+        ],
+        "name": "시연 기술",
+        "unit": "",
+        "value": "Sprint"
+      },
+      {
+        "applies_to": "walk slow",
+        "evidence_ids": [
+          "p013_b003",
+          "p013_b006"
+        ],
+        "name": "시연 기술",
+        "unit": "",
+        "value": "Walk slow"
+      },
+      {
+        "applies_to": "bounce walking",
+        "evidence_ids": [
+          "p013_b004",
+          "p013_b006"
+        ],
+        "name": "시연 기술",
+        "unit": "",
+        "value": "Bounce walking"
+      },
+      {
+        "applies_to": "attack combo",
+        "evidence_ids": [
+          "p013_b004",
+          "p013_b006"
+        ],
+        "name": "시연 기술",
+        "unit": "",
+        "value": "Attack combo"
+      },
+      {
+        "applies_to": "shield charge",
+        "evidence_ids": [
+          "p013_b004",
+          "p013_b006"
+        ],
+        "name": "시연 기술",
+        "unit": "",
+        "value": "Shield charge"
+      },
+      {
+        "applies_to": "sword swipe left",
+        "evidence_ids": [
+          "p013_b005",
+          "p013_b006"
+        ],
+        "name": "시연 기술",
+        "unit": "",
+        "value": "Sword swipe left"
+      },
+      {
+        "applies_to": "attack combo",
+        "evidence_ids": [
+          "p013_b005",
+          "p013_b006"
+        ],
+        "name": "시연 기술",
+        "unit": "",
+        "value": "Attack combo"
+      },
+      {
+        "applies_to": "walk backward",
+        "evidence_ids": [
+          "p013_b005",
+          "p013_b006"
+        ],
+        "name": "시연 기술",
+        "unit": "",
+        "value": "Walk backward"
+      },
+      {
+        "applies_to": "kick",
+        "evidence_ids": [
+          "p013_b005",
+          "p013_b006"
+        ],
+        "name": "시연 기술",
+        "unit": "",
+        "value": "Kick"
+      },
+      {
+        "applies_to": "run forward shield raised",
+        "evidence_ids": [
+          "p013_b005",
+          "p013_b006"
+        ],
+        "name": "시연 기술",
+        "unit": "",
+        "value": "Run forward, shield raised"
+      },
+      {
+        "applies_to": "turn left",
+        "evidence_ids": [
+          "p013_b005",
+          "p013_b006"
+        ],
+        "name": "시연 기술",
+        "unit": "",
+        "value": "Turn left"
+      },
+      {
+        "applies_to": "roar hands up",
+        "evidence_ids": [
+          "p013_b005",
+          "p013_b006"
+        ],
+        "name": "시연 기술",
+        "unit": "",
+        "value": "Roar, hands up"
+      },
+      {
+        "applies_to": "crouch idle",
+        "evidence_ids": [
+          "p013_b005",
+          "p013_b006"
+        ],
+        "name": "시연 기술",
+        "unit": "",
+        "value": "Crouch, idle"
+      },
+      {
+        "applies_to": "crouch walk",
+        "evidence_ids": [
+          "p013_b005",
+          "p013_b006"
+        ],
+        "name": "시연 기술",
+        "unit": "",
+        "value": "Crouch, walk"
+      }
+    ],
+    "summary": "CALM 저수준 컨트롤러는 단일 장기 에피소드에서 3초마다 참조 데이터셋의 새로운 모션 클립을 샘플링해 해당 잠재 표현으로 조건화함으로써, idle/battle ready부터 crouch walk까지 15개 기술을 순차적으로 자연스럽게 전환할 수 있음을 Figure 7로 시연했다. p012_b008은 이를 '복잡한 동작 간 전환 학습'으로 서술하지만, 정량적 성공/실패 지표는 보고되지 않아 정성적 시연 수준에 그친다.",
+    "unresolved": [
+      "에피소드 총 길이(초 또는 프레임)",
+      "참조 데이터셋의 구체적 이름/구성",
+      "무작위 시드",
+      "저수준 정책의 네트워크 아키텍처 및 하이퍼파라미터",
+      "전환 자연스러움을 평가한 정량적 지표(예: 인간 평가 점수, 전환 실패률)"
+    ]
+  },
+  "text_coverage_pages": [
+    11,
+    12,
+    13
+  ],
+  "image_ids": [
+    "image:page_013"
+  ],
+  "tool_history": []
+}

@@ -1,0 +1,352 @@
+{
+  "experiment": {
+    "question": "이력서 품질 개선에 대한 콜백 수익률이 인종에 따라 다른가(예측 품질 측정, Panel B)",
+    "comparison": "예측 콜백 기반 품질(고 vs 저, 상위/하위 중간값) × 인종 이름",
+    "evidence_ids": [
+      "p011_b004",
+      "p011_b006",
+      "p011_b009"
+    ],
+    "design": {
+      "anchor_id": "p011_b004",
+      "separate_comparison": "predicted-quality classification vs subjective-quality classification (Table 4 Panel A)",
+      "varied_conditions": [
+        "예측 고품질(상위 중간값)",
+        "예측 저품질(하위 중간값)"
+      ],
+      "evaluation_units": [
+        "예측 품질 세포별 이력서(White 고 816, White 저 822, AA 고 814, AA 저 819)"
+      ],
+      "protocol": "이력서 1/3 무작위 표본으로 콜백 더미를 이력서 특성·성별·도시·직종·직무 요구 사항에 대한 probit로 추정, 나머지 2/3에 대해 예측 콜백 산출 후 중간값으로 고/저 품질 분류, 인종 내 품질 그룹 간 비율 검정."
+    },
+    "result_evidence": [
+      {
+        "label": "Panel B: White 7.18% → 13.60%, 차이 6.42%p(p=0.0000); African-American 5.37% → 8.60%, 차이 3.23%p(p=0.0104); 고/저 비율 White 1.89 vs African-American 1.60",
+        "role": "outcome",
+        "pages": [
+          11
+        ]
+      },
+      {
+        "label": "아프리카계 미국인도 예측 품질에 유의미하게 반응하나 백인보다 수익률이 낮음",
+        "role": "outcome",
+        "pages": [
+          11
+        ]
+      }
+    ],
+    "setup_pages": [
+      10,
+      11
+    ],
+    "visual_pages": [
+      11
+    ],
+    "source_questions": [
+      "이력서 품질 개선에 대한 콜백 수익률이 인종에 따라 다른가(예측 품질 측정, Panel B)"
+    ],
+    "result_pages": [
+      11
+    ],
+    "experiment_id": "E003"
+  },
+  "status": "finished",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "예측 품질 분류에서도 백인은 고품질 대비 저품질에서 콜백률이 유의미하게 상승하며(7.18% → 13.60%, 차이 6.42%p, p=0.0000), 아프리카계 미국인도 유의미하게 상승하나(5.37% → 8.60%, 차이 3.23%p, p=0.0104) 백인보다 수익률이 낮다(비율 1.89 vs 1.60).",
+        "evidence_ids": [
+          "p011_b004",
+          "p011_b006",
+          "p011_b009"
+        ],
+        "interpretation": "Panel B 결과는 주관적 품질(Panel A)과 질적으로 유사하게 나타나며, 인종 간 품질 수익률 격차가 예측 품질 측정에서도 유지됨을 보여준다. 단, 이는 관찰적 현장실험 결과이며 인종 간 차이의 인과적 원인을 단독으로 입증하지는 않는다.",
+        "result": "White: 7.18% → 13.60%, diff 6.42%p (p=0.0000), ratio 1.89; African-American: 5.37% → 8.60%, diff 3.23%p (p=0.0104), ratio 1.60."
+      }
+    ],
+    "conditions": "예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값) × 인종 이름(White, African-American)",
+    "evidence_ids": [
+      "p011_b004",
+      "p011_b006",
+      "p011_b009"
+    ],
+    "experiment_id": "E003",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p011_b004",
+          "p011_b006",
+          "p011_b009"
+        ],
+        "interpretation": "표본 크기(괄호 내 수치)는 메모에서 명시되지만, 비율 검정의 표준오차나 신뢰구간은 보고되지 않아 효과 크기의 정밀도를 직접 평가하기 어렵다.",
+        "observation": "표본 수만 보고되고 검정 통계량의 세부값(표준오차, 신뢰구간 등)은 누락됨."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p011_b004",
+          "p011_b006",
+          "p011_b009"
+        ],
+        "interpretation": "예측 품질은 1/3 표본으로 추정된 probit 계수를 기반으로 한 모델 기반 분류이므로, 주관적 품질 분류와는 다른 측정 오차 구조를 가질 수 있다.",
+        "observation": "예측 품질은 직접 관찰된 속성이 아닌 추정된 예측 콜백에 의존함."
+      }
+    ],
+    "key_results": "예측 품질 고/저 그룹 간 콜백률 차이는 백인 6.42%p(p=0.0000), 아프리카계 미국인 3.23%p(p=0.0104)로 두 인종 모두 유의미하게 양수이나, 백인의 고/저 비율(1.89)이 아프리카계 미국인(1.60)보다 높아 인종 간 수익률 격차가 존재한다.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p011_b004",
+          "p011_b006"
+        ],
+        "metric": "콜백률(%)",
+        "result": "White 고품질 13.60, White 저품질 7.18, 차이 6.42%p, p=0.0000, 비율 1.89; African-American 고품질 8.60, African-American 저품질 5.37, 차이 3.23%p, p=0.0104, 비율 1.60."
+      },
+      {
+        "evidence_ids": [
+          "p011_b004",
+          "p011_b006"
+        ],
+        "metric": "발송 이력서 수",
+        "result": "White 고품질 816, White 저품질 822, African-American 고품질 814, African-American 저품질 819."
+      }
+    ],
+    "metrics": [
+      "콜백률(%)",
+      "고/저 비율",
+      "차이(percentage points)",
+      "p-value",
+      "발송 이력서 수"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        11
+      ],
+      "query": "Table 4 Panel B의 전체 수치와 메모, 그리고 본문 해석 단락을 다시 확인하여 누락된 설정이 없는지 검토한다.",
+      "reason": "제공된 페이지 11 이미지와 텍스트가 이미 완전하므로 추가 도구 호출 없이 분석을 마무리한다.",
+      "tool": "finish"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b006",
+          "p011_b009"
+        ],
+        "name": "예측 품질 추정용 표본 비율",
+        "unit": "",
+        "value": "1/3 (random subsample)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b006",
+          "p011_b009"
+        ],
+        "name": "예측 콜백 산출 및 고/저 분류 대상 표본 비율",
+        "unit": "",
+        "value": "2/3 (remaining resumes)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b006",
+          "p011_b009"
+        ],
+        "name": "고/저 품질 분류 기준",
+        "unit": "",
+        "value": "예측 콜백의 중간값(median)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b006",
+          "p011_b009"
+        ],
+        "name": "추정 모형",
+        "unit": "",
+        "value": "probit regression of callback dummy"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b006",
+          "p011_b009"
+        ],
+        "name": "회귀 통제 변수",
+        "unit": "",
+        "value": "이력서 특성(Table 3), 성별 더미, 도시 더미, 6개 직종 더미, 채용 공고 직무 요구 사항 더미 벡터"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b006",
+          "p011_b009"
+        ],
+        "name": "검정 방법",
+        "unit": "",
+        "value": "인종 내 품질 그룹 간 비율 검정(test of proportion)"
+      },
+      {
+        "applies_to": "예측 고품질(상위 중간값)",
+        "evidence_ids": [
+          "p011_b004",
+          "p011_b006"
+        ],
+        "name": "White 발송 이력서 수",
+        "unit": "",
+        "value": "816"
+      },
+      {
+        "applies_to": "예측 저품질(하위 중간값)",
+        "evidence_ids": [
+          "p011_b004",
+          "p011_b006"
+        ],
+        "name": "White 발송 이력서 수",
+        "unit": "",
+        "value": "822"
+      },
+      {
+        "applies_to": "예측 고품질(상위 중간값)",
+        "evidence_ids": [
+          "p011_b004",
+          "p011_b006"
+        ],
+        "name": "African-American 발송 이력서 수",
+        "unit": "",
+        "value": "814"
+      },
+      {
+        "applies_to": "예측 저품질(하위 중간값)",
+        "evidence_ids": [
+          "p011_b004",
+          "p011_b006"
+        ],
+        "name": "African-American 발송 이력서 수",
+        "unit": "",
+        "value": "819"
+      },
+      {
+        "applies_to": "예측 고품질(상위 중간값)",
+        "evidence_ids": [
+          "p011_b004",
+          "p011_b006"
+        ],
+        "name": "White 콜백률",
+        "unit": "%",
+        "value": "13.60"
+      },
+      {
+        "applies_to": "예측 저품질(하위 중간값)",
+        "evidence_ids": [
+          "p011_b004",
+          "p011_b006"
+        ],
+        "name": "White 콜백률",
+        "unit": "%",
+        "value": "7.18"
+      },
+      {
+        "applies_to": "예측 고품질(상위 중간값)",
+        "evidence_ids": [
+          "p011_b004",
+          "p011_b006"
+        ],
+        "name": "African-American 콜백률",
+        "unit": "%",
+        "value": "8.60"
+      },
+      {
+        "applies_to": "예측 저품질(하위 중간값)",
+        "evidence_ids": [
+          "p011_b004",
+          "p011_b006"
+        ],
+        "name": "African-American 콜백률",
+        "unit": "%",
+        "value": "5.37"
+      },
+      {
+        "applies_to": "예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값)",
+        "evidence_ids": [
+          "p011_b004",
+          "p011_b006"
+        ],
+        "name": "White 콜백률 차이",
+        "unit": "percentage points",
+        "value": "6.42"
+      },
+      {
+        "applies_to": "예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값)",
+        "evidence_ids": [
+          "p011_b004",
+          "p011_b006"
+        ],
+        "name": "White p-value",
+        "unit": "",
+        "value": "0.0000"
+      },
+      {
+        "applies_to": "예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값)",
+        "evidence_ids": [
+          "p011_b004",
+          "p011_b006"
+        ],
+        "name": "White 고/저 비율",
+        "unit": "",
+        "value": "1.89"
+      },
+      {
+        "applies_to": "예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값)",
+        "evidence_ids": [
+          "p011_b004",
+          "p011_b006"
+        ],
+        "name": "African-American 콜백률 차이",
+        "unit": "percentage points",
+        "value": "3.23"
+      },
+      {
+        "applies_to": "예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값)",
+        "evidence_ids": [
+          "p011_b004",
+          "p011_b006"
+        ],
+        "name": "African-American p-value",
+        "unit": "",
+        "value": "0.0104"
+      },
+      {
+        "applies_to": "예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값)",
+        "evidence_ids": [
+          "p011_b004",
+          "p011_b006"
+        ],
+        "name": "African-American 고/저 비율",
+        "unit": "",
+        "value": "1.60"
+      }
+    ],
+    "summary": "Table 4 Panel B는 예측 콜백 기반 이력서 품질(고/저, 중간값 기준)과 인종 이름(White, African-American)을 교차한 비교 설계이다. 1/3 표본으로 probit을 추정해 나머지 2/3의 예측 콜백을 산출하고 중간값으로 고/저를 나눈 후, 인종 내 품질 그룹 간 비율 검정을 수행한다. 결과는 백인(7.18%→13.60%, diff 6.42%p, p=0.0000, 비율 1.89)과 아프리카계 미국인(5.37%→8.60%, diff 3.23%p, p=0.0104, 비율 1.60) 모두 예측 품질 개선에 유의미하게 반응하나, 백인의 수익률이 더 크다는 점을 보여준다. 주관적 품질(Panel A)과 질적으로 유사하나 인종 간 격차는 유지된다.",
+    "unresolved": [
+      "비율 검정의 표준오차, 신뢰구간, z/t 통계량 등 세부 검정 통계량이 보고되지 않음.",
+      "예측 품질 분류 시 동점자(median 값과 동일한 예측 콜백) 처리 규칙이 명시되지 않음."
+    ]
+  },
+  "text_coverage_pages": [
+    10,
+    11
+  ],
+  "image_ids": [
+    "image:page_011"
+  ],
+  "tool_history": []
+}

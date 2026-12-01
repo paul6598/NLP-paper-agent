@@ -1,0 +1,305 @@
+{
+  "version": "scorecard-judge-v1.1",
+  "judge_model": "particle-ai/particle-1:free",
+  "generator": "nvidia/nemotron-3.5-super-vl:free",
+  "paper_id": "calm",
+  "run": "/gpfs/home1/paul6598/NLP/team_project/runs/presentation_eval_20261201/calm",
+  "scorecard_sha256": "1eaa37f64a8121278bbfe5928fa21f6cafe3a3eb974010edbc395391348bb5bb",
+  "discovery": {
+    "paper_id": "calm",
+    "status": "development_draft",
+    "metric_scope": "experiment_discovery_one_to_one",
+    "tp": 9,
+    "fp": 1,
+    "fn": 4,
+    "precision": 0.9,
+    "recall": 0.6923076923076923,
+    "f1": 0.782608695652174,
+    "matches": [
+      {
+        "prediction_id": "E001",
+        "gold_id": "CALM-E09"
+      },
+      {
+        "prediction_id": "E003",
+        "gold_id": "CALM-E01"
+      },
+      {
+        "prediction_id": "E004",
+        "gold_id": "CALM-E04"
+      },
+      {
+        "prediction_id": "E005",
+        "gold_id": "CALM-E05"
+      },
+      {
+        "prediction_id": "E006",
+        "gold_id": "CALM-E11"
+      },
+      {
+        "prediction_id": "E007",
+        "gold_id": "CALM-E08"
+      },
+      {
+        "prediction_id": "E008",
+        "gold_id": "CALM-E06"
+      },
+      {
+        "prediction_id": "E009",
+        "gold_id": "CALM-E03"
+      },
+      {
+        "prediction_id": "E010",
+        "gold_id": "CALM-E02"
+      }
+    ],
+    "false_positive_ids": [
+      "E002"
+    ],
+    "false_negative_ids": [
+      "CALM-E10",
+      "CALM-E12",
+      "CALM-E13",
+      "CALM-E14"
+    ],
+    "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+    "reference_sha256": "cfccb7f18e0c5abea11d89dc86742611c8ff73175093c36dc3c8feb3694f45e5",
+    "prediction_sha256": "33dde56f832b423e62b5d4b698ff54c1db6405488a0c6382f13518bdda72a8d7",
+    "pdf_sha256": "913d4ccaceda14a2ca39f7e080e679d948225894f5721aed8d3115551d78d285",
+    "alignment_sha256": "cd8072346c2647198941f2cd2e9cc44d12d7e163e445659810eb30c50af169cc"
+  },
+  "rubric_revision": "2026-11-30-source-reviewed",
+  "not_scored": {},
+  "scope": "whole_paper",
+  "case_status_counts": {
+    "scored": 9,
+    "missed_experiment": 4
+  },
+  "end_to_end": {
+    "analysis": {
+      "earned": 7,
+      "resolved_max": 15,
+      "eligible_max": 15,
+      "unresolved": 0
+    },
+    "settings": {
+      "earned": 0,
+      "resolved_max": 0,
+      "eligible_max": 0,
+      "unresolved": 0
+    },
+    "claim_link": {
+      "earned": 8,
+      "resolved_max": 13,
+      "eligible_max": 13,
+      "unresolved": 0
+    },
+    "role_0_to_2": {
+      "earned": 17,
+      "resolved_max": 26,
+      "eligible_max": 26,
+      "unresolved": 0
+    }
+  },
+  "experiment_macro": {
+    "analysis": {
+      "score": 0.5384615384615384,
+      "lower": 0.5384615384615384,
+      "upper": 0.5384615384615384,
+      "experiments": 13,
+      "unresolved_experiments": 0
+    },
+    "settings": {
+      "score": null,
+      "lower": null,
+      "upper": null,
+      "experiments": 0,
+      "unresolved_experiments": 0
+    },
+    "role_0_to_2": {
+      "score": 1.3076923076923077,
+      "lower": 1.3076923076923077,
+      "upper": 1.3076923076923077,
+      "experiments": 13,
+      "unresolved_experiments": 0
+    }
+  },
+  "available_agent_reports": {
+    "analysis": {
+      "earned": 7,
+      "resolved_max": 11,
+      "eligible_max": 11,
+      "unresolved": 0
+    },
+    "settings": {
+      "earned": 0,
+      "resolved_max": 0,
+      "eligible_max": 0,
+      "unresolved": 0
+    },
+    "claim_link": {
+      "earned": 8,
+      "resolved_max": 9,
+      "eligible_max": 9,
+      "unresolved": 0
+    },
+    "role_0_to_2": {
+      "earned": 17,
+      "resolved_max": 18,
+      "eligible_max": 18,
+      "unresolved": 0
+    }
+  },
+  "rows": [
+    {
+      "gold_id": "CALM-E01",
+      "prediction_id": "E003",
+      "criterion_points": {
+        "CALM-02-C01": 1,
+        "CALM-L01-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "CALM-E01.json",
+      "analysis_sha256": "f0c2e2fbb23ac37c3041c1b6e649cef6beb1c1ecc223c82ab4004ef96fbae675"
+    },
+    {
+      "gold_id": "CALM-E02",
+      "prediction_id": "E010",
+      "criterion_points": {
+        "CALM-R01-C01": 0,
+        "CALM-R01-C02": 0,
+        "CALM-L02-C01": 0
+      },
+      "role_points": 1,
+      "status": "scored",
+      "judgment": "CALM-E02.json",
+      "analysis_sha256": "da24806475ec0ed3807cc1408645d05a80781129a109d581a689118482f28ac1"
+    },
+    {
+      "gold_id": "CALM-E03",
+      "prediction_id": "E009",
+      "criterion_points": {
+        "CALM-R02-C01": 0,
+        "CALM-R02-C01-P02": 0,
+        "CALM-L03-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "CALM-E03.json",
+      "analysis_sha256": "b845b67737a4226e4ac781a800979727f658db0a121d67e47b0ac04c5dd11e75"
+    },
+    {
+      "gold_id": "CALM-E04",
+      "prediction_id": "E004",
+      "criterion_points": {
+        "CALM-03-C01": 1,
+        "CALM-L04-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "CALM-E04.json",
+      "analysis_sha256": "03facd0d1faf7cf74d35cbc84c20ebb16588bc3995a4cea8ae074f93a8afad6e"
+    },
+    {
+      "gold_id": "CALM-E05",
+      "prediction_id": "E005",
+      "criterion_points": {
+        "CALM-R03-C01": 1,
+        "CALM-L05-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "CALM-E05.json",
+      "analysis_sha256": "da271da374c37d19b2e0cd6c030558aaeb8548adb64dc91513315f468fbfa652"
+    },
+    {
+      "gold_id": "CALM-E06",
+      "prediction_id": "E008",
+      "criterion_points": {
+        "CALM-R04-C01": 1,
+        "CALM-L06-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "CALM-E06.json",
+      "analysis_sha256": "ef1271811a24e99a5c0913728ddf751136a1acc02e1756effe04b8b732f66546"
+    },
+    {
+      "gold_id": "CALM-E08",
+      "prediction_id": "E007",
+      "criterion_points": {
+        "CALM-R06-C01": 1,
+        "CALM-L08-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "CALM-E08.json",
+      "analysis_sha256": "c640e332e3147f9bc1feb50db9f3bca71a01bf9b494a0d88215fe51c00fcb82b"
+    },
+    {
+      "gold_id": "CALM-E09",
+      "prediction_id": "E001",
+      "criterion_points": {
+        "CALM-E09-SRC-02": 1,
+        "CALM-E09-SRC-04": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "CALM-E09.json",
+      "analysis_sha256": "62e1ee0d2b4f6bcac842b8fcc424cbd5e9a8aa6db538546147e4d2d373171337"
+    },
+    {
+      "gold_id": "CALM-E10",
+      "prediction_id": null,
+      "criterion_points": {
+        "CALM-E10-SRC-06": 0,
+        "CALM-E10-SRC-08": 0
+      },
+      "role_points": 0,
+      "status": "missed_experiment"
+    },
+    {
+      "gold_id": "CALM-E11",
+      "prediction_id": "E006",
+      "criterion_points": {
+        "CALM-E11-SRC-10": 1,
+        "CALM-E11-SRC-12": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "CALM-E11.json",
+      "analysis_sha256": "e3c1aafcecb9103039948e956649b3111d1b630ca9157f827ca58ad952eb5e1f"
+    },
+    {
+      "gold_id": "CALM-E12",
+      "prediction_id": null,
+      "criterion_points": {
+        "CALM-E12-SRC-14": 0,
+        "CALM-E12-SRC-16": 0
+      },
+      "role_points": 0,
+      "status": "missed_experiment"
+    },
+    {
+      "gold_id": "CALM-E13",
+      "prediction_id": null,
+      "criterion_points": {
+        "CALM-E13-SRC-18": 0,
+        "CALM-E13-SRC-20": 0
+      },
+      "role_points": 0,
+      "status": "missed_experiment"
+    },
+    {
+      "gold_id": "CALM-E14",
+      "prediction_id": null,
+      "criterion_points": {
+        "CALM-E14-SRC-22": 0,
+        "CALM-E14-SRC-24": 0
+      },
+      "role_points": 0,
+      "status": "missed_experiment"
+    }
+  ]
+}

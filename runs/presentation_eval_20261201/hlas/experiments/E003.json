@@ -1,0 +1,506 @@
+{
+  "experiment": {
+    "question": "문제 2(잔해 회피)에서 HLAS-Control 계획자가 100개 무작위 초기 조건에서 NLP와 비교해 목표 도달 및 장애물 회피에서 어떤 성능을 보이는가?",
+    "comparison": "HLAS-Control vs NLP(잔해장 궤적 계획)",
+    "evidence_ids": [
+      "p013_b015",
+      "p013_b033",
+      "p014_b030",
+      "p014_b038",
+      "p014_b039"
+    ],
+    "design": {
+      "anchor_id": "p013_b015",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "HLAS-Control 훈련 정책(문제 1과 동일한 변형)",
+        "NLP(장애물 없음 → 있음 순서로 풀고, 첫 해를 두 번째 풀기의 초기 추측으로 사용)"
+      ],
+      "evaluation_units": [
+        "반경 50±5 deg 준원 상의 100개 무작위 초기 조건(종단 위치 주변)"
+      ],
+      "protocol": "HLAS-Control 변형 사용, 보상 구조 Eq. (10): L=0, Φ=0, Ψ=단말 타원체. C0=5, 스케일 ¯h=1000 m, ¯θ=1 deg, ¯φ=1 deg. 단말 조건: |h−hf|≤500 m, |θ−θf|≤1 deg, |φ−φf|≤1 deg. 장애물 교차 시 조기 종료. 오프라인 훈련 약 16시간(노트북 하드웨어). NLP는 이산점 수에 민감해 수렴 실패 또는 장애물 간 '덫'에 빠짐, 해 탐색 수 분 이상 소요 가능."
+    },
+    "result_evidence": [
+      {
+        "label": "100개 초기 조건 모두 HLAS 계획자가 장애물 교차 없이 허용 오차 내 재진입 위치 도달",
+        "role": "outcome",
+        "pages": [
+          14
+        ]
+      },
+      {
+        "label": "NLP는 일관되게 풀기 어려움, 이산점 수에 따라 수렴 실패, 한 초기 조건에서 작동한 이산점이 다른 초기 조건에서는 작동하지 않음, 장애물 간 '덫'에 빠짐(Fig. 10)",
+        "role": "outcome",
+        "pages": [
+          14
+        ]
+      },
+      {
+        "label": "Fig. 9: 100개 무작위 초기 조건 기준 HLAS 계획자 결과(빨강), 잔해장(연한 빨강 타원), 목표 지점(파랑 점)",
+        "role": "supporting_view",
+        "pages": [
+          14
+        ]
+      },
+      {
+        "label": "Fig. 10: 도전적 초기 조건 기준 HLAS(빨강) vs NLP(회랑) 비교, NLP 궤적은 두 장애물 사이에 갇힘",
+        "role": "supporting_view",
+        "pages": [
+          14
+        ]
+      }
+    ],
+    "setup_pages": [
+      13,
+      14
+    ],
+    "visual_pages": [
+      14
+    ],
+    "source_questions": [
+      "문제 2(잔해 회피)에서 HLAS-Control 계획자가 100개 무작위 초기 조건에서 NLP와 비교해 목표 도달 및 장애물 회피에서 어떤 성능을 보이는가?"
+    ],
+    "result_pages": [
+      14
+    ],
+    "experiment_id": "E003"
+  },
+  "status": "no_new_evidence",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "HLAS-Control은 문제 2(잔해 회피)에서 100개 무작위 초기 조건 모두 장애물 교차 없이 허용 오차 내 재진입 위치에 도달한다.",
+        "evidence_ids": [
+          "p013_b033",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "interpretation": "HLAS-Control이 100/100 성공으로 목표 도달과 장애물 회피를 모두 달성한 반면, NLP는 이산점 수에 따른 수렴 실패와 장애물 간 덫에 빠지는 등 일관되지 못했다. 이는 HLAS-Control이 이 문제에서 NLP보다 우수함을 직접적으로 지지한다.",
+        "result": "HLAS-Control: 100개 초기 조건 모두 성공, 장애물 미교차, 허용 오차 내 도달. NLP: 일관되지 않음, 수렴 실패 및 덫 발생."
+      },
+      {
+        "claim": "NLP는 장애물 없는 문제로 먼저 푼 후 장애물 있는 문제를 두 번째로 풀며 첫 해를 초기 추측으로 사용하는 'warm-start' 절차를 시도했다.",
+        "evidence_ids": [
+          "p014_b030",
+          "p014_b039",
+          "image:page_014"
+        ],
+        "interpretation": "이 방법은 때때로 작동했지만, Fig. 10에서 보듯이 두 장애물 사이에 궤적이 갇혀 경계 조건을 만족하지 못하는 경우가 있었다. 이는 NLP의 수렴 취약성을 보완하는 부차적 방법이며, HLAS-Control의 안정성과 대조된다.",
+        "result": "NLP warm-start: 때때로 작동하지만 두 장애물 간 덫에 갇혀 실패하는 경우도 있음."
+      }
+    ],
+    "conditions": "HLAS-Control 훈련 정책(문제 1과 동일한 변형) vs NLP(장애물 없음 → 있음 순서로 풀고, 첫 해를 두 번째 풀기의 초기 추측으로 사용)",
+    "evidence_ids": [
+      "p013_b015",
+      "p013_b033",
+      "p014_b030",
+      "p014_b038",
+      "p014_b039",
+      "image:page_014"
+    ],
+    "experiment_id": "E003",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p013_b015",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "interpretation": "HLAS-Control의 100개 초기 조건에 대한 개별 성공/실패 비율, 평균 도달 시간, 궤적 길이 등 정량적 수치는 보고되지 않았으며, '모든 초기 조건에서 성공'이라는 질적 진술만 존재한다.",
+        "observation": "HLAS-Control 결과는 100개 초기 조건 모두 성공이라는 서술만 제공되며, 세부 수치 지표는 누락됨."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p013_b033",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "interpretation": "정책은 준정적 잔해장과 목표 상태를 암기한 상태로 훈련되었으며, 동적 장애장이나 임의 맵으로의 일반화는 향후 과제로 남겨둔다.",
+        "observation": "HLAS-Control의 일반화 성능은 이 특정 잔해장 구성에 한정됨."
+      },
+      {
+        "category": "unknown",
+        "evidence_ids": [
+          "p014_b038",
+          "image:page_014"
+        ],
+        "interpretation": "NLP의 전체 성공률(100개 중 몇 개 성공)은 명시되지 않았으며, '일관되지 않음'과 '수 분 이상 소요'라는 질적 설명만 존재한다.",
+        "observation": "NLP의 정확한 성공/실패 횟수와 평균 계산 시간은 보고되지 않음."
+      },
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p014_b030",
+          "image:page_014"
+        ],
+        "interpretation": "Fig. 10은 하나의 도전적 초기 조건만 보여주며, NLP warm-start이 100개 초기 조건 중 몇 개에서 성공/실패했는지 정량적 결과는 제공되지 않는다.",
+        "observation": "NLP warm-start 결과는 단일 대표 사례(Fig. 10)로만 제시됨."
+      }
+    ],
+    "key_results": "HLAS-Control 계획자는 100개 무작위 초기 조건 모두에서 잔해장 교차 없이 허용 오차 내 재진입 위치(hf=24384±1000 m, θf=0±1 deg, φf=50±1 deg)에 도달했다. 반면 NLP는 이산점 수에 민감하게 수렴 실패하거나 장애물 간 '덫'에 갇혀 일관되지 못했으며, 해 탐색에 수 분 이상 소요될 수 있었다. Fig. 9는 100개 HLAS 궤적(빨강)과 잔해장(연한 빨강 타원), 목표 지점(파랑 점)을 보여주고, Fig. 10은 도전적 초기 조건에서 HLAS(빨강)가 목표에 도달하는 반면 NLP(회색)가 두 장애물 사이에 갇히는 모습을 보여준다.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p013_b033",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "metric": "목표 도달 및 장애물 회피 성공 여부",
+        "result": "HLAS-Control: 100개 초기 조건 모두 성공, 장애물 미교차, 허용 오차 내 도달. NLP: 일관되지 않음, 수렴 실패 및 장애물 간 덫 발생(정확한 성공 횟수 미보고)."
+      },
+      {
+        "evidence_ids": [
+          "p014_b030",
+          "p014_b039",
+          "image:page_014"
+        ],
+        "metric": "NLP warm-start 절차 결과",
+        "result": "때때로 작동하지만, 두 장애물 사이에 궤적이 갇혀 경계 조건을 만족하지 못하는 경우도 있음(Fig. 10)."
+      },
+      {
+        "evidence_ids": [
+          "p014_b038",
+          "image:page_014"
+        ],
+        "metric": "NLP 계산 시간",
+        "result": "각 NLP 솔루션이 수 분 이상 소요될 수 있으며, 솔버가 '덫'에 빠지면 더 오래 걸림."
+      }
+    ],
+    "metrics": [
+      "목표 도달 및 장애물 회피 성공 여부",
+      "NLP warm-start 절차 결과",
+      "NLP 계산 시간"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        14
+      ],
+      "query": "Fig. 9와 Fig. 10의 전체 캡션 및 주변 텍스트를 다시 확인하여 HLAS-Control의 100개 초기 조건 결과와 NLP의 구체적 실패 사례를 누락 없이 추출",
+      "reason": "제공된 페이지 14 이미지와 텍스트가 일부 단편화되어 있어, Fig. 9/10의 완전한 시각 정보와 관련 본문을 한 번 더 정밀히 검토하여 누락된 정량적 세부사항을 확인할 필요가 있다.",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b015",
+          "p013_b033",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "훈련 정책 변형",
+        "unit": "",
+        "value": "HLAS-Control"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b015",
+          "p013_b033",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "보상 구조 Eq. (10) 항 L",
+        "unit": "",
+        "value": "0"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b015",
+          "p013_b033",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "보상 구조 Eq. (10) 항 Φ",
+        "unit": "",
+        "value": "0"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b015",
+          "p013_b033",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "보상 구조 Eq. (10) 항 Ψ",
+        "unit": "",
+        "value": "단말 타원체"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b033",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "C0",
+        "unit": "",
+        "value": "5"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b033",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "고도 스케일 ¯h",
+        "unit": "m",
+        "value": "1000"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b033",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "경도 스케일 ¯θ",
+        "unit": "deg",
+        "value": "1"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b033",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "위도 스케일 ¯φ",
+        "unit": "deg",
+        "value": "1"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b033",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "단말 조건 고도 허용 오차 |h−hf|",
+        "unit": "m",
+        "value": "≤500"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b033",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "단말 조건 경도 허용 오차 |θ−θf|",
+        "unit": "deg",
+        "value": "≤1"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b033",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "단말 조건 위도 허용 오차 |φ−φf|",
+        "unit": "deg",
+        "value": "≤1"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b015",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "종단 고도 hf",
+        "unit": "m",
+        "value": "24384 ± 1000"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b015",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "종단 경도 θf",
+        "unit": "deg",
+        "value": "0 ± 1"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b015",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "종단 위도 φf",
+        "unit": "deg",
+        "value": "50 ± 1"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b015",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "초기 위치 분포",
+        "unit": "deg",
+        "value": "반경 50 ± 5 준원(종단 위치 주변)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b015",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "초기 고도 h0",
+        "unit": "m",
+        "value": "79248 ± 2000"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b015",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "초기 속도 v0",
+        "unit": "m/s",
+        "value": "7802 ± 100"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b015",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "초기 비행 경로 각 γ",
+        "unit": "deg",
+        "value": "−1 ± 1"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b015",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "초기 진행 방향 ψ0 오차",
+        "unit": "deg",
+        "value": "종단 지점을 향하도록 설정, ±5 오차"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b033",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "오프라인 훈련 시간",
+        "unit": "시간",
+        "value": "약 16(노트북 하드웨어)"
+      },
+      {
+        "applies_to": "HLAS-Control",
+        "evidence_ids": [
+          "p013_b015",
+          "p013_b033",
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "장애물 교차 시 처리",
+        "unit": "",
+        "value": "조기 종료"
+      },
+      {
+        "applies_to": "NLP",
+        "evidence_ids": [
+          "p014_b030",
+          "p014_b039",
+          "image:page_014"
+        ],
+        "name": "해 풀이 순서",
+        "unit": "",
+        "value": "장애물 없음 → 장애물 있음(첫 해를 두 번째 풀기의 초기 추측으로 사용)"
+      },
+      {
+        "applies_to": "NLP",
+        "evidence_ids": [
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "수렴 민감도 요인",
+        "unit": "",
+        "value": "이산점 수(너무 크거나 작으면 수렴 실패)"
+      },
+      {
+        "applies_to": "NLP",
+        "evidence_ids": [
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "초기 조건 간 이산점 재사용 가능성",
+        "unit": "",
+        "value": "한 초기 조건에서 작동한 이산점이 다른 초기 조건에서 작동하지 않을 수 있음"
+      },
+      {
+        "applies_to": "NLP",
+        "evidence_ids": [
+          "p014_b038",
+          "image:page_014"
+        ],
+        "name": "해 탐색 소요 시간",
+        "unit": "분",
+        "value": "수 분 이상(솔버가 '덫'에 빠지면 더 오래)"
+      }
+    ],
+    "summary": "문제 2(잔해 회피)에서 HLAS-Control은 100개 무작위 초기 조건 모두에서 잔해장 교차 없이 허용 오차 내 재진입 위치에 도달했다. NLP는 이산점 수에 민감해 수렴 실패나 장애물 간 '덫'에 빠지는 등 일관되지 못했으며, 해 탐색에 수 분 이상 소요될 수 있었다. Fig. 9는 100개 HLAS 궤적(빨강)과 잔해장(연한 빨강 타원), 목표 지점(파랑 점)을 보여주고, Fig. 10은 도전적 초기 조건에서 HLAS(빨강)가 목표에 도달하는 반면 NLP(회색)가 두 장애물 사이에 갇히는 모습을 보여준다.",
+    "unresolved": [
+      "HLAS-Control의 100개 초기 조건에 대한 개별 성공/실패 비율, 평균 도달 시간, 궤적 길이 등 정량적 수치 미보고",
+      "NLP의 전체 성공/실패 횟수(100개 중 몇 개) 미보고",
+      "NLP warm-start의 100개 초기 조건별 성공/실패 횟수 미보고"
+    ]
+  },
+  "text_coverage_pages": [
+    13,
+    14
+  ],
+  "image_ids": [
+    "image:page_014"
+  ],
+  "tool_history": [
+    {
+      "requested_action": {
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "pages": [
+          14
+        ],
+        "query": "Fig. 9와 Fig. 10의 전체 캡션 및 주변 텍스트를 다시 확인하여 HLAS-Control의 100개 초기 조건 결과와 NLP의 구체적 실패 사례를 누락 없이 추출",
+        "reason": "제공된 페이지 14 이미지와 텍스트가 일부 단편화되어 있어, Fig. 9/10의 완전한 시각 정보와 관련 본문을 한 번 더 정밀히 검토하여 누락된 정량적 세부사항을 확인할 필요가 있다.",
+        "tool": "read_pages"
+      },
+      "result": {
+        "tool": "read_pages",
+        "pages": []
+      }
+    }
+  ]
+}

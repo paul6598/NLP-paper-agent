@@ -1,0 +1,1940 @@
+{
+  "schema_version": "reported-settings-v1",
+  "paper_id": "pixels",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": true,
+  "scope": "PDF-explicit configurable settings and concrete protocol choices applied to the reference experiments. Measured outcomes, algebraic derivations, unspecified defaults and unrelated experiments are excluded.",
+  "pdf_sha256": "1acc1663742b364fa782a4bca8326c13af9ce8696085443c01a27c6a46457d58",
+  "inventory_sha256": "e510662fe34fb9fa7c556d8f569997035446fdbe586b868368337bbb372ea6fb",
+  "reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "source_note": "Architecture, match split and training are inputs. Counts after data filtering, classification scores and GPU hours are measured outcomes. PDF pp. 5–6 were checked again to bind the loss, gradient clipping, augmentation and shared data sampling conditions.",
+  "settings": [
+    {
+      "id": "PIXELS-S001",
+      "name": "observation window",
+      "value": "4.5",
+      "unit": "s",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02",
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "§3.2–3.3 window & match split"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S002",
+      "name": "frames per observation",
+      "value": "16",
+      "unit": "frame",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02",
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "§3.2–3.3 window & match split"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S003",
+      "name": "original frame rate",
+      "value": "30",
+      "unit": "fps",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02",
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "§3.2–3.3 window & match split"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S004",
+      "name": "frame stride",
+      "value": "9",
+      "unit": "frame",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02",
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "§3.2–3.3 window & match split"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S005",
+      "name": "split unit",
+      "value": "match",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02",
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "§3.2–3.3 window & match split"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S006",
+      "name": "training matches",
+      "value": "45",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02",
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "§3.2–3.3 window & match split"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S007",
+      "name": "validation matches",
+      "value": "9",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02",
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "§3.2–3.3 window & match split"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S008",
+      "name": "test matches",
+      "value": "10",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02",
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "§3.2–3.3 window & match split"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S009",
+      "name": "number of activity classes",
+      "value": "10",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02",
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "§3.2–3.3 window & match split"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S010",
+      "name": "graph depth",
+      "value": "20",
+      "unit": "",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ],
+      "condition_aliases": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "tracking (GIN + MaxPool + Positional edges)"
+      ]
+    },
+    {
+      "id": "PIXELS-S011",
+      "name": "node feature dimension",
+      "value": "8",
+      "unit": "",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ],
+      "condition_aliases": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "tracking (GIN + MaxPool + Positional edges)"
+      ]
+    },
+    {
+      "id": "PIXELS-S012",
+      "name": "node embedding dimension",
+      "value": "128",
+      "unit": "",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ],
+      "condition_aliases": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "tracking (GIN + MaxPool + Positional edges)"
+      ]
+    },
+    {
+      "id": "PIXELS-S013",
+      "name": "activation",
+      "value": "ReLU",
+      "unit": "",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ],
+      "condition_aliases": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "tracking (GIN + MaxPool + Positional edges)"
+      ]
+    },
+    {
+      "id": "PIXELS-S014",
+      "name": "residual connections",
+      "value": "on",
+      "unit": "",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ],
+      "condition_aliases": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "tracking (GIN + MaxPool + Positional edges)"
+      ]
+    },
+    {
+      "id": "PIXELS-S015",
+      "name": "normalization",
+      "value": "layer normalization",
+      "unit": "",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ],
+      "condition_aliases": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "tracking (GIN + MaxPool + Positional edges)"
+      ]
+    },
+    {
+      "id": "PIXELS-S016",
+      "name": "spatial pooling",
+      "value": "mean pooling",
+      "unit": "",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ],
+      "condition_aliases": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "tracking (GIN + MaxPool + Positional edges)"
+      ]
+    },
+    {
+      "id": "PIXELS-S017",
+      "name": "classifier layers",
+      "value": "2",
+      "unit": "",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ],
+      "condition_aliases": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "tracking (GIN + MaxPool + Positional edges)"
+      ]
+    },
+    {
+      "id": "PIXELS-S018",
+      "name": "classifier hidden dimension",
+      "value": "256",
+      "unit": "",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ],
+      "condition_aliases": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "tracking (GIN + MaxPool + Positional edges)"
+      ]
+    },
+    {
+      "id": "PIXELS-S019",
+      "name": "classifier output dimension",
+      "value": "10",
+      "unit": "",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ],
+      "condition_aliases": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "tracking (GIN + MaxPool + Positional edges)"
+      ]
+    },
+    {
+      "id": "PIXELS-S020",
+      "name": "missing entity sentinel",
+      "value": "-2.0",
+      "unit": "",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ],
+      "condition_aliases": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "tracking (GIN + MaxPool + Positional edges)"
+      ]
+    },
+    {
+      "id": "PIXELS-S021",
+      "name": "missing entity message passing",
+      "value": "excluded",
+      "unit": "",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ],
+      "condition_aliases": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "tracking (GIN + MaxPool + Positional edges)"
+      ]
+    },
+    {
+      "id": "PIXELS-S022",
+      "name": "optimizer",
+      "value": "Adam",
+      "unit": "",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ],
+      "condition_aliases": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "tracking (GIN + MaxPool + Positional edges)"
+      ]
+    },
+    {
+      "id": "PIXELS-S023",
+      "name": "learning rate",
+      "value": "1e-3",
+      "unit": "",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ],
+      "condition_aliases": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "tracking (GIN + MaxPool + Positional edges)"
+      ]
+    },
+    {
+      "id": "PIXELS-S024",
+      "name": "learning rate scheduler",
+      "value": "ReduceLROnPlateau",
+      "unit": "",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ],
+      "condition_aliases": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "tracking (GIN + MaxPool + Positional edges)"
+      ],
+      "aliases": [
+        "Scheduler"
+      ]
+    },
+    {
+      "id": "PIXELS-S025",
+      "name": "batch size",
+      "value": "32",
+      "unit": "",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ],
+      "condition_aliases": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "tracking (GIN + MaxPool + Positional edges)"
+      ]
+    },
+    {
+      "id": "PIXELS-S026",
+      "name": "optimizer",
+      "value": "AdamW",
+      "unit": "",
+      "applies_to": "video",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 video models"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S027",
+      "name": "weight decay",
+      "value": "1e-4",
+      "unit": "",
+      "applies_to": "video",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 video models"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S028",
+      "name": "classifier layers",
+      "value": "2",
+      "unit": "",
+      "applies_to": "video",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 video models"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S029",
+      "name": "classifier hidden dimension",
+      "value": "512",
+      "unit": "",
+      "applies_to": "video",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 video models"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S030",
+      "name": "classifier output dimension",
+      "value": "10",
+      "unit": "",
+      "applies_to": "video",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 video models"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S031",
+      "name": "GPU model",
+      "value": "NVIDIA V100 GPU",
+      "unit": "",
+      "applies_to": "video",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 video models"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S032",
+      "name": "training samples per class per epoch",
+      "value": "4000",
+      "unit": "sample",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02",
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 shared video sampling"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "Training, continued"
+        }
+      ],
+      "aliases": [
+        "Weighted random sampling per class per epoch",
+        "samples per class per epoch"
+      ]
+    },
+    {
+      "id": "PIXELS-S033",
+      "name": "training sampling mode",
+      "value": "weighted random sampling",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02",
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 shared video sampling"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S034",
+      "name": "batch size",
+      "value": "64",
+      "unit": "",
+      "applies_to": "frozen video backbone",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 frozen backbones"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S035",
+      "name": "learning rate",
+      "value": "1e-4",
+      "unit": "",
+      "applies_to": "frozen video backbone",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 frozen backbones"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S036",
+      "name": "batch size",
+      "value": "16",
+      "unit": "",
+      "applies_to": "fine-tuned video except VideoMAEv2-B",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 fine-tuned backbones"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S037",
+      "name": "learning rate",
+      "value": "1e-4",
+      "unit": "",
+      "applies_to": "fine-tuned video except VideoMAEv2-B",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 fine-tuned backbones"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S038",
+      "name": "batch size",
+      "value": "8",
+      "unit": "",
+      "applies_to": "fine-tuned VideoMAEv2-B",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 VideoMAEv2-B fine-tuning"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S039",
+      "name": "learning rate",
+      "value": "5e-5",
+      "unit": "",
+      "applies_to": "fine-tuned VideoMAEv2-B",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 VideoMAEv2-B fine-tuning"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S040",
+      "name": "number of seeds",
+      "value": "5",
+      "unit": "seed",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.1 modality comparison"
+        }
+      ],
+      "condition_aliases": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "tracking (GIN + MaxPool + Positional edges)"
+      ]
+    },
+    {
+      "id": "PIXELS-S041",
+      "name": "seed aggregation",
+      "value": "mean and standard deviation",
+      "unit": "",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.1 modality comparison"
+        }
+      ],
+      "condition_aliases": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "tracking (GIN + MaxPool + Positional edges)"
+      ]
+    },
+    {
+      "id": "PIXELS-S042",
+      "name": "number of seeds",
+      "value": "5",
+      "unit": "seed",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Tables 4–6, captions"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S043",
+      "name": "seed aggregation",
+      "value": "mean and standard deviation",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Tables 4–6, captions"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S044",
+      "name": "number of training runs",
+      "value": "1",
+      "unit": "run",
+      "applies_to": "video",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.1 modality comparison"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S045",
+      "name": "video backbone",
+      "value": "VideoMAEv2-Base",
+      "unit": "",
+      "applies_to": "video",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 and Table 1"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "§4.3 and Table 1"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S046",
+      "name": "backbone updates",
+      "value": "end-to-end fine-tuning",
+      "unit": "",
+      "applies_to": "video",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 and Table 1"
+        },
+        {
+          "pdf_page": 6,
+          "locator": "§4.3 and Table 1"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S047",
+      "name": "graph operator",
+      "value": "GIN",
+      "unit": "",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ],
+      "condition_aliases": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "tracking (GIN + MaxPool + Positional edges)"
+      ]
+    },
+    {
+      "id": "PIXELS-S048",
+      "name": "neighbor aggregation",
+      "value": "sum",
+      "unit": "",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ],
+      "condition_aliases": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "tracking (GIN + MaxPool + Positional edges)"
+      ]
+    },
+    {
+      "id": "PIXELS-S049",
+      "name": "temporal aggregation",
+      "value": "MaxPool",
+      "unit": "",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ],
+      "condition_aliases": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "tracking (GIN + MaxPool + Positional edges)"
+      ]
+    },
+    {
+      "id": "PIXELS-S050",
+      "name": "edge construction",
+      "value": "positional",
+      "unit": "",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ],
+      "condition_aliases": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "tracking (GIN + MaxPool + Positional edges)"
+      ],
+      "aliases": [
+        "Edge connectivity"
+      ],
+      "equivalents": [
+        {
+          "value": "positional role-based",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S051",
+      "name": "video backbone",
+      "value": "VideoMAE-B",
+      "unit": "",
+      "applies_to": "VideoMAE-B",
+      "experiment_ids": [
+        "PIXELS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Table 3"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S052",
+      "name": "video backbone",
+      "value": "VideoMAEv2-B",
+      "unit": "",
+      "applies_to": "VideoMAEv2-B",
+      "experiment_ids": [
+        "PIXELS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Table 3"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S053",
+      "name": "backbone training mode",
+      "value": "frozen",
+      "unit": "",
+      "applies_to": "frozen",
+      "experiment_ids": [
+        "PIXELS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Table 3"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S054",
+      "name": "backbone training mode",
+      "value": "fine-tuned",
+      "unit": "",
+      "applies_to": "fine-tuned",
+      "experiment_ids": [
+        "PIXELS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Table 3"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S055",
+      "name": "temporal aggregation",
+      "value": "MaxPool",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 4, controlled settings"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S056",
+      "name": "edge construction",
+      "value": "positional",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 4, controlled settings"
+        }
+      ],
+      "aliases": [
+        "Edge connectivity"
+      ],
+      "equivalents": [
+        {
+          "value": "positional role-based",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S057",
+      "name": "graph operator",
+      "value": "GraphConv",
+      "unit": "",
+      "applies_to": "GraphConv",
+      "experiment_ids": [
+        "PIXELS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 4 graph layer"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S058",
+      "name": "graph operator",
+      "value": "EdgeConv",
+      "unit": "",
+      "applies_to": "EdgeConv",
+      "experiment_ids": [
+        "PIXELS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 4 graph layer"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S059",
+      "name": "graph operator",
+      "value": "GATv2",
+      "unit": "",
+      "applies_to": "GATv2",
+      "experiment_ids": [
+        "PIXELS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 4 graph layer"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S060",
+      "name": "graph operator",
+      "value": "GIN",
+      "unit": "",
+      "applies_to": "GIN",
+      "experiment_ids": [
+        "PIXELS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 4 graph layer"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S061",
+      "name": "graph operator",
+      "value": "GEN",
+      "unit": "",
+      "applies_to": "GEN",
+      "experiment_ids": [
+        "PIXELS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 4 graph layer"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S062",
+      "name": "graph operator",
+      "value": "GraphSAGE",
+      "unit": "",
+      "applies_to": "GraphSAGE",
+      "experiment_ids": [
+        "PIXELS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 4 graph layer"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S063",
+      "name": "graph operator",
+      "value": "GIN",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 5, controlled settings"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S064",
+      "name": "temporal aggregation",
+      "value": "MaxPool",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 5, controlled settings"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S065",
+      "name": "edge construction",
+      "value": "No Edges",
+      "unit": "",
+      "applies_to": "No Edges",
+      "experiment_ids": [
+        "PIXELS-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 5 edge connectivity"
+        }
+      ],
+      "aliases": [
+        "Edge connectivity"
+      ]
+    },
+    {
+      "id": "PIXELS-S066",
+      "name": "edge construction",
+      "value": "Fully Connected",
+      "unit": "",
+      "applies_to": "Fully Connected",
+      "experiment_ids": [
+        "PIXELS-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 5 edge connectivity"
+        }
+      ],
+      "aliases": [
+        "Edge connectivity"
+      ]
+    },
+    {
+      "id": "PIXELS-S067",
+      "name": "edge construction",
+      "value": "Ball Distance",
+      "unit": "",
+      "applies_to": "Ball Distance",
+      "experiment_ids": [
+        "PIXELS-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 5 edge connectivity"
+        }
+      ],
+      "aliases": [
+        "Edge connectivity"
+      ]
+    },
+    {
+      "id": "PIXELS-S068",
+      "name": "edge construction",
+      "value": "Ball KNN",
+      "unit": "",
+      "applies_to": "Ball KNN",
+      "experiment_ids": [
+        "PIXELS-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 5 edge connectivity"
+        }
+      ],
+      "aliases": [
+        "Edge connectivity"
+      ]
+    },
+    {
+      "id": "PIXELS-S069",
+      "name": "edge construction",
+      "value": "Distance",
+      "unit": "",
+      "applies_to": "Distance",
+      "experiment_ids": [
+        "PIXELS-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 5 edge connectivity"
+        }
+      ],
+      "aliases": [
+        "Edge connectivity"
+      ]
+    },
+    {
+      "id": "PIXELS-S070",
+      "name": "edge construction",
+      "value": "KNN",
+      "unit": "",
+      "applies_to": "KNN",
+      "experiment_ids": [
+        "PIXELS-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 5 edge connectivity"
+        }
+      ],
+      "aliases": [
+        "Edge connectivity"
+      ]
+    },
+    {
+      "id": "PIXELS-S071",
+      "name": "edge construction",
+      "value": "Positional",
+      "unit": "",
+      "applies_to": "Positional",
+      "experiment_ids": [
+        "PIXELS-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 5 edge connectivity"
+        }
+      ],
+      "aliases": [
+        "Edge connectivity"
+      ]
+    },
+    {
+      "id": "PIXELS-S072",
+      "name": "distance radius",
+      "value": "20",
+      "unit": "m",
+      "applies_to": "Ball Distance",
+      "experiment_ids": [
+        "PIXELS-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 5"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S073",
+      "name": "distance radius",
+      "value": "15",
+      "unit": "m",
+      "applies_to": "Distance",
+      "experiment_ids": [
+        "PIXELS-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 5"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S074",
+      "name": "nearest neighbors",
+      "value": "8",
+      "unit": "",
+      "applies_to": "Ball KNN",
+      "experiment_ids": [
+        "PIXELS-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 5"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S075",
+      "name": "nearest neighbors",
+      "value": "8",
+      "unit": "",
+      "applies_to": "KNN",
+      "experiment_ids": [
+        "PIXELS-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 5"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S076",
+      "name": "graph operator",
+      "value": "GIN",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 6, controlled settings"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S077",
+      "name": "edge construction",
+      "value": "positional",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 6, controlled settings"
+        }
+      ],
+      "aliases": [
+        "Edge connectivity"
+      ],
+      "equivalents": [
+        {
+          "value": "positional role-based",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S078",
+      "name": "temporal aggregation",
+      "value": "AvgPool",
+      "unit": "",
+      "applies_to": "AvgPool",
+      "experiment_ids": [
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 6 temporal aggregation"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S079",
+      "name": "temporal aggregation",
+      "value": "MaxPool",
+      "unit": "",
+      "applies_to": "MaxPool",
+      "experiment_ids": [
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 6 temporal aggregation"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S080",
+      "name": "temporal aggregation",
+      "value": "Attention",
+      "unit": "",
+      "applies_to": "Attention",
+      "experiment_ids": [
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 6 temporal aggregation"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S081",
+      "name": "temporal aggregation",
+      "value": "TCN",
+      "unit": "",
+      "applies_to": "TCN",
+      "experiment_ids": [
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 6 temporal aggregation"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S082",
+      "name": "temporal aggregation",
+      "value": "BiLSTM",
+      "unit": "",
+      "applies_to": "BiLSTM",
+      "experiment_ids": [
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "Table 6 temporal aggregation"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S083",
+      "name": "graph depth",
+      "value": "20",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S084",
+      "name": "node feature dimension",
+      "value": "8",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S085",
+      "name": "node embedding dimension",
+      "value": "128",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S086",
+      "name": "activation",
+      "value": "ReLU",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S087",
+      "name": "residual connections",
+      "value": "on",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S088",
+      "name": "normalization",
+      "value": "layer normalization",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S089",
+      "name": "spatial pooling",
+      "value": "mean pooling",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S090",
+      "name": "classifier layers",
+      "value": "2",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S091",
+      "name": "classifier hidden dimension",
+      "value": "256",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S092",
+      "name": "classifier output dimension",
+      "value": "10",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S093",
+      "name": "missing entity sentinel",
+      "value": "-2.0",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S094",
+      "name": "missing entity message passing",
+      "value": "excluded",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S095",
+      "name": "optimizer",
+      "value": "Adam",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S096",
+      "name": "learning rate",
+      "value": "1e-3",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S097",
+      "name": "learning rate scheduler",
+      "value": "ReduceLROnPlateau",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S098",
+      "name": "batch size",
+      "value": "32",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.3 tracking baseline"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S099",
+      "name": "loss function",
+      "value": "cross-entropy",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02",
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§4.2 classifier"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S100",
+      "name": "gradient clipping max norm",
+      "value": "1.0",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02",
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Training, continued"
+        }
+      ]
+    },
+    {
+      "id": "PIXELS-S101",
+      "name": "data augmentation",
+      "value": "team flip, spatial flips, temporal jittering",
+      "unit": "",
+      "applies_to": "tracking",
+      "experiment_ids": [
+        "PIXELS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Training, continued"
+        }
+      ],
+      "aliases": [
+        "Data augmentation for tracking"
+      ]
+    },
+    {
+      "id": "PIXELS-S102",
+      "name": "data augmentation",
+      "value": "team flip, spatial flips, temporal jittering",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "PIXELS-E03",
+        "PIXELS-E04",
+        "PIXELS-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Training, continued"
+        }
+      ],
+      "aliases": [
+        "Data augmentation for tracking"
+      ]
+    },
+    {
+      "id": "PIXELS-S103",
+      "name": "data augmentation",
+      "value": "horizontal flip, color jitter",
+      "unit": "",
+      "applies_to": "video",
+      "experiment_ids": [
+        "PIXELS-E01",
+        "PIXELS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Training, continued"
+        }
+      ],
+      "aliases": [
+        "Data augmentation for video"
+      ]
+    }
+  ]
+}

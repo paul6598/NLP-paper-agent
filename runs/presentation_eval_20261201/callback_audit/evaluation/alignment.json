@@ -1,0 +1,71 @@
+{
+  "schema_version": "inventory-alignment-v1",
+  "paper_id": "callback_audit",
+  "review_status": "assistant_draft",
+  "reviewer": "assistant",
+  "human_reviewer": null,
+  "reference_sha256": "93c1776308559109d2c922e1002d8d319bcfd5a67bd30b2d348aefe8e3b7dc05",
+  "prediction_sha256": "e44bffd950c99d1f2e85ec71d616a4f48eac879b902dee18220eb03e680e0ba7",
+  "pdf_sha256": "68959e235f277222d2f3101ac2465c1aecc3ecaa9baaa209228afdcb1ecee834",
+  "reference_path": "data/callback_audit/inventory_reference.json",
+  "prediction_path": "runs/presentation_eval_20261201/callback_audit/inventory.json",
+  "scope_note": "The revised PDF-only output is matched one-to-one against the fixed development reference; distinguish experiments by intervention and procedure.",
+  "decisions": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "ECON-E01",
+      "reason": "The headline randomized name assignment and callback effect."
+    },
+    {
+      "prediction_id": "E002",
+      "gold_id": "ECON-E06",
+      "reason": "The primary high/low resume-quality comparison and name interaction."
+    },
+    {
+      "prediction_id": "E003",
+      "gold_id": null,
+      "reason": "Alternative predicted quality definition is a robustness arm of the already matched resume-quality comparison."
+    },
+    {
+      "prediction_id": "E004",
+      "gold_id": null,
+      "reason": "Per-qualification probit results are covered by the reference resume-quality/qualification analysis already matched to E002."
+    },
+    {
+      "prediction_id": "E005",
+      "gold_id": "ECON-E02",
+      "reason": "Applicant ZIP and name interaction under randomized addresses."
+    },
+    {
+      "prediction_id": "E006",
+      "gold_id": "ECON-E03",
+      "reason": "Requirements and employer characteristics interacted with the name condition."
+    },
+    {
+      "prediction_id": "E007",
+      "gold_id": "ECON-E04",
+      "reason": "Within race/gender relationship between callback and maternal education per name."
+    },
+    {
+      "prediction_id": "E008",
+      "gold_id": "ECON-E05",
+      "reason": "Independent survey of perceived race by first name, paired with selection from birth data."
+    },
+    {
+      "prediction_id": "E009",
+      "gold_id": null,
+      "reason": "Name familiarity is a follow-up diagnostic within the name-signal/confounding analysis, rather than a separate reviewed reference design."
+    },
+    {
+      "prediction_id": "E010",
+      "gold_id": null,
+      "reason": "Occupation/industry heterogeneity is part of the employer and job-characteristic comparison already aligned to E006."
+    },
+    {
+      "prediction_id": "E011",
+      "gold_id": null,
+      "reason": "Employer ZIP is another characteristic analyzed in the same Table 7 specification as E006."
+    }
+  ],
+  "missed_gold": []
+}

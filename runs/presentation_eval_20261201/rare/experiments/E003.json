@@ -1,0 +1,413 @@
+{
+  "experiment": {
+    "question": "Does the separate evaluation critic or the expected skip backup explain RARe's gains, and is expected skip evaluation distinct from Expected SARSA on the action critic?",
+    "comparison": "TD-backup ablation arms on grid environments: shared vs separate critic × greedy vs expected action backup × greedy vs expected skip backup",
+    "evidence_ids": [
+      "p009_b007",
+      "p009_b000",
+      "p022_b000"
+    ],
+    "design": {
+      "anchor_id": "p009_b007",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "Shared E/G",
+        "Shared E/E",
+        "TempoRL (Shared G/G)",
+        "RARe-sh (Shared G/E)",
+        "Separate E/G",
+        "Separate E/E",
+        "Separate G/G",
+        "RARe-se (Separate G/E)"
+      ],
+      "evaluation_units": [
+        "20 random seeds per arm per grid environment",
+        "same budgets as Table 7"
+      ],
+      "protocol": "Run each ablation arm with the budget of its matching RARe variant (Table 7); only the backup rule changes; Expected SARSA uses behavior ϵ; expected skip backups use the matching RARe variant's πe; report normalized AUC."
+    },
+    "result_evidence": [
+      {
+        "label": "Table 5 TD-backup ablation normalized AUC on grid environments",
+        "role": "outcome",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "Table 10 arm definitions",
+        "role": "supporting_view",
+        "pages": [
+          22
+        ]
+      }
+    ],
+    "setup_pages": [
+      9,
+      21,
+      22
+    ],
+    "visual_pages": [
+      9
+    ],
+    "source_questions": [
+      "Does the separate evaluation critic or the expected skip backup explain RARe's gains, and is expected skip evaluation distinct from Expected SARSA on the action critic?"
+    ],
+    "result_pages": [
+      9,
+      22
+    ],
+    "experiment_id": "E003"
+  },
+  "status": "no_new_evidence",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "별도 평가 비평가만으로는 RARe의 이득을 설명할 수 없다",
+        "evidence_ids": [
+          "p009_b007",
+          "p009_b009",
+          "p009_b010"
+        ],
+        "interpretation": "탐욕적 액션 비평가에서 별도 평가 비평가와 탐욕적 스킵 백업을 교차했을 때, 별도 비평가는 TempoRL과 유의미한 차이를 보이지 않으며 추가 비평가만으로는 RARe의 이득을 설명하지 못함.",
+        "result": "별도 비평가 + 탐욕적 스킵(G/G)은 TempoRL과 유의미한 차이 없음(모든 환경). RARe-se(G/E)는 RARe-sh(G/E)와 유사한 보상을 달성하며 일관된 승자 없음."
+      },
+      {
+        "claim": "예상 스킵 백업은 Expected SARSA와 동등하지 않다",
+        "evidence_ids": [
+          "p009_b010",
+          "p009_b011"
+        ],
+        "interpretation": "Expected SARSA는 매 스텝 액션 비평가에서 기대를 적용하는 반면, RARe는 액션 비평가를 탐욕적으로 유지하고 스킵 시간 부트스트랩에만 기대를 적용함. 기대가 적용되는 위치에 따라 이득이 달라짐.",
+        "result": "예상 액션 백업은 모든 환경에서 RARe 대비 정규화 AUC를 .18~.33 유의미하게 낮춤. 스킵 백업을 탐욕에서 예상으로 변경하는 효과는 공유 비평가에서는 유의미하지 않으며, 별도 비평가에서는 CliffWalking과 RBridge에서만 유의미함."
+      }
+    ],
+    "conditions": "공유 비평가(Shared) vs 별도 평가 비평가(Separate) × 탐욕적(G) vs 예상(E) 액션 백업 × 탐욕적(G) vs 예상(E) 스킵 백업. 8개 팔: Shared E/G, Shared E/E, TempoRL(Shared G/G), RARe-sh(Shared G/E), Separate E/G, Separate E/E, Separate G/G, RARe-se(Separate G/E).",
+    "evidence_ids": [
+      "p009_b000",
+      "p009_b001",
+      "p009_b002",
+      "p009_b003",
+      "p009_b004",
+      "p009_b005",
+      "p009_b006",
+      "p009_b007",
+      "p009_b008",
+      "p009_b009",
+      "p009_b010",
+      "p009_b011",
+      "p022_b000",
+      "p022_b001",
+      "p022_b002",
+      "p022_b003"
+    ],
+    "experiment_id": "E003",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p009_b000",
+          "p009_b001",
+          "p009_b002",
+          "p009_b003",
+          "p009_b004",
+          "p009_b005",
+          "p009_b006",
+          "p009_b007",
+          "p009_b008",
+          "p009_b009",
+          "p009_b010",
+          "p009_b011",
+          "p022_b000",
+          "p022_b001",
+          "p022_b002",
+          "p022_b003"
+        ],
+        "interpretation": "표 5의 모든 팔에 대해 정규화 AUC 평균과 신뢰구간이 명시되어 있으나, 유의성 검정의 p-값이나 효과 크기는 보고되지 않아 '유의미함/유의미하지 않음'이라는 저자의 서술에만 의존해야 함.",
+        "observation": "표 5는 6개 그리드 환경(CliffWalking, Bridge, ZigZag, RCliffWalking, RBridge, RZigZag)에서 8개 팔의 정규화 AUC를 평균[신뢰구간]으로 보고함. 텍스트는 특정 비교에서 '유의미한 이득' 또는 '유의미한 차이 없음'을 서술함."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p009_b007",
+          "p009_b009",
+          "p009_b010"
+        ],
+        "interpretation": "RARe-se는 독립적인 πe 스케줄을 사용하므로, 별도 비평가와 스킵 백업 비교는 비평가와 스케줄을 혼합하여 반영함. 따라서 별도 평가 비평가의 순수한 효과만 분리하기 어려움.",
+        "observation": "텍스트: 'Since RARe-se also uses an independent πe schedule, this comparison reflects both the critic and the schedule.'"
+      }
+    ],
+    "key_results": "별도 평가 비평가만으로는 RARe의 이득을 설명하지 못함(탐욕적 스킵에서 TempoRL과 유의미한 차이 없음). 예상 스킵 백업이 공유 비평가(RCliffWalking, RBridge)와 별도 비평가(CliffWalking, RBridge)에서 유의미한 이득을 제공하며, RARe-se와 RARe-sh는 유사한 보상을 달성하고 일관된 승자가 없음. 예상 스킵 평가는 Expected SARSA와 동등하지 않음: 예상 액션 백업은 모든 환경에서 정규화 AUC를 .18~.33 유의미하게 낮추며, 스킵 백업만 변경하는 효과는 제한적임(공유 비평가에서는 유의미하지 않음, 별도 비평가에서는 CliffWalking과 RBridge에서만 유의미).",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "metric": "정규화 AUC (높을수록 좋음)",
+        "result": "Shared E/G: Cliff .442[.42,.47], Bridge .533[.52,.54], ZigZag .436[.40,.46], RCliff .478[.39,.54], RBridge .143[.13,.16], RZigZag .179[.14,.23]"
+      },
+      {
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "metric": "정규화 AUC (높을수록 좋음)",
+        "result": "Shared E/E: Cliff .449[.42,.48], Bridge .525[.51,.54], ZigZag .441[.41,.46], RCliff .482[.38,.56], RBridge .145[.13,.16], RZigZag .142[.12,.17]"
+      },
+      {
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "metric": "정규화 AUC (높을수록 좋음)",
+        "result": "Shared G/G (TempoRL): Cliff .699[.66,.73], Bridge .753[.70,.79], ZigZag .636[.59,.68], RCliff .730[.67,.78], RBridge .397[.36,.43], RZigZag .295[.26,.33]"
+      },
+      {
+        "evidence_ids": [
+          "p009_b003",
+          "p009_b004"
+        ],
+        "metric": "정규화 AUC (높을수록 좋음)",
+        "result": "Shared G/E (RARe-sh): Cliff .685[.64,.72], Bridge .766[.72,.80], ZigZag .630[.56,.71], RCliff .763[.72,.79], RBridge .474[.43,.51], RZigZag .318[.28,.35]"
+      },
+      {
+        "evidence_ids": [
+          "p009_b005",
+          "p009_b006"
+        ],
+        "metric": "정규화 AUC (높을수록 좋음)",
+        "result": "Separate E/G: Cliff .465[.43,.49], Bridge .540[.52,.55], ZigZag .454[.43,.47], RCliff .442[.38,.53], RBridge .123[.11,.14], RZigZag .133[.10,.16]"
+      },
+      {
+        "evidence_ids": [
+          "p009_b005",
+          "p009_b006"
+        ],
+        "metric": "정규화 AUC (높을수록 좋음)",
+        "result": "Separate E/E: Cliff .479[.45,.51], Bridge .541[.52,.55], ZigZag .465[.44,.49], RCliff .467[.39,.54], RBridge .162[.14,.18], RZigZag .152[.13,.18]"
+      },
+      {
+        "evidence_ids": [
+          "p009_b005",
+          "p009_b006"
+        ],
+        "metric": "정규화 AUC (높을수록 좋음)",
+        "result": "Separate G/G: Cliff .688[.65,.73], Bridge .711[.66,.76], ZigZag .684[.61,.75], RCliff .729[.69,.76], RBridge .405[.35,.45], RZigZag .334[.29,.37]"
+      },
+      {
+        "evidence_ids": [
+          "p009_b005",
+          "p009_b006"
+        ],
+        "metric": "정규화 AUC (높을수록 좋음)",
+        "result": "Separate G/E (RARe-se): Cliff .705[.68,.73], Bridge .760[.70,.80], ZigZag .685[.62,.74], RCliff .740[.70,.77], RBridge .495[.46,.52], RZigZag .369[.32,.41]"
+      }
+    ],
+    "metrics": [
+      "정규화 AUC (AUCnorm, 높을수록 좋음)"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        9
+      ],
+      "query": "표 5의 모든 팔에 대한 정규화 AUC 값과 신뢰구간을 다시 확인하고, 유의성 검정 관련 추가 정보가 있는지 확인",
+      "reason": "표 5의 수치와 텍스트 서술 간의 일치성을 재확인하고, 유의성 검정의 구체적 수치(p-값 등)가 보고되어 있는지 확인하기 위해",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p022_b000",
+          "p022_b001",
+          "p022_b002",
+          "p022_b003"
+        ],
+        "name": "예상 스킵 백업에 사용되는 πe",
+        "unit": "",
+        "value": "매칭된 RARe 변형의 πe"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p022_b000"
+        ],
+        "name": "예상 액션 백업에 사용되는 행동 정책",
+        "unit": "",
+        "value": "ϵ-greedy (행동 ϵ)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p022_b000"
+        ],
+        "name": "예산",
+        "unit": "",
+        "value": "Table 7의 해당 RARe 변형과 동일"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b007",
+          "p022_b000"
+        ],
+        "name": "변경되는 요소",
+        "unit": "",
+        "value": "백업 규칙만 변경"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b007"
+        ],
+        "name": "시드 수",
+        "unit": "",
+        "value": "팔당 그리드 환경당 20개 랜덤 시드"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p022_b004",
+          "p022_b005",
+          "p022_b006"
+        ],
+        "name": "그리드 환경 추론 파라미터 수",
+        "unit": "",
+        "value": "DDQN 10,628 / TempoRL 21,642 / UTE 120,768 / RARe-sh 21,642 / RARe-se 21,642"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p022_b004",
+          "p022_b005",
+          "p022_b006"
+        ],
+        "name": "그리드 환경 학습 파라미터 수",
+        "unit": "",
+        "value": "DDQN 21,256 / TempoRL 32,270 / UTE 131,396 / RARe-sh 32,270 / RARe-se 53,526"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p022_b009",
+          "p022_b010",
+          "p022_b011",
+          "p022_b012",
+          "p022_b013",
+          "p022_b014",
+          "p022_b015",
+          "p022_b016",
+          "p022_b017",
+          "p022_b018",
+          "p022_b019",
+          "p022_b020",
+          "p022_b021",
+          "p022_b022",
+          "p022_b023",
+          "p022_b024",
+          "p022_b025",
+          "p022_b026",
+          "p022_b027"
+        ],
+        "name": "정규화 AUC 계산 방식",
+        "unit": "",
+        "value": "평가 체크포인트 사이의 사다리꼴 적분으로 정규화된 학습 곡선 아래 면적; 그리드 환경은 각 시작-목표 사례 c에 대해 clip((Rc(t)+100)/(R*_c+100), 0, 1)로 정규화"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p022_b020",
+          "p022_b021",
+          "p022_b022",
+          "p022_b023",
+          "p022_b024",
+          "p022_b025",
+          "p022_b026",
+          "p022_b027"
+        ],
+        "name": "평가 일정",
+        "unit": "",
+        "value": "탐색 없이, 그리드 환경에서는 학습의 1%마다, 랜덤화된 버전에서는 모든 시작-목표 쌍에서 평가; 체크포인트는 워밍업 이후 시작"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p022_b000"
+        ],
+        "name": "스킵 부트스트랩",
+        "unit": "",
+        "value": "액션 비평가(공유) 또는 평가 비평가(별도)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p022_b000"
+        ],
+        "name": "액션 백업",
+        "unit": "",
+        "value": "탐욕적(G) 또는 예상(E)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p022_b000"
+        ],
+        "name": "스킵 백업",
+        "unit": "",
+        "value": "탐욕적(G) 또는 예상(E)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p022_b000"
+        ],
+        "name": "비평가 유형",
+        "unit": "",
+        "value": "공유(Shared) 또는 별도(Separate) 평가 비평가"
+      }
+    ],
+    "summary": "표 5의 TD-백업 아블레이션 결과, 별도 평가 비평가만으로는 RARe의 이득을 설명하지 못하며, 예상 스킵 백업이 핵심 기여 요인임. 예상 스킵 평가는 Expected SARSA와 구조적으로 다름(기대 적용 위치가 다름). 예상 액션 백업은 모든 환경에서 성능을 유의미하게 저하시킴(.18~.33).",
+    "unresolved": [
+      "유의성 검정의 구체적 p-값이나 효과 크기가 보고되지 않아 '유의미함' 판단의 근거를 직접 확인할 수 없음",
+      "표 7의 예산 값이 제공되지 않아 각 팔의 정확한 학습 예산을 알 수 없음",
+      "표 5의 모든 팔에 대한 신뢰구간이 겹치는지 여부를 통계적으로 검증할 수 없음"
+    ]
+  },
+  "text_coverage_pages": [
+    9,
+    21,
+    22
+  ],
+  "image_ids": [
+    "image:page_009"
+  ],
+  "tool_history": [
+    {
+      "requested_action": {
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "pages": [
+          9
+        ],
+        "query": "표 5의 모든 팔에 대한 정규화 AUC 값과 신뢰구간을 다시 확인하고, 유의성 검정 관련 추가 정보가 있는지 확인",
+        "reason": "표 5의 수치와 텍스트 서술 간의 일치성을 재확인하고, 유의성 검정의 구체적 수치(p-값 등)가 보고되어 있는지 확인하기 위해",
+        "tool": "read_pages"
+      },
+      "result": {
+        "tool": "read_pages",
+        "pages": []
+      }
+    }
+  ]
+}

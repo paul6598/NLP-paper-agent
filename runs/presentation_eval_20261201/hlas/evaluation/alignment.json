@@ -1,0 +1,41 @@
+{
+  "schema_version": "inventory-alignment-v1",
+  "paper_id": "hlas",
+  "review_status": "assistant_draft",
+  "reviewer": "assistant",
+  "human_reviewer": null,
+  "reference_sha256": "efabf6e43dc6882a64d4f6fba77dfa8cab8c302182795c0fd4b5132e8e78439d",
+  "prediction_sha256": "084f313fd8869c8364fd2d7065827bac9ec7c3823ae012d3ac67443b39bd327d",
+  "pdf_sha256": "1d5a16ce4befc8cb6d8463dd43f167aff47765d1850638e4727e9fc1754e07ae",
+  "reference_path": "data/hlas/inventory_reference.json",
+  "prediction_path": "runs/presentation_eval_20261201/hlas/inventory.json",
+  "scope_note": "The revised PDF-only output is matched one-to-one against the fixed development reference; distinguish experiments by intervention and procedure.",
+  "decisions": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "HLAS-E01",
+      "reason": "The nominal reentry comparison includes both HLAS variants and nonlinear programming."
+    },
+    {
+      "prediction_id": "E002",
+      "gold_id": "HLAS-E02",
+      "reason": "The PPO variant comparison includes fixed duration, anti-windup, and baseline."
+    },
+    {
+      "prediction_id": "E003",
+      "gold_id": "HLAS-E03",
+      "reason": "The fixed obstacle map uses a distinct target and obstacle geometry."
+    },
+    {
+      "prediction_id": "E004",
+      "gold_id": null,
+      "reason": "Learning efficiency is another outcome of the PPO variants already covered by E002."
+    },
+    {
+      "prediction_id": "E005",
+      "gold_id": null,
+      "reason": "The analytical anti-windup derivation is not a separate empirical run."
+    }
+  ],
+  "missed_gold": []
+}

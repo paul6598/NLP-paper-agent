@@ -1,0 +1,20 @@
+{
+  "schema_version": "paper-evaluation-v2",
+  "paper_id": "rare",
+  "paper_title": "Risk-Aware Action Repetition via Expected Skip Evaluation",
+  "input_mode": "pdf_only_end_to_end",
+  "split": "development",
+  "annotation_status": "assistant_draft",
+  "human_author": null,
+  "human_reviewer": null,
+  "pdf_sha256": "cf95127cf01fce9766d179adf42dbf483a9ee714e7c67620042194fc54ebf556",
+  "local_pdf": "data/rare/paper.pdf",
+  "source_note": "사용자 제공 RARe.pdf와 동일한 SHA-256. 실험 경계 규칙 개발에 사용된 논문이며 기존 출력의 채점은 개발 진단이다.",
+  "pdf_page_count": 34,
+  "source_binding_ready": true,
+  "inventory_coverage_complete": true,
+  "result_setting_coverage": "selected_checks_not_exhaustive",
+  "known_gaps": [
+    "제공 PDF 본문과 부록이 범위다. A단계 독립 작성 및 팀원 교차 검토 전이다."
+  ]
+}

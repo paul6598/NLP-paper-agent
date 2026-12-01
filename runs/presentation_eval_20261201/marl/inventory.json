@@ -1,0 +1,370 @@
+{
+  "paper_summary": "본 논문은 GRF(Google Research Football) 11대11 전면 시나리오에서 V-GEPF(계층적 시각 기반 보상 형성)를 MAPPO, IPPO, HAPPO, MAPPO-xT 베이스라인과 비교하고, 적응적 기술 선택 모듈의 제거 실험, 잠재 함수 계수 ρ 탐색, 아카데미 카운터어택 추가 실험을 수행한다.",
+  "experiments": [
+    {
+      "question": "GRF 11대11 easy 태스크에서 V-GEPF와 SOTA 베이스라인(MAPPO-xT, MAPPO, HAPPO, IPPO)의 평균 승률 곡선을 비교한다.",
+      "comparison": "V-GEPF vs MAPPO-xT / MAPPO / HAPPO / IPPO",
+      "evidence_ids": [
+        "p006_b067",
+        "p006_b089",
+        "p005_b010"
+      ],
+      "design": {
+        "anchor_id": "p006_b067",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "V-GEPF",
+          "MAPPO-xT",
+          "MAPPO",
+          "HAPPO",
+          "IPPO"
+        ],
+        "evaluation_units": [
+          "GRF academy 11_vs_11 easy (난이도 0.05)"
+        ],
+        "protocol": "32 워커, 워커당 에포크 3000 스텝, 300 에포크(약 2800만 스텝), V-GEPF는 50 에포크마다 기술 선택, VLM=CLIP-RN50, vLLM=MiniCPM-Llama3-V2.5, 보상 계수 ρ=0.5, 희소 골 보상(골당 +1), 에피소드 최대 3000 스텝. Appendix C.2 하이퍼파라미터와 동일 설정 사용."
+      },
+      "result_evidence": [
+        {
+          "label": "11대11 easy 평균 승률 곡선(학습 중)",
+          "role": "outcome",
+          "pages": [
+            6
+          ]
+        }
+      ],
+      "setup_pages": [
+        5,
+        6
+      ],
+      "visual_pages": [
+        6
+      ],
+      "source_questions": [
+        "GRF 11대11 easy 태스크에서 V-GEPF와 SOTA 베이스라인(MAPPO-xT, MAPPO, HAPPO, IPPO)의 평균 승률 곡선을 비교한다."
+      ],
+      "result_pages": [
+        6
+      ],
+      "experiment_id": "E001"
+    },
+    {
+      "question": "GRF 11대11 hard 태스크에서 V-GEPF와 SOTA 베이스라인(MAPPO-xT, MAPPO, HAPPO, IPPO)의 평균 승률 곡선을 비교한다.",
+      "comparison": "V-GEPF vs MAPPO-xT / MAPPO / HAPPO / IPPO",
+      "evidence_ids": [
+        "p006_b067",
+        "p006_b089",
+        "p005_b010"
+      ],
+      "design": {
+        "anchor_id": "p006_b067",
+        "separate_comparison": "11_vs_11_hard",
+        "varied_conditions": [
+          "V-GEPF",
+          "MAPPO-xT",
+          "MAPPO",
+          "HAPPO",
+          "IPPO"
+        ],
+        "evaluation_units": [
+          "GRF academy 11_vs_11 hard (난이도 0.95)"
+        ],
+        "protocol": "32 워커, 워커당 에포크 3000 스텝, 300 에포크(약 2800만 스텝), V-GEPF는 50 에포크마다 기술 선택, VLM=CLIP-RN50, vLLM=MiniCPM-Llama3-V2.5, 보상 계수 ρ=0.5, 희소 골 보상(골당 +1), 에피소드 최대 3000 스텝. Appendix C.2 하이퍼파라미터와 동일 설정 사용."
+      },
+      "result_evidence": [
+        {
+          "label": "11대11 hard 평균 승률 곡선(학습 중)",
+          "role": "outcome",
+          "pages": [
+            6
+          ]
+        }
+      ],
+      "setup_pages": [
+        5,
+        6
+      ],
+      "visual_pages": [
+        6
+      ],
+      "source_questions": [
+        "GRF 11대11 hard 태스크에서 V-GEPF와 SOTA 베이스라인(MAPPO-xT, MAPPO, HAPPO, IPPO)의 평균 승률 곡선을 비교한다."
+      ],
+      "result_pages": [
+        6
+      ],
+      "experiment_id": "E002"
+    },
+    {
+      "question": "MAPPO와 V-GEPF로 학습된 정책의 스타일을 레이더 차트(총 패스, 골, 패스 성공률, 총 슈팅, 총 점유, 슈팅 성공률)로 미세 비교한다.",
+      "comparison": "MAPPO vs V-GEPF",
+      "evidence_ids": [
+        "p006_b093",
+        "p006_b063",
+        "p006_b064"
+      ],
+      "design": {
+        "anchor_id": "p006_b093",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "MAPPO",
+          "V-GEPF"
+        ],
+        "evaluation_units": [
+          "GRF 11대11 (정책 스타일 지표)"
+        ],
+        "protocol": "동일 학습 설정 하에 학습된 정책을 6개 스타일 차원으로 평가. Figure 4(a) MAPPO, Figure 4(b) V-GEPF."
+      },
+      "result_evidence": [
+        {
+          "label": "정책 스타일 레이더 차트(6개 차원)",
+          "role": "outcome",
+          "pages": [
+            6
+          ]
+        }
+      ],
+      "setup_pages": [
+        5,
+        6
+      ],
+      "visual_pages": [
+        6
+      ],
+      "source_questions": [
+        "MAPPO와 V-GEPF로 학습된 정책의 스타일을 레이더 차트(총 패스, 골, 패스 성공률, 총 슈팅, 총 점유, 슈팅 성공률)로 미세 비교한다."
+      ],
+      "result_pages": [
+        6
+      ],
+      "experiment_id": "E003"
+    },
+    {
+      "question": "적응적 기술 선택 모듈의 필요성을 검증하기 위해 V-GEPF와 고정 VLM 기반 잠재 함수(공격/수비/드리블/형성 지시어 각각)를 레이더 차트로 비교한다.",
+      "comparison": "V-GEPF(적응적) vs 고정 잠재 함수(공격/수비/드리블/형성)",
+      "evidence_ids": [
+        "p006_b094",
+        "p007_b146",
+        "p007_b148"
+      ],
+      "design": {
+        "anchor_id": "p006_b094",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "V-GEPF(적응적 기술 선택)",
+          "고정 잠재 함수(공격)",
+          "고정 잠재 함수(수비)",
+          "고정 잠재 함수(드리블)",
+          "고정 잠재 함수(형성)"
+        ],
+        "evaluation_units": [
+          "GRF 11대11 (정책 스타일 지표)"
+        ],
+        "protocol": "V-GEPF와 각 고정 지시어 잠재 함수를 동일한 설정으로 학습 후 Figure 7 레이더 차트로 스타일 성향 비교. Appendix B.2의 상세 지시어 사용."
+      },
+      "result_evidence": [
+        {
+          "label": "고정 잠재 함수별 정책 스타일 레이더 차트(공격/수비/드리블/형성)",
+          "role": "outcome",
+          "pages": [
+            7
+          ]
+        }
+      ],
+      "setup_pages": [
+        6,
+        7,
+        14
+      ],
+      "visual_pages": [
+        7
+      ],
+      "source_questions": [
+        "적응적 기술 선택 모듈의 필요성을 검증하기 위해 V-GEPF와 고정 VLM 기반 잠재 함수(공격/수비/드리블/형성 지시어 각각)를 레이더 차트로 비교한다."
+      ],
+      "result_pages": [
+        7
+      ],
+      "experiment_id": "E004"
+    },
+    {
+      "question": "GRF 11대11 hard 시나리오에서 보상 계수 ρ의 값(1, 0.5, 0.1)에 따른 평균 승률 곡선을 분석한다.",
+      "comparison": "ρ=1 vs ρ=0.5 vs ρ=0.1",
+      "evidence_ids": [
+        "p017_b024",
+        "p018_b000",
+        "p018_b010"
+      ],
+      "design": {
+        "anchor_id": "p017_b024",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "ρ=1",
+          "ρ=0.5",
+          "ρ=0.1"
+        ],
+        "evaluation_units": [
+          "GRF 11vs11 hard"
+        ],
+        "protocol": "V-GEPF를 ρ 값별로 학습, Figure 11에 평균 승률 곡선 보고. ρ=1은 잠재 함수 보상이 과도하게 지배적, ρ=0.1은 지도 능력 약화, 최종 선택 ρ=0.5."
+      },
+      "result_evidence": [
+        {
+          "label": "ρ 값별 평균 승률 곡선(Figure 11)",
+          "role": "outcome",
+          "pages": [
+            18
+          ]
+        }
+      ],
+      "setup_pages": [
+        17,
+        18
+      ],
+      "visual_pages": [
+        18
+      ],
+      "source_questions": [
+        "GRF 11대11 hard 시나리오에서 보상 계수 ρ의 값(1, 0.5, 0.1)에 따른 평균 승률 곡선을 분석한다."
+      ],
+      "result_pages": [
+        18
+      ],
+      "experiment_id": "E005"
+    },
+    {
+      "question": "아카데미 카운터어택 easy/hard 시나리오에서 V-GEPF와 MAPPO의 평균 승률 곡선을 비교한다(추가 실험).",
+      "comparison": "V-GEPF vs MAPPO",
+      "evidence_ids": [
+        "p018_b011",
+        "p018_b012",
+        "p018_b037"
+      ],
+      "design": {
+        "anchor_id": "p018_b011",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "V-GEPF",
+          "MAPPO"
+        ],
+        "evaluation_units": [
+          "GRF academy counterattack easy",
+          "GRF academy counterattack hard"
+        ],
+        "protocol": "워커 80, 롤아웃 길이 400, 200 에포크(총 640만 탐색 스텝), 보상 계수 ρ=1, 동일 랜덤 시드. 11대11 설정과 다른 독립 프로토콜."
+      },
+      "result_evidence": [
+        {
+          "label": "아카데미 카운터어택 easy 평균 승률 곡선(Figure 12a)",
+          "role": "outcome",
+          "pages": [
+            18
+          ]
+        },
+        {
+          "label": "아카데미 카운터어택 hard 평균 승률 곡선(Figure 12b)",
+          "role": "outcome",
+          "pages": [
+            18
+          ]
+        }
+      ],
+      "setup_pages": [
+        18
+      ],
+      "visual_pages": [
+        18
+      ],
+      "source_questions": [
+        "아카데미 카운터어택 easy/hard 시나리오에서 V-GEPF와 MAPPO의 평균 승률 곡선을 비교한다(추가 실험)."
+      ],
+      "result_pages": [
+        18
+      ],
+      "experiment_id": "E006"
+    },
+    {
+      "question": "V-GEPF의 잠재 함수 값이 학습 중 어떻게 변화하는지 단일 런으로 분석한다(잠재 함수 분석).",
+      "comparison": "단일 V-GEPF 런의 잠재 함수 곡선(시간 경과)",
+      "evidence_ids": [
+        "p006_b088",
+        "p006_b091"
+      ],
+      "design": {
+        "anchor_id": "p006_b088",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "V-GEPF 단일 런"
+        ],
+        "evaluation_units": [
+          "GRF 11대11"
+        ],
+        "protocol": "V-GEPF 한 런을 선택해 에포크당 평균 잠재 함수 값을 기록. 기술 선택 후 첫 에포크로 평균과 표준편차 계산 후 정규화(시작점 0). Figure 5에 6개 잠재 함수 순차 선택 곡선."
+      },
+      "result_evidence": [
+        {
+          "label": "학습 중 잠재 함수 곡선(Figure 5)",
+          "role": "outcome",
+          "pages": [
+            6
+          ]
+        }
+      ],
+      "setup_pages": [
+        6
+      ],
+      "visual_pages": [
+        6
+      ],
+      "source_questions": [
+        "V-GEPF의 잠재 함수 값이 학습 중 어떻게 변화하는지 단일 런으로 분석한다(잠재 함수 분석)."
+      ],
+      "result_pages": [
+        6
+      ],
+      "experiment_id": "E007"
+    }
+  ],
+  "limitations": [
+    "본문 텍스트에 승률의 구체적 수치나 표준편차/신뢰구간이 명시되지 않아 정량적 결과 값은 추출할 수 없으며, Figure 3/11/12의 곡선만 존재함. Figure 4/7 레이더 차트의 실제 수치 라벨은 텍스트에서 판독 불가하므로 이미지 페이지만 연결함. 부록 A.2의 정책 불변성 증명은 수학적 증명으로 실험이 아님. 부록 C.3의 xT 값 표는 사전 계산된 정적 표로 독립적 실행 비교가 아님."
+  ],
+  "unattached_supporting_evidence": [
+    {
+      "question": "V-GEPF 정책의 시각적 정책 분석(공격 단계에서의 포지셔닝과 패스 조합).",
+      "comparison": "V-GEPF 정책의 시각적 행위 분석(비교 대상이 아님)",
+      "evidence_ids": [
+        "p007_b013",
+        "p007_b145"
+      ],
+      "design": {
+        "anchor_id": "p007_b013",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "V-GEPF"
+        ],
+        "evaluation_units": [
+          "GRF 11대11 공격 단계 시각화"
+        ],
+        "protocol": "학습된 V-GEPF 정책의 에피소드 프레임을 시각화해 백필드→미드필드→포워드 패스, 센터↔플랭크 이동, 장거리↔단거리 패스 패턴을 서술. Figure 6."
+      },
+      "result_evidence": [
+        {
+          "label": "공격 단계 시각적 정책 분석(Figure 6)",
+          "role": "supporting_view",
+          "pages": [
+            7
+          ]
+        }
+      ],
+      "setup_pages": [
+        7
+      ],
+      "visual_pages": [
+        7
+      ],
+      "source_questions": [
+        "V-GEPF 정책의 시각적 정책 분석(공격 단계에서의 포지셔닝과 패스 조합)."
+      ]
+    }
+  ]
+}

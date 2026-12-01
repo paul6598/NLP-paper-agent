@@ -1,0 +1,53 @@
+{
+  "initial_settings": {
+    "tp": 9,
+    "fp": 104,
+    "fn": 227,
+    "precision": 0.07964601769911504,
+    "recall": 0.038135593220338986,
+    "f1": 0.05157593123209169
+  },
+  "final_settings": {
+    "tp": 9,
+    "fp": 104,
+    "fn": 227,
+    "precision": 0.07964601769911504,
+    "recall": 0.038135593220338986,
+    "f1": 0.05157593123209169
+  },
+  "cases": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "ATTN-E01",
+      "tool_result": {
+        "tool": "zoom",
+        "page": 8,
+        "bbox": [
+          200,
+          130,
+          800,
+          300
+        ],
+        "image_id": "image:E001_step_0_tool"
+      },
+      "settings_tp_before": 3,
+      "settings_tp_after": 3,
+      "metric_result_count_before": 18,
+      "metric_result_count_after": 19
+    },
+    {
+      "prediction_id": "E003",
+      "gold_id": null,
+      "tool_result": {
+        "tool": "read_pages",
+        "pages": [
+          7
+        ]
+      },
+      "settings_tp_before": 0,
+      "settings_tp_after": 0,
+      "metric_result_count_before": 6,
+      "metric_result_count_after": 6
+    }
+  ]
+}

@@ -1,0 +1,3536 @@
+{
+  "schema_version": "reported-settings-v1",
+  "paper_id": "rare",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": true,
+  "scope": "PDF-explicit configurable settings and concrete protocol choices applied to the reference experiments. Measured outcomes, algebraic derivations, unspecified defaults and unrelated experiments are excluded.",
+  "pdf_sha256": "cf95127cf01fce9766d179adf42dbf483a9ee714e7c67620042194fc54ebf556",
+  "inventory_sha256": "88bbb7a76396721ff698f506529e0f0fec3b96859d4d6d226235733ef44148c4",
+  "reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+  ],
+  "source_note": "Settings in appendix Tables 6–9 were annotated per environment/method. Algorithm output scores, runtime and analysis table values are excluded.",
+  "settings": [
+    {
+      "id": "RARE-S001",
+      "name": "optimizer",
+      "value": "Adam",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E02",
+        "RARE-E03",
+        "RARE-E05",
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, common optimizer and network"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S002",
+      "name": "learning rate",
+      "value": "1e-3",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E02",
+        "RARE-E03",
+        "RARE-E05",
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, common optimizer and network"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S003",
+      "name": "batch size",
+      "value": "64",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E02",
+        "RARE-E03",
+        "RARE-E05",
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, common optimizer and network"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S004",
+      "name": "discount factor",
+      "value": "0.99",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E02",
+        "RARE-E03",
+        "RARE-E05",
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, common optimizer and network"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S005",
+      "name": "Polyak coefficient",
+      "value": "0.005",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E02",
+        "RARE-E03",
+        "RARE-E05",
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, common optimizer and network"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S006",
+      "name": "hidden layers",
+      "value": "2",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E02",
+        "RARE-E03",
+        "RARE-E05",
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, common optimizer and network"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S007",
+      "name": "critic loss",
+      "value": "Huber",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E02",
+        "RARE-E03",
+        "RARE-E05",
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, common optimizer and network"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S008",
+      "name": "activation",
+      "value": "ReLU",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E02",
+        "RARE-E03",
+        "RARE-E05",
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Appendix C, shared setup"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S009",
+      "name": "learning rate schedule",
+      "value": "cosine",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, stationary grid"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S010",
+      "name": "hidden width",
+      "value": "64",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, stationary grid"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S011",
+      "name": "behavior epsilon schedule",
+      "value": "1 to 0",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, stationary grid"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S012",
+      "name": "episode limit",
+      "value": "100",
+      "unit": "step",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 16,
+          "locator": "Appendix B.1, grid conditions"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S013",
+      "name": "maximum skip",
+      "value": "6",
+      "unit": "step",
+      "applies_to": "open-loop",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, open-loop grid methods"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S014",
+      "name": "skip exploration schedule",
+      "value": "behavior epsilon",
+      "unit": "",
+      "applies_to": "open-loop",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, open-loop grid methods"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S015",
+      "name": "number of seeds",
+      "value": "20",
+      "unit": "seed",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E02",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§4, common evaluation"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S016",
+      "name": "aggregation",
+      "value": "interquartile mean",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E02",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§4, common evaluation"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S017",
+      "name": "bootstrap confidence level",
+      "value": "95",
+      "unit": "%",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E02",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§4, common evaluation"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S018",
+      "name": "integration method",
+      "value": "trapezoidal rule",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E02",
+        "RARE-E03",
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 22,
+          "locator": "Appendix D.1, AUC scope"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S019",
+      "name": "evaluation window",
+      "value": "after warm-up",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E02",
+        "RARE-E03",
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 22,
+          "locator": "Appendix D.1, AUC scope"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S020",
+      "name": "training steps",
+      "value": "15000",
+      "unit": "step",
+      "applies_to": "CliffWalking",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, CliffWalking"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S021",
+      "name": "warmup steps",
+      "value": "2000",
+      "unit": "step",
+      "applies_to": "CliffWalking",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, CliffWalking"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S022",
+      "name": "replay capacity",
+      "value": "15000",
+      "unit": "",
+      "applies_to": "CliffWalking",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, CliffWalking"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S023",
+      "name": "skip replay capacity",
+      "value": "45000",
+      "unit": "",
+      "applies_to": "CliffWalking",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, CliffWalking"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S024",
+      "name": "number of cases",
+      "value": "1",
+      "unit": "",
+      "applies_to": "CliffWalking",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, CliffWalking"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S025",
+      "name": "evaluation epsilon schedule",
+      "value": "0.2 to 0.01 during first half",
+      "unit": "",
+      "applies_to": "CliffWalking RARe-se",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7 πe column"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S026",
+      "name": "training steps",
+      "value": "40000",
+      "unit": "step",
+      "applies_to": "Bridge",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, Bridge"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S027",
+      "name": "warmup steps",
+      "value": "3000",
+      "unit": "step",
+      "applies_to": "Bridge",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, Bridge"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S028",
+      "name": "replay capacity",
+      "value": "40000",
+      "unit": "",
+      "applies_to": "Bridge",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, Bridge"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S029",
+      "name": "skip replay capacity",
+      "value": "120000",
+      "unit": "",
+      "applies_to": "Bridge",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, Bridge"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S030",
+      "name": "number of cases",
+      "value": "1",
+      "unit": "",
+      "applies_to": "Bridge",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, Bridge"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S031",
+      "name": "evaluation epsilon schedule",
+      "value": "0.2 to 0.01",
+      "unit": "",
+      "applies_to": "Bridge RARe-se",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7 πe column"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S032",
+      "name": "training steps",
+      "value": "50000",
+      "unit": "step",
+      "applies_to": "ZigZag",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, ZigZag"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S033",
+      "name": "warmup steps",
+      "value": "3000",
+      "unit": "step",
+      "applies_to": "ZigZag",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, ZigZag"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S034",
+      "name": "replay capacity",
+      "value": "50000",
+      "unit": "",
+      "applies_to": "ZigZag",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, ZigZag"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S035",
+      "name": "skip replay capacity",
+      "value": "150000",
+      "unit": "",
+      "applies_to": "ZigZag",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, ZigZag"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S036",
+      "name": "number of cases",
+      "value": "1",
+      "unit": "",
+      "applies_to": "ZigZag",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, ZigZag"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S037",
+      "name": "evaluation epsilon schedule",
+      "value": "0.3 to 0.01 during first half",
+      "unit": "",
+      "applies_to": "ZigZag RARe-se",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7 πe column"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S038",
+      "name": "training steps",
+      "value": "50000",
+      "unit": "step",
+      "applies_to": "RCliffWalking",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, RCliffWalking"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S039",
+      "name": "warmup steps",
+      "value": "2000",
+      "unit": "step",
+      "applies_to": "RCliffWalking",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, RCliffWalking"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S040",
+      "name": "replay capacity",
+      "value": "50000",
+      "unit": "",
+      "applies_to": "RCliffWalking",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, RCliffWalking"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S041",
+      "name": "skip replay capacity",
+      "value": "150000",
+      "unit": "",
+      "applies_to": "RCliffWalking",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, RCliffWalking"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S042",
+      "name": "number of cases",
+      "value": "16",
+      "unit": "",
+      "applies_to": "RCliffWalking",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, RCliffWalking"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S043",
+      "name": "evaluation epsilon schedule",
+      "value": "0.1 to 0.01",
+      "unit": "",
+      "applies_to": "RCliffWalking RARe-se",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7 πe column"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S044",
+      "name": "training steps",
+      "value": "150000",
+      "unit": "step",
+      "applies_to": "RBridge",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, RBridge"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S045",
+      "name": "warmup steps",
+      "value": "3000",
+      "unit": "step",
+      "applies_to": "RBridge",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, RBridge"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S046",
+      "name": "replay capacity",
+      "value": "100000",
+      "unit": "",
+      "applies_to": "RBridge",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, RBridge"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S047",
+      "name": "skip replay capacity",
+      "value": "300000",
+      "unit": "",
+      "applies_to": "RBridge",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, RBridge"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S048",
+      "name": "number of cases",
+      "value": "256",
+      "unit": "",
+      "applies_to": "RBridge",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, RBridge"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S049",
+      "name": "evaluation epsilon schedule",
+      "value": "0.2 to 0.01",
+      "unit": "",
+      "applies_to": "RBridge RARe-se",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7 πe column"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S050",
+      "name": "training steps",
+      "value": "200000",
+      "unit": "step",
+      "applies_to": "RZigZag",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, RZigZag"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S051",
+      "name": "warmup steps",
+      "value": "3000",
+      "unit": "step",
+      "applies_to": "RZigZag",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, RZigZag"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S052",
+      "name": "replay capacity",
+      "value": "100000",
+      "unit": "",
+      "applies_to": "RZigZag",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, RZigZag"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S053",
+      "name": "skip replay capacity",
+      "value": "300000",
+      "unit": "",
+      "applies_to": "RZigZag",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, RZigZag"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S054",
+      "name": "number of cases",
+      "value": "256",
+      "unit": "",
+      "applies_to": "RZigZag",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7, RZigZag"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S055",
+      "name": "evaluation epsilon schedule",
+      "value": "0.2 to 0.01",
+      "unit": "",
+      "applies_to": "RZigZag RARe-se",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 7 πe column"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S056",
+      "name": "bootstrap mask probability",
+      "value": "0.5",
+      "unit": "",
+      "applies_to": "UTE",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03",
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, discrete UTE settings"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S057",
+      "name": "uncertainty coefficient",
+      "value": "-1.5",
+      "unit": "",
+      "applies_to": "UTE",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03",
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, discrete UTE settings"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S058",
+      "name": "skip ensemble size",
+      "value": "10",
+      "unit": "",
+      "applies_to": "UTE",
+      "experiment_ids": [
+        "RARE-E01",
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, stationary UTE settings"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S059",
+      "name": "skip ensemble size",
+      "value": "5",
+      "unit": "",
+      "applies_to": "UTE",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, non-stationary UTE settings"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S060",
+      "name": "training steps",
+      "value": "50000",
+      "unit": "step",
+      "applies_to": "MountainCar",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, MountainCar"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S061",
+      "name": "warmup steps",
+      "value": "5000",
+      "unit": "step",
+      "applies_to": "MountainCar",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, MountainCar"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S062",
+      "name": "episode limit",
+      "value": "999",
+      "unit": "step",
+      "applies_to": "MountainCar",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, MountainCar"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S063",
+      "name": "hidden width",
+      "value": "64",
+      "unit": "",
+      "applies_to": "MountainCar",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, MountainCar"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S064",
+      "name": "maximum skip",
+      "value": "10",
+      "unit": "step",
+      "applies_to": "MountainCar",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, MountainCar"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S065",
+      "name": "learning rate schedule",
+      "value": "constant",
+      "unit": "",
+      "applies_to": "MountainCar",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, MountainCar"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S066",
+      "name": "replay capacity",
+      "value": "50000",
+      "unit": "",
+      "applies_to": "MountainCar",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, MountainCar"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S067",
+      "name": "skip replay capacity",
+      "value": "120000",
+      "unit": "",
+      "applies_to": "MountainCar",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, MountainCar"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S068",
+      "name": "skip epsilon decay steps",
+      "value": "45000",
+      "unit": "step",
+      "applies_to": "MountainCar",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, MountainCar"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S069",
+      "name": "evaluation interval",
+      "value": "250",
+      "unit": "step",
+      "applies_to": "MountainCar",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, MountainCar"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S070",
+      "name": "evaluation episodes",
+      "value": "5",
+      "unit": "",
+      "applies_to": "MountainCar",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, MountainCar"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S071",
+      "name": "evaluation noise schedule",
+      "value": "0.1 to 0.001",
+      "unit": "",
+      "applies_to": "MountainCar RARe-se",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8 σe row"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S072",
+      "name": "training steps",
+      "value": "200000",
+      "unit": "step",
+      "applies_to": "PointMaze",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, PointMaze"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S073",
+      "name": "warmup steps",
+      "value": "5000",
+      "unit": "step",
+      "applies_to": "PointMaze",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, PointMaze"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S074",
+      "name": "episode limit",
+      "value": "600",
+      "unit": "step",
+      "applies_to": "PointMaze",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, PointMaze"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S075",
+      "name": "hidden width",
+      "value": "128",
+      "unit": "",
+      "applies_to": "PointMaze",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, PointMaze"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S076",
+      "name": "maximum skip",
+      "value": "10",
+      "unit": "step",
+      "applies_to": "PointMaze",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, PointMaze"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S077",
+      "name": "learning rate schedule",
+      "value": "constant",
+      "unit": "",
+      "applies_to": "PointMaze",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, PointMaze"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S078",
+      "name": "replay capacity",
+      "value": "200000",
+      "unit": "",
+      "applies_to": "PointMaze",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, PointMaze"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S079",
+      "name": "skip replay capacity",
+      "value": "305000",
+      "unit": "",
+      "applies_to": "PointMaze",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, PointMaze"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S080",
+      "name": "skip epsilon decay steps",
+      "value": "100000",
+      "unit": "step",
+      "applies_to": "PointMaze",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, PointMaze"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S081",
+      "name": "evaluation interval",
+      "value": "1000",
+      "unit": "step",
+      "applies_to": "PointMaze",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, PointMaze"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S082",
+      "name": "evaluation episodes",
+      "value": "4",
+      "unit": "",
+      "applies_to": "PointMaze",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, PointMaze"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S083",
+      "name": "evaluation noise schedule",
+      "value": "0.2 to 0",
+      "unit": "",
+      "applies_to": "PointMaze RARe-se",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8 σe row"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S084",
+      "name": "training steps",
+      "value": "52000",
+      "unit": "step",
+      "applies_to": "Goal",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Goal"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S085",
+      "name": "warmup steps",
+      "value": "2000",
+      "unit": "step",
+      "applies_to": "Goal",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Goal"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S086",
+      "name": "episode limit",
+      "value": "1000",
+      "unit": "step",
+      "applies_to": "Goal",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Goal"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S087",
+      "name": "hidden width",
+      "value": "64",
+      "unit": "",
+      "applies_to": "Goal",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Goal"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S088",
+      "name": "maximum skip",
+      "value": "5",
+      "unit": "step",
+      "applies_to": "Goal",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Goal"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S089",
+      "name": "learning rate schedule",
+      "value": "constant",
+      "unit": "",
+      "applies_to": "Goal",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Goal"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S090",
+      "name": "replay capacity",
+      "value": "52000",
+      "unit": "",
+      "applies_to": "Goal",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Goal"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S091",
+      "name": "skip replay capacity",
+      "value": "100000",
+      "unit": "",
+      "applies_to": "Goal",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Goal"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S092",
+      "name": "skip epsilon decay steps",
+      "value": "50000",
+      "unit": "step",
+      "applies_to": "Goal",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Goal"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S093",
+      "name": "evaluation interval",
+      "value": "1000",
+      "unit": "step",
+      "applies_to": "Goal",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Goal"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S094",
+      "name": "evaluation episodes",
+      "value": "1",
+      "unit": "",
+      "applies_to": "Goal",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Goal"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S095",
+      "name": "evaluation noise schedule",
+      "value": "0.05 to 0.005",
+      "unit": "",
+      "applies_to": "Goal RARe-se",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8 σe row"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S096",
+      "name": "training steps",
+      "value": "65000",
+      "unit": "step",
+      "applies_to": "Button",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Button"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S097",
+      "name": "warmup steps",
+      "value": "5000",
+      "unit": "step",
+      "applies_to": "Button",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Button"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S098",
+      "name": "episode limit",
+      "value": "1000",
+      "unit": "step",
+      "applies_to": "Button",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Button"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S099",
+      "name": "hidden width",
+      "value": "64",
+      "unit": "",
+      "applies_to": "Button",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Button"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S100",
+      "name": "maximum skip",
+      "value": "5",
+      "unit": "step",
+      "applies_to": "Button",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Button"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S101",
+      "name": "learning rate schedule",
+      "value": "constant",
+      "unit": "",
+      "applies_to": "Button",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Button"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S102",
+      "name": "replay capacity",
+      "value": "65000",
+      "unit": "",
+      "applies_to": "Button",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Button"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S103",
+      "name": "skip replay capacity",
+      "value": "120000",
+      "unit": "",
+      "applies_to": "Button",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Button"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S104",
+      "name": "skip epsilon decay steps",
+      "value": "60000",
+      "unit": "step",
+      "applies_to": "Button",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Button"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S105",
+      "name": "evaluation interval",
+      "value": "1200",
+      "unit": "step",
+      "applies_to": "Button",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Button"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S106",
+      "name": "evaluation episodes",
+      "value": "1",
+      "unit": "",
+      "applies_to": "Button",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Button"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S107",
+      "name": "evaluation noise schedule",
+      "value": "0.02 to 0",
+      "unit": "",
+      "applies_to": "Button RARe-se",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8 σe row"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S108",
+      "name": "training steps",
+      "value": "17000",
+      "unit": "step",
+      "applies_to": "Pendulum",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Pendulum"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S109",
+      "name": "warmup steps",
+      "value": "2000",
+      "unit": "step",
+      "applies_to": "Pendulum",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Pendulum"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S110",
+      "name": "episode limit",
+      "value": "200",
+      "unit": "step",
+      "applies_to": "Pendulum",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Pendulum"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S111",
+      "name": "hidden width",
+      "value": "64",
+      "unit": "",
+      "applies_to": "Pendulum",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Pendulum"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S112",
+      "name": "maximum skip",
+      "value": "10",
+      "unit": "step",
+      "applies_to": "Pendulum",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Pendulum"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S113",
+      "name": "learning rate schedule",
+      "value": "cosine",
+      "unit": "",
+      "applies_to": "Pendulum",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Pendulum"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S114",
+      "name": "replay capacity",
+      "value": "17000",
+      "unit": "",
+      "applies_to": "Pendulum",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Pendulum"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S115",
+      "name": "skip replay capacity",
+      "value": "50000",
+      "unit": "",
+      "applies_to": "Pendulum",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Pendulum"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S116",
+      "name": "skip epsilon decay steps",
+      "value": "15000",
+      "unit": "step",
+      "applies_to": "Pendulum",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Pendulum"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S117",
+      "name": "evaluation interval",
+      "value": "150",
+      "unit": "step",
+      "applies_to": "Pendulum",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Pendulum"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S118",
+      "name": "evaluation episodes",
+      "value": "5",
+      "unit": "",
+      "applies_to": "Pendulum",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, Pendulum"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S119",
+      "name": "evaluation noise schedule",
+      "value": "0.05 to 0.001",
+      "unit": "",
+      "applies_to": "Pendulum RARe-se",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8 σe row"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S120",
+      "name": "training steps",
+      "value": "3000000",
+      "unit": "step",
+      "applies_to": "HalfCheetah",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, HalfCheetah"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S121",
+      "name": "warmup steps",
+      "value": "50000",
+      "unit": "step",
+      "applies_to": "HalfCheetah",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, HalfCheetah"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S122",
+      "name": "episode limit",
+      "value": "1000",
+      "unit": "step",
+      "applies_to": "HalfCheetah",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, HalfCheetah"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S123",
+      "name": "hidden width",
+      "value": "256",
+      "unit": "",
+      "applies_to": "HalfCheetah",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, HalfCheetah"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S124",
+      "name": "maximum skip",
+      "value": "5",
+      "unit": "step",
+      "applies_to": "HalfCheetah",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, HalfCheetah"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S125",
+      "name": "learning rate schedule",
+      "value": "constant",
+      "unit": "",
+      "applies_to": "HalfCheetah",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, HalfCheetah"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S126",
+      "name": "replay capacity",
+      "value": "100000",
+      "unit": "",
+      "applies_to": "HalfCheetah",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, HalfCheetah"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S127",
+      "name": "skip replay capacity",
+      "value": "300000",
+      "unit": "",
+      "applies_to": "HalfCheetah",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, HalfCheetah"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S128",
+      "name": "skip epsilon decay steps",
+      "value": "2950000",
+      "unit": "step",
+      "applies_to": "HalfCheetah",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, HalfCheetah"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S129",
+      "name": "evaluation interval",
+      "value": "5000",
+      "unit": "step",
+      "applies_to": "HalfCheetah",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, HalfCheetah"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S130",
+      "name": "evaluation episodes",
+      "value": "3",
+      "unit": "",
+      "applies_to": "HalfCheetah",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8, HalfCheetah"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S131",
+      "name": "evaluation noise schedule",
+      "value": "0.05 to 0.001",
+      "unit": "",
+      "applies_to": "HalfCheetah RARe-se",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Table 8 σe row"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S132",
+      "name": "behavior noise schedule",
+      "value": "0.1 to 0",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E02",
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, continuous exploration"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S133",
+      "name": "Monte Carlo samples",
+      "value": "30",
+      "unit": "",
+      "applies_to": "RARe",
+      "experiment_ids": [
+        "RARE-E02",
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, continuous RARe"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S134",
+      "name": "skip ensemble size",
+      "value": "10",
+      "unit": "",
+      "applies_to": "UTE",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, continuous UTE"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S135",
+      "name": "bootstrap mask probability",
+      "value": "0.5",
+      "unit": "",
+      "applies_to": "UTE",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, continuous UTE"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S136",
+      "name": "UCB search values",
+      "value": "9",
+      "unit": "",
+      "applies_to": "UTE",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, continuous UTE"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S137",
+      "name": "replay window",
+      "value": "3",
+      "unit": "",
+      "applies_to": "TAAC",
+      "experiment_ids": [
+        "RARE-E02",
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, closed-loop TAAC"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S138",
+      "name": "initial temperature",
+      "value": "0.1",
+      "unit": "",
+      "applies_to": "TAAC",
+      "experiment_ids": [
+        "RARE-E02",
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, closed-loop TAAC"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S139",
+      "name": "target entropy",
+      "value": "0.05",
+      "unit": "",
+      "applies_to": "TAAC",
+      "experiment_ids": [
+        "RARE-E02",
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, closed-loop TAAC"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S140",
+      "name": "reward scaling factor",
+      "value": "10",
+      "unit": "",
+      "applies_to": "Goal",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Appendix B.4, GOAL"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S141",
+      "name": "cost scaling factor",
+      "value": "0.1",
+      "unit": "",
+      "applies_to": "Goal",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Appendix B.4, GOAL"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S142",
+      "name": "hazards",
+      "value": "8",
+      "unit": "",
+      "applies_to": "Goal",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Appendix B.4, GOAL"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S143",
+      "name": "vases",
+      "value": "1",
+      "unit": "",
+      "applies_to": "Goal",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Appendix B.4, GOAL"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S144",
+      "name": "reward scaling factor",
+      "value": "10",
+      "unit": "",
+      "applies_to": "Button",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Appendix B.4, BUTTON"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S145",
+      "name": "cost scaling factor",
+      "value": "0.05",
+      "unit": "",
+      "applies_to": "Button",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Appendix B.4, BUTTON"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S146",
+      "name": "candidate buttons",
+      "value": "4",
+      "unit": "",
+      "applies_to": "Button",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Appendix B.4, BUTTON"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S147",
+      "name": "hazards",
+      "value": "4",
+      "unit": "",
+      "applies_to": "Button",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Appendix B.4, BUTTON"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S148",
+      "name": "gremlins",
+      "value": "4",
+      "unit": "",
+      "applies_to": "Button",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Appendix B.4, BUTTON"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S149",
+      "name": "button observation blackout",
+      "value": "10",
+      "unit": "step",
+      "applies_to": "Button",
+      "experiment_ids": [
+        "RARE-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 19,
+          "locator": "Appendix B.4, BUTTON"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S150",
+      "name": "action critic backup",
+      "value": "DDQN or Expected SARSA",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 5 backup factors"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S151",
+      "name": "skip backup",
+      "value": "greedy or expected",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 5 backup factors"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S152",
+      "name": "evaluation critic configuration",
+      "value": "shared or separate",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 5 backup factors"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S153",
+      "name": "environment",
+      "value": "dummy random observations and rewards",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 22,
+          "locator": "Appendix C.2 timing benchmark"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S154",
+      "name": "GPU model",
+      "value": "NVIDIA RTX A6000",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 22,
+          "locator": "Appendix C.2 timing benchmark"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S155",
+      "name": "GPU count",
+      "value": "1",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 22,
+          "locator": "Appendix C.2 timing benchmark"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S156",
+      "name": "number of seeds",
+      "value": "5",
+      "unit": "seed",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 22,
+          "locator": "Appendix C.2 timing benchmark"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S157",
+      "name": "concurrent runs",
+      "value": "1",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 22,
+          "locator": "Appendix C.2 timing benchmark"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S158",
+      "name": "timing excludes",
+      "value": "simulation and compilation",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 22,
+          "locator": "Appendix C.2 timing benchmark"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S159",
+      "name": "batch size",
+      "value": "1",
+      "unit": "",
+      "applies_to": "inference",
+      "experiment_ids": [
+        "RARE-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 22,
+          "locator": "Appendix C.2 inference"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S160",
+      "name": "policy updates",
+      "value": "frozen",
+      "unit": "",
+      "applies_to": "inference",
+      "experiment_ids": [
+        "RARE-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 22,
+          "locator": "Appendix C.2 inference"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S161",
+      "name": "timing excludes",
+      "value": "host dispatch",
+      "unit": "",
+      "applies_to": "inference",
+      "experiment_ids": [
+        "RARE-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 22,
+          "locator": "Appendix C.2 inference"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S162",
+      "name": "batch size",
+      "value": "64",
+      "unit": "",
+      "applies_to": "training",
+      "experiment_ids": [
+        "RARE-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 22,
+          "locator": "Appendix C.2 training"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S163",
+      "name": "timing phase",
+      "value": "after warm-up",
+      "unit": "",
+      "applies_to": "training",
+      "experiment_ids": [
+        "RARE-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 22,
+          "locator": "Appendix C.2 training"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S164",
+      "name": "configuration source",
+      "value": "RBridge or Goal",
+      "unit": "",
+      "applies_to": "training",
+      "experiment_ids": [
+        "RARE-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 22,
+          "locator": "Appendix C.2 training"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S165",
+      "name": "number of seeds",
+      "value": "20",
+      "unit": "seed",
+      "applies_to": "Pendulum",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 27,
+          "locator": "Figure 6, Pendulum"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S166",
+      "name": "aggregation",
+      "value": "interquartile mean",
+      "unit": "",
+      "applies_to": "Pendulum",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 27,
+          "locator": "Figure 6, Pendulum"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S167",
+      "name": "bootstrap confidence level",
+      "value": "95",
+      "unit": "%",
+      "applies_to": "Pendulum",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 27,
+          "locator": "Figure 6, Pendulum"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S168",
+      "name": "number of seeds",
+      "value": "3",
+      "unit": "seed",
+      "applies_to": "HalfCheetah",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 27,
+          "locator": "Figure 6, HalfCheetah"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S169",
+      "name": "aggregation",
+      "value": "mean and seed range",
+      "unit": "",
+      "applies_to": "HalfCheetah",
+      "experiment_ids": [
+        "RARE-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 27,
+          "locator": "Figure 6, HalfCheetah"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S170",
+      "name": "grid width",
+      "value": "10",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix B.2 non-stationary setup"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S171",
+      "name": "grid height",
+      "value": "10",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix B.2 non-stationary setup"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S172",
+      "name": "number of primitive actions",
+      "value": "4",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix B.2 non-stationary setup"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S173",
+      "name": "step reward",
+      "value": "-0.01",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix B.2 non-stationary setup"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S174",
+      "name": "goal reward",
+      "value": "1",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix B.2 non-stationary setup"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S175",
+      "name": "distance progress coefficient",
+      "value": "0.1",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix B.2 non-stationary setup"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S176",
+      "name": "training steps",
+      "value": "40000",
+      "unit": "step",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix B.2 non-stationary setup"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S177",
+      "name": "warmup steps",
+      "value": "2000",
+      "unit": "step",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix B.2 non-stationary setup"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S178",
+      "name": "replay capacity",
+      "value": "40000",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix B.2 non-stationary setup"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S179",
+      "name": "skip replay capacity",
+      "value": "120000",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix B.2 non-stationary setup"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S180",
+      "name": "maximum skip",
+      "value": "6",
+      "unit": "step",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix B.2 non-stationary setup"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S181",
+      "name": "hidden width",
+      "value": "64",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix B.2 non-stationary setup"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S182",
+      "name": "evaluation interval",
+      "value": "1000",
+      "unit": "step",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix B.2 non-stationary setup"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S183",
+      "name": "evaluation episodes",
+      "value": "20",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix B.2 non-stationary setup"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S184",
+      "name": "first wind change step",
+      "value": "20000",
+      "unit": "step",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix B.2 non-stationary setup"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S185",
+      "name": "learning rate schedule",
+      "value": "constant",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, nonstationary column"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S186",
+      "name": "behavior epsilon schedule",
+      "value": "1 to 0.05",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, nonstationary column"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S187",
+      "name": "behavior exploration decay steps",
+      "value": "18000",
+      "unit": "step",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, nonstationary column"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S188",
+      "name": "evaluation epsilon schedule",
+      "value": "0.3 to 0.1",
+      "unit": "",
+      "applies_to": "RARe-se",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 20,
+          "locator": "Table 9, πe nonstationary column"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S189",
+      "name": "evaluation window",
+      "value": "20000 to 40000",
+      "unit": "step",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 22,
+          "locator": "Appendix D.1 AUC window"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S190",
+      "name": "number of seeds",
+      "value": "20",
+      "unit": "seed",
+      "applies_to": "WindShift, Random and Episodic",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Table 6, fixed scenario seed count"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S191",
+      "name": "gust probability before shift",
+      "value": "0.1",
+      "unit": "",
+      "applies_to": "WindShift",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Table 6, WindShift"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S192",
+      "name": "gust probability after shift",
+      "value": "0.35",
+      "unit": "",
+      "applies_to": "WindShift",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Table 6, WindShift"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S193",
+      "name": "episode limit",
+      "value": "80",
+      "unit": "step",
+      "applies_to": "WindShift",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Table 6, WindShift"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S194",
+      "name": "wind direction before shift",
+      "value": "east",
+      "unit": "",
+      "applies_to": "WindShift",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Table 6, WindShift"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S195",
+      "name": "wind direction after shift",
+      "value": "west",
+      "unit": "",
+      "applies_to": "WindShift",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Table 6, WindShift"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S196",
+      "name": "gust probability before shift",
+      "value": "0.15",
+      "unit": "",
+      "applies_to": "Random",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Table 6, Random"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S197",
+      "name": "gust probability after shift",
+      "value": "0.45",
+      "unit": "",
+      "applies_to": "Random",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Table 6, Random"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S198",
+      "name": "episode limit",
+      "value": "90",
+      "unit": "step",
+      "applies_to": "Random",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Table 6, Random"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S199",
+      "name": "wind direction before shift",
+      "value": "east or north",
+      "unit": "",
+      "applies_to": "Random",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Table 6, Random"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S200",
+      "name": "wind direction after shift",
+      "value": "any",
+      "unit": "",
+      "applies_to": "Random",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Table 6, Random"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S201",
+      "name": "gust probability before shift",
+      "value": "0.15",
+      "unit": "",
+      "applies_to": "Episodic",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Table 6, Episodic"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S202",
+      "name": "gust probability after shift",
+      "value": "0.35",
+      "unit": "",
+      "applies_to": "Episodic",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Table 6, Episodic"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S203",
+      "name": "episode limit",
+      "value": "90",
+      "unit": "step",
+      "applies_to": "Episodic",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Table 6, Episodic"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S204",
+      "name": "wind direction before shift",
+      "value": "east",
+      "unit": "",
+      "applies_to": "Episodic",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Table 6, Episodic"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S205",
+      "name": "wind direction after shift",
+      "value": "north",
+      "unit": "",
+      "applies_to": "Episodic",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Table 6, Episodic"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S206",
+      "name": "within-episode wind change",
+      "value": "12",
+      "unit": "step",
+      "applies_to": "Episodic",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix B.2, episodic condition"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S207",
+      "name": "number of seeds",
+      "value": "10",
+      "unit": "seed",
+      "applies_to": "shift-count sweep",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix B.2, shift-count sweep"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S208",
+      "name": "wind direction after shift",
+      "value": "alternating west and south",
+      "unit": "",
+      "applies_to": "shift-count sweep",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix B.2, shift-count sweep"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S209",
+      "name": "gust probability after shift",
+      "value": "0.35",
+      "unit": "",
+      "applies_to": "shift-count sweep",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix B.2, shift-count sweep"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S210",
+      "name": "wind shift steps",
+      "value": "20000",
+      "unit": "step",
+      "applies_to": "1 shifts",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix B.2, switch schedule"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S211",
+      "name": "wind shift steps",
+      "value": "[20000,27000,33000]",
+      "unit": "step",
+      "applies_to": "3 shifts",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix B.2, switch schedule"
+        }
+      ]
+    },
+    {
+      "id": "RARE-S212",
+      "name": "wind shift steps",
+      "value": "[20000,24000,28000,32000,36000]",
+      "unit": "step",
+      "applies_to": "5 shifts",
+      "experiment_ids": [
+        "RARE-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix B.2, switch schedule"
+        }
+      ]
+    }
+  ]
+}

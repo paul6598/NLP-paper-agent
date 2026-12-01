@@ -23,7 +23,7 @@
 
 ### 정답 50개와 모델 개선 일정
 
-개발용 HLAS·CALM을 제외한 판본 확보 AI/ML 7편에 독립 설계 후보 58개가 있다. 우선 검토할 6편은 Domain Adaptation 9, Spatial Audio 2, EPV 11, InternVideo2 22, V-GEPF 4, Pixels or Positions 5로 초안 기준 53개다. Universal Soccer 5개는 경계 교차 검토로 주 후보가 50개 미만이 될 때 사용할 예비 후보다. 이 목록은 판본·검토 범위를 기준으로 잡은 작업안이다. 채점하기 전에 최종 명단을 고정한다. 50개를 제출용으로 지정하더라도 선택한 논문의 전체 발견용 정답 목록은 끝까지 유지하고, 지정 밖 실험도 발견 지표에 포함한다. 사회과학과 문학 파일럿은 도메인 확장 사례로 활용한다.
+개발 사례 HLAS·CALM·RARe 외에 판본이 확보된 AI/ML 평가 후보는 8편, 초안 기준 독립 설계 68개다. 우선 검토 풀에는 기존 6편(Domain Adaptation 9, Spatial Audio 3, EPV 11, InternVideo2 22, V-GEPF 5, Pixels or Positions 5)과 기계번역 논문 Attention Is All You Need 6개를 둔다. Universal Soccer 7개는 예비 후보다. 이 목록은 판본·검토 범위를 기준으로 잡은 작업안이다. 채점하기 전에 최종 명단을 고정한다. 50개를 제출용으로 지정하더라도 선택한 논문의 전체 발견용 정답 목록은 끝까지 유지하고, 지정 밖 실험도 발견 지표에 포함한다. 사회과학과 문학 파일럿은 도메인 확장 사례로 활용한다.
 
 | 날짜 | 작업 | 완료 기준 |
 |---|---|---|

@@ -1,0 +1,288 @@
+{
+  "experiment": {
+    "question": "사인usoidal 위치 인코딩이 학습된 위치 임베딩과 거의 동일한 결과를 내는가?",
+    "comparison": "사인usoidal 위치 인코딩 vs 학습된 위치 임베딩[8](Table 3 행 E)",
+    "evidence_ids": [
+      "p006_b007",
+      "p009_b009",
+      "p009_b010"
+    ],
+    "design": {
+      "anchor_id": "p006_b007",
+      "separate_comparison": "위치 인코딩 유형만 다름(나머지 설정은 베이스와 동일)",
+      "varied_conditions": [
+        "위치 인코딩: 사인usoidal vs 학습된 임베딩"
+      ],
+      "evaluation_units": [
+        "WMT 2014 EN-DE 개발 세트 newstest2013(BLEU, PPL)"
+      ],
+      "protocol": "Table 3 행 (E)에서 위치 인코딩만 교체하고 나머지는 베이스 모델과 동일하게 유지하여 평가."
+    },
+    "result_evidence": [
+      {
+        "label": "Table 3 행 (E): 학습된 위치 임베딩 BLEU 25.7, 사인usoidal 베이스 25.8(거의 동일)",
+        "role": "outcome",
+        "pages": [
+          9
+        ]
+      }
+    ],
+    "setup_pages": [
+      6,
+      9
+    ],
+    "visual_pages": [
+      9
+    ],
+    "source_questions": [
+      "사인usoidal 위치 인코딩이 학습된 위치 임베딩과 거의 동일한 결과를 내는가?"
+    ],
+    "result_pages": [
+      9
+    ],
+    "experiment_id": "E004"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "사인usoidal 위치 인코딩 대신 학습된 위치 임베딩을 사용해도 결과가 거의 동일하다 (Table 3 행 E, Section 6.2 본문)",
+        "evidence_ids": [
+          "p006_b007",
+          "p009_b009",
+          "p009_b010"
+        ],
+        "interpretation": "본문은 행 (E)에서 사인usoidal을 학습된 위치 임베딩으로 교체했을 때 base 모델과 'nearly identical results'를 얻었다고 명시함. 수치상 BLEU 25.8 vs 25.7, PPL 4.92 vs 4.92로 차이가 미미하여 claim을 지지함.",
+        "result": "학습된 위치 임베딩: PPL 4.92, BLEU 25.7; 사인usoidal 베이스: PPL 4.92, BLEU 25.8. 두 결과가 거의 동일함."
+      }
+    ],
+    "conditions": "위치 인코딩 유형만 다름(나머지 설정은 베이스 모델과 동일): (1) 사인usoidal 위치 인코딩(base), (2) 학습된 위치 임베딩(Table 3 행 E).",
+    "evidence_ids": [
+      "p006_b007",
+      "p009_b009",
+      "p009_b010"
+    ],
+    "experiment_id": "E004",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p009_b009"
+        ],
+        "interpretation": "Table 3 행 (E)의 params 열이 비어 있어 학습된 위치 임베딩의 파라미터 수 변화는 보고되지 않음.",
+        "observation": "행 (E)의 params 값 누락."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p009_b009",
+          "p009_b010"
+        ],
+        "interpretation": "결과는 WMT 2014 EN-DE 개발 세트 newstest2013에서만 측정되었으며, 테스트 세트나 더 긴 시퀀스 외삽 성능은 이 행에서 직접 보고되지 않음.",
+        "observation": "평가 단위가 개발 세트 newstest2013에 한정됨."
+      },
+      {
+        "category": "unknown",
+        "evidence_ids": [
+          "p006_b007"
+        ],
+        "interpretation": "저자는 외삽 가능성을 이유로 사인usoidal을 선택했지만, 행 (E)에서는 외삽 성능 비교 결과가 보고되지 않음.",
+        "observation": "학습된 임베딩의 긴 시퀀스 외삽 결과 부재."
+      }
+    ],
+    "key_results": "사인usoidal 위치 인코딩(base: BLEU 25.8, PPL 4.92)과 학습된 위치 임베딩(행 E: BLEU 25.7, PPL 4.92)이 WMT 2014 EN-DE 개발 세트 newstest2013에서 거의 동일한 성능을 보임. BLEU 차이는 0.1점, PPL은 동일함.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p009_b002"
+        ],
+        "metric": "BLEU (dev)",
+        "result": "25.8"
+      },
+      {
+        "evidence_ids": [
+          "p009_b002"
+        ],
+        "metric": "PPL (dev)",
+        "result": "4.92"
+      },
+      {
+        "evidence_ids": [
+          "p009_b009"
+        ],
+        "metric": "BLEU (dev)",
+        "result": "25.7"
+      },
+      {
+        "evidence_ids": [
+          "p009_b009"
+        ],
+        "metric": "PPL (dev)",
+        "result": "4.92"
+      }
+    ],
+    "metrics": [
+      "PPL (dev, per-wordpiece)",
+      "BLEU (dev)"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        9
+      ],
+      "query": "Table 3 행 (E)와 base 모델의 모든 열 값, 특히 params 및 학습된 위치 임베딩 관련 추가 설정을 확인",
+      "reason": "Table 3 행 (E)의 params 셀이 비어 있고, 학습된 위치 임베딩 사용 시 다른 하이퍼파라미터 변경 여부를 완전히 확인하기 위해 이미지 전체를 다시 검토해야 함.",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b000",
+          "p009_b002"
+        ],
+        "name": "평가 데이터셋",
+        "unit": "",
+        "value": "WMT 2014 English-to-German development set, newstest2013"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b000"
+        ],
+        "name": "PPL 측정 단위",
+        "unit": "",
+        "value": "per-wordpiece (byte-pair encoding 기준)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b002"
+        ],
+        "name": "N (인코더/디코더 레이어 수)",
+        "unit": "",
+        "value": "6"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b002"
+        ],
+        "name": "d_model",
+        "unit": "",
+        "value": "512"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b002"
+        ],
+        "name": "d_ff",
+        "unit": "",
+        "value": "2048"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b002"
+        ],
+        "name": "h (멀티헤드 수)",
+        "unit": "",
+        "value": "8"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b002"
+        ],
+        "name": "d_k",
+        "unit": "",
+        "value": "64"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b002"
+        ],
+        "name": "d_v",
+        "unit": "",
+        "value": "64"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b002"
+        ],
+        "name": "P_drop",
+        "unit": "",
+        "value": "0.1"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b002"
+        ],
+        "name": "ε_ls (label smoothing)",
+        "unit": "",
+        "value": "0.1"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p009_b002"
+        ],
+        "name": "train steps",
+        "unit": "",
+        "value": "100K"
+      },
+      {
+        "applies_to": "base (사인usoidal)",
+        "evidence_ids": [
+          "p006_b004",
+          "p006_b005",
+          "p009_b002"
+        ],
+        "name": "위치 인코딩 유형",
+        "unit": "",
+        "value": "사인usoidal (sinusoidal), PE(pos,2i)=sin(pos/10000^(2i/d_model)), PE(pos,2i+1)=cos(pos/10000^(2i/d_model))"
+      },
+      {
+        "applies_to": "Table 3 행 (E) (학습된 임베딩)",
+        "evidence_ids": [
+          "p009_b009",
+          "p009_b010"
+        ],
+        "name": "위치 인코딩 유형",
+        "unit": "",
+        "value": "학습된 위치 임베딩 (learned positional embeddings) [8], sinusoidal 대신 사용"
+      },
+      {
+        "applies_to": "Table 3 행 (E)",
+        "evidence_ids": [
+          "p009_b000"
+        ],
+        "name": "나열되지 않은 값",
+        "unit": "",
+        "value": "base 모델과 동일 (Table 3 캡션: Unlisted values are identical to those of the base model)"
+      }
+    ],
+    "summary": "Table 3 행 (E)에서 사인usoidal 위치 인코딩을 학습된 위치 임베딩으로 교체했을 때 BLEU 25.8→25.7, PPL 4.92→4.92로 거의 동일한 결과를 보임. 나머지 모든 설정은 base 모델과 동일하며, 평가 지표는 WMT 2014 EN-DE 개발 세트 newstest2013의 BLEU와 per-wordpiece PPL임.",
+    "unresolved": [
+      "행 (E)의 params 값이 Table 3에서 비어 있어 학습된 위치 임베딩의 파라미터 수 변화량 불명",
+      "학습된 위치 임베딩의 구체적인 초기화 방법이나 임베딩 크기 등 세부 설정은 본문에서 명시되지 않음"
+    ]
+  },
+  "text_coverage_pages": [
+    6,
+    9
+  ],
+  "image_ids": [
+    "image:page_009"
+  ],
+  "tool_history": []
+}

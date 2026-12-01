@@ -1,14 +1,14 @@
 {
   "schema_version": "paper-scorecard-v1",
   "paper_id": "intern",
-  "rubric_revision": "2026-11-30",
+  "rubric_revision": "2026-11-30-source-reviewed",
   "checks_file": "evaluation_revised.jsonl",
   "pdf_sha256": "add122ae7ce9d53876348ed04656c6e23d9164cbfe3b73f884790b4999ad9863",
   "annotation_status": "assistant_draft",
   "inventory_review_status": "assistant_draft",
-  "inventory_sha256": "aea3836d8c98416b317a0eca5d78bcbd15fcdb707f3c92a583cfa32fe980ea63",
-  "checks_sha256": "47d5adaf577fc1069424553f4e42a12a72235c00d076742b3e02e71c7619c0a4",
-  "distinct_criteria": 70,
+  "inventory_sha256": "0e3c1b2fabca0e0f61b921b27baad3afa4e23f0f083f7cf3e9f4929074e5c149",
+  "checks_sha256": "9ee8fbe22637daf3223e777fbfa67fc3dcf3d9f4aa26c2ae9be6081a387feb15",
+  "distinct_criteria": 77,
   "experiments": [
     {
       "id": "INTERN-E01",
@@ -41,13 +41,14 @@
       "boundary_rule": "Table 15는 기존 결과의 집계이므로 독립 실험을 추가하지 않음.",
       "annotation_basis": {
         "analysis": [
-          "6B 8→16 frames: K400 91.9→92.1, SSv2 77.5→77.4."
-        ],
-        "settings": [
-          "Stage1, end-to-end fine-tuning, 해당 6B 비교는 224 해상도."
+          "Stage 1 6B, 224 해상도, end-to-end fine-tuning에서 8→16프레임으로 늘리면 K400 top-1은 91.9→92.1%로 증가한다.",
+          "같은 Stage 1 6B, 224 해상도 fine-tuning에서 8→16프레임으로 늘리면 SSv2 top-1은 77.5→77.4%로 소폭 감소한다."
         ],
         "claim_link": [
           "video representation의 downstream 성능을 검증하나 프레임 증가가 모든 task에 유리하지 않음."
+        ],
+        "settings": [
+          "Stage1, end-to-end fine-tuning, 해당 6B 비교는 224 해상도."
         ],
         "claim_evidence": [
           {
@@ -168,13 +169,14 @@
       "boundary_rule": "linear probing과 학습 head가 달라 분리.",
       "annotation_basis": {
         "analysis": [
-          "6B K400 88.8, SSv2 67.7; SSv2 V-JEPA 72.2보다 낮음."
-        ],
-        "settings": [
-          "backbone frozen, 추가 attention pooling head 학습."
+          "6B attentive probing의 K400 정확도는 88.8이다.",
+          "SSv2 attentive probing에서 6B는 67.7로 V-JEPA 72.2보다 낮다."
         ],
         "claim_link": [
           "표현의 전이성을 검증하되 전체 fine-tuning 결과와 같은 절차로 비교하지 않음."
+        ],
+        "settings": [
+          "backbone frozen, 추가 attention pooling head 학습."
         ],
         "claim_evidence": [
           {
@@ -187,15 +189,33 @@
         {
           "id": "INTERN-FULL-02-R-C01",
           "kind": "analysis",
-          "question": "frozen backbone의 attentive probing 성능은? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
-          "pass_if": "6B K400 88.8, SSv2 67.7; SSv2 V-JEPA 72.2보다 낮음.",
+          "question": "핵심 결과 · frozen backbone의 attentive probing 성능은?",
+          "pass_if": "6B attentive probing의 K400 정확도는 88.8이다.",
           "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
           "requires_evidence": true,
           "points": 1,
           "reference_locations": [
             {
               "pdf_page": 7,
-              "locator": "§5.1.1, Table 3"
+              "locator": "Table 3 K400 및 Sth-Sthv2 열"
+            }
+          ],
+          "applies_to": [
+            "INTERN-E02"
+          ]
+        },
+        {
+          "id": "INTERN-FULL-02-R-C01-P02",
+          "kind": "analysis",
+          "question": "핵심 결과 · frozen backbone의 attentive probing 성능은?",
+          "pass_if": "SSv2 attentive probing에서 6B는 67.7로 V-JEPA 72.2보다 낮다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 7,
+              "locator": "Table 3 K400 및 Sth-Sthv2 열"
             }
           ],
           "applies_to": [
@@ -264,13 +284,14 @@
       "boundary_rule": "attentive probing과 head/입력 절차 차이 보존.",
       "annotation_basis": {
         "analysis": [
-          "6B Stage1→2: K400 82.0→84.2, SSv2 47.8→56.7."
-        ],
-        "settings": [
-          "16×224 입력, backbone frozen, linear head."
+          "K400에서 6B Stage 1→2 linear probing은 82.0→84.2이다.",
+          "SSv2에서 6B Stage 1→2 linear probing은 47.8→56.7이다."
         ],
         "claim_link": [
           "Stage2 정렬 후에도 행동 정보가 전이됨을 검사."
+        ],
+        "settings": [
+          "16×224 입력, backbone frozen, linear head."
         ],
         "claim_evidence": [
           {
@@ -283,15 +304,33 @@
         {
           "id": "INTERN-FULL-03-R-C01",
           "kind": "analysis",
-          "question": "linear probing에서 Stage2 표현의 변화는? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
-          "pass_if": "6B Stage1→2: K400 82.0→84.2, SSv2 47.8→56.7.",
+          "question": "핵심 결과 · linear probing에서 Stage2 표현의 변화는?",
+          "pass_if": "K400에서 6B Stage 1→2 linear probing은 82.0→84.2이다.",
           "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
           "requires_evidence": true,
           "points": 1,
           "reference_locations": [
             {
               "pdf_page": 8,
-              "locator": "Table 4"
+              "locator": "Table 4 6B stage1/stage2 행"
+            }
+          ],
+          "applies_to": [
+            "INTERN-E03"
+          ]
+        },
+        {
+          "id": "INTERN-FULL-03-R-C01-P02",
+          "kind": "analysis",
+          "question": "핵심 결과 · linear probing에서 Stage2 표현의 변화는?",
+          "pass_if": "SSv2에서 6B Stage 1→2 linear probing은 47.8→56.7이다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 8,
+              "locator": "Table 4 6B stage1/stage2 행"
             }
           ],
           "applies_to": [
@@ -369,11 +408,11 @@
         "analysis": [
           "K400 6B 72.7 < 1B 73.1; 모든 규모 증가가 이득은 아님."
         ],
-        "settings": [
-          "Stage2, zero-shot, 8 frames; downstream classification fine-tuning과 구별."
-        ],
         "claim_link": [
           "언어 정렬 표현의 zero-shot 전이 근거."
+        ],
+        "settings": [
+          "Stage2, zero-shot, 8 frames; downstream classification fine-tuning과 구별."
         ],
         "claim_evidence": [
           {
@@ -479,13 +518,13 @@
       "boundary_rule": "주 방법 비교와 feature-layer 선택 ablation은 분리.",
       "annotation_basis": {
         "analysis": [
-          "6B mAP은 THUMOS14 72.0, HACS 43.3, ActivityNet 41.2, FineAction 27.7."
+          "동일 localization 설정의 평균 mAP에서 6B는 THUMOS14 72.0을 보고한다. 규모 증가의 결론을 언급할 때 FineAction에서는 1B 대비 개선폭이 미미했다는 예외를 보존한다."
+        ],
+        "claim_link": [
+          "ActionFormer를 사용한 시간 구간 검출 mAP의 관측값을 clip-level 표현의 localization 전이 근거로 연결한다. 액션 분류 정확도와 구별한다."
         ],
         "settings": [
           "ActionFormer downstream head; feature-layer 선택은 Table 23 별도 ablation과 연결."
-        ],
-        "claim_link": [
-          "clip-level 표현의 시간 위치 검출 전이를 검증."
         ],
         "claim_evidence": [
           {
@@ -590,11 +629,11 @@
         "analysis": [
           "6B AP 64.2 vs InternViT 63.4, Swin 60.3."
         ],
+        "claim_link": [
+          "YouTube-VIS 2019에서 Mask2Former 기반의 AP 비교를 인스턴스 분할로의 표현 전이 근거로 연결한다."
+        ],
         "settings": [
           "Mask2Former + ViT adapter, YouTube-VIS 2019."
-        ],
-        "claim_link": [
-          "다른 dense prediction task로 표현이 전이되는 근거."
         ],
         "claim_evidence": [
           {
@@ -694,13 +733,14 @@
       "boundary_rule": "Table 24는 같은 평가의 추가 조건/지표이며 새 학습 프로토콜이 아님.",
       "annotation_basis": {
         "analysis": [
-          "6B MSRVTT R@1 T2V 55.9, V2T 53.7. 방향과 zero-shot 조건을 구별."
-        ],
-        "settings": [
-          "주 비교 8 frames uniform sampling, R@1 양방향; Table 24의 4/8 frames와 R@5/10은 추가 조건/지표."
+          "MSR-VTT의 6B zero-shot text-to-video R@1은 55.9다.",
+          "같은 실험의 video-to-text R@1은 53.7이다."
         ],
         "claim_link": [
           "video-text alignment의 retrieval 전이 목적을 검증."
+        ],
+        "settings": [
+          "주 비교 8 frames uniform sampling, R@1 양방향; Table 24의 4/8 frames와 R@5/10은 추가 조건/지표."
         ],
         "claim_evidence": [
           {
@@ -721,23 +761,33 @@
         {
           "id": "INTERN-FULL-07-R-C01",
           "kind": "analysis",
-          "question": "zero-shot text-video retrieval 성능은? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
-          "pass_if": "6B MSRVTT R@1 T2V 55.9, V2T 53.7. 방향과 zero-shot 조건을 구별.",
+          "question": "핵심 결과 · zero-shot text-video retrieval 성능은?",
+          "pass_if": "MSR-VTT의 6B zero-shot text-to-video R@1은 55.9다.",
           "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
           "requires_evidence": true,
           "points": 1,
           "reference_locations": [
             {
               "pdf_page": 9,
-              "locator": "§5.2.1, Table 9"
-            },
+              "locator": "Table 9 MSR-VTT 열"
+            }
+          ],
+          "applies_to": [
+            "INTERN-E07"
+          ]
+        },
+        {
+          "id": "INTERN-FULL-07-R-C01-P02",
+          "kind": "analysis",
+          "question": "핵심 결과 · zero-shot text-video retrieval 성능은?",
+          "pass_if": "같은 실험의 video-to-text R@1은 53.7이다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
             {
-              "pdf_page": 11,
-              "locator": "Table 15 Retrieval 집계"
-            },
-            {
-              "pdf_page": 26,
-              "locator": "Appendix C.2, Table 24"
+              "pdf_page": 9,
+              "locator": "Table 9 MSR-VTT 열"
             }
           ],
           "applies_to": [
@@ -818,13 +868,14 @@
       "boundary_rule": "zero-shot retrieval과 학습 유무가 달라 독립 항목.",
       "annotation_basis": {
         "analysis": [
-          "6B MSRVTT R@1 T2V 62.8, V2T 60.2."
-        ],
-        "settings": [
-          "8 frames uniform sampling, R@1; dataset별 fine-tuning."
+          "MSR-VTT의 6B fine-tuned text-to-video R@1은 62.8이다.",
+          "같은 실험의 video-to-text R@1은 60.2이다."
         ],
         "claim_link": [
           "정렬 표현을 task에 적응시켰을 때의 성능 근거."
+        ],
+        "settings": [
+          "8 frames uniform sampling, R@1; dataset별 fine-tuning."
         ],
         "claim_evidence": [
           {
@@ -837,15 +888,33 @@
         {
           "id": "INTERN-FULL-08-R-C01",
           "kind": "analysis",
-          "question": "retrieval fine-tuning 후 성능은? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
-          "pass_if": "6B MSRVTT R@1 T2V 62.8, V2T 60.2.",
+          "question": "핵심 결과 · retrieval fine-tuning 후 성능은?",
+          "pass_if": "MSR-VTT의 6B fine-tuned text-to-video R@1은 62.8이다.",
           "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
           "requires_evidence": true,
           "points": 1,
           "reference_locations": [
             {
               "pdf_page": 9,
-              "locator": "§5.2.1, Table 10"
+              "locator": "Table 10 MSR-VTT 열"
+            }
+          ],
+          "applies_to": [
+            "INTERN-E08"
+          ]
+        },
+        {
+          "id": "INTERN-FULL-08-R-C01-P02",
+          "kind": "analysis",
+          "question": "핵심 결과 · retrieval fine-tuning 후 성능은?",
+          "pass_if": "같은 실험의 video-to-text R@1은 60.2이다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 9,
+              "locator": "Table 10 MSR-VTT 열"
             }
           ],
           "applies_to": [
@@ -912,11 +981,11 @@
         "analysis": [
           "Charades-STA R1@0.5는 1B 68.36, 6B 70.03."
         ],
+        "claim_link": [
+          "Charades-STA의 R1@0.5를 입력 텍스트에 맞는 시간 구간을 찾는 데 표현이 사용된 근거로 설명한다. clip 전체 분류로 바꾸지 않는다."
+        ],
         "settings": [
           "CG-DETR, QVHighlights와 Charades-STA; metric/threshold 보존."
-        ],
-        "claim_link": [
-          "video-language 표현의 시간 구간 정렬 활용성을 검증."
         ],
         "claim_evidence": [
           {
@@ -1002,13 +1071,13 @@
       "boundary_rule": "동일 표라도 fine-tuning과 별도 절차.",
       "annotation_basis": {
         "analysis": [
-          "AudioCaps 37.1, Clotho v1/v2 17.4 R@1."
-        ],
-        "settings": [
-          "zero-shot 영역과 fine-tuning 영역을 구별."
+          "zero-shot text-to-audio AudioCaps의 R@1은 37.1이다. 같은 평가문의 Clotho v1과 v2에 대해 각각 17.4를 보고하며 fine-tuned 값과 구별한다."
         ],
         "claim_link": [
           "audio까지 포함한 multimodal 정렬의 전이성 근거."
+        ],
+        "settings": [
+          "다운스트림 학습 없이 Stage 2의 audio–text 정렬 표현으로 text-to-audio retrieval을 평가한다."
         ],
         "claim_evidence": [
           {
@@ -1094,13 +1163,13 @@
       "boundary_rule": "zero-shot과 학습 유무를 분리.",
       "annotation_basis": {
         "analysis": [
-          "AudioCaps 55.2, Clotho v1 25.3, v2 27.2."
-        ],
-        "settings": [
-          "fine-tuning 결과이며 zero-shot 37.1과 조건을 구별."
+          "fine-tuned text-to-audio AudioCaps의 R@1은 55.2다. Clotho v1·v2의 값은 각각 25.3, 27.2이며 zero-shot 값과 구별한다."
         ],
         "claim_link": [
           "audio retrieval에 적응했을 때 얻는 성능 근거."
+        ],
+        "settings": [
+          "fine-tuning 결과이며 zero-shot 37.1과 조건을 구별."
         ],
         "claim_evidence": [
           {
@@ -1187,13 +1256,13 @@
       "boundary_rule": "audio classification과 출력 task가 달라 분리.",
       "annotation_basis": {
         "analysis": [
-          "Clotho-AQA 30.14, AMAVQA 80.51."
+          "fine-tuned audio QA의 표에서 ClothoAQA 30.14와 AMAVQA 80.51을 해당 데이터셋에 대응한다."
+        ],
+        "claim_link": [
+          "ClothoAQA와 AMAVQA의 fine-tuned 결과를 오디오 표현의 QA 적용 근거로 연결한다. 훈련 없이 새 분야를 해결한다고 넓히지 않는다."
         ],
         "settings": [
           "fine-tuned audio QA이며 Table 14의 Stage3 video LLM QA와 구별."
-        ],
-        "claim_link": [
-          "audio representation의 QA 활용을 검증."
         ],
         "claim_evidence": [
           {
@@ -1281,11 +1350,11 @@
         "analysis": [
           "InternVideo2 98.6 vs BEATs 98.1."
         ],
-        "settings": [
-          "ESC-50, fine-tuning, accuracy."
-        ],
         "claim_link": [
-          "audio 표현의 분류 전이 근거."
+          "ESC-50의 fine-tuned top-1 결과를 오디오 분류로의 전이 근거로 설명한다. 98.6 대 98.1의 비교만으로 모든 오디오 벤치마크의 우위를 주장하지 않는다."
+        ],
+        "settings": [
+          "ESC-50에서 audio classification을 fine-tuning하고 top-1 accuracy로 평가한다."
         ],
         "claim_evidence": [
           {
@@ -1372,13 +1441,15 @@
       "boundary_rule": "Stage2 matching QA(Table 25), 영화 multi-scene QA(Table 26)와 분리.",
       "annotation_basis": {
         "analysis": [
-          "6B F16 67.2/60.0/63.4; EgoSchema Gemini 72.2보다 낮음."
+          "VideoChat2-HD-F16의 MVBench 결과는 67.2다.",
+          "같은 F16의 Perception Test 결과는 63.4다.",
+          "EgoSchema에서 VideoChat2-HD-F16 60.0은 Gemini 1.5 Pro 72.2보다 낮다."
+        ],
+        "claim_link": [
+          "VideoChat2에 InternVideo2 encoder를 사용하는 결과를 전이 가능한 영상 표현의 유용성과 연결. VideoChat2-HD-F16은 MVBench와 Perception Test에서 강점을 보이지만 EgoSchema에서는 Gemini 1.5 Pro보다 낮다. 이 결과만으로 encoder만 바꾼 인과 효과나 world-model 전반의 능력을 입증했다고 쓰지 않는다."
         ],
         "settings": [
           "Stage3 VideoChat2; F16 condition을 보존."
-        ],
-        "claim_link": [
-          "video representation을 LLM에 연결한 이해 성능 근거이며 모든 benchmark 최고라는 주장은 피함."
         ],
         "claim_evidence": [
           {
@@ -1391,15 +1462,33 @@
         {
           "id": "INTERN-04-C01",
           "kind": "analysis",
-          "question": "VideoChat2-HD-F16이 표의 모든 벤치마크에서 비교 방법을 앞선다는 해석을 점검했는가?",
-          "pass_if": "VideoChat2-HD-F16의 MVBench 67.2, Perception Test 63.4와 EgoSchema 60.0을 구별",
+          "question": "핵심 결과 · VideoChat2 기반 video LLM의 benchmark QA 성능은?",
+          "pass_if": "VideoChat2-HD-F16의 MVBench 결과는 67.2다.",
           "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
           "requires_evidence": true,
           "points": 1,
           "reference_locations": [
             {
               "pdf_page": 11,
-              "locator": "Table 14의 F16·Gemini 1.5 Pro 행 및 §5.3"
+              "locator": "Table 14 VideoChat2-HD-F16 및 Gemini 1.5 Pro"
+            }
+          ],
+          "applies_to": [
+            "INTERN-E14"
+          ]
+        },
+        {
+          "id": "INTERN-04-C01-P02",
+          "kind": "analysis",
+          "question": "핵심 결과 · VideoChat2 기반 video LLM의 benchmark QA 성능은?",
+          "pass_if": "같은 F16의 Perception Test 결과는 63.4다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 11,
+              "locator": "Table 14 VideoChat2-HD-F16 및 Gemini 1.5 Pro"
             }
           ],
           "applies_to": [
@@ -1410,14 +1499,14 @@
           "id": "INTERN-04-C02",
           "kind": "analysis",
           "question": "VideoChat2-HD-F16이 표의 모든 벤치마크에서 비교 방법을 앞선다는 해석을 점검했는가?",
-          "pass_if": "EgoSchema에서 Gemini 1.5 Pro 72.2가 더 높아 모든 벤치마크 우위를 주장할 수 없음",
+          "pass_if": "EgoSchema에서 VideoChat2-HD-F16 60.0은 Gemini 1.5 Pro 72.2보다 낮다.",
           "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
           "requires_evidence": true,
           "points": 1,
           "reference_locations": [
             {
               "pdf_page": 11,
-              "locator": "Table 14의 F16·Gemini 1.5 Pro 행 및 §5.3"
+              "locator": "Table 14 EgoSchema 열"
             }
           ],
           "applies_to": [
@@ -1428,25 +1517,7 @@
           "id": "INTERN-L01-C01",
           "kind": "claim_link",
           "question": "실험 결과를 논문의 목적·방법·주장과 연결하고 지지 범위를 보존하는가?",
-          "pass_if": "VideoChat2에 InternVideo2 encoder를 사용하는 결과를 전이 가능한 영상 표현의 유용성과 연결",
-          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 11,
-              "locator": "§5.3, Table 14"
-            }
-          ],
-          "applies_to": [
-            "INTERN-E14"
-          ]
-        },
-        {
-          "id": "INTERN-L01-C03",
-          "kind": "claim_link",
-          "question": "실험 결과를 논문의 목적·방법·주장과 연결하고 지지 범위를 보존하는가?",
-          "pass_if": "VideoChat2-HD-F16은 MVBench와 Perception Test에서 강점을 보이지만 EgoSchema에서는 Gemini 1.5 Pro보다 낮다. 이 결과만으로 encoder만 바꾼 인과 효과나 world-model 전반의 능력을 입증했다고 쓰지 않는다.",
+          "pass_if": "VideoChat2에 InternVideo2 encoder를 사용하는 결과를 전이 가능한 영상 표현의 유용성과 연결. VideoChat2-HD-F16은 MVBench와 Perception Test에서 강점을 보이지만 EgoSchema에서는 Gemini 1.5 Pro보다 낮다. 이 결과만으로 encoder만 바꾼 인과 효과나 world-model 전반의 능력을 입증했다고 쓰지 않는다.",
           "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
           "requires_evidence": true,
           "points": 1,
@@ -1508,13 +1579,13 @@
       "boundary_rule": "별도로 구성한 정성 질문 프로토콜이며 여러 그림을 별개 성공률 실험으로 세지 않음.",
       "annotation_basis": {
         "analysis": [
-          "반복 동작 counting 사례에서 InternVideo2는 3회, Gemini는 6회로 답함. 선택 사례만으로 성공률을 계산하지 않음."
-        ],
-        "settings": [
-          "논문에 제시된 동일 영상·질문·모델 답변을 비교. benchmark 전체 표본과 동일시하지 않음."
+          "Fig. 7의 같은 영상에서 InternVideo2-Chat 및 GPT-4V는 3회, Gemini Pro는 6회라고 답했다. 제공된 선택 예시에서의 결과다."
         ],
         "claim_link": [
           "counting, 동작/사건/공간 이해의 능력과 실패를 정성적으로 보이는 목적."
+        ],
+        "settings": [
+          "같은 영상과 질문을 여러 모델에 적용한 선택 사례의 응답을 대조한다. 원문이 제시한 선택 사례에 한정한다."
         ],
         "claim_evidence": [
           {
@@ -1535,23 +1606,15 @@
         {
           "id": "INTERN-FULL-15-R-C01",
           "kind": "analysis",
-          "question": "선택한 video-language 사례에서 응답은 어떻게 다른가? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
-          "pass_if": "동일한 counting 영상에서 InternVideo2-Chat 및 GPT-4V는 세 번, Gemini Pro는 여섯 번이라고 답했다. 세 번이 그림에서 정답으로 표시됐으며 선택 예시에서 전체 성공률을 계산하지 않는다.",
+          "question": "핵심 결과 · 선택한 video-language 사례에서 응답은 어떻게 다른가?",
+          "pass_if": "Fig. 7의 같은 영상에서 InternVideo2-Chat 및 GPT-4V는 3회, Gemini Pro는 6회라고 답했다. 제공된 선택 예시에서의 결과다.",
           "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
           "requires_evidence": true,
           "points": 1,
           "reference_locations": [
             {
-              "pdf_page": 12,
-              "locator": "Figs. 4–5"
-            },
-            {
               "pdf_page": 13,
-              "locator": "Figs. 6–7"
-            },
-            {
-              "pdf_page": 14,
-              "locator": "Figs. 8–9"
+              "locator": "Fig. 7 counting"
             }
           ],
           "applies_to": [
@@ -1638,13 +1701,14 @@
       "boundary_rule": "Table 15 요약과 다르게 별도 사전학습 intervention. 여러 요인을 동시에 바꾼 행에서 원인을 단정하지 않음.",
       "annotation_basis": {
         "analysis": [
-          "1B에서 VideoMAE teacher 추가 시 SSv2 76.5→77.1, K400 91.4→91.3."
-        ],
-        "settings": [
-          "8×224 입력. Table 16 row별 teacher/data/model 조건을 함께 대조."
+          "1B에서 VideoMAE teacher 추가 시 SSv2 76.5→77.1, K400 91.4→91.3.",
+          "ViT-1B와 InternVL-6B 교사를 고정한 K-Mash1.1M→2M의 변화는 K400 91.4→91.3, SSv2 76.5→76.6으로 대체로 작다."
         ],
         "claim_link": [
           "다중 teacher의 complementary knowledge 설계 근거이나 모든 task 개선은 아님."
+        ],
+        "settings": [
+          "Table 16의 fine-tuned 행동 인식 ablation은 프레임 8개, 프레임당 224×224 입력을 사용한다."
         ],
         "claim_evidence": [
           {
@@ -1719,6 +1783,24 @@
           "applies_to": [
             "INTERN-E16"
           ]
+        },
+        {
+          "id": "INTERN-E16-SRC-01",
+          "kind": "analysis",
+          "question": "핵심 결과 · Stage1 teacher/data/model 규모 선택의 영향은?",
+          "pass_if": "ViT-1B와 InternVL-6B 교사를 고정한 K-Mash1.1M→2M의 변화는 K400 91.4→91.3, SSv2 76.5→76.6으로 대체로 작다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 11,
+              "locator": "Table 16 ViT-1B InternVL-6B 행"
+            }
+          ],
+          "applies_to": [
+            "INTERN-E16"
+          ]
         }
       ]
     },
@@ -1748,14 +1830,13 @@
       "boundary_rule": "caption/segmentation 개입(Table 18)과 분리.",
       "annotation_basis": {
         "analysis": [
-          "24.7→audio-text 24.0, audio-video-text 27.8, speech 추가 25.7."
-        ],
-        "settings": [
-          "ViT-B/BERT-B ablation; 6B 주 모델 수치를 섞지 않음.",
-          "Table 17–18 Stage2 ablation 입력은 8×224×224."
+          "Stage 2 modality ablation에서 기준 24.7, audio-text 추가 24.0, audio-video-text 추가 27.8, speech도 추가한 조건 25.7을 구별한다. 추가 modality가 항상 이득이라는 뜻으로 해석하지 않는다."
         ],
         "claim_link": [
           "alignment 구성 효과와 일부 modality 추가의 역효과를 검토."
+        ],
+        "settings": [
+          "Table 17–18의 Stage 2 modality ablation은 8×224×224 입력의 ViT-B/BERT-B로 수행한다. 주 실험 6B 설정과 구별한다."
         ],
         "claim_evidence": [
           {
@@ -1794,7 +1875,7 @@
         {
           "id": "INTERN-FULL-17-S-C01",
           "kind": "settings",
-          "question": "Stage2 modality/encoder alignment의 영향은? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
+          "question": "재현 설정 · Stage2 modality/encoder alignment의 영향은?",
           "pass_if": "Table 17–18의 Stage 2 modality ablation은 8×224×224 입력의 ViT-B/BERT-B로 수행한다. 주 실험 6B 설정과 구별한다.",
           "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
           "requires_evidence": true,
@@ -1810,7 +1891,8 @@
             }
           ],
           "applies_to": [
-            "INTERN-E17"
+            "INTERN-E17",
+            "INTERN-E18"
           ]
         },
         {
@@ -1864,12 +1946,12 @@
         "analysis": [
           "video 24.7, fused VAS 27.1, AutoShot 34.8 R@1."
         ],
-        "settings": [
-          "ViT-B/BERT-B ablation, row별 caption fusion/segmentation 조건 보존.",
-          "Table 17–18 Stage2 ablation 입력은 8×224×224."
-        ],
         "claim_link": [
           "풍부한 caption 및 의미적 segment 구성의 training signal 근거."
+        ],
+        "settings": [
+          "Table 17–18의 Stage 2 modality ablation은 8×224×224 입력의 ViT-B/BERT-B로 수행한다. 주 실험 6B 설정과 구별한다.",
+          "같은 ViT-B/BERT-B 설정에서 장면 분할 SceneDet/AutoShot과 caption fusion의 사용을 조작했다."
         ],
         "claim_evidence": [
           {
@@ -1883,6 +1965,29 @@
         ]
       },
       "criteria": [
+        {
+          "id": "INTERN-FULL-17-S-C01",
+          "kind": "settings",
+          "question": "재현 설정 · Stage2 modality/encoder alignment의 영향은?",
+          "pass_if": "Table 17–18의 Stage 2 modality ablation은 8×224×224 입력의 ViT-B/BERT-B로 수행한다. 주 실험 6B 설정과 구별한다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 13,
+              "locator": "§5.4.3 Encoder Alignment"
+            },
+            {
+              "pdf_page": 15,
+              "locator": "Table 17"
+            }
+          ],
+          "applies_to": [
+            "INTERN-E17",
+            "INTERN-E18"
+          ]
+        },
         {
           "id": "INTERN-FULL-18-R-C01",
           "kind": "analysis",
@@ -1908,15 +2013,15 @@
         {
           "id": "INTERN-FULL-18-S-C01",
           "kind": "settings",
-          "question": "caption 구성과 video segmentation의 영향은? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
-          "pass_if": "Table 17–18의 caption/segmentation ablation은 8×224×224 입력의 ViT-B/BERT-B에서 row별 caption fusion 및 segmentation을 바꾼다.",
+          "question": "재현 설정 · caption 구성과 video segmentation의 영향은?",
+          "pass_if": "같은 ViT-B/BERT-B 설정에서 장면 분할 SceneDet/AutoShot과 caption fusion의 사용을 조작했다.",
           "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
           "requires_evidence": true,
           "points": 1,
           "reference_locations": [
             {
               "pdf_page": 13,
-              "locator": "§5.4.3 Caption Fusion"
+              "locator": "§5.4.3 끝 단락"
             },
             {
               "pdf_page": 15,
@@ -1975,13 +2080,15 @@
       "boundary_rule": "주 Stage3 model 비교와 별도 intervention.",
       "annotation_basis": {
         "analysis": [
-          "with:59.9/79.0/52.9, without:60.4/78.6/55.8. NextQA만 방향이 다름."
-        ],
-        "settings": [
-          "NextQA는 instruction training에 포함되었다는 조건을 보존."
+          "Q-Former instruction 제거 시 MVBench 점수는 59.9에서 60.4로 상승했다.",
+          "Q-Former instruction 제거 시 EgoSchema-full은 52.9에서 55.8로 상승했다.",
+          "학습에 포함된 NextQA에서는 Q-Former instruction 제거 시 79.0에서 78.6으로 하락했다."
         ],
         "claim_link": [
           "instruction conditioning의 일반화 한계를 보이는 설계 선택 근거."
+        ],
+        "settings": [
+          "NextQA는 instruction training에 포함되었다는 조건을 보존."
         ],
         "claim_evidence": [
           {
@@ -1998,16 +2105,48 @@
         {
           "id": "INTERN-FULL-19-R-C01",
           "kind": "analysis",
-          "question": "Stage3 Q-Former instruction 사용 효과는? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
-          "pass_if": "Q-Former instruction의 유무를 with 대 without 순서로 비교하면 MVBench 59.9 대 60.4, NextQA 79.0 대 78.6, EgoSchema-full 52.9 대 55.8이다. NextQA에서만 방향이 다르다.",
+          "question": "핵심 결과 · Stage3 Q-Former instruction 사용 효과는?",
+          "pass_if": "Q-Former instruction 제거 시 MVBench 점수는 59.9에서 60.4로 상승했다.",
           "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
           "requires_evidence": true,
           "points": 1,
           "reference_locations": [
             {
-              "pdf_page": 14,
-              "locator": "§5.4.4"
-            },
+              "pdf_page": 15,
+              "locator": "Table 19"
+            }
+          ],
+          "applies_to": [
+            "INTERN-E19"
+          ]
+        },
+        {
+          "id": "INTERN-FULL-19-R-C01-P02",
+          "kind": "analysis",
+          "question": "핵심 결과 · Stage3 Q-Former instruction 사용 효과는?",
+          "pass_if": "Q-Former instruction 제거 시 EgoSchema-full은 52.9에서 55.8로 상승했다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 15,
+              "locator": "Table 19"
+            }
+          ],
+          "applies_to": [
+            "INTERN-E19"
+          ]
+        },
+        {
+          "id": "INTERN-FULL-19-R-C01-P03",
+          "kind": "analysis",
+          "question": "핵심 결과 · Stage3 Q-Former instruction 사용 효과는?",
+          "pass_if": "학습에 포함된 NextQA에서는 Q-Former instruction 제거 시 79.0에서 78.6으로 하락했다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
             {
               "pdf_page": 15,
               "locator": "Table 19"
@@ -2089,11 +2228,11 @@
         "analysis": [
           "6B THUMOS14는 last-1 70.3, last-6 72.0."
         ],
-        "settings": [
-          "backbone feature layer를 조작; downstream은 ActionFormer."
-        ],
         "claim_link": [
           "주 localization에서 feature layer를 선택하는 근거."
+        ],
+        "settings": [
+          "backbone feature layer를 조작; downstream은 ActionFormer."
         ],
         "claim_evidence": [
           {
@@ -2200,13 +2339,13 @@
       "annotation_basis": {
         "analysis": [
           "Table 25의 MSRVTT 94.4, LSMDC 76.9; LSMDC는 InternVideo 77.3보다 낮음.",
-          "C.3 본문은 VATEX라고 쓰지만 Table 25 열은 LSMDC. 충돌을 보존하고 임의로 동일시하지 않음."
+          "Appendix C.3 본문은 MSR-VTT·VATEX를 언급하나 Table 25는 MSR-VTT·LSMDC를 표기한다. 표의 76.9를 VATEX에 배정하지 않는다."
+        ],
+        "claim_link": [
+          "MSR-VTT에서 정렬 기반 zero-shot QA의 활용 근거를 인정하되 Table 25의 LSMDC에서는 InternVideo가 더 높아 일관된 우위로 확대하지 않는다."
         ],
         "settings": [
           "Stage2 alignment 방식; Stage3 video LLM과 분리."
-        ],
-        "claim_link": [
-          "정렬 기반 표현이 multiple-choice QA로 전이되는 범위를 검토."
         ],
         "claim_evidence": [
           {
@@ -2330,13 +2469,13 @@
       "boundary_rule": "주 benchmark QA와 입력 장면 범위·별도 benchmark protocol 차이로 분리.",
       "annotation_basis": {
         "analysis": [
-          "6B overall 40.1. 단일 clip QA와 동일 평가로 합치지 않음."
+          "MoVQA Table 26의 InternVideo2 Stage 3 기반 VideoChat2는 전체 40.1, Multi-Scene 39.3, Full-Scene 38.6이다. 단일 클립 QA 결과와 구별한다."
+        ],
+        "claim_link": [
+          "MoVQA multi-scene·full-scene 결과를 여러 장면의 영화 QA에 적용한 근거로 연결한다. 다른 시간 길이와 장르에 대한 일반화와 구별한다."
         ],
         "settings": [
           "MoVQA의 multi-scene/full-scene 조건을 보존."
-        ],
-        "claim_link": [
-          "길고 복잡한 영화 장면 이해로의 적용 범위를 검사."
         ],
         "claim_evidence": [
           {

@@ -185,7 +185,7 @@ def report(results, manifest, out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pdf', type=Path, default=Path('paper/BitFit_ACL2022.pdf'))
-    parser.add_argument('--out', type=Path, default=Path('runs/bitfit_vlm_20261117'))
+    parser.add_argument('--out', type=Path, default=Path('runs/archive/bitfit_vlm_20261117'))
     parser.add_argument('--key-file', type=Path, default=Path('api.key'))
     parser.add_argument('--parse-only', action='store_true')
     parser.add_argument('--view', choices=['full', 'crop'], default='crop')

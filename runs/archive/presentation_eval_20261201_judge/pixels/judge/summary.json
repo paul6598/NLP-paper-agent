@@ -1,0 +1,197 @@
+{
+  "version": "scorecard-judge-v1.1",
+  "judge_model": "particle-ai/particle-1:free",
+  "generator": "nvidia/nemotron-3.5-super-vl:free",
+  "paper_id": "pixels",
+  "run": "/gpfs/home1/paul6598/NLP/team_project/runs/presentation_eval_20261201/pixels",
+  "scorecard_sha256": "087c877110b244602e3374bc7a74f0403145ae470d9921fd74ff6a97c747347d",
+  "discovery": {
+    "paper_id": "pixels",
+    "status": "development_draft",
+    "metric_scope": "experiment_discovery_one_to_one",
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "matches": [
+      {
+        "prediction_id": "E001",
+        "gold_id": "PIXELS-E01"
+      },
+      {
+        "prediction_id": "E002",
+        "gold_id": "PIXELS-E02"
+      },
+      {
+        "prediction_id": "E003",
+        "gold_id": "PIXELS-E03"
+      },
+      {
+        "prediction_id": "E004",
+        "gold_id": "PIXELS-E04"
+      },
+      {
+        "prediction_id": "E005",
+        "gold_id": "PIXELS-E05"
+      }
+    ],
+    "false_positive_ids": [],
+    "false_negative_ids": [],
+    "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+    "reference_sha256": "e510662fe34fb9fa7c556d8f569997035446fdbe586b868368337bbb372ea6fb",
+    "prediction_sha256": "a5901215051adf16d1fc8ed7402961ee6acb202f1d582e9f39b0a634ce7bc356",
+    "pdf_sha256": "1acc1663742b364fa782a4bca8326c13af9ce8696085443c01a27c6a46457d58",
+    "alignment_sha256": "f5af30b2d9586c05aa1bfc4fd92a2ce65ae56b3023097dd77df46236eefe1bce"
+  },
+  "rubric_revision": "2026-11-30-source-reviewed",
+  "not_scored": {},
+  "scope": "whole_paper",
+  "case_status_counts": {
+    "scored": 5
+  },
+  "end_to_end": {
+    "analysis": {
+      "earned": 11,
+      "resolved_max": 11,
+      "eligible_max": 11,
+      "unresolved": 0
+    },
+    "settings": {
+      "earned": 0,
+      "resolved_max": 0,
+      "eligible_max": 0,
+      "unresolved": 0
+    },
+    "claim_link": {
+      "earned": 3,
+      "resolved_max": 5,
+      "eligible_max": 5,
+      "unresolved": 0
+    },
+    "role_0_to_2": {
+      "earned": 8,
+      "resolved_max": 10,
+      "eligible_max": 10,
+      "unresolved": 0
+    }
+  },
+  "experiment_macro": {
+    "analysis": {
+      "score": 1.0,
+      "lower": 1.0,
+      "upper": 1.0,
+      "experiments": 5,
+      "unresolved_experiments": 0
+    },
+    "settings": {
+      "score": null,
+      "lower": null,
+      "upper": null,
+      "experiments": 0,
+      "unresolved_experiments": 0
+    },
+    "role_0_to_2": {
+      "score": 1.6,
+      "lower": 1.6,
+      "upper": 1.6,
+      "experiments": 5,
+      "unresolved_experiments": 0
+    }
+  },
+  "available_agent_reports": {
+    "analysis": {
+      "earned": 11,
+      "resolved_max": 11,
+      "eligible_max": 11,
+      "unresolved": 0
+    },
+    "settings": {
+      "earned": 0,
+      "resolved_max": 0,
+      "eligible_max": 0,
+      "unresolved": 0
+    },
+    "claim_link": {
+      "earned": 3,
+      "resolved_max": 5,
+      "eligible_max": 5,
+      "unresolved": 0
+    },
+    "role_0_to_2": {
+      "earned": 8,
+      "resolved_max": 10,
+      "eligible_max": 10,
+      "unresolved": 0
+    }
+  },
+  "rows": [
+    {
+      "gold_id": "PIXELS-E01",
+      "prediction_id": "E001",
+      "criterion_points": {
+        "PIXELS-02-C01": 1,
+        "PIXELS-02-C01-P02": 1,
+        "PIXELS-02-C04": 1,
+        "PIXELS-L01-C01": 1,
+        "PIXELS-E01-SRC-01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "PIXELS-E01.json",
+      "analysis_sha256": "b665d767cb648f1f208879345f22b56b1afb28dd2bd9719998a45c6c0380c4e0"
+    },
+    {
+      "gold_id": "PIXELS-E02",
+      "prediction_id": "E002",
+      "criterion_points": {
+        "PIXELS-03-C01": 1,
+        "PIXELS-03-C02": 1,
+        "PIXELS-FULL-02-L-C01": 0
+      },
+      "role_points": 1,
+      "status": "scored",
+      "judgment": "PIXELS-E02.json",
+      "analysis_sha256": "6ffc46cbae045314afca56c0ea3bcbd62d560156fa28ec94d14a5290a1aa1fc3"
+    },
+    {
+      "gold_id": "PIXELS-E03",
+      "prediction_id": "E003",
+      "criterion_points": {
+        "PIXELS-FULL-03-R-C01": 1,
+        "PIXELS-FULL-03-R-C01-P02": 1,
+        "PIXELS-FULL-03-L-C01": 0
+      },
+      "role_points": 1,
+      "status": "scored",
+      "judgment": "PIXELS-E03.json",
+      "analysis_sha256": "da88ee749e66268854ce8a96f58ee265cc2dfbc8f55ec6d0aa48c6336acc81a2"
+    },
+    {
+      "gold_id": "PIXELS-E04",
+      "prediction_id": "E004",
+      "criterion_points": {
+        "PIXELS-FULL-04-R-C01": 1,
+        "PIXELS-FULL-04-L-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "PIXELS-E04.json",
+      "analysis_sha256": "6f6a528ccbb09ee4b92209c17b7dfa69fd510b69d9238e180e1c1cd85c8bcac6"
+    },
+    {
+      "gold_id": "PIXELS-E05",
+      "prediction_id": "E005",
+      "criterion_points": {
+        "PIXELS-04-C01": 1,
+        "PIXELS-04-C02": 1,
+        "PIXELS-FULL-05-L-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "PIXELS-E05.json",
+      "analysis_sha256": "2aa28f648ca33a062bd45ff0952b546457c6e71d3d9fc36615cc3d812e93af87"
+    }
+  ]
+}

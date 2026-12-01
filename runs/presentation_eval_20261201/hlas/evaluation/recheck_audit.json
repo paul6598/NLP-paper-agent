@@ -1,0 +1,58 @@
+{
+  "initial_settings": {
+    "tp": 36,
+    "fp": 89,
+    "fn": 140,
+    "precision": 0.288,
+    "recall": 0.20454545454545456,
+    "f1": 0.23920265780730898
+  },
+  "final_settings": {
+    "tp": 36,
+    "fp": 89,
+    "fn": 140,
+    "precision": 0.288,
+    "recall": 0.20454545454545456,
+    "f1": 0.23920265780730898
+  },
+  "cases": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "HLAS-E01",
+      "tool_result": {
+        "tool": "zoom",
+        "page": 11,
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "image_id": "image:E001_step_0_tool"
+      },
+      "settings_tp_before": 9,
+      "settings_tp_after": 9,
+      "metric_result_count_before": 4,
+      "metric_result_count_after": 4
+    },
+    {
+      "prediction_id": "E005",
+      "gold_id": null,
+      "tool_result": {
+        "tool": "zoom",
+        "page": 12,
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "image_id": "image:E005_step_0_tool"
+      },
+      "settings_tp_before": 0,
+      "settings_tp_after": 0,
+      "metric_result_count_before": 2,
+      "metric_result_count_after": 2
+    }
+  ]
+}

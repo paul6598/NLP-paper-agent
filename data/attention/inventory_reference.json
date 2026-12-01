@@ -1,0 +1,155 @@
+{
+  "schema_version": "experiment-reference-v2",
+  "paper_id": "attention",
+  "pdf_sha256": "d87d482d5ae7960e2e43d7dd6d21377e60e73e8fce1bf2a01aff7aca8a08c537",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": true,
+  "source_binding_ready": true,
+  "scope": "이 작업에 제공된 정확한 PDF 판본의 본문 및 수록 부록에서 수행한 실험과 경험적 분석.",
+  "boundary_policy": "data/EVALUATION_PROTOCOL.md",
+  "experiments": [
+    {
+      "id": "ATTN-E01",
+      "question": "Transformer는 WMT 2014 EN–DE·EN–FR에서 기존 모델 대비 번역 품질과 훈련 비용이 어떤가?",
+      "varied_conditions": [
+        "Transformer base",
+        "Transformer big",
+        "기존 문헌의 단일 모델·앙상블"
+      ],
+      "evaluation_units": [
+        "WMT 2014 EN–DE newstest2014",
+        "WMT 2014 EN–FR newstest2014"
+      ],
+      "protocol": "두 언어쌍에서 BLEU와 추정 훈련 FLOPs를 문헌 기준과 비교한다. 모델 크기별 학습 시간은 같은 훈련의 속성이다.",
+      "boundary_rule": "EN–DE·EN–FR은 동일 주 비교의 언어 조건이다. Table 3의 dev ablation 및 별도 계측 없는 훈련 시간 기술을 중복 집계하지 않는다.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1–5.2"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "§6.1, Table 2"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-E02",
+      "question": "계산량을 유지하는 설정에서 attention head 수가 번역 품질에 어떤 영향을 주는가?",
+      "varied_conditions": [
+        "h=1,4,8,16,32",
+        "head 수와 함께 d_k/d_v 조정"
+      ],
+      "evaluation_units": [
+        "EN–DE newstest2013 dev"
+      ],
+      "protocol": "Table 3(A)에서 head 수와 head당 폭을 조절해 BLEU와 wordpiece PPL을 측정한다.",
+      "boundary_rule": "head 수·폭의 연동 sweep이다. 고정된 head 수의 key dimension 비교 (B)와 조작이 다르다.",
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "§6.2 Table 3(A) 설명"
+        },
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 base 및 (A)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-E03",
+      "question": "head 조건을 유지한 채 attention key 폭만 줄이면 번역 결과가 변하는가?",
+      "varied_conditions": [
+        "d_k=16,32,64",
+        "그 외 base 설정"
+      ],
+      "evaluation_units": [
+        "EN–DE newstest2013 dev"
+      ],
+      "protocol": "Table 3(B)에서 어텐션 key 차원만 조작하고 BLEU/PPL을 확인한다.",
+      "boundary_rule": "head 수와 key/value를 같이 바꾼 (A)에서 분리한다.",
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3(B) 및 직후 해석"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-E04",
+      "question": "모델 깊이·폭을 바꾸면 번역 dev BLEU가 어떻게 달라지는가?",
+      "varied_conditions": [
+        "층 N 변경",
+        "d_model 변경",
+        "FFN 폭 d_ff 변경",
+        "base"
+      ],
+      "evaluation_units": [
+        "EN–DE newstest2013 dev"
+      ],
+      "protocol": "Table 3(C)의 각 크기 조작과 base를 별도로 읽는다. d_model 조작에서는 d_k/d_v도 대응해 바뀐다.",
+      "boundary_rule": "동일 dev에서 모델 용량을 조작한 그룹이다. bottom big 전체 구성의 차이는 Table 2 결과와 연결한다.",
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "§6.2"
+        },
+        {
+          "pdf_page": 9,
+          "locator": "Table 3(C) 및 base"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-E05",
+      "question": "dropout과 label smoothing을 바꾸면 번역 dev BLEU와 PPL은 어떻게 달라지는가?",
+      "varied_conditions": [
+        "P_drop=0,0.1,0.2",
+        "ε_ls=0,0.1,0.2"
+      ],
+      "evaluation_units": [
+        "EN–DE newstest2013 dev"
+      ],
+      "protocol": "Table 3(D)의 두 regularization 계수를 각 대조에서 하나씩 바꾸고 wordpiece PPL과 BLEU를 보고한다.",
+      "boundary_rule": "두 조작은 공통 base를 둔 regularization ablation의 대조다. 결과 판정은 dropout·label smoothing 각각을 다룬다.",
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.4 Residual Dropout"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "§5.4 Label Smoothing"
+        },
+        {
+          "pdf_page": 9,
+          "locator": "Table 3(D)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-E06",
+      "question": "sinusoidal positional encoding과 학습형 positional embedding의 번역 품질이 다른가?",
+      "varied_conditions": [
+        "base sinusoidal",
+        "learned positional embedding"
+      ],
+      "evaluation_units": [
+        "EN–DE newstest2013 dev"
+      ],
+      "protocol": "Table 3(E)에서 positional embedding만 대체해 동일 dev의 wordpiece PPL과 BLEU를 비교한다.",
+      "boundary_rule": "동일 길이 분포의 dev 비교다. 더 긴 길이에 대한 외삽은 선택 동기로 언급되며 별도 실험이 보고되지 않는다.",
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§3.5 Positional Encoding"
+        },
+        {
+          "pdf_page": 9,
+          "locator": "Table 3(E), §6.2"
+        }
+      ]
+    }
+  ],
+  "unresolved_coverage": []
+}

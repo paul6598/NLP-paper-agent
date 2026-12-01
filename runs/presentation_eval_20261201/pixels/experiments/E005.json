@@ -1,0 +1,489 @@
+{
+  "experiment": {
+    "question": "시간 집계 전략(AvgPool, MaxPool, Attention, TCN, BiLSTM)이 추적 모델 성능과 파라미터 효율성에 미치는 영향은 무엇인가?",
+    "comparison": "temporal_aggregation_ablation",
+    "evidence_ids": [
+      "p008_b018",
+      "p007_b023",
+      "p007_b024",
+      "p007_b025",
+      "p007_b026",
+      "p008_b026"
+    ],
+    "design": {
+      "anchor_id": "p008_b018",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "AvgPool",
+        "MaxPool",
+        "Attention",
+        "TCN",
+        "BiLSTM"
+      ],
+      "evaluation_units": [
+        "SoccerNet-GAR 테스트 분할, 5개 랜덤 시드"
+      ],
+      "protocol": "Table 6 아블레이션. 모든 모델은 GIN 백본과 포지션얼 에지 사용, 4.5초 관측 창. 평균±표준편차 보고."
+    },
+    "result_evidence": [
+      {
+        "label": "AvgPool: 66.6±0.9% 균형 정확도, 42.5±1.5% 매크로 F1, 180K 파라미터",
+        "role": "outcome",
+        "pages": [
+          7,
+          7
+        ]
+      },
+      {
+        "label": "MaxPool: 77.8±0.7% 균형 정확도, 57.0±0.9% 매크로 F1, 180K 파라미터",
+        "role": "outcome",
+        "pages": [
+          7,
+          7
+        ]
+      },
+      {
+        "label": "Attention: 77.3±0.9% 균형 정확도, 58.3±1.2% 매크로 F1, 197K 파라미터",
+        "role": "outcome",
+        "pages": [
+          7,
+          7
+        ]
+      },
+      {
+        "label": "TCN: 75.5±0.3% 균형 정확도, 58.4±0.6% 매크로 F1, 205K 파라미터",
+        "role": "outcome",
+        "pages": [
+          7,
+          7
+        ]
+      },
+      {
+        "label": "BiLSTM: 75.3±2.6% 균형 정확도, 57.9±1.0% 매크로 F1, 350K 파라미터",
+        "role": "outcome",
+        "pages": [
+          7,
+          7
+        ]
+      }
+    ],
+    "setup_pages": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "visual_pages": [
+      7,
+      8
+    ],
+    "source_questions": [
+      "시간 집계 전략(AvgPool, MaxPool, Attention, TCN, BiLSTM)이 추적 모델 성능과 파라미터 효율성에 미치는 영향은 무엇인가?"
+    ],
+    "result_pages": [
+      7
+    ],
+    "experiment_id": "E005"
+  },
+  "status": "no_new_evidence",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "MaxPool achieves the highest balanced accuracy while Attention and TCN achieve higher macro F1; simple temporal pooling remains competitive with learnable alternatives.",
+        "evidence_ids": [
+          "p007_b025",
+          "p007_b026",
+          "p008_b018",
+          "p008_b026"
+        ],
+        "interpretation": "Table 6 결과는 MaxPool이 균형 정확도 77.8%로 가장 높고, Attention(58.3%)과 TCN(58.4%)이 매크로 F1에서 MaxPool(57.0%)을 소폭 상회함을 보여준다. 이는 단순 풀링이 학습 가능한 대안과 경쟁력 있음을 지지한다.",
+        "result": "MaxPool: 77.8±0.7% Bal. Acc., 57.0±0.9% F1, 180K 파라미터; Attention: 77.3±0.9% Bal. Acc., 58.3±1.2% F1, 197K 파라미터; TCN: 75.5±0.3% Bal. Acc., 58.4±0.6% F1, 205K 파라미터"
+      },
+      {
+        "claim": "TCN, Attention, and BiLSTM yield slightly higher macro F1 scores despite lower overall balanced accuracy; learnable temporal modules better balance per-class recall.",
+        "evidence_ids": [
+          "p008_b026"
+        ],
+        "interpretation": "논문 본문은 TCN(58.4%), Attention(58.3%), BiLSTM(57.9%)이 MaxPool(57.0%)보다 매크로 F1이 약간 높다고 명시하며, 이는 전체 균형 정확도는 낮더라도 클래스 간 리콜 균형이 더 나음을 시사한다.",
+        "result": "TCN: 75.5±0.3% Bal. Acc., 58.4±0.6% F1; Attention: 77.3±0.9% Bal. Acc., 58.3±1.2% F1; BiLSTM: 75.3±2.6% Bal. Acc., 57.9±1.0% F1"
+      },
+      {
+        "claim": "MaxPool is retained as default temporal aggregation for its simplicity, parameter efficiency, and strong balanced accuracy.",
+        "evidence_ids": [
+          "p008_b026"
+        ],
+        "interpretation": "저자는 MaxPool을 단순성, 파라미터 효율성(180K), 강한 균형 정확도(77.8%)를 이유로 기본값으로 유지한다고 명시한다.",
+        "result": "MaxPool: 77.8±0.7% Bal. Acc., 57.0±0.9% F1, 180K 파라미터"
+      },
+      {
+        "claim": "Tracking modality backbone has room for improvement; exploring more expressive temporal and spatio-temporal architectures is a promising direction.",
+        "evidence_ids": [
+          "p008_b026"
+        ],
+        "interpretation": "학습 가능한 모듈의 경쟁적 F1 향상에도 불구하고 전체 균형 정확도가 낮아, 추적 모델 백본에 개선 여지가 있다고 결론짓는다.",
+        "result": "BiLSTM: 350K 파라미터, 75.3±2.6% Bal. Acc., 57.9±1.0% F1; TCN: 205K 파라미터, 75.5±0.3% Bal. Acc., 58.4±0.6% F1"
+      }
+    ],
+    "conditions": "시간 집계 전략: AvgPool, MaxPool, Attention, TCN, BiLSTM",
+    "evidence_ids": [
+      "p007_b025",
+      "p007_b026",
+      "p008_b018",
+      "p008_b026"
+    ],
+    "experiment_id": "E005",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p007_b025",
+          "p007_b026",
+          "p008_b018"
+        ],
+        "interpretation": "Attention, TCN, BiLSTM의 구체적 하이퍼파라미터(예: Attention 헤드 수, TCN 커널 크기/확장, BiLSTM 은닉 차원/층 수)는 표에 보고되지 않아 재현이 제한적이다.",
+        "observation": "Table 6는 파라미터 수와 평균±표준편차만 보고하며, 학습 가능한 집계 모듈의 내부 설정은 명시하지 않는다."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p007_b025",
+          "p007_b026",
+          "p008_b018"
+        ],
+        "interpretation": "결과는 SoccerNet-GAR 테스트 분할, GIN 백본, 포지션얼 에지, 4.5초 관측 창 조건에 한정되며 다른 백본이나 에지 유형으로 일반화할 수 없다.",
+        "observation": "Table 6 캡션과 본문은 모든 모델이 GIN 백본과 포지션얼 에지를 사용하며 4.5초 관측 창을 따른다고 명시한다."
+      },
+      {
+        "category": "unknown",
+        "evidence_ids": [
+          "p007_b025",
+          "p007_b026",
+          "p008_b018"
+        ],
+        "interpretation": "표준편차가 큰 BiLSTM(±2.6% 균형 정확도)의 성능 변동 원인(시드 민감성, 학습 불안정 등)은 논문에서 설명되지 않았다.",
+        "observation": "BiLSTM은 75.3±2.6% 균형 정확도로 다른 조건 대비 표준편차가 현저히 크다."
+      }
+    ],
+    "key_results": "MaxPool이 균형 정확도 77.8±0.7%로 가장 높으며 파라미터도 180K로 가장 효율적이다. Attention(77.3±0.9%, 197K)과 TCN(75.5±0.3%, 205K)은 균형 정확도는 낮지만 매크로 F1은 각각 58.3±1.2%, 58.4±0.6%로 MaxPool(57.0±0.9%)을 소폭 상회한다. BiLSTM은 350K 파라미터로 가장 비효율적이며 성능도 75.3±2.6% 균형 정확도, 57.9±1.0% F1로 낮다. AvgPool은 66.6±0.9% 균형 정확도로 가장 낮다.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p007_b025",
+          "p007_b026",
+          "p008_b018"
+        ],
+        "metric": "Balanced Accuracy",
+        "result": "66.6 ± 0.9 %"
+      },
+      {
+        "evidence_ids": [
+          "p007_b025",
+          "p007_b026",
+          "p008_b018"
+        ],
+        "metric": "Macro F1",
+        "result": "42.5 ± 1.5 %"
+      },
+      {
+        "evidence_ids": [
+          "p007_b025",
+          "p007_b026",
+          "p008_b018"
+        ],
+        "metric": "Parameters",
+        "result": "180K"
+      },
+      {
+        "evidence_ids": [
+          "p007_b025",
+          "p007_b026",
+          "p008_b018"
+        ],
+        "metric": "Balanced Accuracy",
+        "result": "77.8 ± 0.7 %"
+      },
+      {
+        "evidence_ids": [
+          "p007_b025",
+          "p007_b026",
+          "p008_b018"
+        ],
+        "metric": "Macro F1",
+        "result": "57.0 ± 0.9 %"
+      },
+      {
+        "evidence_ids": [
+          "p007_b025",
+          "p007_b026",
+          "p008_b018"
+        ],
+        "metric": "Parameters",
+        "result": "180K"
+      },
+      {
+        "evidence_ids": [
+          "p007_b025",
+          "p007_b026",
+          "p008_b018"
+        ],
+        "metric": "Balanced Accuracy",
+        "result": "77.3 ± 0.9 %"
+      },
+      {
+        "evidence_ids": [
+          "p007_b025",
+          "p007_b026",
+          "p008_b018"
+        ],
+        "metric": "Macro F1",
+        "result": "58.3 ± 1.2 %"
+      },
+      {
+        "evidence_ids": [
+          "p007_b025",
+          "p007_b026",
+          "p008_b018"
+        ],
+        "metric": "Parameters",
+        "result": "197K"
+      },
+      {
+        "evidence_ids": [
+          "p007_b025",
+          "p007_b026",
+          "p008_b018"
+        ],
+        "metric": "Balanced Accuracy",
+        "result": "75.5 ± 0.3 %"
+      },
+      {
+        "evidence_ids": [
+          "p007_b025",
+          "p007_b026",
+          "p008_b018"
+        ],
+        "metric": "Macro F1",
+        "result": "58.4 ± 0.6 %"
+      },
+      {
+        "evidence_ids": [
+          "p007_b025",
+          "p007_b026",
+          "p008_b018"
+        ],
+        "metric": "Parameters",
+        "result": "205K"
+      },
+      {
+        "evidence_ids": [
+          "p007_b025",
+          "p007_b026",
+          "p008_b018"
+        ],
+        "metric": "Balanced Accuracy",
+        "result": "75.3 ± 2.6 %"
+      },
+      {
+        "evidence_ids": [
+          "p007_b025",
+          "p007_b026",
+          "p008_b018"
+        ],
+        "metric": "Macro F1",
+        "result": "57.9 ± 1.0 %"
+      },
+      {
+        "evidence_ids": [
+          "p007_b025",
+          "p007_b026",
+          "p008_b018"
+        ],
+        "metric": "Parameters",
+        "result": "350K"
+      }
+    ],
+    "metrics": [
+      "균형 정확도 (Balanced Accuracy)",
+      "매크로 F1 (Macro F1)",
+      "파라미터 수 (Parameters)"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        7
+      ],
+      "query": "Table 6 전체 행과 캡션, 그리고 Attention/TCN/BiLSTM 하이퍼파라미터 관련 텍스트를 다시 확인하여 누락된 설정 여부를 검증한다.",
+      "reason": "Table 6의 모든 조건 결과와 학습 가능한 집계 모듈의 구체적 하이퍼파라미터가 보고되었는지 최종 확인하기 위해 페이지 7을 다시 읽는다.",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b009",
+          "p005_b013",
+          "p006_b007",
+          "p007_b026",
+          "p008_b018"
+        ],
+        "name": "Backbone",
+        "unit": "",
+        "value": "GIN"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p007_b026",
+          "p008_b018"
+        ],
+        "name": "Edge connectivity",
+        "unit": "",
+        "value": "Positional edges"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b018"
+        ],
+        "name": "Observation window",
+        "unit": "seconds",
+        "value": "4.5"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "Optimizer",
+        "unit": "",
+        "value": "Adam"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "Learning rate",
+        "unit": "",
+        "value": "10^-3"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "Scheduler",
+        "unit": "",
+        "value": "ReduceLROnPlateau"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "Batch size",
+        "unit": "",
+        "value": "32"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "Weighted random sampling",
+        "unit": "samples per class per epoch",
+        "value": "4,000"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b007"
+        ],
+        "name": "Data augmentation (tracking)",
+        "unit": "",
+        "value": "team flip, spatial flips, temporal jittering"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b007"
+        ],
+        "name": "Gradient clipping",
+        "unit": "max norm",
+        "value": "1.0"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b007",
+          "p007_b026"
+        ],
+        "name": "Metrics",
+        "unit": "",
+        "value": "balanced accuracy, macro F1"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p007_b026"
+        ],
+        "name": "Random seeds",
+        "unit": "",
+        "value": "5"
+      },
+      {
+        "applies_to": "varied",
+        "evidence_ids": [
+          "p007_b025",
+          "p007_b026",
+          "p008_b018"
+        ],
+        "name": "Temporal aggregation strategy",
+        "unit": "",
+        "value": "AvgPool, MaxPool, Attention, TCN, BiLSTM"
+      }
+    ],
+    "summary": "시간 집계 전략 아블레이션(Table 6)은 GIN 백본과 포지션얼 에지, 4.5초 관측 창 조건에서 5개 전략을 비교한다. MaxPool이 균형 정확도(77.8±0.7%)와 파라미터 효율성(180K)에서 최고이며, Attention과 TCN은 매크로 F1에서 소폭 우세(58.3%, 58.4%)하지만 균형 정확도는 낮다. BiLSTM은 파라미터가 350K로 가장 많고 성능도 낮다. AvgPool은 66.6±0.9%로 현저히 낮다.",
+    "unresolved": [
+      "Attention, TCN, BiLSTM의 구체적 아키텍처 하이퍼파라미터(헤드 수, 커널 크기, 은닉 차원 등)가 보고되지 않음",
+      "BiLSTM의 높은 표준편차(±2.6%) 원인 미상"
+    ]
+  },
+  "text_coverage_pages": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "image_ids": [
+    "image:page_007",
+    "image:page_008"
+  ],
+  "tool_history": [
+    {
+      "requested_action": {
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "pages": [
+          7
+        ],
+        "query": "Table 6 전체 행과 캡션, 그리고 Attention/TCN/BiLSTM 하이퍼파라미터 관련 텍스트를 다시 확인하여 누락된 설정 여부를 검증한다.",
+        "reason": "Table 6의 모든 조건 결과와 학습 가능한 집계 모듈의 구체적 하이퍼파라미터가 보고되었는지 최종 확인하기 위해 페이지 7을 다시 읽는다.",
+        "tool": "read_pages"
+      },
+      "result": {
+        "tool": "read_pages",
+        "pages": []
+      }
+    }
+  ]
+}

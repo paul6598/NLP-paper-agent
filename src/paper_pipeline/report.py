@@ -14,6 +14,8 @@ STATUS = {
     'pending': '분석 대기',
     'recheck_budget_exhausted': '추가 확인 한도 도달',
     'invalid_tool_request': '추가 자료 요청 실패',
+    'no_new_evidence': '추가 자료 없음',
+    'recheck_failed': '재분석 실패',
     'invalid_evidence': '인용 검증 실패',
     'invalid_output': '응답 형식 오류',
     'api_error': '모델 API 오류',
@@ -75,6 +77,22 @@ def render(inspection):
         key_results = plain(analysis.get('key_results')) or plain(analysis.get('summary'))
         if key_results:
             lines.extend(['### 핵심 결과', '', key_results, ''])
+        if analysis.get('settings') and 'unit' in analysis['settings'][0]:
+            lines.extend(['<details>', '<summary>논문에 명시된 재현 설정</summary>', ''])
+            for setting in analysis['settings']:
+                quantity = ' '.join(filter(None, (setting['value'], setting['unit'])))
+                refs = ', '.join(setting['evidence_ids'])
+                lines.append(f'- **{plain(setting["name"])}** · {plain(quantity)}'
+                             f' ({plain(setting["applies_to"])}) · {plain(refs)}')
+            lines.extend(['', '</details>', ''])
+        if analysis.get('claim_links'):
+            lines.extend(['### 이 실험이 뒷받침하는 주장', ''])
+            for link in analysis['claim_links']:
+                refs = ', '.join(link['evidence_ids'])
+                lines.extend([f'- **{plain(link["claim"])}**',
+                              f'  - {plain(link["result"])}',
+                              f'  - {plain(link["interpretation"])} · {plain(refs)}'])
+            lines.append('')
         if analysis.get('findings'):
             lines.extend(['### 결과 해석과 적용 범위', ''])
             for row in analysis['findings']:

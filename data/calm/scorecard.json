@@ -1,18 +1,18 @@
 {
   "schema_version": "paper-scorecard-v1",
   "paper_id": "calm",
-  "rubric_revision": "2026-11-30",
+  "rubric_revision": "2026-11-30-source-reviewed",
   "checks_file": "evaluation_revised.jsonl",
   "pdf_sha256": "913d4ccaceda14a2ca39f7e080e679d948225894f5721aed8d3115551d78d285",
   "annotation_status": "assistant_draft",
   "inventory_review_status": "assistant_draft",
-  "inventory_sha256": "2c7e043c3a790f99aa3f1acd68242825aa6156eb35c1a675a7633709ef7d1a06",
-  "checks_sha256": "7d8456b5b40425c31184a304917571a26a0f983b5aeedfad4976809091bbb2e7",
-  "distinct_criteria": 39,
+  "inventory_sha256": "cfccb7f18e0c5abea11d89dc86742611c8ff73175093c36dc3c8feb3694f45e5",
+  "checks_sha256": "c50963f8b6e1fa9549302bc1d9b45f11cbb63bc570d33e6eedf8531160200964",
+  "distinct_criteria": 28,
   "experiments": [
     {
       "id": "CALM-E01",
-      "question": "CALM의 사전학습 encoder와 저수준 정책이 ASE보다 좋은가?",
+      "question": "참조 모션을 지정했을 때 CALM은 ASE보다 생성 동작을 더 잘 제어하는가?",
       "varied_conditions": [
         "CALM",
         "ASE"
@@ -21,18 +21,50 @@
         "reference motion dataset",
         "40개 기준 모션 × 모델별 3개 생성"
       ],
-      "protocol": "encoder concentration, 생성 다양성, 사람 평가 controllability를 각 측정 절차대로 비교한다.",
+      "protocol": "같은 참조 동작에 조건화한 CALM·ASE의 결과를 사람이 비교해 controllability accuracy를 구한다.",
       "evidence": [
         {
           "pdf_page": 6,
-          "locator": "§8.1, Table 1"
+          "locator": "§8.1 Experiment 3 및 Table 1"
         },
         {
           "pdf_page": 11,
           "locator": "Appendix D, Fig. 6"
         }
       ],
-      "boundary_rule": "세 측정은 사전학습 모델 비교의 outcomes로 묶는다. Appendix D는 같은 사람 평가의 절차 설명이며 새 실험이 아니다.",
+      "boundary_rule": "Table 1에서는 사람 평가만 포함한다. 표현 응집과 생성 다양성은 각각 CALM-E09와 E10이다.",
+      "annotation_basis": {
+        "analysis": [
+          "사람이 참조 모션과 생성 결과의 부합 여부를 판단한 controllability accuracy는 CALM 78%, ASE 35%다. Inception Score와 구별한다."
+        ],
+        "claim_link": [
+          "참조 모션을 지정한 사람 평가에서 CALM 78% 대 ASE 35%를 근거로 사용자 지정 모션 생성의 제어 가능성을 설명한다. 평가된 reference motions 범위이며 unseen motion 일반화가 입증된 것은 아님"
+        ],
+        "settings": [
+          "사람 평가 표본은 모델별 참조 모션 40개와 참조 모션당 생성 결과 3개로 구성된다.",
+          "저수준 정책 학습에 총 30분이 넘는 모션 클립 160개를 사용했다. 클립은 서로 겹치는 2초 길이 시퀀스로 나눴다.",
+          "사전학습 저수준 제어기는 30 Hz다.",
+          "저수준 정책 사전학습에 4,096개의 병렬 Isaac Gym 환경과 총 50억 steps를 사용했다고 기록한다. GPU 모델은 필수 답이 아니다."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.1 Experiment 3, Table 1"
+          },
+          {
+            "pdf_page": 2,
+            "locator": "Introduction contribution (1)"
+          },
+          {
+            "pdf_page": 6,
+            "locator": "§8.1, Table 1"
+          },
+          {
+            "pdf_page": 11,
+            "locator": "Appendix D, Fig. 6"
+          }
+        ]
+      },
       "criteria": [
         {
           "id": "CALM-02-C01",
@@ -53,113 +85,18 @@
           ]
         },
         {
-          "id": "CALM-04-C01",
-          "kind": "settings",
-          "question": "모델별 사람 평가의 기준 모션 수와 기준 모션당 생성 개수를 확인했는가?",
-          "pass_if": "사람 평가 표본은 모델별 참조 모션 40개와 참조 모션당 생성 결과 3개로 구성된다.",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 6,
-              "locator": "§8.1 Experiment 3: Controllability"
-            }
-          ],
-          "applies_to": [
-            "CALM-E01"
-          ]
-        },
-        {
-          "id": "CALM-05-C01",
-          "kind": "settings",
-          "question": "사전학습 데이터의 모션 클립 수와 분할 방법을 기록했는가?",
-          "pass_if": "저수준 정책 학습에 총 30분이 넘는 모션 클립 160개를 사용했다. 클립은 서로 겹치는 2초 길이 시퀀스로 나눴다.",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 5,
-              "locator": "§7 The data"
-            }
-          ],
-          "applies_to": [
-            "CALM-E01"
-          ]
-        },
-        {
-          "id": "CALM-06-C01",
-          "kind": "settings",
-          "question": "저수준·고수준 정책의 결정 주기를 올바르게 연결하고 병렬 학습 환경을 기록했는가?",
-          "pass_if": "저수준 제어기는 30 Hz로 동작한다. 고수준 Heading 정책이 포함되는 비교에서는 그 제어기가 6 Hz임을 구별한다.",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 5,
-              "locator": "§7 Training workflow"
-            }
-          ],
-          "applies_to": [
-            "CALM-E01",
-            "CALM-E02"
-          ]
-        },
-        {
-          "id": "CALM-06-C02",
-          "kind": "settings",
-          "question": "저수준·고수준 정책의 결정 주기를 올바르게 연결하고 병렬 학습 환경을 기록했는가?",
-          "pass_if": "저수준 정책 사전학습에 4,096개의 병렬 Isaac Gym 환경과 총 50억 steps를 사용했다고 기록한다. GPU 모델은 필수 답이 아니다.",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 5,
-              "locator": "§7 Training workflow"
-            }
-          ],
-          "applies_to": [
-            "CALM-E01"
-          ]
-        },
-        {
           "id": "CALM-L01-C01",
           "kind": "claim_link",
-          "question": "실험 결과를 논문의 방법 선택·주장에 근거와 함께 연결하는가?",
-          "pass_if": "78% 대 35%와 encoder/diversity 결과를 제어 가능한 모션 생성이라는 기여에 연결",
+          "question": "주장과의 관계 · 참조 모션을 지정했을 때 CALM은 ASE보다 생성 동작을 더 잘 제어하는가?",
+          "pass_if": "참조 모션을 지정한 사람 평가에서 CALM 78% 대 ASE 35%를 근거로 사용자 지정 모션 생성의 제어 가능성을 설명한다. 평가된 reference motions 범위이며 unseen motion 일반화가 입증된 것은 아님",
           "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
           "requires_evidence": true,
           "points": 1,
           "reference_locations": [
-            {
-              "pdf_page": 2,
-              "locator": "Introduction contribution (1)"
-            },
             {
               "pdf_page": 6,
-              "locator": "§8.1, Table 1"
+              "locator": "§8.1 Experiment 3, Table 1"
             },
-            {
-              "pdf_page": 11,
-              "locator": "Appendix D, Fig. 6"
-            }
-          ],
-          "applies_to": [
-            "CALM-E01"
-          ]
-        },
-        {
-          "id": "CALM-L01-C02",
-          "kind": "claim_link",
-          "question": "실험 결과를 논문의 방법 선택·주장에 근거와 함께 연결하는가?",
-          "pass_if": "평가된 reference motions 범위이며 unseen motion 일반화가 입증된 것은 아님",
-          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
             {
               "pdf_page": 2,
               "locator": "Introduction contribution (1)"
@@ -203,26 +140,36 @@
         }
       ],
       "boundary_rule": "Heading의 학습·평가 절차는 FSM zero-shot 과제와 별도. 동일 표에 있다고 합치지 않는다.",
+      "annotation_basis": {
+        "analysis": [
+          "Run/Walk/Crouch-walk의 Style은 각각 1/0.81/0.94",
+          "동일 행 Heading Score는 0.92/0.92/0.91이며 스타일 성공률과 별도 측정"
+        ],
+        "claim_link": [
+          "Heading 결과를 스타일을 유지하며 방향을 제어하는 precision training의 목적에 연결. 고수준 정책을 학습한 결과이며 추가 학습 없는 downstream 평가와 구별"
+        ],
+        "settings": [
+          "사전학습 저수준 제어기는 30 Hz다.",
+          "평가 때 style은 고정하고 direction은 random timesteps에 변경",
+          "style은 human raters, 방향은 요청·실제 이동 방향 간 지표로 평가",
+          "고수준 Heading 정책은 6 Hz로 출력을 갱신한다."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 2,
+            "locator": "Introduction contribution (2)"
+          },
+          {
+            "pdf_page": 6,
+            "locator": "§8.2.1, Table 2 Heading"
+          },
+          {
+            "pdf_page": 7,
+            "locator": "Fig. 4"
+          }
+        ]
+      },
       "criteria": [
-        {
-          "id": "CALM-06-C01",
-          "kind": "settings",
-          "question": "저수준·고수준 정책의 결정 주기를 올바르게 연결하고 병렬 학습 환경을 기록했는가?",
-          "pass_if": "저수준 제어기는 30 Hz로 동작한다. 고수준 Heading 정책이 포함되는 비교에서는 그 제어기가 6 Hz임을 구별한다.",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 5,
-              "locator": "§7 Training workflow"
-            }
-          ],
-          "applies_to": [
-            "CALM-E01",
-            "CALM-E02"
-          ]
-        },
         {
           "id": "CALM-R01-C01",
           "kind": "analysis",
@@ -260,72 +207,10 @@
           ]
         },
         {
-          "id": "CALM-S01-C01",
-          "kind": "settings",
-          "question": "해당 실험의 조작·평가 설정을 찾는가?",
-          "pass_if": "평가 때 style은 고정하고 direction은 random timesteps에 변경",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 6,
-              "locator": "§8.2.1"
-            }
-          ],
-          "applies_to": [
-            "CALM-E02"
-          ]
-        },
-        {
-          "id": "CALM-S01-C02",
-          "kind": "settings",
-          "question": "해당 실험의 조작·평가 설정을 찾는가?",
-          "pass_if": "style은 human raters, 방향은 요청·실제 이동 방향 간 지표로 평가",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 6,
-              "locator": "§8.2.1"
-            }
-          ],
-          "applies_to": [
-            "CALM-E02"
-          ]
-        },
-        {
           "id": "CALM-L02-C01",
           "kind": "claim_link",
           "question": "실험 결과를 논문의 방법 선택·주장에 근거와 함께 연결하는가?",
-          "pass_if": "Heading 결과를 스타일을 유지하며 방향을 제어하는 precision training의 목적에 연결",
-          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 2,
-              "locator": "Introduction contribution (2)"
-            },
-            {
-              "pdf_page": 6,
-              "locator": "§8.2.1, Table 2 Heading"
-            },
-            {
-              "pdf_page": 7,
-              "locator": "Fig. 4"
-            }
-          ],
-          "applies_to": [
-            "CALM-E02"
-          ]
-        },
-        {
-          "id": "CALM-L02-C02",
-          "kind": "claim_link",
-          "question": "실험 결과를 논문의 방법 선택·주장에 근거와 함께 연결하는가?",
-          "pass_if": "고수준 정책을 학습한 결과이며 추가 학습 없는 downstream 평가와 구별",
+          "pass_if": "Heading 결과를 스타일을 유지하며 방향을 제어하는 precision training의 목적에 연결. 고수준 정책을 학습한 결과이며 추가 학습 없는 downstream 평가와 구별",
           "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
           "requires_evidence": true,
           "points": 1,
@@ -376,27 +261,61 @@
         }
       ],
       "boundary_rule": "Location과 Strike는 동일 FSM 재사용 평가의 과제 조건으로 묶는다. Appendix E.3의 task reward로 재훈련한 결과와 구별.",
+      "annotation_basis": {
+        "analysis": [
+          "Table 2에서 Run으로 접근하는 Location의 세 종료 동작(stand idle, arms-up, crouch idle)의 점수는 각각 .98, .99, .96이다.",
+          "Table 2에서 Run으로 접근하는 Strike의 세 종료 동작(kick, shield charge, sword swipe)의 점수는 각각 .96, 1.00, .99다."
+        ],
+        "claim_link": [
+          "Location/Strike 결과를 미리 훈련된 정책의 재사용과 FSM을 통한 새 과제 해결에 연결. Location/Strike의 zero-shot 범위는 해당 과제용 추가 학습 없이 기존 정책을 사용했다는 뜻이다. 사전학습이나 지형·동역학 제약까지 없어졌다고 확대하지 않는다."
+        ],
+        "settings": [
+          "사전학습 encoder·저수준 정책과 학습된 Heading 정책을 재사용한다. FSM은 목표 방향과 참조 모션을 순서대로 제공하며, Location/Strike 전용 보상으로 추가 학습하지 않는다."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 2,
+            "locator": "Introduction contribution (3)"
+          },
+          {
+            "pdf_page": 6,
+            "locator": "Table 2 Location/Strike"
+          },
+          {
+            "pdf_page": 7,
+            "locator": "Fig. 5"
+          },
+          {
+            "pdf_page": 8,
+            "locator": "§8.2.2"
+          },
+          {
+            "pdf_page": 5,
+            "locator": "§6.2"
+          },
+          {
+            "pdf_page": 6,
+            "locator": "Table 2"
+          }
+        ]
+      },
       "criteria": [
         {
           "id": "CALM-R02-C01",
           "kind": "analysis",
-          "question": "추가 과제 학습 없는 해결 결과와 범위를 설명하는가?",
-          "pass_if": "Fig. 5는 Location에서 목표에 접근한 뒤 crouch-idle 또는 roar로 이어지는 동작, Strike에서 목표에 접근한 뒤 sword swing·shield charge·kick 등으로 타격하는 동작을 보여 준다.",
+          "question": "핵심 결과 · 훈련된 정책을 FSM으로 조합하면 추가 과제 학습 없이 새로운 과제를 해결하는가?",
+          "pass_if": "Table 2에서 Run으로 접근하는 Location의 세 종료 동작(stand idle, arms-up, crouch idle)의 점수는 각각 .98, .99, .96이다.",
           "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
           "requires_evidence": true,
           "points": 1,
           "reference_locations": [
             {
-              "pdf_page": 5,
-              "locator": "§6.2"
-            },
-            {
               "pdf_page": 6,
-              "locator": "Table 2"
+              "locator": "Table 2 Location/Strike Ending Score"
             },
             {
-              "pdf_page": 8,
-              "locator": "§8.2.2"
+              "pdf_page": 7,
+              "locator": "Fig. 5"
             }
           ],
           "applies_to": [
@@ -404,25 +323,21 @@
           ]
         },
         {
-          "id": "CALM-S02-C02",
-          "kind": "settings",
-          "question": "해당 실험의 조작·평가 설정을 찾는가?",
-          "pass_if": "사전학습 encoder·저수준 정책과 학습된 Heading 정책을 재사용한다. FSM은 목표 방향과 참조 모션을 순서대로 제공하며, Location/Strike 전용 보상으로 추가 학습하지 않는다.",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "id": "CALM-R02-C01-P02",
+          "kind": "analysis",
+          "question": "핵심 결과 · 훈련된 정책을 FSM으로 조합하면 추가 과제 학습 없이 새로운 과제를 해결하는가?",
+          "pass_if": "Table 2에서 Run으로 접근하는 Strike의 세 종료 동작(kick, shield charge, sword swipe)의 점수는 각각 .96, 1.00, .99다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
           "requires_evidence": true,
           "points": 1,
           "reference_locations": [
             {
-              "pdf_page": 5,
-              "locator": "§6.2"
-            },
-            {
-              "pdf_page": 8,
-              "locator": "§8.2.2"
-            },
-            {
               "pdf_page": 6,
-              "locator": "Table 2"
+              "locator": "Table 2 Location/Strike Ending Score"
+            },
+            {
+              "pdf_page": 7,
+              "locator": "Fig. 5"
             }
           ],
           "applies_to": [
@@ -433,45 +348,7 @@
           "id": "CALM-L03-C01",
           "kind": "claim_link",
           "question": "실험 결과를 논문의 방법 선택·주장에 근거와 함께 연결하는가?",
-          "pass_if": "Location/Strike 결과를 미리 훈련된 정책의 재사용과 FSM을 통한 새 과제 해결에 연결",
-          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 2,
-              "locator": "Introduction contribution (3)"
-            },
-            {
-              "pdf_page": 6,
-              "locator": "Table 2 Location/Strike"
-            },
-            {
-              "pdf_page": 7,
-              "locator": "Fig. 5"
-            },
-            {
-              "pdf_page": 8,
-              "locator": "§8.2.2"
-            },
-            {
-              "pdf_page": 5,
-              "locator": "§6.2"
-            },
-            {
-              "pdf_page": 6,
-              "locator": "Table 2"
-            }
-          ],
-          "applies_to": [
-            "CALM-E03"
-          ]
-        },
-        {
-          "id": "CALM-L03-C02",
-          "kind": "claim_link",
-          "question": "실험 결과를 논문의 방법 선택·주장에 근거와 함께 연결하는가?",
-          "pass_if": "Location/Strike의 zero-shot 범위는 해당 과제용 추가 학습 없이 기존 정책을 사용했다는 뜻이다. 사전학습이나 지형·동역학 제약까지 없어졌다고 확대하지 않는다.",
+          "pass_if": "Location/Strike 결과를 미리 훈련된 정책의 재사용과 FSM을 통한 새 과제 해결에 연결. Location/Strike의 zero-shot 범위는 해당 과제용 추가 학습 없이 기존 정책을 사용했다는 뜻이다. 사전학습이나 지형·동역학 제약까지 없어졌다고 확대하지 않는다.",
           "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
           "requires_evidence": true,
           "points": 1,
@@ -530,6 +407,39 @@
         }
       ],
       "boundary_rule": "regularization만 제거한 변형은 없다. 세 지표를 세 실험으로 나누지 않는다.",
+      "annotation_basis": {
+        "analysis": [
+          "완전한 CALM 78%, negative samples만 제거하면 62%, negative samples와 regularization을 모두 제거하면 61%"
+        ],
+        "claim_link": [
+          "Table 3의 변형 결과를 negative sampling 및 latent regularization 설계의 유용성과 연결. 정규화 제거 효과는 negative samples를 이미 제거한 조건에서 관찰됐다. Table 3에는 regularization-only 제거 대조군이 없다."
+        ],
+        "settings": [
+          "full, no-negative, no-negative-and-no-regularization의 세 설정"
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§5.1.1/5.1.3"
+          },
+          {
+            "pdf_page": 11,
+            "locator": "Appendix E.1"
+          },
+          {
+            "pdf_page": 12,
+            "locator": "Table 3"
+          },
+          {
+            "pdf_page": 11,
+            "locator": "Appendix E.1 소개"
+          },
+          {
+            "pdf_page": 12,
+            "locator": "Table 3의 Accuracy 열과 행 조건"
+          }
+        ]
+      },
       "criteria": [
         {
           "id": "CALM-03-C01",
@@ -554,62 +464,10 @@
           ]
         },
         {
-          "id": "CALM-S03-C01",
-          "kind": "settings",
-          "question": "해당 실험의 조작·평가 설정을 찾는가?",
-          "pass_if": "full, no-negative, no-negative-and-no-regularization의 세 설정",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 12,
-              "locator": "Table 3"
-            }
-          ],
-          "applies_to": [
-            "CALM-E04"
-          ]
-        },
-        {
           "id": "CALM-L04-C01",
           "kind": "claim_link",
           "question": "실험 결과를 논문의 방법 선택·주장에 근거와 함께 연결하는가?",
-          "pass_if": "Table 3의 변형 결과를 negative sampling 및 latent regularization 설계의 유용성과 연결",
-          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 5,
-              "locator": "§5.1.1/5.1.3"
-            },
-            {
-              "pdf_page": 11,
-              "locator": "Appendix E.1"
-            },
-            {
-              "pdf_page": 12,
-              "locator": "Table 3"
-            },
-            {
-              "pdf_page": 11,
-              "locator": "Appendix E.1 소개"
-            },
-            {
-              "pdf_page": 12,
-              "locator": "Table 3의 Accuracy 열과 행 조건"
-            }
-          ],
-          "applies_to": [
-            "CALM-E04"
-          ]
-        },
-        {
-          "id": "CALM-L04-C02",
-          "kind": "claim_link",
-          "question": "실험 결과를 논문의 방법 선택·주장에 근거와 함께 연결하는가?",
-          "pass_if": "정규화 제거 효과는 negative samples를 이미 제거한 조건에서 관찰됐다. Table 3에는 regularization-only 제거 대조군이 없다.",
+          "pass_if": "Table 3의 변형 결과를 negative sampling 및 latent regularization 설계의 유용성과 연결. 정규화 제거 효과는 negative samples를 이미 제거한 조건에서 관찰됐다. Table 3에는 regularization-only 제거 대조군이 없다.",
           "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
           "requires_evidence": true,
           "points": 1,
@@ -674,6 +532,47 @@
         }
       ],
       "boundary_rule": "본문과 부록의 같은 기술 전환 프로토콜 예시를 연결한다. 각 스냅샷을 별도 실험으로 세지 않는다. 아래의 연속 latent interpolation은 별도 조작.",
+      "annotation_basis": {
+        "analysis": [
+          "Fig. 7에서 동일한 에피소드 안에 조건으로 준 reference motion이 바뀔 때 캐릭터가 다음 복합 기술로 전환하는 것을 정성적으로 보여 준다."
+        ],
+        "claim_link": [
+          "long episode의 기술 전환 관찰을 조건 모션을 바꾸며 전환을 학습하는 설계에 연결. 한 episode의 연속된 스냅샷은 기술 전환을 보여 주는 정성 근거다. 스냅샷 수를 독립 시행 수나 전환 성공률로 해석하지 않는다."
+        ],
+        "settings": [
+          "한 episode에서 3초마다 새로운 motion을 샘플링하고 해당 latent로 정책을 조건화"
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§5.1.2"
+          },
+          {
+            "pdf_page": 6,
+            "locator": "§8.1.1 기술 전환"
+          },
+          {
+            "pdf_page": 7,
+            "locator": "Fig. 3(a–d)"
+          },
+          {
+            "pdf_page": 11,
+            "locator": "Appendix E.2"
+          },
+          {
+            "pdf_page": 12,
+            "locator": "E.2 이어지는 본문"
+          },
+          {
+            "pdf_page": 13,
+            "locator": "Fig. 7"
+          },
+          {
+            "pdf_page": 11,
+            "locator": "E.2"
+          }
+        ]
+      },
       "criteria": [
         {
           "id": "CALM-R03-C01",
@@ -702,70 +601,10 @@
           ]
         },
         {
-          "id": "CALM-S04-C01",
-          "kind": "settings",
-          "question": "해당 실험의 조작·평가 설정을 찾는가?",
-          "pass_if": "한 episode에서 3초마다 새로운 motion을 샘플링하고 해당 latent로 정책을 조건화",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 13,
-              "locator": "Fig. 7 caption"
-            }
-          ],
-          "applies_to": [
-            "CALM-E05"
-          ]
-        },
-        {
           "id": "CALM-L05-C01",
           "kind": "claim_link",
           "question": "실험 결과를 논문의 방법 선택·주장에 근거와 함께 연결하는가?",
-          "pass_if": "long episode의 기술 전환 관찰을 조건 모션을 바꾸며 전환을 학습하는 설계에 연결",
-          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 5,
-              "locator": "§5.1.2"
-            },
-            {
-              "pdf_page": 6,
-              "locator": "§8.1.1 기술 전환"
-            },
-            {
-              "pdf_page": 7,
-              "locator": "Fig. 3(a–d)"
-            },
-            {
-              "pdf_page": 11,
-              "locator": "Appendix E.2"
-            },
-            {
-              "pdf_page": 12,
-              "locator": "E.2 이어지는 본문"
-            },
-            {
-              "pdf_page": 13,
-              "locator": "Fig. 7"
-            },
-            {
-              "pdf_page": 11,
-              "locator": "E.2"
-            }
-          ],
-          "applies_to": [
-            "CALM-E05"
-          ]
-        },
-        {
-          "id": "CALM-L05-C02",
-          "kind": "claim_link",
-          "question": "실험 결과를 논문의 방법 선택·주장에 근거와 함께 연결하는가?",
-          "pass_if": "한 episode의 연속된 스냅샷은 기술 전환을 보여 주는 정성 근거다. 스냅샷 수를 독립 시행 수나 전환 성공률로 해석하지 않는다.",
+          "pass_if": "long episode의 기술 전환 관찰을 조건 모션을 바꾸며 전환을 학습하는 설계에 연결. 한 episode의 연속된 스냅샷은 기술 전환을 보여 주는 정성 근거다. 스냅샷 수를 독립 시행 수나 전환 성공률로 해석하지 않는다.",
           "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
           "requires_evidence": true,
           "points": 1,
@@ -828,6 +667,35 @@
         }
       ],
       "boundary_rule": "이산 motion clip 교체와 연속 latent interpolation은 조작 절차가 달라 별도. 그림 하나라서 나누는 것이 아니다.",
+      "annotation_basis": {
+        "analysis": [
+          "sprint와 crouching-idle encoding 사이 보간에서 속도와 높이를 줄이며 걷는 동작으로 전환한다고 보고"
+        ],
+        "claim_link": [
+          "latent 보간 결과를 의미 있는 모션 표현을 학습한다는 주장에 연결. 관찰한 sprint–crouching-idle 사이의 두 endpoint와 선택 경로 범위에서 해석한다. 모든 latent 경로의 안정성이나 성공률에 대한 근거로 쓰지 않는다."
+        ],
+        "settings": [
+          "sprint와 crouching idle 두 reference motion을 encode하고 시간에 따라 latent를 interpolate"
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 2,
+            "locator": "Introduction semantic representation"
+          },
+          {
+            "pdf_page": 6,
+            "locator": "§8.1.1 interpolation 설명"
+          },
+          {
+            "pdf_page": 7,
+            "locator": "Fig. 3(e)"
+          },
+          {
+            "pdf_page": 6,
+            "locator": "§8.1.1"
+          }
+        ]
+      },
       "criteria": [
         {
           "id": "CALM-R04-C01",
@@ -852,28 +720,10 @@
           ]
         },
         {
-          "id": "CALM-S05-C01",
-          "kind": "settings",
-          "question": "해당 실험의 조작·평가 설정을 찾는가?",
-          "pass_if": "sprint와 crouching idle 두 reference motion을 encode하고 시간에 따라 latent를 interpolate",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 6,
-              "locator": "§8.1.1"
-            }
-          ],
-          "applies_to": [
-            "CALM-E06"
-          ]
-        },
-        {
           "id": "CALM-L06-C01",
           "kind": "claim_link",
           "question": "실험 결과를 논문의 방법 선택·주장에 근거와 함께 연결하는가?",
-          "pass_if": "latent 보간 결과를 의미 있는 모션 표현을 학습한다는 주장에 연결",
+          "pass_if": "latent 보간 결과를 의미 있는 모션 표현을 학습한다는 주장에 연결. 관찰한 sprint–crouching-idle 사이의 두 endpoint와 선택 경로 범위에서 해석한다. 모든 latent 경로의 안정성이나 성공률에 대한 근거로 쓰지 않는다.",
           "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
           "requires_evidence": true,
           "points": 1,
@@ -897,185 +747,6 @@
           ],
           "applies_to": [
             "CALM-E06"
-          ]
-        },
-        {
-          "id": "CALM-L06-C02",
-          "kind": "claim_link",
-          "question": "실험 결과를 논문의 방법 선택·주장에 근거와 함께 연결하는가?",
-          "pass_if": "관찰한 sprint–crouching-idle 사이의 두 endpoint와 선택 경로 범위에서 해석한다. 모든 latent 경로의 안정성이나 성공률에 대한 근거로 쓰지 않는다.",
-          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 2,
-              "locator": "Introduction semantic representation"
-            },
-            {
-              "pdf_page": 6,
-              "locator": "§8.1.1 interpolation 설명"
-            },
-            {
-              "pdf_page": 7,
-              "locator": "Fig. 3(e)"
-            },
-            {
-              "pdf_page": 6,
-              "locator": "§8.1.1"
-            }
-          ],
-          "applies_to": [
-            "CALM-E06"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CALM-E07",
-      "question": "과제별 보상으로 고수준 정책을 학습하면 downstream task를 수행하는가?",
-      "varied_conditions": [
-        "Block",
-        "Reach",
-        "Location",
-        "Strike"
-      ],
-      "evaluation_units": [
-        "task-specific reward-trained high-level policies"
-      ],
-      "protocol": "각 과제 보상으로 고수준 정책을 직접 학습하고 수행 행동을 정성적으로 제시.",
-      "evidence": [
-        {
-          "pdf_page": 12,
-          "locator": "Appendix E.3.1–E.3.6"
-        },
-        {
-          "pdf_page": 13,
-          "locator": "Fig. 8"
-        }
-      ],
-      "boundary_rule": "같은 reward-trained downstream task 평가군에 네 과제를 조건으로 보존. FSM 방식과의 정량 성능 대결이나 zero-shot으로 해석하지 않는다.",
-      "criteria": [
-        {
-          "id": "CALM-R05-C01",
-          "kind": "analysis",
-          "question": "직접 보상 학습과 zero-shot FSM 결과를 구별하는가?",
-          "pass_if": "Fig. 8에서는 과제별 보상으로 학습한 고수준 정책이 자세를 조절하고 기술을 조합해 과제를 수행하는 예시를 보여 준다. 정량 성공률을 요구하지 않는다.",
-          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 12,
-              "locator": "E.3"
-            },
-            {
-              "pdf_page": 13,
-              "locator": "Fig. 8"
-            }
-          ],
-          "applies_to": [
-            "CALM-E07"
-          ]
-        },
-        {
-          "id": "CALM-R05-C02",
-          "kind": "analysis",
-          "question": "직접 보상 학습과 zero-shot FSM 결과를 구별하는가?",
-          "pass_if": "Block 예시는 방패로 투사체를 막고, Reach 예시는 검 끝을 목표 위치에 맞춘 상태를 보인다. 과제 목표를 나열하는 대신 관찰된 동작을 설명한다.",
-          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 12,
-              "locator": "E.3"
-            },
-            {
-              "pdf_page": 13,
-              "locator": "Fig. 8"
-            }
-          ],
-          "applies_to": [
-            "CALM-E07"
-          ]
-        },
-        {
-          "id": "CALM-S06-C01",
-          "kind": "settings",
-          "question": "해당 실험의 조작·평가 설정을 찾는가?",
-          "pass_if": "reward-trained Strike는 target up vector로 정의된 타격 보상을 사용하고 검 이외의 신체 부위가 목표에 접촉하면 종료한다.",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 12,
-              "locator": "E.3.4"
-            }
-          ],
-          "applies_to": [
-            "CALM-E07"
-          ]
-        },
-        {
-          "id": "CALM-L07-C01",
-          "kind": "claim_link",
-          "question": "실험 결과를 논문의 방법 선택·주장에 근거와 함께 연결하는가?",
-          "pass_if": "과제 보상으로 새로운 동작을 만드는 결과를 low-level controller 재사용 가능성과 연결",
-          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 12,
-              "locator": "E.3 및 E.3.5"
-            },
-            {
-              "pdf_page": 12,
-              "locator": "Appendix E.3.1–E.3.6"
-            },
-            {
-              "pdf_page": 13,
-              "locator": "Fig. 8"
-            },
-            {
-              "pdf_page": 12,
-              "locator": "E.3"
-            }
-          ],
-          "applies_to": [
-            "CALM-E07"
-          ]
-        },
-        {
-          "id": "CALM-L07-C02",
-          "kind": "claim_link",
-          "question": "실험 결과를 논문의 방법 선택·주장에 근거와 함께 연결하는가?",
-          "pass_if": "각 과제의 보상으로 고수준 정책을 학습했다는 범위를 보존한다. Fig. 8을 FSM zero-shot 성능과 정량적으로 직접 대결한 결과로 쓰지 않는다.",
-          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 12,
-              "locator": "E.3 및 E.3.5"
-            },
-            {
-              "pdf_page": 12,
-              "locator": "Appendix E.3.1–E.3.6"
-            },
-            {
-              "pdf_page": 13,
-              "locator": "Fig. 8"
-            },
-            {
-              "pdf_page": 12,
-              "locator": "E.3"
-            }
-          ],
-          "applies_to": [
-            "CALM-E07"
           ]
         }
       ]
@@ -1107,6 +778,44 @@
         }
       ],
       "boundary_rule": "Table 1의 motion-file 단위 concentration과 의미 범주 단위 거리 분석은 그룹·분석 절차가 달라 분리. t-SNE는 이 분석의 보조 시각화이며 독립 항목으로 세지 않는다.",
+      "annotation_basis": {
+        "analysis": [
+          "CALM과 ASE를 다섯 의미 범주의 pairwise distance로 비교하고 CALM에서 유사 모션의 응집을 보고"
+        ],
+        "claim_link": [
+          "범주 거리 결과를 모션 유사성이 representation에 반영된다는 주장에 연결. t-SNE는 CALM의 정성 보조 시각화다. 시각적 분리가 전역 거리나 다른 과제의 우위를 보증한다고 해석하지 않는다."
+        ],
+        "settings": [
+          "walking, sword attacks, shield attacks, turning, idle의 다섯 범주",
+          "각 모델 encoder로 reference motion을 encode하고 그룹 간 평균 pairwise distance를 계산"
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 2,
+            "locator": "Introduction semantic representation"
+          },
+          {
+            "pdf_page": 12,
+            "locator": "Appendix F 도입"
+          },
+          {
+            "pdf_page": 14,
+            "locator": "Appendix F 분석"
+          },
+          {
+            "pdf_page": 15,
+            "locator": "Figs. 9–10"
+          },
+          {
+            "pdf_page": 12,
+            "locator": "Appendix F"
+          },
+          {
+            "pdf_page": 14,
+            "locator": "Appendix F"
+          }
+        ]
+      },
       "criteria": [
         {
           "id": "CALM-R06-C01",
@@ -1135,92 +844,10 @@
           ]
         },
         {
-          "id": "CALM-S07-C01",
-          "kind": "settings",
-          "question": "해당 실험의 조작·평가 설정을 찾는가?",
-          "pass_if": "walking, sword attacks, shield attacks, turning, idle의 다섯 범주",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 12,
-              "locator": "Appendix F"
-            },
-            {
-              "pdf_page": 14,
-              "locator": "Appendix F"
-            }
-          ],
-          "applies_to": [
-            "CALM-E08"
-          ]
-        },
-        {
-          "id": "CALM-S07-C02",
-          "kind": "settings",
-          "question": "해당 실험의 조작·평가 설정을 찾는가?",
-          "pass_if": "각 모델 encoder로 reference motion을 encode하고 그룹 간 평균 pairwise distance를 계산",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 12,
-              "locator": "Appendix F"
-            },
-            {
-              "pdf_page": 14,
-              "locator": "Appendix F"
-            }
-          ],
-          "applies_to": [
-            "CALM-E08"
-          ]
-        },
-        {
           "id": "CALM-L08-C01",
           "kind": "claim_link",
           "question": "실험 결과를 논문의 방법 선택·주장에 근거와 함께 연결하는가?",
-          "pass_if": "범주 거리 결과를 모션 유사성이 representation에 반영된다는 주장에 연결",
-          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 2,
-              "locator": "Introduction semantic representation"
-            },
-            {
-              "pdf_page": 12,
-              "locator": "Appendix F 도입"
-            },
-            {
-              "pdf_page": 14,
-              "locator": "Appendix F 분석"
-            },
-            {
-              "pdf_page": 15,
-              "locator": "Figs. 9–10"
-            },
-            {
-              "pdf_page": 12,
-              "locator": "Appendix F"
-            },
-            {
-              "pdf_page": 14,
-              "locator": "Appendix F"
-            }
-          ],
-          "applies_to": [
-            "CALM-E08"
-          ]
-        },
-        {
-          "id": "CALM-L08-C02",
-          "kind": "claim_link",
-          "question": "실험 결과를 논문의 방법 선택·주장에 근거와 함께 연결하는가?",
-          "pass_if": "t-SNE는 CALM의 정성 보조 시각화다. 시각적 분리가 전역 거리나 다른 과제의 우위를 보증한다고 해석하지 않는다.",
+          "pass_if": "범주 거리 결과를 모션 유사성이 representation에 반영된다는 주장에 연결. t-SNE는 CALM의 정성 보조 시각화다. 시각적 분리가 전역 거리나 다른 과제의 우위를 보증한다고 해석하지 않는다.",
           "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
           "requires_evidence": true,
           "points": 1,
@@ -1255,6 +882,2248 @@
           ]
         }
       ]
+    },
+    {
+      "id": "CALM-E09",
+      "question": "CALM 인코더가 같은 파일에서 나온 모션 조각을 ASE보다 잘 모으는가?",
+      "varied_conditions": [
+        "CALM 인코더",
+        "ASE 인코더"
+      ],
+      "evaluation_units": [
+        "같은/다른 참조 모션 파일의 겹치는 2초 조각"
+      ],
+      "protocol": "모션 파일 안팎의 잠재 거리로 Fisher concentration 계수를 비교한다.",
+      "boundary_rule": "무작위 모션 생성과 인간 평가는 별도 프로토콜이다.",
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.1 Table 1"
+        }
+      ],
+      "annotation_basis": {
+        "analysis": [
+          "Fisher 기반 응집 점수 CALM 0.23, ASE 0.68. Table 1에서는 낮을수록 좋다."
+        ],
+        "claim_link": [
+          "모션 파일별 표현의 응집을 지지한다. 의미 범주 간 전역 거리 분석과 구분한다."
+        ],
+        "settings": [
+          "사전학습 저수준 제어기는 30 Hz다.",
+          "한 모션 파일의 겹치는 2초 부분을 같은 그룹으로, 다른 파일의 인코딩과 거리를 비교한다."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.1 Experiments 1–2"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "CALM-E09-SRC-02",
+          "kind": "analysis",
+          "question": "핵심 결과 · CALM 인코더가 같은 파일에서 나온 모션 조각을 ASE보다 잘 모으는가?",
+          "pass_if": "Fisher 기반 응집 점수 CALM 0.23, ASE 0.68. Table 1에서는 낮을수록 좋다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§8.1 Table 1"
+            }
+          ],
+          "applies_to": [
+            "CALM-E09"
+          ]
+        },
+        {
+          "id": "CALM-E09-SRC-04",
+          "kind": "claim_link",
+          "question": "주장과의 관계 · CALM 인코더가 같은 파일에서 나온 모션 조각을 ASE보다 잘 모으는가?",
+          "pass_if": "모션 파일별 표현의 응집을 지지한다. 의미 범주 간 전역 거리 분석과 구분한다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§8.1 Experiments 1–2"
+            }
+          ],
+          "applies_to": [
+            "CALM-E09"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CALM-E10",
+      "question": "무작위 latent의 모션 생성 다양성이 ASE보다 높은가?",
+      "varied_conditions": [
+        "CALM",
+        "ASE"
+      ],
+      "evaluation_units": [
+        "무작위 잠재 벡터로 생성된 모션"
+      ],
+      "protocol": "참조 모션에서 학습한 모션 분류기의 Inception Score를 비교한다.",
+      "boundary_rule": "표현의 거리 대신 생성 모션의 다양성을 측정한다.",
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.1 Table 1"
+        }
+      ],
+      "annotation_basis": {
+        "analysis": [
+          "Inception Score CALM 19.8±0.1, ASE 18.6±0.4."
+        ],
+        "claim_link": [
+          "무작위 생성의 다양성 근거다. 특정 참조 모션에 대한 제어 정확도와 구별한다."
+        ],
+        "settings": [
+          "사전학습 저수준 제어기는 30 Hz다.",
+          "무작위 latent에서 모션을 생성하고 원본 모션 인덱스를 예측하도록 학습된 분류기로 점수를 계산한다."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.1 Experiments 1–2"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "CALM-E10-SRC-06",
+          "kind": "analysis",
+          "question": "핵심 결과 · 무작위 latent의 모션 생성 다양성이 ASE보다 높은가?",
+          "pass_if": "Inception Score CALM 19.8±0.1, ASE 18.6±0.4.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§8.1 Table 1"
+            }
+          ],
+          "applies_to": [
+            "CALM-E10"
+          ]
+        },
+        {
+          "id": "CALM-E10-SRC-08",
+          "kind": "claim_link",
+          "question": "주장과의 관계 · 무작위 latent의 모션 생성 다양성이 ASE보다 높은가?",
+          "pass_if": "무작위 생성의 다양성 근거다. 특정 참조 모션에 대한 제어 정확도와 구별한다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "§8.1 Experiments 1–2"
+            }
+          ],
+          "applies_to": [
+            "CALM-E10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CALM-E11",
+      "question": "과제 보상으로 학습한 정책이 방패로 투사체 막기를 수행하는가?",
+      "varied_conditions": [
+        "block 전용 보상으로 고수준 정책 학습"
+      ],
+      "evaluation_units": [
+        "고정된 CALM 저수준 제어기와 과제별로 학습한 고수준 정책"
+      ],
+      "protocol": "과제별 보상으로 고수준 정책을 각각 학습시키고 Fig. 8의 실제 행동을 정성적으로 확인한다.",
+      "boundary_rule": "서로 다른 보상과 목표를 가진 별도 정책 학습이다. FSM zero-shot 조건과 구분한다.",
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "Appendix E.3.1"
+        },
+        {
+          "pdf_page": 13,
+          "locator": "Fig. 8 a"
+        }
+      ],
+      "annotation_basis": {
+        "analysis": [
+          "Fig. 8(a)에서 방패로 투사체를 막는다."
+        ],
+        "claim_link": [
+          "동결된 low-level 정책의 과제 재사용을 보여 주는 한 사례다. 별도 훈련이 필요하며 성공률은 확인할 수 없다."
+        ],
+        "settings": [
+          "방패로 투사체를 막았는지에 따른 희소 보상."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 12,
+            "locator": "Appendix E.3.1"
+          },
+          {
+            "pdf_page": 13,
+            "locator": "Fig. 8 a"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "CALM-E11-SRC-10",
+          "kind": "analysis",
+          "question": "핵심 결과 · 과제 보상으로 학습한 정책이 방패로 투사체 막기를 수행하는가?",
+          "pass_if": "Fig. 8(a)에서 방패로 투사체를 막는다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 12,
+              "locator": "Appendix E.3.1"
+            },
+            {
+              "pdf_page": 13,
+              "locator": "Fig. 8 a"
+            }
+          ],
+          "applies_to": [
+            "CALM-E11"
+          ]
+        },
+        {
+          "id": "CALM-E11-SRC-12",
+          "kind": "claim_link",
+          "question": "주장과의 관계 · 과제 보상으로 학습한 정책이 방패로 투사체 막기를 수행하는가?",
+          "pass_if": "동결된 low-level 정책의 과제 재사용을 보여 주는 한 사례다. 별도 훈련이 필요하며 성공률은 확인할 수 없다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 12,
+              "locator": "Appendix E.3.1"
+            },
+            {
+              "pdf_page": 13,
+              "locator": "Fig. 8 a"
+            }
+          ],
+          "applies_to": [
+            "CALM-E11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CALM-E12",
+      "question": "과제 보상으로 학습한 정책이 검 끝을 목표 위치에 가져가기를 수행하는가?",
+      "varied_conditions": [
+        "reach 전용 보상으로 고수준 정책 학습"
+      ],
+      "evaluation_units": [
+        "고정된 CALM 저수준 제어기와 과제별로 학습한 고수준 정책"
+      ],
+      "protocol": "과제별 보상으로 고수준 정책을 각각 학습시키고 Fig. 8의 실제 행동을 정성적으로 확인한다.",
+      "boundary_rule": "서로 다른 보상과 목표를 가진 별도 정책 학습이다. FSM zero-shot 조건과 구분한다.",
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "Appendix E.3.2"
+        },
+        {
+          "pdf_page": 13,
+          "locator": "Fig. 8 b"
+        }
+      ],
+      "annotation_basis": {
+        "analysis": [
+          "Fig. 8(b)에서 검 끝을 목표점으로 옮긴다."
+        ],
+        "claim_link": [
+          "동결된 low-level 정책의 과제 재사용을 보여 주는 한 사례다. 별도 훈련이 필요하며 성공률은 확인할 수 없다."
+        ],
+        "settings": [
+          "검 끝의 위치와 목표 사이 거리 기반 보상."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 12,
+            "locator": "Appendix E.3.2"
+          },
+          {
+            "pdf_page": 13,
+            "locator": "Fig. 8 b"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "CALM-E12-SRC-14",
+          "kind": "analysis",
+          "question": "핵심 결과 · 과제 보상으로 학습한 정책이 검 끝을 목표 위치에 가져가기를 수행하는가?",
+          "pass_if": "Fig. 8(b)에서 검 끝을 목표점으로 옮긴다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 12,
+              "locator": "Appendix E.3.2"
+            },
+            {
+              "pdf_page": 13,
+              "locator": "Fig. 8 b"
+            }
+          ],
+          "applies_to": [
+            "CALM-E12"
+          ]
+        },
+        {
+          "id": "CALM-E12-SRC-16",
+          "kind": "claim_link",
+          "question": "주장과의 관계 · 과제 보상으로 학습한 정책이 검 끝을 목표 위치에 가져가기를 수행하는가?",
+          "pass_if": "동결된 low-level 정책의 과제 재사용을 보여 주는 한 사례다. 별도 훈련이 필요하며 성공률은 확인할 수 없다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 12,
+              "locator": "Appendix E.3.2"
+            },
+            {
+              "pdf_page": 13,
+              "locator": "Fig. 8 b"
+            }
+          ],
+          "applies_to": [
+            "CALM-E12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CALM-E13",
+      "question": "과제 보상으로 학습한 정책이 목표 위치에 도달해 머무르기를 수행하는가?",
+      "varied_conditions": [
+        "location 전용 보상으로 고수준 정책 학습"
+      ],
+      "evaluation_units": [
+        "고정된 CALM 저수준 제어기와 과제별로 학습한 고수준 정책"
+      ],
+      "protocol": "과제별 보상으로 고수준 정책을 각각 학습시키고 Fig. 8의 실제 행동을 정성적으로 확인한다.",
+      "boundary_rule": "서로 다른 보상과 목표를 가진 별도 정책 학습이다. FSM zero-shot 조건과 구분한다.",
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "Appendix E.3.3"
+        },
+        {
+          "pdf_page": 13,
+          "locator": "Fig. 8 c"
+        }
+      ],
+      "annotation_basis": {
+        "analysis": [
+          "Fig. 8(c)에서 목표에 가까이 이동하고 근처에 머문다."
+        ],
+        "claim_link": [
+          "동결된 low-level 정책의 과제 재사용을 보여 주는 한 사례다. 별도 훈련이 필요하며 성공률은 확인할 수 없다."
+        ],
+        "settings": [
+          "캐릭터 root와 목표 위치 사이 거리 기반 보상."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 12,
+            "locator": "Appendix E.3.3"
+          },
+          {
+            "pdf_page": 13,
+            "locator": "Fig. 8 c"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "CALM-E13-SRC-18",
+          "kind": "analysis",
+          "question": "핵심 결과 · 과제 보상으로 학습한 정책이 목표 위치에 도달해 머무르기를 수행하는가?",
+          "pass_if": "Fig. 8(c)에서 목표에 가까이 이동하고 근처에 머문다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 12,
+              "locator": "Appendix E.3.3"
+            },
+            {
+              "pdf_page": 13,
+              "locator": "Fig. 8 c"
+            }
+          ],
+          "applies_to": [
+            "CALM-E13"
+          ]
+        },
+        {
+          "id": "CALM-E13-SRC-20",
+          "kind": "claim_link",
+          "question": "주장과의 관계 · 과제 보상으로 학습한 정책이 목표 위치에 도달해 머무르기를 수행하는가?",
+          "pass_if": "동결된 low-level 정책의 과제 재사용을 보여 주는 한 사례다. 별도 훈련이 필요하며 성공률은 확인할 수 없다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 12,
+              "locator": "Appendix E.3.3"
+            },
+            {
+              "pdf_page": 13,
+              "locator": "Fig. 8 c"
+            }
+          ],
+          "applies_to": [
+            "CALM-E13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CALM-E14",
+      "question": "과제 보상으로 학습한 정책이 검으로 목표 타격하기를 수행하는가?",
+      "varied_conditions": [
+        "strike 전용 보상으로 고수준 정책 학습"
+      ],
+      "evaluation_units": [
+        "고정된 CALM 저수준 제어기와 과제별로 학습한 고수준 정책"
+      ],
+      "protocol": "과제별 보상으로 고수준 정책을 각각 학습시키고 Fig. 8의 실제 행동을 정성적으로 확인한다.",
+      "boundary_rule": "서로 다른 보상과 목표를 가진 별도 정책 학습이다. FSM zero-shot 조건과 구분한다.",
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "Appendix E.3.4"
+        },
+        {
+          "pdf_page": 13,
+          "locator": "Fig. 8 d"
+        }
+      ],
+      "annotation_basis": {
+        "analysis": [
+          "Fig. 8(d)에서 검으로 목표를 타격한다."
+        ],
+        "claim_link": [
+          "동결된 low-level 정책의 과제 재사용을 보여 주는 한 사례다. 별도 훈련이 필요하며 성공률은 확인할 수 없다."
+        ],
+        "settings": [
+          "§E.3.4의 타격 보상은 1에서 전역 up vector와 전역 좌표로 표현한 목표물 local up vector의 내적을 뺀 값이다.",
+          "검 이외의 신체 부위가 목표에 접촉하면 해당 에피소드를 종료한다."
+        ],
+        "claim_evidence": [
+          {
+            "pdf_page": 12,
+            "locator": "Appendix E.3.4"
+          },
+          {
+            "pdf_page": 13,
+            "locator": "Fig. 8 d"
+          }
+        ]
+      },
+      "criteria": [
+        {
+          "id": "CALM-E14-SRC-22",
+          "kind": "analysis",
+          "question": "핵심 결과 · 과제 보상으로 학습한 정책이 검으로 목표 타격하기를 수행하는가?",
+          "pass_if": "Fig. 8(d)에서 검으로 목표를 타격한다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 12,
+              "locator": "Appendix E.3.4"
+            },
+            {
+              "pdf_page": 13,
+              "locator": "Fig. 8 d"
+            }
+          ],
+          "applies_to": [
+            "CALM-E14"
+          ]
+        },
+        {
+          "id": "CALM-E14-SRC-24",
+          "kind": "claim_link",
+          "question": "주장과의 관계 · 과제 보상으로 학습한 정책이 검으로 목표 타격하기를 수행하는가?",
+          "pass_if": "동결된 low-level 정책의 과제 재사용을 보여 주는 한 사례다. 별도 훈련이 필요하며 성공률은 확인할 수 없다.",
+          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 12,
+              "locator": "Appendix E.3.4"
+            },
+            {
+              "pdf_page": 13,
+              "locator": "Fig. 8 d"
+            }
+          ],
+          "applies_to": [
+            "CALM-E14"
+          ]
+        }
+      ]
     }
-  ]
+  ],
+  "settings_reference_sha256": "ca027278a822cc277f02f8589217c56b91788c0e5a490fe6d9c474f65854dbbe",
+  "settings_reference": {
+    "schema_version": "reported-settings-v1",
+    "paper_id": "calm",
+    "annotation_status": "assistant_draft",
+    "coverage_complete": true,
+    "scope": "PDF-explicit configurable settings and concrete protocol choices applied to the reference experiments. Measured outcomes, algebraic derivations, unspecified defaults and unrelated experiments are excluded.",
+    "pdf_sha256": "913d4ccaceda14a2ca39f7e080e679d948225894f5721aed8d3115551d78d285",
+    "inventory_sha256": "cfccb7f18e0c5abea11d89dc86742611c8ff73175093c36dc3c8feb3694f45e5",
+    "reviewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "source_note": "Shared low-level values are attached to the CALM component. Heading, FSM and the four individually trained reward tasks retain separate configurations. Shared CALM setup is given model-specific scope where the comparison includes ASE. For experiments within the CALM family it applies to all conditions.",
+    "settings": [
+      {
+        "id": "CALM-S001",
+        "name": "character degrees of freedom",
+        "value": "37",
+        "unit": "",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E01",
+          "CALM-E08",
+          "CALM-E09",
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S002",
+        "name": "state dimension",
+        "value": "120",
+        "unit": "",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E01",
+          "CALM-E08",
+          "CALM-E09",
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S003",
+        "name": "latent dimension",
+        "value": "64",
+        "unit": "",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E01",
+          "CALM-E08",
+          "CALM-E09",
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S004",
+        "name": "action dimension",
+        "value": "31",
+        "unit": "",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E01",
+          "CALM-E08",
+          "CALM-E09",
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S005",
+        "name": "controller",
+        "value": "proportional-derivative controllers at joints",
+        "unit": "",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E01",
+          "CALM-E08",
+          "CALM-E09",
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S006",
+        "name": "motion encoder clip length",
+        "value": "2",
+        "unit": "s",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E01",
+          "CALM-E08",
+          "CALM-E09",
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S007",
+        "name": "low-level control frequency",
+        "value": "30",
+        "unit": "Hz",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E01",
+          "CALM-E08",
+          "CALM-E09",
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S008",
+        "name": "frames per clip",
+        "value": "60",
+        "unit": "frame",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E01",
+          "CALM-E08",
+          "CALM-E09",
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S009",
+        "name": "short clip padding",
+        "value": "zero padding",
+        "unit": "",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E01",
+          "CALM-E08",
+          "CALM-E09",
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S010",
+        "name": "long clip window",
+        "value": "random contiguous window",
+        "unit": "",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E01",
+          "CALM-E08",
+          "CALM-E09",
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S011",
+        "name": "discriminator transition length",
+        "value": "10",
+        "unit": "step",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E01",
+          "CALM-E08",
+          "CALM-E09",
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S012",
+        "name": "network layer type",
+        "value": "fully connected",
+        "unit": "",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E01",
+          "CALM-E08",
+          "CALM-E09",
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S013",
+        "name": "training algorithm",
+        "value": "PPO",
+        "unit": "",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E01",
+          "CALM-E08",
+          "CALM-E09",
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§7 implementation and training"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S014",
+        "name": "simulation environment",
+        "value": "IsaacGym",
+        "unit": "",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E01",
+          "CALM-E08",
+          "CALM-E09",
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§7 implementation and training"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S015",
+        "name": "GPU model",
+        "value": "NVIDIA A100",
+        "unit": "",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E01",
+          "CALM-E08",
+          "CALM-E09",
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§7 implementation and training"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S016",
+        "name": "GPU count",
+        "value": "1",
+        "unit": "",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E01",
+          "CALM-E08",
+          "CALM-E09",
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§7 implementation and training"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S017",
+        "name": "parallel environments",
+        "value": "4096",
+        "unit": "",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E01",
+          "CALM-E08",
+          "CALM-E09",
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§7 implementation and training"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S018",
+        "name": "training reference clips",
+        "value": "160",
+        "unit": "",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E01",
+          "CALM-E08",
+          "CALM-E09",
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§7 implementation and training"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S019",
+        "name": "latent geometry",
+        "value": "hypersphere",
+        "unit": "",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E01",
+          "CALM-E08",
+          "CALM-E09",
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§7 implementation and training"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S020",
+        "name": "low-level training steps",
+        "value": "5 billion",
+        "unit": "step",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E01",
+          "CALM-E08",
+          "CALM-E09",
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§7 implementation and training"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S021",
+        "name": "high-level control frequency",
+        "value": "6",
+        "unit": "Hz",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E02",
+          "CALM-E03",
+          "CALM-E11",
+          "CALM-E12",
+          "CALM-E13",
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§7 implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S022",
+        "name": "reference motions",
+        "value": "40",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E01"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.1 experiment 3 and Appendix D"
+          },
+          {
+            "pdf_page": 11,
+            "locator": "§8.1 experiment 3 and Appendix D"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S023",
+        "name": "generations per reference",
+        "value": "3",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E01"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.1 experiment 3 and Appendix D"
+          },
+          {
+            "pdf_page": 11,
+            "locator": "§8.1 experiment 3 and Appendix D"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S024",
+        "name": "rater labels",
+        "value": "similar or not",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E01"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.1 experiment 3 and Appendix D"
+          },
+          {
+            "pdf_page": 11,
+            "locator": "§8.1 experiment 3 and Appendix D"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S025",
+        "name": "initial state sampling",
+        "value": "random from dataset",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E01"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.1 experiment 3 and Appendix D"
+          },
+          {
+            "pdf_page": 11,
+            "locator": "§8.1 experiment 3 and Appendix D"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S026",
+        "name": "conditioning encoder",
+        "value": "each method uses its own encoder",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E01"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.1 experiment 3 and Appendix D"
+          },
+          {
+            "pdf_page": 11,
+            "locator": "§8.1 experiment 3 and Appendix D"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S027",
+        "name": "rater input",
+        "value": "reference motion and textual description",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E01"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.1 experiment 3 and Appendix D"
+          },
+          {
+            "pdf_page": 11,
+            "locator": "§8.1 experiment 3 and Appendix D"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S028",
+        "name": "styles",
+        "value": "run, walking with raised shield, crouch-walk",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.2.1 Heading"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S029",
+        "name": "style during evaluation",
+        "value": "fixed",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.2.1 Heading"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S030",
+        "name": "direction change timing",
+        "value": "random timesteps",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.2.1 Heading"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S031",
+        "name": "style evaluation",
+        "value": "human raters",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.2.1 Heading"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S032",
+        "name": "direction evaluation",
+        "value": "cosine distance",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.2.1 Heading"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S033",
+        "name": "training mode",
+        "value": "zero-shot FSM",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E03"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "Table 2 and §8.2.2"
+          },
+          {
+            "pdf_page": 8,
+            "locator": "Table 2 and §8.2.2"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S034",
+        "name": "goal direction reference frame",
+        "value": "character-local",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E03"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "Table 2 and §8.2.2"
+          },
+          {
+            "pdf_page": 8,
+            "locator": "Table 2 and §8.2.2"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S035",
+        "name": "locomotion styles",
+        "value": "run, walk, crouch-walk",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E03"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "Table 2 and §8.2.2"
+          },
+          {
+            "pdf_page": 8,
+            "locator": "Table 2 and §8.2.2"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S036",
+        "name": "finishing motions",
+        "value": "stand idle, arms-up celebration, crouch idle",
+        "unit": "",
+        "applies_to": "location",
+        "experiment_ids": [
+          "CALM-E03"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "Table 2"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S037",
+        "name": "finishing motions",
+        "value": "kick, shield charge, sword swipe",
+        "unit": "",
+        "applies_to": "strike",
+        "experiment_ids": [
+          "CALM-E03"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "Table 2"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S038",
+        "name": "negative samples",
+        "value": "on",
+        "unit": "",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E04"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 11,
+            "locator": "Appendix E.1 and Table 3"
+          },
+          {
+            "pdf_page": 12,
+            "locator": "Appendix E.1 and Table 3"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S039",
+        "name": "latent regularization",
+        "value": "on",
+        "unit": "",
+        "applies_to": "CALM",
+        "experiment_ids": [
+          "CALM-E04"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 11,
+            "locator": "Appendix E.1 and Table 3"
+          },
+          {
+            "pdf_page": 12,
+            "locator": "Appendix E.1 and Table 3"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S040",
+        "name": "negative samples",
+        "value": "off",
+        "unit": "",
+        "applies_to": "without negative samples",
+        "experiment_ids": [
+          "CALM-E04"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 11,
+            "locator": "Appendix E.1 and Table 3"
+          },
+          {
+            "pdf_page": 12,
+            "locator": "Appendix E.1 and Table 3"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S041",
+        "name": "latent regularization",
+        "value": "on",
+        "unit": "",
+        "applies_to": "without negative samples",
+        "experiment_ids": [
+          "CALM-E04"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 11,
+            "locator": "Appendix E.1 and Table 3"
+          },
+          {
+            "pdf_page": 12,
+            "locator": "Appendix E.1 and Table 3"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S042",
+        "name": "negative samples",
+        "value": "off",
+        "unit": "",
+        "applies_to": "without negative samples and regularization",
+        "experiment_ids": [
+          "CALM-E04"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 11,
+            "locator": "Appendix E.1 and Table 3"
+          },
+          {
+            "pdf_page": 12,
+            "locator": "Appendix E.1 and Table 3"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S043",
+        "name": "latent regularization",
+        "value": "off",
+        "unit": "",
+        "applies_to": "without negative samples and regularization",
+        "experiment_ids": [
+          "CALM-E04"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 11,
+            "locator": "Appendix E.1 and Table 3"
+          },
+          {
+            "pdf_page": 12,
+            "locator": "Appendix E.1 and Table 3"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S044",
+        "name": "skill change interval",
+        "value": "3",
+        "unit": "s",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 11,
+            "locator": "Appendix E.2 and Figure 7"
+          },
+          {
+            "pdf_page": 13,
+            "locator": "Appendix E.2 and Figure 7"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S045",
+        "name": "evaluation episodes",
+        "value": "1",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 11,
+            "locator": "Appendix E.2 and Figure 7"
+          },
+          {
+            "pdf_page": 13,
+            "locator": "Appendix E.2 and Figure 7"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S046",
+        "name": "conditioning update",
+        "value": "new reference motion encoded and supplied to low-level policy",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E05"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 11,
+            "locator": "Appendix E.2 and Figure 7"
+          },
+          {
+            "pdf_page": 13,
+            "locator": "Appendix E.2 and Figure 7"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S047",
+        "name": "latent interpolation endpoints",
+        "value": "sprint and crouching idle",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E06"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.1.1 and Figure 3e"
+          },
+          {
+            "pdf_page": 7,
+            "locator": "§8.1.1 and Figure 3e"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S048",
+        "name": "interpolation timing",
+        "value": "over time",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E06"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.1.1 and Figure 3e"
+          },
+          {
+            "pdf_page": 7,
+            "locator": "§8.1.1 and Figure 3e"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S049",
+        "name": "motion categories",
+        "value": "5",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E08"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 12,
+            "locator": "Appendix F latent space"
+          },
+          {
+            "pdf_page": 14,
+            "locator": "Appendix F latent space"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S050",
+        "name": "category names",
+        "value": "walking, sword attacks, shield attacks, turning, idle",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E08"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 12,
+            "locator": "Appendix F latent space"
+          },
+          {
+            "pdf_page": 14,
+            "locator": "Appendix F latent space"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S051",
+        "name": "embedding visualization",
+        "value": "t-SNE",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E08"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 12,
+            "locator": "Appendix F latent space"
+          },
+          {
+            "pdf_page": 14,
+            "locator": "Appendix F latent space"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S052",
+        "name": "motion class definition",
+        "value": "sub-motions within one motion file",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E09"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.1 experiment 1 and Appendix D"
+          },
+          {
+            "pdf_page": 11,
+            "locator": "§8.1 experiment 1 and Appendix D"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S053",
+        "name": "sliding-window duration",
+        "value": "2",
+        "unit": "s",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E09"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.1 experiment 1 and Appendix D"
+          },
+          {
+            "pdf_page": 11,
+            "locator": "§8.1 experiment 1 and Appendix D"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S054",
+        "name": "evaluation statistic",
+        "value": "Fisher class separability",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E09"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.1 experiment 1 and Appendix D"
+          },
+          {
+            "pdf_page": 11,
+            "locator": "§8.1 experiment 1 and Appendix D"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S055",
+        "name": "latent sampling",
+        "value": "random",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.1 experiment 2"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S056",
+        "name": "classifier training input",
+        "value": "reference motion sequences",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.1 experiment 2"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S057",
+        "name": "classifier target",
+        "value": "originating motion index",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.1 experiment 2"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S058",
+        "name": "evaluation metric",
+        "value": "Inception Score",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E10"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "§8.1 experiment 2"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S059",
+        "name": "task observation dimension",
+        "value": "18",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E11"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A.4.1"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S060",
+        "name": "reward for shield block",
+        "value": "1",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E11"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 12,
+            "locator": "Eq. 10 block rewards"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S061",
+        "name": "reward without shield block",
+        "value": "0",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E11"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 12,
+            "locator": "Eq. 10 block rewards"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S062",
+        "name": "goal observation dimension",
+        "value": "3",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E12"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A.4.2"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S063",
+        "name": "reach distance reward coefficient",
+        "value": "4",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E12"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 12,
+            "locator": "Eq. 11 reach rewards"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S064",
+        "name": "location distance reward coefficient",
+        "value": "0.5",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E13"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 12,
+            "locator": "Eq. 12 location rewards"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S065",
+        "name": "strike objective",
+        "value": "one minus dot product of global up and target up",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 12,
+            "locator": "Eq. 13 and termination"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S066",
+        "name": "termination condition",
+        "value": "target contact with anything other than the sword",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 12,
+            "locator": "Eq. 13 and termination"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S067",
+        "name": "character degrees of freedom",
+        "value": "37",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02",
+          "CALM-E03",
+          "CALM-E04",
+          "CALM-E05",
+          "CALM-E06",
+          "CALM-E11",
+          "CALM-E12",
+          "CALM-E13",
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S068",
+        "name": "state dimension",
+        "value": "120",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02",
+          "CALM-E03",
+          "CALM-E04",
+          "CALM-E05",
+          "CALM-E06",
+          "CALM-E11",
+          "CALM-E12",
+          "CALM-E13",
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S069",
+        "name": "latent dimension",
+        "value": "64",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02",
+          "CALM-E03",
+          "CALM-E04",
+          "CALM-E05",
+          "CALM-E06",
+          "CALM-E11",
+          "CALM-E12",
+          "CALM-E13",
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S070",
+        "name": "action dimension",
+        "value": "31",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02",
+          "CALM-E03",
+          "CALM-E04",
+          "CALM-E05",
+          "CALM-E06",
+          "CALM-E11",
+          "CALM-E12",
+          "CALM-E13",
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S071",
+        "name": "controller",
+        "value": "proportional-derivative controllers at joints",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02",
+          "CALM-E03",
+          "CALM-E04",
+          "CALM-E05",
+          "CALM-E06",
+          "CALM-E11",
+          "CALM-E12",
+          "CALM-E13",
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S072",
+        "name": "motion encoder clip length",
+        "value": "2",
+        "unit": "s",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02",
+          "CALM-E03",
+          "CALM-E04",
+          "CALM-E05",
+          "CALM-E06",
+          "CALM-E11",
+          "CALM-E12",
+          "CALM-E13",
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S073",
+        "name": "low-level control frequency",
+        "value": "30",
+        "unit": "Hz",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02",
+          "CALM-E03",
+          "CALM-E04",
+          "CALM-E05",
+          "CALM-E06",
+          "CALM-E11",
+          "CALM-E12",
+          "CALM-E13",
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S074",
+        "name": "frames per clip",
+        "value": "60",
+        "unit": "frame",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02",
+          "CALM-E03",
+          "CALM-E04",
+          "CALM-E05",
+          "CALM-E06",
+          "CALM-E11",
+          "CALM-E12",
+          "CALM-E13",
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S075",
+        "name": "short clip padding",
+        "value": "zero padding",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02",
+          "CALM-E03",
+          "CALM-E04",
+          "CALM-E05",
+          "CALM-E06",
+          "CALM-E11",
+          "CALM-E12",
+          "CALM-E13",
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S076",
+        "name": "long clip window",
+        "value": "random contiguous window",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02",
+          "CALM-E03",
+          "CALM-E04",
+          "CALM-E05",
+          "CALM-E06",
+          "CALM-E11",
+          "CALM-E12",
+          "CALM-E13",
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S077",
+        "name": "discriminator transition length",
+        "value": "10",
+        "unit": "step",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02",
+          "CALM-E03",
+          "CALM-E04",
+          "CALM-E05",
+          "CALM-E06",
+          "CALM-E11",
+          "CALM-E12",
+          "CALM-E13",
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S078",
+        "name": "network layer type",
+        "value": "fully connected",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02",
+          "CALM-E03",
+          "CALM-E04",
+          "CALM-E05",
+          "CALM-E06",
+          "CALM-E11",
+          "CALM-E12",
+          "CALM-E13",
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 10,
+            "locator": "Appendix A–B common implementation"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S079",
+        "name": "training algorithm",
+        "value": "PPO",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02",
+          "CALM-E03",
+          "CALM-E04",
+          "CALM-E05",
+          "CALM-E06",
+          "CALM-E11",
+          "CALM-E12",
+          "CALM-E13",
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§7 implementation and training"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S080",
+        "name": "simulation environment",
+        "value": "IsaacGym",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02",
+          "CALM-E03",
+          "CALM-E04",
+          "CALM-E05",
+          "CALM-E06",
+          "CALM-E11",
+          "CALM-E12",
+          "CALM-E13",
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§7 implementation and training"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S081",
+        "name": "GPU model",
+        "value": "NVIDIA A100",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02",
+          "CALM-E03",
+          "CALM-E04",
+          "CALM-E05",
+          "CALM-E06",
+          "CALM-E11",
+          "CALM-E12",
+          "CALM-E13",
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§7 implementation and training"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S082",
+        "name": "GPU count",
+        "value": "1",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02",
+          "CALM-E03",
+          "CALM-E04",
+          "CALM-E05",
+          "CALM-E06",
+          "CALM-E11",
+          "CALM-E12",
+          "CALM-E13",
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§7 implementation and training"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S083",
+        "name": "parallel environments",
+        "value": "4096",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02",
+          "CALM-E03",
+          "CALM-E04",
+          "CALM-E05",
+          "CALM-E06",
+          "CALM-E11",
+          "CALM-E12",
+          "CALM-E13",
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§7 implementation and training"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S084",
+        "name": "training reference clips",
+        "value": "160",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02",
+          "CALM-E03",
+          "CALM-E04",
+          "CALM-E05",
+          "CALM-E06",
+          "CALM-E11",
+          "CALM-E12",
+          "CALM-E13",
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§7 implementation and training"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S085",
+        "name": "latent geometry",
+        "value": "hypersphere",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02",
+          "CALM-E03",
+          "CALM-E04",
+          "CALM-E05",
+          "CALM-E06",
+          "CALM-E11",
+          "CALM-E12",
+          "CALM-E13",
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§7 implementation and training"
+          }
+        ]
+      },
+      {
+        "id": "CALM-S086",
+        "name": "low-level training steps",
+        "value": "5 billion",
+        "unit": "step",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "CALM-E02",
+          "CALM-E03",
+          "CALM-E04",
+          "CALM-E05",
+          "CALM-E06",
+          "CALM-E11",
+          "CALM-E12",
+          "CALM-E13",
+          "CALM-E14"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§7 implementation and training"
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -1,0 +1,599 @@
+{
+  "experiment": {
+    "question": "그래프 컨볼루션 연산자(GIN, GraphConv, EdgeConv, GATv2, GEN, GraphSAGE)가 추적 기반 모델 성능에 미치는 영향은 무엇인가?",
+    "comparison": "graph_layer_ablation",
+    "evidence_ids": [
+      "p006_b011",
+      "p007_b017",
+      "p007_b018",
+      "p007_b019",
+      "p007_b020",
+      "p006_b012"
+    ],
+    "design": {
+      "anchor_id": "p006_b011",
+      "separate_comparison": "graph_layer_vs_temporal_and_edge",
+      "varied_conditions": [
+        "GraphConv",
+        "EdgeConv",
+        "GATv2",
+        "GIN",
+        "GEN",
+        "GraphSAGE"
+      ],
+      "evaluation_units": [
+        "SoccerNet-GAR 테스트 분할, 5개 랜덤 시드"
+      ],
+      "protocol": "Table 4 아블레이션. 모든 모델은 MaxPool 시간 집계와 포지션얼 에지 사용, 20층 DeepGCN. 평균±표준편차 보고."
+    },
+    "result_evidence": [
+      {
+        "label": "GraphConv: 76.3±1.1% 균형 정확도, 56.5±1.8% 매크로 F1, 174K 파라미터",
+        "role": "outcome",
+        "pages": [
+          7,
+          7
+        ]
+      },
+      {
+        "label": "EdgeConv: 55.6±12.1% 균형 정확도, 35.3±11.9% 매크로 F1, 174K 파라미터",
+        "role": "outcome",
+        "pages": [
+          7,
+          7
+        ]
+      },
+      {
+        "label": "GATv2: 61.8±5.4% 균형 정확도, 42.7±4.5% 매크로 F1, 177K 파라미터",
+        "role": "outcome",
+        "pages": [
+          7,
+          7
+        ]
+      },
+      {
+        "label": "GIN: 77.8±0.7% 균형 정확도, 57.0±0.9% 매크로 F1, 180K 파라미터",
+        "role": "outcome",
+        "pages": [
+          7,
+          7
+        ]
+      },
+      {
+        "label": "GEN: 72.8±3.0% 균형 정확도, 54.7±3.1% 매크로 F1, 341K 파라미터",
+        "role": "outcome",
+        "pages": [
+          7,
+          7
+        ]
+      },
+      {
+        "label": "GraphSAGE: 75.9±1.1% 균형 정확도, 56.9±1.7% 매크로 F1, 421K 파라미터",
+        "role": "outcome",
+        "pages": [
+          7,
+          7
+        ]
+      }
+    ],
+    "setup_pages": [
+      5,
+      6,
+      7
+    ],
+    "visual_pages": [
+      7
+    ],
+    "source_questions": [
+      "그래프 컨볼루션 연산자(GIN, GraphConv, EdgeConv, GATv2, GEN, GraphSAGE)가 추적 기반 모델 성능에 미치는 영향은 무엇인가?"
+    ],
+    "result_pages": [
+      7
+    ],
+    "experiment_id": "E003"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "GIN이 6개 그래프 컨볼루션 연산자 중에서 균형 정확도(77.8±0.7%)와 매크로 F1(57.0±0.9%) 모두에서 최고 성능을 기록하며 분산도 가장 낮다.",
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018",
+          "p007_b019",
+          "p007_b020",
+          "p006_b011"
+        ],
+        "interpretation": "Table 4 결과는 GIN이 모든 여섯 연산자 중에서 두 지표 모두 최고 평균과 가장 낮은 표준편차를 보임을 나타낸다. 이는 p006_b011의 본문 주장과 일치한다.",
+        "result": "GIN: 77.8±0.7% 균형 정확도, 57.0±0.9% 매크로 F1, 180K 파라미터"
+      },
+      {
+        "claim": "GraphConv와 GraphSAGE는 GIN과 비교할 만한 성능을 보이지만 파라미터가 더 많다(각각 174K, 421K).",
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018",
+          "p007_b019",
+          "p007_b020",
+          "p006_b011"
+        ],
+        "interpretation": "GraphConv(76.3±1.1%)와 GraphSAGE(75.9±1.1%)는 GIN(77.8±0.7%)과 유사한 정확도를 보이나 파라미터 수는 각각 174K와 421K로 더 많다. 이는 p006_b011의 본문 설명과 일치한다.",
+        "result": "GraphConv: 76.3±1.1% 균형 정확도, 56.5±1.8% 매크로 F1, 174K 파라미터; GraphSAGE: 75.9±1.1% 균형 정확도, 56.9±1.7% 매크로 F1, 421K 파라미터"
+      },
+      {
+        "claim": "더 표현력이 풍부한 연산자인 EdgeConv와 GATv2는 정확도가 낮고 분산이 더 높다.",
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018",
+          "p007_b019",
+          "p007_b020",
+          "p006_b011"
+        ],
+        "interpretation": "EdgeConv(55.6±12.1%, 35.3±11.9%)와 GATv2(61.8±5.4%, 42.7±4.5%)는 GIN보다 현저히 낮은 균형 정확도와 매크로 F1을 기록하며, 특히 EdgeConv는 매우 큰 표준편차를 보인다. 이는 p006_b011의 본문 주장과 일치한다.",
+        "result": "EdgeConv: 55.6±12.1% 균형 정확도, 35.3±11.9% 매크로 F1, 174K 파라미터; GATv2: 61.8±5.4% 균형 정확도, 42.7±4.5% 매크로 F1, 177K 파라미터"
+      },
+      {
+        "claim": "GEN은 경쟁력 있는 성능(72.8%)을 보이지만 GIN보다 1.9배 더 많은 파라미터(341K)를 요구한다.",
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018",
+          "p007_b019",
+          "p007_b020",
+          "p006_b011"
+        ],
+        "interpretation": "GEN은 72.8±3.0% 균형 정확도, 54.7±3.1% 매크로 F1, 341K 파라미터로 GIN보다 성능이 낮고 파라미터가 약 1.9배 많다. 이는 p006_b011의 본문 설명과 일치한다.",
+        "result": "GEN: 72.8±3.0% 균형 정확도, 54.7±3.1% 매크로 F1, 341K 파라미터"
+      }
+    ],
+    "conditions": "SoccerNet-GAR 테스트 분할, 5개 랜덤 시드, MaxPool 시간 집계, 포지션얼 에지, 20층 DeepGCN, 잔차 연결, 레이어 정규화",
+    "evidence_ids": [
+      "p006_b011",
+      "p007_b017",
+      "p007_b018",
+      "p007_b019",
+      "p007_b020",
+      "p007_b021",
+      "p006_b012"
+    ],
+    "experiment_id": "E003",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018",
+          "p007_b019",
+          "p007_b020"
+        ],
+        "interpretation": "Table 4는 각 연산자의 파라미터 수를 보고하지만, 이 아블레이션에 특화된 훈련 하이퍼파라미터(학습률, 배치 크기, 에포크 등)는 명시되지 않았다. 5페이지의 공통 훈련 프로토콜(Adam, LR=10^-3, BS=32 등)이 이 실험에도 적용되는지는 명시적으로 확인되지 않는다.",
+        "observation": "그래프 레이어 아블레이션에 특화된 훈련 설정(학습률, 배치 크기, 에포크 등)이 누락되어 있다."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p006_b012",
+          "p007_b021"
+        ],
+        "interpretation": "모든 결과는 SoccerNet-GAR 테스트 분할에서 5개 랜덤 시드로 평균±표준편차만 보고되며, 신뢰구간이나 통계적 유의성 검정 결과는 제공되지 않는다.",
+        "observation": "통계적 유의성 검정이나 신뢰구간이 보고되지 않아 성능 차이의 통계적 확실성을 판단할 수 없다."
+      },
+      {
+        "category": "unknown",
+        "evidence_ids": [
+          "p005_b013",
+          "p006_b012"
+        ],
+        "interpretation": "Table 4의 각 모델이 공통 훈련 프로토콜(Adam, LR=10^-3, BS=32, ReduceLROnPlateau 등)을 그대로 따르는지, 아니면 그래프 레이어 종류에 따라 별도로 조정되었는지가 명시되지 않았다.",
+        "observation": "그래프 레이어 아블레이션에 적용된 구체적인 훈련 하이퍼파라미터가 불분명하다."
+      }
+    ],
+    "key_results": "GIN이 6개 그래프 컨볼루션 연산자 중에서 균형 정확도(77.8±0.7%)와 매크로 F1(57.0±0.9%) 모두에서 최고 성능을 기록하며 분산도 가장 낮았다. GraphConv(76.3±1.1%)와 GraphSAGE(75.9±1.1%)는 유사한 정확도를 보였으나 파라미터 수가 각각 174K와 421K로 더 많았다. GEN(72.8±3.0%, 341K)은 중간 성능을 보였다. EdgeConv(55.6±12.1%)와 GATv2(61.8±5.4%)는 정확도가 현저히 낮고 분산이 컸다. 모든 모델은 MaxPool 시간 집계와 포지션얼 에지를 사용한 20층 DeepGCN 아키텍처로 평가되었다.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018",
+          "p007_b019",
+          "p007_b020",
+          "p007_b021"
+        ],
+        "metric": "균형 정확도",
+        "result": "76.3 ± 1.1 % (평균 ± 표준편차, 5개 시드) / 56.5 ± 1.8 % 매크로 F1 / 174K 파라미터"
+      },
+      {
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018",
+          "p007_b019",
+          "p007_b020",
+          "p007_b021"
+        ],
+        "metric": "균형 정확도",
+        "result": "55.6 ± 12.1 % (평균 ± 표준편차, 5개 시드) / 35.3 ± 11.9 % 매크로 F1 / 174K 파라미터"
+      },
+      {
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018",
+          "p007_b019",
+          "p007_b020",
+          "p007_b021"
+        ],
+        "metric": "균형 정확도",
+        "result": "61.8 ± 5.4 % (평균 ± 표준편차, 5개 시드) / 42.7 ± 4.5 % 매크로 F1 / 177K 파라미터"
+      },
+      {
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018",
+          "p007_b019",
+          "p007_b020",
+          "p007_b021"
+        ],
+        "metric": "균형 정확도",
+        "result": "77.8 ± 0.7 % (평균 ± 표준편차, 5개 시드) / 57.0 ± 0.9 % 매크로 F1 / 180K 파라미터"
+      },
+      {
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018",
+          "p007_b019",
+          "p007_b020",
+          "p007_b021"
+        ],
+        "metric": "균형 정확도",
+        "result": "72.8 ± 3.0 % (평균 ± 표준편차, 5개 시드) / 54.7 ± 3.1 % 매크로 F1 / 341K 파라미터"
+      },
+      {
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018",
+          "p007_b019",
+          "p007_b020",
+          "p007_b021"
+        ],
+        "metric": "균형 정확도",
+        "result": "75.9 ± 1.1 % (평균 ± 표준편차, 5개 시드) / 56.9 ± 1.7 % 매크로 F1 / 421K 파라미터"
+      }
+    ],
+    "metrics": [
+      "균형 정확도 (Balanced Accuracy)",
+      "매크로 F1 (Macro F1)",
+      "파라미터 수 (Params)"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        5
+      ],
+      "query": "추적 모델 훈련 프로토콜(학습률, 배치 크기, 스케줄러, 에포크, 그래프 레이어 아블레이션에 대한 특수 설정 등)의 전체 텍스트를 확인하여 Table 4 실험에 적용된 설정을 재구성한다.",
+      "reason": "Table 4 그래프 레이어 아블레이션에 적용된 구체적인 훈련 하이퍼파라미터(학습률, 배치 크기, 에포크 등)가 5페이지 공통 프로토콜과 일치하는지 확인해야 한다. page 5의 훈련 섹션 전체를 읽어 누락된 설정을 보완한다.",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b011",
+          "p007_b021"
+        ],
+        "name": "시간 집계",
+        "unit": "",
+        "value": "MaxPool"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b011",
+          "p007_b021"
+        ],
+        "name": "에지 연결 방식",
+        "unit": "",
+        "value": "포지션얼 에지 (Positional edges)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b011",
+          "p007_b021"
+        ],
+        "name": "아키텍처",
+        "unit": "",
+        "value": "20층 DeepGCN, 잔차 연결, 레이어 정규화"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b013",
+          "p006_b012"
+        ],
+        "name": "노드 특성 차원",
+        "unit": "",
+        "value": "8차원 입력 특성을 128차원 임베딩으로 투영"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b013",
+          "p006_b012"
+        ],
+        "name": "분류기",
+        "unit": "",
+        "value": "2층 MLP (은닉 차원 256, 출력 차원 10)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b012",
+          "p007_b021"
+        ],
+        "name": "평가 데이터셋",
+        "unit": "",
+        "value": "SoccerNet-GAR 테스트 분할"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b012",
+          "p007_b021"
+        ],
+        "name": "랜덤 시드 수",
+        "unit": "",
+        "value": "5"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b012",
+          "p007_b021"
+        ],
+        "name": "결과 보고 방식",
+        "unit": "",
+        "value": "평균 ± 표준편차"
+      },
+      {
+        "applies_to": "GraphConv",
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018"
+        ],
+        "name": "그래프 컨볼루션 연산자",
+        "unit": "",
+        "value": "GraphConv"
+      },
+      {
+        "applies_to": "GraphConv",
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018"
+        ],
+        "name": "파라미터 수",
+        "unit": "",
+        "value": "174K"
+      },
+      {
+        "applies_to": "EdgeConv",
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018"
+        ],
+        "name": "그래프 컨볼루션 연산자",
+        "unit": "",
+        "value": "EdgeConv"
+      },
+      {
+        "applies_to": "EdgeConv",
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018"
+        ],
+        "name": "파라미터 수",
+        "unit": "",
+        "value": "174K"
+      },
+      {
+        "applies_to": "GATv2",
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018"
+        ],
+        "name": "그래프 컨볼루션 연산자",
+        "unit": "",
+        "value": "GATv2"
+      },
+      {
+        "applies_to": "GATv2",
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018"
+        ],
+        "name": "파라미터 수",
+        "unit": "",
+        "value": "177K"
+      },
+      {
+        "applies_to": "GIN",
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018"
+        ],
+        "name": "그래프 컨볼루션 연산자",
+        "unit": "",
+        "value": "GIN"
+      },
+      {
+        "applies_to": "GIN",
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018"
+        ],
+        "name": "파라미터 수",
+        "unit": "",
+        "value": "180K"
+      },
+      {
+        "applies_to": "GEN",
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018"
+        ],
+        "name": "그래프 컨볼루션 연산자",
+        "unit": "",
+        "value": "GEN"
+      },
+      {
+        "applies_to": "GEN",
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018"
+        ],
+        "name": "파라미터 수",
+        "unit": "",
+        "value": "341K"
+      },
+      {
+        "applies_to": "GraphSAGE",
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018"
+        ],
+        "name": "그래프 컨볼루션 연산자",
+        "unit": "",
+        "value": "GraphSAGE"
+      },
+      {
+        "applies_to": "GraphSAGE",
+        "evidence_ids": [
+          "p007_b017",
+          "p007_b018"
+        ],
+        "name": "파라미터 수",
+        "unit": "",
+        "value": "421K"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "최적화기",
+        "unit": "",
+        "value": "Adam"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "학습률",
+        "unit": "",
+        "value": "10^-3"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "스케줄러",
+        "unit": "",
+        "value": "ReduceLROnPlateau"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "배치 크기",
+        "unit": "",
+        "value": "32"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "클래스당 샘플링 수",
+        "unit": "",
+        "value": "4,000"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b007"
+        ],
+        "name": "그래디언트 클리핑",
+        "unit": "",
+        "value": "최대 노름 1.0"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b007"
+        ],
+        "name": "데이터 증강 (추적)",
+        "unit": "",
+        "value": "팀 플립, 공간 플립, 시간 지터링"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b014"
+        ],
+        "name": "누락 엔티티 처리",
+        "unit": "",
+        "value": "센티널 좌표 (-2.0, 정규화 후), 그래프 메시지 전달에서 제외"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "GPU",
+        "unit": "",
+        "value": "단일 V100"
+      }
+    ],
+    "summary": "Table 4 그래프 레이어 아블레이션: GIN이 6개 연산자 중 최고 성능(균형 정확도 77.8±0.7%, 매크로 F1 57.0±0.9%, 180K 파라미터)을 기록하며 분산도 가장 낮았다. GraphConv(76.3±1.1%, 174K)와 GraphSAGE(75.9±1.1%, 421K)는 유사한 정확도를 보였으나 파라미터가 더 많았다. GEN(72.8±3.0%, 341K)은 중간 성능, EdgeConv(55.6±12.1%, 174K)와 GATv2(61.8±5.4%, 177K)는 정확도가 낮고 분산이 컸다. 모든 모델은 MaxPool, 포지션얼 에지, 20층 DeepGCN, 5개 시드 평균±표준편차로 평가되었다.",
+    "unresolved": [
+      "Table 4 아블레이션에 특화된 훈련 하이퍼파라미터(학습률, 배치 크기, 에포크 수 등)가 5페이지 공통 프로토콜과 동일한지 명시되지 않음",
+      "통계적 유의성 검정이나 신뢰구간이 보고되지 않음"
+    ]
+  },
+  "text_coverage_pages": [
+    5,
+    6,
+    7
+  ],
+  "image_ids": [
+    "image:page_007",
+    "image:page_005"
+  ],
+  "tool_history": [
+    {
+      "requested_action": {
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "pages": [
+          5
+        ],
+        "query": "추적 모델 훈련 프로토콜(학습률, 배치 크기, 스케줄러, 에포크, 그래프 레이어 아블레이션에 대한 특수 설정 등)의 전체 텍스트를 확인하여 Table 4 실험에 적용된 설정을 재구성한다.",
+        "reason": "Table 4 그래프 레이어 아블레이션에 적용된 구체적인 훈련 하이퍼파라미터(학습률, 배치 크기, 에포크 등)가 5페이지 공통 프로토콜과 일치하는지 확인해야 한다. page 5의 훈련 섹션 전체를 읽어 누락된 설정을 보완한다.",
+        "tool": "read_pages"
+      },
+      "result": {
+        "tool": "read_pages",
+        "pages": [
+          5
+        ]
+      }
+    }
+  ]
+}

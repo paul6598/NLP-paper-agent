@@ -1,0 +1,387 @@
+{
+  "experiment": {
+    "question": "GRF 11대11 hard 시나리오에서 보상 계수 ρ의 값(1, 0.5, 0.1)에 따른 평균 승률 곡선을 분석한다.",
+    "comparison": "ρ=1 vs ρ=0.5 vs ρ=0.1",
+    "evidence_ids": [
+      "p017_b024",
+      "p018_b000",
+      "p018_b010"
+    ],
+    "design": {
+      "anchor_id": "p017_b024",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "ρ=1",
+        "ρ=0.5",
+        "ρ=0.1"
+      ],
+      "evaluation_units": [
+        "GRF 11vs11 hard"
+      ],
+      "protocol": "V-GEPF를 ρ 값별로 학습, Figure 11에 평균 승률 곡선 보고. ρ=1은 잠재 함수 보상이 과도하게 지배적, ρ=0.1은 지도 능력 약화, 최종 선택 ρ=0.5."
+    },
+    "result_evidence": [
+      {
+        "label": "ρ 값별 평균 승률 곡선(Figure 11)",
+        "role": "outcome",
+        "pages": [
+          18
+        ]
+      }
+    ],
+    "setup_pages": [
+      17,
+      18
+    ],
+    "visual_pages": [
+      18
+    ],
+    "source_questions": [
+      "GRF 11대11 hard 시나리오에서 보상 계수 ρ의 값(1, 0.5, 0.1)에 따른 평균 승률 곡선을 분석한다."
+    ],
+    "result_pages": [
+      18
+    ],
+    "experiment_id": "E005"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "ρ=1일 때 잠재 함수 보상이 과도하게 지배적이 되어 골 보상 영향력이 약화되고 승률이 낮아진다.",
+        "evidence_ids": [
+          "p017_b024",
+          "image:page_018"
+        ],
+        "interpretation": "Figure 11의 ρ=1 곡선은 전체 학습 동안 평균 승률이 약 10% 이하로 낮게 유지되며, ρ=0.5 및 ρ=0.1보다 현저히 낮다. 이는 주장과 일치한다.",
+        "result": "ρ=1은 최종 승률이 가장 낮음."
+      },
+      {
+        "claim": "ρ=0.1은 잠재 함수의 정책 지도 능력이 약화되어 최종 승률이 ρ=0.5보다 낮다.",
+        "evidence_ids": [
+          "p017_b024",
+          "image:page_018"
+        ],
+        "interpretation": "Figure 11에서 ρ=0.1 곡선은 학습 중후반에 ρ=0.5보다 낮은 승률을 보이며, 본문도 ρ=0.1의 최종 승률이 ρ=0.5보다 낮다고 명시한다. 이는 주장과 일치한다.",
+        "result": "ρ=0.1은 ρ=0.5보다 최종 승률이 낮음."
+      },
+      {
+        "claim": "V-GEPF의 최종 선택 값은 ρ=0.5이다.",
+        "evidence_ids": [
+          "p017_b024",
+          "p017_b005"
+        ],
+        "interpretation": "본문에서 ρ=0.5를 선택했다고 명시하고, Table 1에서도 V-GEPF 전용 보상 계수 ρ=0.5로 기록되어 있다. 이는 실험 결과와 일치한다.",
+        "result": "ρ=0.5가 선택된 값임."
+      }
+    ],
+    "conditions": "GRF 11vs11 hard 시나리오, V-GEPF 알고리즘, 보상 계수 ρ ∈ {1, 0.5, 0.1}",
+    "evidence_ids": [
+      "p017_b024",
+      "p017_b005",
+      "image:page_018"
+    ],
+    "experiment_id": "E005",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "image:page_018"
+        ],
+        "interpretation": "Figure 11은 곡선 이미지만 제공하고 구체적인 수치(최종 승률, 표준편차, 시드 수 등)는 텍스트나 표로 보고되지 않아 정밀한 비교가 어렵다.",
+        "observation": "Figure 11에 평균 승률 곡선만 시각화되어 있고 수치 표가 없음."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p017_b024",
+          "image:page_018"
+        ],
+        "interpretation": "ρ 탐색은 GRF 11vs11 hard 시나리오에서만 수행되었으며, 다른 시나리오나 다른 알고리즘(MAPPO 등)으로의 일반화 여부는 본 실험에서 다루지 않음.",
+        "observation": "ρ 값 비교 범위가 11vs11 hard 단일 시나리오에 한정됨."
+      }
+    ],
+    "key_results": "GRF 11vs11 hard에서 ρ=1은 잠재 함수 보상 과잉 지배로 승률이 낮게 유지(약 10% 이하), ρ=0.1은 지도 능력 약화로 ρ=0.5보다 최종 승률이 낮으며, ρ=0.5가 가장 높은 평균 승률 곡선을 보여 V-GEPF 최종 설정값으로 채택됨.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p017_b024",
+          "image:page_018"
+        ],
+        "metric": "평균 승률(%)",
+        "result": "ρ=1 곡선은 전체 학습 동안 약 10% 이하의 낮은 승률 유지; ρ=0.5 곡선이 가장 높은 최종 승률 기록; ρ=0.1 곡선은 ρ=0.5보다 낮은 최종 승률 기록(정확한 수치는 미제공). 곡선만 시각화되고 구체적 수치/표준편차는 보고되지 않음."
+      }
+    ],
+    "metrics": [
+      "평균 승률(%)"
+    ],
+    "next_action": {
+      "bbox": [
+        330,
+        60,
+        670,
+        230
+      ],
+      "pages": [
+        18
+      ],
+      "query": "Figure 11의 세 곡선(ρ=1, 0.5, 0.1) 최종 승률 수치와 범례 색상 매핑을 정밀히 확인",
+      "reason": "Figure 11 이미지에서 각 ρ 값의 최종 승률과 곡선 색상 매핑을 더 정확히 읽기 위해 확대 검토가 필요함.",
+      "tool": "zoom"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b000",
+          "p017_b001",
+          "p017_b002",
+          "p017_b003",
+          "p017_b004",
+          "p017_b005"
+        ],
+        "name": "네트워크 아키텍처",
+        "unit": "",
+        "value": "MLP"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b001",
+          "p017_b002"
+        ],
+        "name": "Actor Network 은닉층 차원",
+        "unit": "",
+        "value": "[256, 128, 64]"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b001",
+          "p017_b002"
+        ],
+        "name": "Actor 활성화 함수",
+        "unit": "",
+        "value": "ReLU"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b001",
+          "p017_b002"
+        ],
+        "name": "Actor 옵티마이저",
+        "unit": "",
+        "value": "Adam"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b001",
+          "p017_b002"
+        ],
+        "name": "Actor 학습률",
+        "unit": "",
+        "value": "5e-4"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b003"
+        ],
+        "name": "Critic Network 은닉층 차원",
+        "unit": "",
+        "value": "[256, 128, 64]"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b003"
+        ],
+        "name": "Critic 활성화 함수",
+        "unit": "",
+        "value": "ReLU"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b003"
+        ],
+        "name": "Critic 옵티마이저",
+        "unit": "",
+        "value": "Adam"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b003"
+        ],
+        "name": "Critic 학습률",
+        "unit": "",
+        "value": "5e-4"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b004"
+        ],
+        "name": "Rollout length",
+        "unit": "",
+        "value": "3001"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b005"
+        ],
+        "name": "Number of workers",
+        "unit": "",
+        "value": "32"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b005"
+        ],
+        "name": "Batch size",
+        "unit": "",
+        "value": "32"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b005"
+        ],
+        "name": "할인 인자",
+        "unit": "",
+        "value": "0.995"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b005"
+        ],
+        "name": "PPO epoch",
+        "unit": "",
+        "value": "10"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b005"
+        ],
+        "name": "GAE lambda",
+        "unit": "",
+        "value": "0.95"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b005"
+        ],
+        "name": "PPO clip",
+        "unit": "",
+        "value": "0.2"
+      },
+      {
+        "applies_to": "ρ=1",
+        "evidence_ids": [
+          "p017_b024",
+          "image:page_018"
+        ],
+        "name": "보상 계수 ρ",
+        "unit": "",
+        "value": "1"
+      },
+      {
+        "applies_to": "ρ=0.5",
+        "evidence_ids": [
+          "p017_b024",
+          "image:page_018"
+        ],
+        "name": "보상 계수 ρ",
+        "unit": "",
+        "value": "0.5"
+      },
+      {
+        "applies_to": "ρ=0.1",
+        "evidence_ids": [
+          "p017_b024",
+          "image:page_018"
+        ],
+        "name": "보상 계수 ρ",
+        "unit": "",
+        "value": "0.1"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b024"
+        ],
+        "name": "평가 시나리오",
+        "unit": "",
+        "value": "GRF 11vs11 hard"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b024"
+        ],
+        "name": "평가 지표",
+        "unit": "%",
+        "value": "평균 승률"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "image:page_018"
+        ],
+        "name": "학습 단계(x축) 범위",
+        "unit": "Million Steps",
+        "value": "0 ~ 20"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b024"
+        ],
+        "name": "골 보상 값",
+        "unit": "",
+        "value": "1"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b024"
+        ],
+        "name": "잠재 함수 보상 특성",
+        "unit": "",
+        "value": "dense"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b024"
+        ],
+        "name": "ρ 탐색 후보 값",
+        "unit": "",
+        "value": "[1, 0.5, 0.1]"
+      }
+    ],
+    "summary": "GRF 11vs11 hard 시나리오에서 V-GEPF의 보상 계수 ρ를 1, 0.5, 0.1로 비교한 결과, ρ=1은 잠재 함수 보상 과잉으로 승률이 낮게 유지되고, ρ=0.1은 지도 능력 약화로 ρ=0.5보다 최종 승률이 낮으며, ρ=0.5가 가장 높은 평균 승률 곡선을 보여 최종 설정값으로 채택됨. Figure 11은 곡선만 제공하고 정확한 수치는 보고되지 않음.",
+    "unresolved": [
+      "Figure 11의 각 ρ 값별 최종 승률 정확한 수치",
+      "학습 곡선의 표준편차 또는 신뢰구간",
+      "사용된 랜덤 시드 수",
+      "각 ρ 값별 학습 반복 횟수"
+    ]
+  },
+  "text_coverage_pages": [
+    17,
+    18
+  ],
+  "image_ids": [
+    "image:page_018"
+  ],
+  "tool_history": []
+}

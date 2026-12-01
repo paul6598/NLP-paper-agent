@@ -1,14 +1,14 @@
 {
   "schema_version": "paper-scorecard-v1",
   "paper_id": "novel_inner_life",
-  "rubric_revision": "2026-11-30",
+  "rubric_revision": "2026-11-30-source-reviewed",
   "checks_file": "evaluation_revised.jsonl",
   "pdf_sha256": "949f8e9901c1230da2fe39adbf7db735447ce4eddbe83efd7bc103b64eefe3f6",
   "annotation_status": "assistant_draft",
   "inventory_review_status": "assistant_draft",
-  "inventory_sha256": "57f71b8bb09b1513d05a4ba0dcab9d43c0942411b40b0fea35652242330d56b4",
-  "checks_sha256": "ea2c48130c460128cd88c00647841f7a8f3470ab17044937f68798afa2212a77",
-  "distinct_criteria": 10,
+  "inventory_sha256": "d76346bf002531f2d4c9ef4187f220d661c6f6aea268de8e0e190b5e3d3d6946",
+  "checks_sha256": "5839e477b59af3659138e74f77b18317f9e2897ff45857781f44013b4c537f23",
+  "distinct_criteria": 6,
   "experiments": [
     {
       "id": "LIT-E01",
@@ -66,12 +66,13 @@
         "analysis": [
           "언어별로 추세 방향이 달랐으며 초기/후기 비교에서 유의한 차이를 찾지 못했다고 보고한다. 동사 개별 범주도 공통 증가를 뒷받침하지 않는다."
         ],
-        "settings": [
-          "작품별 내면 동사 비중은 전체 동사 대비다. 언어별 전문가가 6범주 각각에서 빈도가 높은 동사 3개를 고른다. Table 1의 전체 단어 대비 기술 비율과 구분한다.",
-          "Fig. 1은 2차 다항 추세선이며 초기/후기 분포 검정은 본문 각주 8 기준 1840–1869 대 1890–1919 Mann–Whitney U다."
-        ],
         "claim_link": [
           "동사 비중은 내면 묘사를 대신 측정하는 대리 지표다. 공통 증가 가설에 근거를 찾지 못한 결과를 문학사적 inward turn 전체의 반증으로 확대하지 않는다."
+        ],
+        "settings": [
+          "작품 내 inner-life verb 비중의 분모는 전체 동사다.",
+          "언어별 전문가가 여섯 의미 범주마다 빈도가 높은 동사 세 개를 선정했다.",
+          "초기·후기 분포 비교는 1840–1869년 대 1890–1919년의 작품을 대상으로 한 Mann–Whitney U 검정이다."
         ],
         "claim_evidence": [
           {
@@ -105,50 +106,6 @@
             {
               "pdf_page": 6,
               "locator": "Fig. 1 및 Results"
-            }
-          ],
-          "applies_to": [
-            "LIT-E01"
-          ]
-        },
-        {
-          "id": "LIT-E01-S01-C01",
-          "kind": "settings",
-          "question": "ELTeC 소설에서 시대가 지날수록 내면 동사 비중이 공통적으로 늘어나는가?",
-          "pass_if": "작품별 내면 동사 비중은 전체 동사가 분모다. 언어별 전문가가 6개 의미범주 각각에서 빈도가 높은 동사 3개를 골랐다. 전체 단어 대비 기술 통계의 분모를 대신 사용하면 감점한다.",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 4,
-              "locator": "Data, Table 1"
-            },
-            {
-              "pdf_page": 5,
-              "locator": "Methods"
-            }
-          ],
-          "applies_to": [
-            "LIT-E01"
-          ]
-        },
-        {
-          "id": "LIT-E01-S02-C01",
-          "kind": "settings",
-          "question": "ELTeC 소설에서 시대가 지날수록 내면 동사 비중이 공통적으로 늘어나는가?",
-          "pass_if": "초기·후기 분포 비교는 1840–1869년 대 1890–1919년의 작품을 대상으로 한 Mann–Whitney U 검정이다.",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 5,
-              "locator": "Methods 및 각주 8"
-            },
-            {
-              "pdf_page": 6,
-              "locator": "Fig. 1"
             }
           ],
           "applies_to": [
@@ -221,13 +178,13 @@
       ],
       "annotation_basis": {
         "analysis": [
-          "정전화·성별 그룹에서 추세 차이는 작고 신뢰구간이 크게 겹쳐 뚜렷한 유의 차이를 보고하지 않았다."
-        ],
-        "settings": [
-          "정전화 여부는 재판 횟수 기반 이분 범주이고 성별은 ELTeC의 세 범주 메타데이터를 사용한다."
+          "정전화·성별 그룹의 추세 차이는 작고 표시된 신뢰구간이 넓게 겹친다. 논문은 이를 뚜렷한 그룹 차이의 증거로 제시하지 않으며 구간 중첩을 별도의 유의성 검정 결과로 바꾸지 않는다."
         ],
         "claim_link": [
           "메타데이터로 정의한 하위 그룹을 통해 말뭉치 구성 민감도를 점검하며 유의한 그룹 차이를 입증했다고 확대하지 않는다."
+        ],
+        "settings": [
+          "정전화 여부는 재판 횟수 기반 이분 범주이고 성별은 ELTeC의 세 범주 메타데이터를 사용한다."
         ],
         "claim_evidence": [
           {
@@ -257,24 +214,6 @@
             {
               "pdf_page": 7,
               "locator": "Discussion: Canonicity"
-            }
-          ],
-          "applies_to": [
-            "LIT-E02"
-          ]
-        },
-        {
-          "id": "LIT-E02-S01-C01",
-          "kind": "settings",
-          "question": "정전화 여부와 작가 성별에 따라 내면 동사의 시계열 추세가 달라지는가?",
-          "pass_if": "정전화 여부는 재판 횟수 기반 이분 범주이고 성별은 ELTeC의 세 범주 메타데이터를 사용한다.",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 6,
-              "locator": "각주 9"
             }
           ],
           "applies_to": [
@@ -342,13 +281,13 @@
       ],
       "annotation_basis": {
         "analysis": [
-          "확장 프랑스어에서 전체 내면 동사 및 특히 감정 동사 감소가 유의했다. 독일어·포르투갈어에서 장기 추세가 확인되지 않았음을 구별한다."
-        ],
-        "settings": [
-          "프랑스 확장 말뭉치는 1750–2000년 1,086작품이며 1750–1799와 1950–1999를 Mann–Whitney U로 비교했다."
+          "확장 프랑스 자료에서는 전체 내면 동사와 정서 동사의 감소가 유의했다. 독일어·포르투갈어에서 장기 추세가 확인되지 않았으므로 이를 모든 언어의 감소로 확대하지 않는다."
         ],
         "claim_link": [
           "더 큰 자료와 기간으로 검출 가능성을 확인했고, 프랑스 결과는 가설과 반대 방향이라는 범위를 보존한다."
+        ],
+        "settings": [
+          "프랑스 확장 말뭉치는 1750–2000년 1,086작품이며 1750–1799와 1950–1999를 Mann–Whitney U로 비교했다."
         ],
         "claim_evidence": [
           {
@@ -389,28 +328,6 @@
           ]
         },
         {
-          "id": "LIT-E03-S01-C01",
-          "kind": "settings",
-          "question": "더 많은 작품과 더 긴 연도를 쓰면 내면 동사 추세를 발견하는가?",
-          "pass_if": "프랑스 확장 말뭉치는 1750–2000년 1,086작품이며 1750–1799와 1950–1999를 Mann–Whitney U로 비교했다.",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 4,
-              "locator": "Table 1 B"
-            },
-            {
-              "pdf_page": 6,
-              "locator": "각주 10"
-            }
-          ],
-          "applies_to": [
-            "LIT-E03"
-          ]
-        },
-        {
           "id": "LIT-E03-L01-C01",
           "kind": "claim_link",
           "question": "더 많은 작품과 더 긴 연도를 쓰면 내면 동사 추세를 발견하는가?",
@@ -434,5 +351,539 @@
         }
       ]
     }
-  ]
+  ],
+  "settings_reference_sha256": "f27c74d40feeb9c8c12ba1b0e5acf9e5f812f2f4522b6bb7b8720a00b391b07a",
+  "settings_reference": {
+    "schema_version": "reported-settings-v1",
+    "paper_id": "novel_inner_life",
+    "annotation_status": "assistant_draft",
+    "coverage_complete": true,
+    "scope": "PDF-explicit configurable settings and concrete protocol choices applied to the reference experiments. Measured outcomes, algebraic derivations, unspecified defaults and unrelated experiments are excluded.",
+    "pdf_sha256": "949f8e9901c1230da2fe39adbf7db735447ce4eddbe83efd7bc103b64eefe3f6",
+    "inventory_sha256": "d76346bf002531f2d4c9ef4187f220d661c6f6aea268de8e0e190b5e3d3d6946",
+    "reviewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "source_note": "The abandoned nearest-neighbor method and results such as corpus frequencies are out of scope. Footnote 8 uses inclusive end years 1869 and 1919 for the statistical test, distinct from the main-text plot descriptions.",
+    "settings": [
+      {
+        "id": "LIT-S001",
+        "name": "inner-life verb categories",
+        "value": "6",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E01",
+          "LIT-E02",
+          "LIT-E03"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "Methods, operationalization and prevalence"
+          }
+        ]
+      },
+      {
+        "id": "LIT-S002",
+        "name": "verbs per category",
+        "value": "3",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E01",
+          "LIT-E02",
+          "LIT-E03"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "Methods, operationalization and prevalence"
+          }
+        ]
+      },
+      {
+        "id": "LIT-S003",
+        "name": "lexicon construction",
+        "value": "language experts select high-frequency verbs within each category",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E01",
+          "LIT-E02",
+          "LIT-E03"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "Methods, operationalization and prevalence"
+          }
+        ]
+      },
+      {
+        "id": "LIT-S004",
+        "name": "syntactic filtering",
+        "value": "none",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E01",
+          "LIT-E02",
+          "LIT-E03"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "Methods, operationalization and prevalence"
+          }
+        ]
+      },
+      {
+        "id": "LIT-S005",
+        "name": "prevalence denominator",
+        "value": "all verb tokens per novel",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E01",
+          "LIT-E02",
+          "LIT-E03"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "Methods, operationalization and prevalence"
+          }
+        ],
+        "aliases": [
+          "유병률 정의",
+          "정규화 기준"
+        ],
+        "equivalents": [
+          {
+            "value": "각 내면 생활 동사 인스턴스 수 / 해당 소설의 모든 동사 인스턴스 수",
+            "unit": ""
+          },
+          {
+            "value": "전체 동사 수 대비 내면 생활 동사 비율",
+            "unit": ""
+          }
+        ]
+      },
+      {
+        "id": "LIT-S006",
+        "name": "prevalence analysis grouping",
+        "value": "all categories together and each category separately",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E01",
+          "LIT-E02",
+          "LIT-E03"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "Methods, operationalization and prevalence"
+          }
+        ]
+      },
+      {
+        "id": "LIT-S007",
+        "name": "trend estimator",
+        "value": "second-order polynomial regression",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E01",
+          "LIT-E02",
+          "LIT-E03"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "Methods, operationalization and prevalence"
+          }
+        ]
+      },
+      {
+        "id": "LIT-S008",
+        "name": "trend x-axis",
+        "value": "publication year",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E01",
+          "LIT-E02",
+          "LIT-E03"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "Methods, operationalization and prevalence"
+          }
+        ]
+      },
+      {
+        "id": "LIT-S009",
+        "name": "corpus",
+        "value": "ELTeC level 2",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E01",
+          "LIT-E02"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 4,
+            "locator": "Methods, ELTeC corpus"
+          }
+        ],
+        "aliases": [
+          "ELTeC 레벨"
+        ],
+        "equivalents": [
+          {
+            "value": "level 2 (XML, TEI 인코딩, POS 태깅)",
+            "unit": ""
+          },
+          {
+            "value": "level 2",
+            "unit": ""
+          }
+        ]
+      },
+      {
+        "id": "LIT-S010",
+        "name": "number of language corpora",
+        "value": "10",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E01",
+          "LIT-E02"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 4,
+            "locator": "Methods, ELTeC corpus"
+          }
+        ],
+        "aliases": [
+          "코퍼스 수"
+        ],
+        "equivalents": [
+          {
+            "value": "10",
+            "unit": "개"
+          }
+        ]
+      },
+      {
+        "id": "LIT-S011",
+        "name": "ELTeC publication period",
+        "value": "1840 to 1920",
+        "unit": "year",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E01",
+          "LIT-E02"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 4,
+            "locator": "Methods, ELTeC corpus"
+          }
+        ],
+        "aliases": [
+          "연대 범위"
+        ]
+      },
+      {
+        "id": "LIT-S012",
+        "name": "boxplot interval",
+        "value": "10",
+        "unit": "year",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E01"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "Methods, three visualizations"
+          }
+        ]
+      },
+      {
+        "id": "LIT-S013",
+        "name": "early comparison period",
+        "value": "1840 to 1870",
+        "unit": "year",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E01"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "Methods, three visualizations"
+          }
+        ]
+      },
+      {
+        "id": "LIT-S014",
+        "name": "late comparison period",
+        "value": "1890 to 1920",
+        "unit": "year",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E01"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "Methods, three visualizations"
+          }
+        ]
+      },
+      {
+        "id": "LIT-S015",
+        "name": "significance threshold",
+        "value": "0.05",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E01"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "Methods, three visualizations"
+          }
+        ],
+        "aliases": [
+          "유의 임계치"
+        ],
+        "equivalents": [
+          {
+            "value": "p < 0.05",
+            "unit": ""
+          }
+        ]
+      },
+      {
+        "id": "LIT-S016",
+        "name": "canonicity categories",
+        "value": "2",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E02"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "Results, footnote 9"
+          }
+        ]
+      },
+      {
+        "id": "LIT-S017",
+        "name": "canonicity grouping variable",
+        "value": "reprint count",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E02"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "Results, footnote 9"
+          }
+        ]
+      },
+      {
+        "id": "LIT-S018",
+        "name": "author gender categories",
+        "value": "3",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E02"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "Results, footnote 9"
+          }
+        ]
+      },
+      {
+        "id": "LIT-S019",
+        "name": "expanded corpora",
+        "value": "French, German, Portuguese",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E03"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "Results, larger German, French and Portuguese corpora"
+          }
+        ]
+      },
+      {
+        "id": "LIT-S020",
+        "name": "publication period",
+        "value": "1750 to 2000",
+        "unit": "year",
+        "applies_to": "French",
+        "experiment_ids": [
+          "LIT-E03"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "Figure 2 and footnote 10"
+          },
+          {
+            "pdf_page": 7,
+            "locator": "Figure 2 and footnote 10"
+          }
+        ]
+      },
+      {
+        "id": "LIT-S021",
+        "name": "early comparison period",
+        "value": "1750 to 1799",
+        "unit": "year",
+        "applies_to": "French",
+        "experiment_ids": [
+          "LIT-E03"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "Figure 2 and footnote 10"
+          },
+          {
+            "pdf_page": 7,
+            "locator": "Figure 2 and footnote 10"
+          }
+        ]
+      },
+      {
+        "id": "LIT-S022",
+        "name": "late comparison period",
+        "value": "1950 to 1999",
+        "unit": "year",
+        "applies_to": "French",
+        "experiment_ids": [
+          "LIT-E03"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 6,
+            "locator": "Figure 2 and footnote 10"
+          },
+          {
+            "pdf_page": 7,
+            "locator": "Figure 2 and footnote 10"
+          }
+        ]
+      },
+      {
+        "id": "LIT-S023",
+        "name": "statistical test",
+        "value": "Mann-Whitney U-test",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E01"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "Footnote 8"
+          }
+        ],
+        "aliases": [
+          "통계 검정"
+        ],
+        "equivalents": [
+          {
+            "value": "Mann-Whitney U-test (SciPy 구현, 비모수적)",
+            "unit": ""
+          }
+        ]
+      },
+      {
+        "id": "LIT-S024",
+        "name": "statistical test implementation",
+        "value": "SciPy",
+        "unit": "",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E01"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "Footnote 8"
+          }
+        ]
+      },
+      {
+        "id": "LIT-S025",
+        "name": "early statistical test period",
+        "value": "1840 to 1869",
+        "unit": "year",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E01"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "Footnote 8, tests use half-open intervals"
+          }
+        ],
+        "aliases": [
+          "비교 구간: 이전기"
+        ]
+      },
+      {
+        "id": "LIT-S026",
+        "name": "late statistical test period",
+        "value": "1890 to 1919",
+        "unit": "year",
+        "applies_to": "shared",
+        "experiment_ids": [
+          "LIT-E01"
+        ],
+        "evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "Footnote 8, tests use half-open intervals"
+          }
+        ],
+        "aliases": [
+          "비교 구간: 후기"
+        ]
+      }
+    ]
+  }
 }

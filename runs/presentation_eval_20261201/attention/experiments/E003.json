@@ -1,0 +1,523 @@
+{
+  "experiment": {
+    "question": "Transformer가 기존 모델보다 병렬화 가능하고 학습 시간이 짧은가(실측 학습 시간/비용)?",
+    "comparison": "Transformer(base, big) vs 기존 모델의 학습 시간 및 GPU 일수(실측 프로토콜)",
+    "evidence_ids": [
+      "p007_b007",
+      "p007_b008",
+      "p008_b014",
+      "p008_b015",
+      "p008_b016",
+      "p008_b017",
+      "p008_b018"
+    ],
+    "design": {
+      "anchor_id": "p007_b007",
+      "separate_comparison": "실측 학습 시간/비용 비교(Table 2의 FLOPs 추정과는 별도 설계)",
+      "varied_conditions": [
+        "모델 크기(base vs big)"
+      ],
+      "evaluation_units": [
+        "8 NVIDIA P100 GPU 한 대 머신"
+      ],
+      "protocol": "베이스 모델: 100,000 스텝(약 12시간), 스텝당 약 0.4초. 빅 모델: 300,000 스텝(3.5일), 스텝당 1.0초. Table 2의 FLOPs는 학습 시간 × GPU 수 × GPU 지속 단정밀도 성능(K80 2.8, K40 3.7, M40 6.0, P100 9.5 TFLOPS)으로 추정(별도 계산이 아닌 실측 기반 설계)."
+    },
+    "result_evidence": [
+      {
+        "label": "베이스 12시간/8 P100, 빅 3.5일/8 P100; 스텝 시간 0.4초 vs 1.0초",
+        "role": "outcome",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "label": "Table 2 학습 비용(FLOPs) 열과 본문 '훈련 비용의 극히 일부' 주장",
+        "role": "supporting_view",
+        "pages": [
+          8
+        ]
+      }
+    ],
+    "setup_pages": [
+      7,
+      8
+    ],
+    "visual_pages": [
+      8
+    ],
+    "source_questions": [
+      "Transformer가 기존 모델보다 병렬화 가능하고 학습 시간이 짧은가(실측 학습 시간/비용)?"
+    ],
+    "result_pages": [
+      7,
+      8
+    ],
+    "experiment_id": "E003"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "Transformer는 기존 모델보다 학습 비용이 극히 적다(Table 2 'fraction of the training cost')",
+        "evidence_ids": [
+          "p008_b000",
+          "p008_b015",
+          "p008_b016",
+          "p008_b018"
+        ],
+        "interpretation": "실측 학습 시간(베이스 12시간, 빅 3.5일, 8 P100)과 Table 2 FLOPs 추정(베이스 EN-DE 3.3·10^18, 빅 EN-DE 2.3·10^19)이 기존 모델(예: GNMT+RL Ensemble EN-DE 1.8·10^20, ConvS2S Ensemble EN-DE 7.7·10^19 등)보다 작다는 본문 주장과 일치한다. 단, FLOPs는 GPU 지속 성능 상수에 기반한 추정치이며, 기존 모델의 실측 학습 시간은 논문에 보고되지 않아 직접 시간 비교는 불가능하다.",
+        "result": "Transformer base/big의 실측 학습 시간과 Table 2 FLOPs 추정치가 보고됨; 기존 모델과의 직접 실측 시간 비교는 부재함."
+      },
+      {
+        "claim": "Transformer는 병렬화 가능하고 학습 시간이 짧다",
+        "evidence_ids": [
+          "p007_b008",
+          "p008_b015",
+          "p008_b016"
+        ],
+        "interpretation": "실측 프로토콜(8 P100, 베이스 100k 스텝/12시간/스텝 0.4초, 빅 300k 스텝/3.5일/스텝 1.0초)은 Transformer 자체의 학습 시간만 제공한다. 기존 모델의 실측 학습 시간/GPU 일수가 보고되지 않아 '기존 모델보다 짧다'는 직접 비교는 지원되지 않으며, Table 2 FLOPs 추정만 간접적 증거를 제공한다.",
+        "result": "Transformer의 실측 학습 시간/비용만 보고됨; 기존 모델과의 실측 시간 비교 데이터 부재."
+      }
+    ],
+    "conditions": "모델 크기(base vs big)",
+    "evidence_ids": [
+      "p007_b007",
+      "p007_b008",
+      "p008_b014",
+      "p008_b015",
+      "p008_b016",
+      "p008_b017",
+      "p008_b018"
+    ],
+    "experiment_id": "E003",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p007_b008",
+          "p008_b015",
+          "p008_b016",
+          "p008_b018"
+        ],
+        "interpretation": "Transformer의 실측 학습 시간(베이스 12시간, 빅 3.5일, 8 P100)과 Table 2 FLOPs 추정치는 보고되었으나, 기존 모델(ByteNet, Deep-Att+PosUnk, GNMT+RL, ConvS2S, MoE 등)의 실측 학습 시간이나 GPU 일수는 논문에 보고되지 않아 직접 시간 비교는 불가능함.",
+        "observation": "기존 모델과의 실측 학습 시간 비교 데이터 부재."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p008_b018",
+          "p008_b022"
+        ],
+        "interpretation": "Table 2의 Training Cost(FLOPs)는 학습 시간 × GPU 수 × GPU 지속 단정밀도 성능(K80 2.8, K40 3.7, M40 6.0, P100 9.5 TFLOPS)으로 추정한 값이며, 실제 측정된 FLOPs가 아님. 기존 모델의 FLOPs도 동일한 추정 프로토콜로 산출된 것인지 명확하지 않음.",
+        "observation": "학습 비용 비교는 실측이 아닌 FLOPs 추정치에 의존함."
+      },
+      {
+        "category": "unknown",
+        "evidence_ids": [
+          "p007_b008",
+          "p008_b015",
+          "p008_b016"
+        ],
+        "interpretation": "Transformer가 기존 모델보다 병렬화 가능하다는 직접적 병렬화 효율성 측정 결과는 보고되지 않음. 실측 학습 시간만 존재할 뿐, 병렬화 가능성이나 속도 향상 비율에 대한 정량적 비교 데이터는 부재함.",
+        "observation": "병렬화 가능성 및 기존 모델 대비 학습 시간 단축 비율에 대한 직접 측정 결과 부재."
+      },
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p007_b008",
+          "p008_b015",
+          "p008_b016"
+        ],
+        "interpretation": "베이스 모델은 EN-DE와 EN-FR 두 작업 모두 100,000 스텝(약 12시간)으로 학습된 것으로 보이나, 빅 모델의 3.5일이 EN-DE와 EN-FR 중 어느 작업에 해당하는지, 또는 두 작업에 공통으로 적용되는지 명확히 구분되지 않음.",
+        "observation": "빅 모델 3.5일의 작업별(EN-DE/EN-FR) 할당 여부가 불명확함."
+      }
+    ],
+    "key_results": "Transformer base 모델: 8 NVIDIA P100 GPU 1대 머신에서 100,000 스텝, 약 12시간, 스텝당 약 0.4초. Transformer big 모델: 8 NVIDIA P100 GPU 1대 머신에서 300,000 스텝, 3.5일, 스텝당 1.0초. Table 2 FLOPs 추정(베이스 EN-DE 3.3·10^18, 빅 EN-DE 2.3·10^19)은 기존 모델(예: GNMT+RL Ensemble EN-DE 1.8·10^20, ConvS2S Ensemble EN-DE 7.7·10^19)보다 작다는 본문 주장('fraction of the training cost')을 부분적으로 지지하나, 기존 모델의 실측 학습 시간/GPU 일수가 보고되지 않아 직접 실측 시간 비교는 불가능함. 병렬화 가능성에 대한 직접 측정 결과도 부재함.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p007_b008"
+        ],
+        "metric": "학습 시간(베이스)",
+        "result": "약 12시간(100,000 스텝), 스텝당 약 0.4초, 8 NVIDIA P100 GPU 1대 머신"
+      },
+      {
+        "evidence_ids": [
+          "p007_b008",
+          "p008_b015"
+        ],
+        "metric": "학습 시간(빅)",
+        "result": "3.5일(300,000 스텝), 스텝당 1.0초, 8 NVIDIA P100 GPU 1대 머신"
+      },
+      {
+        "evidence_ids": [
+          "p008_b010",
+          "p008_b011"
+        ],
+        "metric": "Table 2 Training Cost FLOPs(추정)",
+        "result": "Transformer(base) EN-DE 3.3·10^18; Transformer(big) EN-DE 2.3·10^19"
+      },
+      {
+        "evidence_ids": [
+          "p008_b003",
+          "p008_b004",
+          "p008_b005",
+          "p008_b006",
+          "p008_b007",
+          "p008_b008",
+          "p008_b009"
+        ],
+        "metric": "Table 2 기존 모델 Training Cost FLOPs(추정, 비교 대상)",
+        "result": "Deep-Att+PosUnk EN-FR 1.0·10^20; GNMT+RL EN-DE 2.3·10^19, EN-FR 1.4·10^20; ConvS2S EN-DE 9.6·10^18, EN-FR 1.5·10^20; MoE EN-DE 2.0·10^19, EN-FR 1.2·10^20; Deep-Att+PosUnk Ensemble 8.0·10^20; GNMT+RL Ensemble EN-DE 1.8·10^20, EN-FR 1.1·10^21; ConvS2S Ensemble EN-DE 7.7·10^19, EN-FR 1.2·10^21"
+      },
+      {
+        "evidence_ids": [
+          "p008_b015",
+          "p008_b016"
+        ],
+        "metric": "본문 주장",
+        "result": "베이스 모델이 모든 경쟁 모델보다 학습 비용이 극히 적음; 빅 모델 EN-FR이 이전 최신 단일 모델보다 1/4 미만의 학습 비용"
+      },
+      {
+        "evidence_ids": [
+          "p008_b018",
+          "p008_b022"
+        ],
+        "metric": "FLOPs 추정 공식 및 GPU 성능 상수",
+        "result": "학습 시간 × GPU 수 × 지속 단정밀도 성능(K80 2.8, K40 3.7, M40 6.0, P100 9.5 TFLOPS)"
+      }
+    ],
+    "metrics": [
+      "학습 시간(시간/일)",
+      "스텝당 시간(초)",
+      "Table 2 Training Cost(FLOPs, 추정)",
+      "GPU 일수(8 P100 기준)"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        7
+      ],
+      "query": "p007_b008의 빅 모델 3.5일이 EN-DE와 EN-FR 중 어느 작업에 해당하는지, 또는 두 작업에 공통인지 확인",
+      "reason": "빅 모델 학습 시간 3.5일의 작업별 할당 여부가 불명확하여, EN-DE와 EN-FR 각각의 실측 학습 시간을 정확히 구분할 수 없음.",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p007_b008"
+        ],
+        "name": "학습 머신",
+        "unit": "",
+        "value": "한 대 머신에 8 NVIDIA P100 GPU"
+      },
+      {
+        "applies_to": "base",
+        "evidence_ids": [
+          "p007_b008"
+        ],
+        "name": "총 학습 스텝",
+        "unit": "스텝",
+        "value": "100,000"
+      },
+      {
+        "applies_to": "base",
+        "evidence_ids": [
+          "p007_b008"
+        ],
+        "name": "총 학습 시간",
+        "unit": "시간",
+        "value": "12"
+      },
+      {
+        "applies_to": "base",
+        "evidence_ids": [
+          "p007_b008"
+        ],
+        "name": "스텝당 시간",
+        "unit": "초",
+        "value": "0.4"
+      },
+      {
+        "applies_to": "big",
+        "evidence_ids": [
+          "p007_b008"
+        ],
+        "name": "총 학습 스텝",
+        "unit": "스텝",
+        "value": "300,000"
+      },
+      {
+        "applies_to": "big",
+        "evidence_ids": [
+          "p007_b008"
+        ],
+        "name": "총 학습 시간",
+        "unit": "일",
+        "value": "3.5"
+      },
+      {
+        "applies_to": "big",
+        "evidence_ids": [
+          "p007_b008"
+        ],
+        "name": "스텝당 시간",
+        "unit": "초",
+        "value": "1.0"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p007_b006"
+        ],
+        "name": "학습 데이터(EN-DE)",
+        "unit": "문장 쌍",
+        "value": "약 4.5 million"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p007_b006"
+        ],
+        "name": "학습 데이터(EN-FR)",
+        "unit": "문장",
+        "value": "36M"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p007_b006"
+        ],
+        "name": "어휘 크기(EN-DE, 공유 소스-타겟)",
+        "unit": "토큰",
+        "value": "약 37000"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p007_b006"
+        ],
+        "name": "어휘 크기(EN-FR, word-piece)",
+        "unit": "단어",
+        "value": "32000"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p007_b006"
+        ],
+        "name": "배치 구성",
+        "unit": "소스 토큰 / 타겟 토큰",
+        "value": "약 25000 소스 토큰과 약 25000 타겟 토큰"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p007_b010"
+        ],
+        "name": "옵티마이저",
+        "unit": "",
+        "value": "Adam"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p007_b010"
+        ],
+        "name": "Adam β1",
+        "unit": "",
+        "value": "0.9"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p007_b010"
+        ],
+        "name": "Adam β2",
+        "unit": "",
+        "value": "0.98"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p007_b010"
+        ],
+        "name": "Adam ε",
+        "unit": "",
+        "value": "10^-9"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p007_b013"
+        ],
+        "name": "warmup_steps",
+        "unit": "스텝",
+        "value": "4000"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b012"
+        ],
+        "name": "라벨 스무딩 ε_ls",
+        "unit": "",
+        "value": "0.1"
+      },
+      {
+        "applies_to": "big(EN-FR)",
+        "evidence_ids": [
+          "p008_b016"
+        ],
+        "name": "드롭아웃 P_drop",
+        "unit": "",
+        "value": "0.1"
+      },
+      {
+        "applies_to": "base",
+        "evidence_ids": [
+          "p007_b016"
+        ],
+        "name": "드롭아웃 P_drop",
+        "unit": "",
+        "value": "0.1"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b017"
+        ],
+        "name": "체크포인트 평균(베이스)",
+        "unit": "개",
+        "value": "마지막 5개(10분 간격)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b017"
+        ],
+        "name": "체크포인트 평균(빅)",
+        "unit": "개",
+        "value": "마지막 20개"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b017"
+        ],
+        "name": "빔 서치 빔 크기",
+        "unit": "",
+        "value": "4"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b017"
+        ],
+        "name": "길이 패널티 α",
+        "unit": "",
+        "value": "0.6"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b017"
+        ],
+        "name": "최대 출력 길이",
+        "unit": "",
+        "value": "입력 길이 + 50"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b018",
+          "p008_b022"
+        ],
+        "name": "FLOPs 추정 공식",
+        "unit": "",
+        "value": "학습 시간 × GPU 수 × GPU 지속 단정밀도 성능"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b022"
+        ],
+        "name": "GPU 지속 단정밀도 성능(K80)",
+        "unit": "TFLOPS",
+        "value": "2.8"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b022"
+        ],
+        "name": "GPU 지속 단정밀도 성능(K40)",
+        "unit": "TFLOPS",
+        "value": "3.7"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b022"
+        ],
+        "name": "GPU 지속 단정밀도 성능(M40)",
+        "unit": "TFLOPS",
+        "value": "6.0"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b022"
+        ],
+        "name": "GPU 지속 단정밀도 성능(P100)",
+        "unit": "TFLOPS",
+        "value": "9.5"
+      }
+    ],
+    "summary": "Transformer(base, big)의 실측 학습 시간/비용은 8 NVIDIA P100 GPU 1대 머신에서 베이스 100,000 스텝(약 12시간, 스텝 0.4초), 빅 300,000 스텝(3.5일, 스텝 1.0초)로 보고됨. Table 2 FLOPs 추정(베이스 EN-DE 3.3·10^18, 빅 EN-DE 2.3·10^19)은 기존 모델보다 작다는 본문 주장을 부분적으로 지지하나, 기존 모델의 실측 학습 시간/GPU 일수가 보고되지 않아 직접 실측 시간 비교는 불가능함. 병렬화 가능성에 대한 직접 측정 결과도 부재함.",
+    "unresolved": [
+      "빅 모델 3.5일이 EN-DE와 EN-FR 중 어느 작업에 해당하는지, 또는 두 작업에 공통인지 불명확",
+      "기존 모델(ByteNet, Deep-Att+PosUnk, GNMT+RL, ConvS2S, MoE 등)의 실측 학습 시간/GPU 일수 미보고",
+      "Transformer의 병렬화 가능성 또는 기존 모델 대비 학습 시간 단축 비율에 대한 직접 측정 결과 미보고",
+      "Table 2 FLOPs가 기존 모델에도 동일한 추정 프로토콜로 산출되었는지 명확하지 않음"
+    ]
+  },
+  "text_coverage_pages": [
+    7,
+    8
+  ],
+  "image_ids": [
+    "image:page_008",
+    "image:page_007"
+  ],
+  "tool_history": [
+    {
+      "requested_action": {
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "pages": [
+          7
+        ],
+        "query": "p007_b008의 빅 모델 3.5일이 EN-DE와 EN-FR 중 어느 작업에 해당하는지, 또는 두 작업에 공통인지 확인",
+        "reason": "빅 모델 학습 시간 3.5일의 작업별 할당 여부가 불명확하여, EN-DE와 EN-FR 각각의 실측 학습 시간을 정확히 구분할 수 없음.",
+        "tool": "read_pages"
+      },
+      "result": {
+        "tool": "read_pages",
+        "pages": [
+          7
+        ]
+      }
+    }
+  ]
+}

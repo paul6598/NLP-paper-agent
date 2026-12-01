@@ -1,0 +1,435 @@
+{
+  "experiment": {
+    "question": "Can a high-level policy directly solve standard hierarchical tasks (block, reach, location, strike) with task-specific rewards without style conditioning?",
+    "comparison": "Direct reward-based high-level control on block, reach, location, strike tasks",
+    "evidence_ids": [
+      "p012_b010",
+      "p013_b007",
+      "p013_b008",
+      "p013_b009"
+    ],
+    "design": {
+      "anchor_id": "p012_b010",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "block",
+        "reach",
+        "location",
+        "strike"
+      ],
+      "evaluation_units": [
+        "task episodes"
+      ],
+      "protocol": "Train a high-level policy directly on each task with task-specific reward (e.g., projectile blocked by shield, sword tip to goal, root to goal, strike target) and termination conditions; evaluate task solution qualitatively and via learned behavior."
+    },
+    "result_evidence": [
+      {
+        "label": "Figure 8 standard hierarchical task solving",
+        "role": "outcome",
+        "pages": [
+          13
+        ]
+      }
+    ],
+    "setup_pages": [
+      12
+    ],
+    "visual_pages": [
+      13
+    ],
+    "source_questions": [
+      "Can a high-level policy directly solve standard hierarchical tasks (block, reach, location, strike) with task-specific rewards without style conditioning?"
+    ],
+    "result_pages": [
+      13
+    ],
+    "experiment_id": "E006"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "고수준 정책이 스타일 컨디셔닝 없이 태스크별 보상으로 블록, 리치, 로케이션, 스트라이크 태스크를 직접 해결할 수 있다.",
+        "evidence_ids": [
+          "p012_b012",
+          "p012_b013",
+          "p013_b007",
+          "p013_b008",
+          "p013_b009"
+        ],
+        "interpretation": "Figure 8의 네 서브피겨는 고수준 정책이 저수준 정책을 직접 제어하며 태스크별 목적 함수를 최적화함을 시각적으로 보여준다. 텍스트는 각 태스크의 보상과 종료 조건을 명시하고, 블록과 리치에서 구체적 동작 학습을 서술한다. 그러나 정량적 성공률, 에피소드 수, 학습 곡선은 보고되지 않아 정성적 시연 수준의 증거에 그친다.",
+        "result": "Figure 8 (a)-(d)는 네 태스크 각각에서 고수준 정책이 저수준 정책을 제어하는 장면을 보여준다. 텍스트는 블록(방패 투사체 차단), 리치(검 끝 목표 위치 도달), 로케이션(루트 목표 위치 도달), 스트라이크(대상 타격) 보상과 종료 조건을 명시한다."
+      }
+    ],
+    "conditions": "block, reach, location, strike",
+    "evidence_ids": [
+      "p012_b010",
+      "p012_b012",
+      "p012_b013",
+      "p012_b014",
+      "p012_b015",
+      "p012_b016",
+      "p012_b017",
+      "p012_b018",
+      "p012_b019",
+      "p012_b020",
+      "p012_b021",
+      "p012_b022",
+      "p012_b023",
+      "p012_b024",
+      "p012_b025",
+      "p012_b026",
+      "p012_b027",
+      "p012_b028",
+      "p012_b029",
+      "p012_b030",
+      "p012_b031",
+      "p012_b032",
+      "p012_b033",
+      "p012_b034",
+      "p012_b035",
+      "p012_b036",
+      "p012_b037",
+      "p012_b038",
+      "p012_b039",
+      "p012_b040",
+      "p012_b041",
+      "p012_b042",
+      "p013_b007",
+      "p013_b008",
+      "p013_b009"
+    ],
+    "experiment_id": "E006",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p013_b007",
+          "p013_b008",
+          "p013_b009"
+        ],
+        "interpretation": "Figure 8은 정성적 시연만 제공하며, 성공률, 에피소드 수, 학습 곡선 등 정량적 결과는 보고되지 않았다.",
+        "observation": "Figure 8의 네 서브피겨는 각 태스크에서 고수준 정책이 저수준 정책을 제어하는 장면을 보여준다."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p012_b012",
+          "p012_b013",
+          "p013_b007",
+          "p013_b008",
+          "p013_b009"
+        ],
+        "interpretation": "고수준 정책이 태스크별 보상으로 직접 학습할 수 있음을 시사하지만, 정량적 성능 지표 부재로 일반화 가능성이나 신뢰도를 판단할 수 없다.",
+        "observation": "텍스트는 네 태스크 모두에서 고수준 정책이 태스크별 보상을 최적화하며 동작을 학습한다고 서술한다."
+      }
+    ],
+    "key_results": "고수준 정책이 스타일 컨디셔닝 없이 태스크별 보상과 종료 조건으로 직접 학습되어 블록, 리치, 로케이션, 스트라이크 태스크를 해결하는 장면이 Figure 8에 정성적으로 제시되었다. 블록은 방패로 투사체 차단, 리치는 검 끝을 목표 위치에 도달, 로케이션은 루트를 목표 위치에 도달, 스트라이크는 대상을 타격하는 동작을 학습했다. 정량적 성공률이나 학습 곡선은 보고되지 않았다.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p012_b014",
+          "p012_b015",
+          "p012_b016",
+          "p012_b017",
+          "p013_b007"
+        ],
+        "metric": "태스크 해결 여부 (정성적)",
+        "result": "고수준 정책이 방패로 투사체를 차단하는 동작을 학습함 (Figure 8a, E.3.1 Block). 보상: r_block^t = 1(projectile blocked by shield). 종료: 투사체가 방패에 맞으면 성공."
+      },
+      {
+        "evidence_ids": [
+          "p012_b018",
+          "p012_b019",
+          "p012_b020",
+          "p012_b021",
+          "p012_b022",
+          "p012_b023",
+          "p012_b024",
+          "p012_b025",
+          "p012_b026",
+          "p012_b027",
+          "p012_b028",
+          "p012_b029",
+          "p013_b008"
+        ],
+        "metric": "태스크 해결 여부 (정성적)",
+        "result": "고수준 정책이 검 끝을 지정된 x* 위치에 도달하고 목표 주변에서 상대적으로 정지 상태를 유지하는 동작을 학습함 (Figure 8b, E.3.2 Reach). 보상: r_reach^t = -4||x_sword^t - x*||^2."
+      },
+      {
+        "evidence_ids": [
+          "p012_b029",
+          "p012_b030",
+          "p012_b031",
+          "p012_b032",
+          "p012_b033",
+          "p012_b034",
+          "p012_b035",
+          "p012_b036",
+          "p012_b037",
+          "p012_b038",
+          "p012_b039",
+          "p012_b040",
+          "p012_b041",
+          "p013_b009"
+        ],
+        "metric": "태스크 해결 여부 (정성적)",
+        "result": "고수준 정책이 루트를 목표 위치 x*로 이동하는 동작(달리기)을 학습함 (Figure 8c, E.3.3 Location). 보상: r_location^t = exp(-0.5||x* - x_root^t||^2)."
+      },
+      {
+        "evidence_ids": [
+          "p012_b042",
+          "p012_b013",
+          "p013_b009"
+        ],
+        "metric": "태스크 해결 여부 (정성적)",
+        "result": "고수준 정책이 대상을 향해 달려가 검으로 타격하는 동작을 학습함 (Figure 8d, E.3.4 Strike). 보상: r_strike^t = 1 - u_up · u* (대상 로컬 업 벡터와 전역 업 벡터의 내적 기반). 종료: 검이 아닌 요소로 대상을 터치하면 종료."
+      }
+    ],
+    "metrics": [
+      "태스크 해결 여부 (정성적 시연)"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        12
+      ],
+      "query": "E.3 Downstream tasks 섹션 전체와 Figure 8 관련 텍스트를 다시 읽어 정량적 결과 누락 여부와 고수준 정책 학습 하이퍼파라미터를 확인한다.",
+      "reason": "제공된 페이지 12 텍스트가 조각난 상태로 보상 수식 일부만 포함되어 있어, 고수준 정책 학습 설정(학습률, 에피소드 수, 네트워크 아키텍처 등)과 정량적 결과 누락 여부를 확인하기 위해 페이지 12 전체를 다시 읽어야 한다.",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "block",
+        "evidence_ids": [
+          "p012_b014",
+          "p012_b015",
+          "p012_b016",
+          "p012_b017"
+        ],
+        "name": "보상 함수",
+        "unit": "",
+        "value": "r_block^t = 1(projectile blocked by shield)"
+      },
+      {
+        "applies_to": "block",
+        "evidence_ids": [
+          "p012_b011",
+          "p012_b012"
+        ],
+        "name": "종료 조건",
+        "unit": "",
+        "value": "투사체가 방패에 맞으면 성공 종료"
+      },
+      {
+        "applies_to": "reach",
+        "evidence_ids": [
+          "p012_b018",
+          "p012_b019",
+          "p012_b020",
+          "p012_b021",
+          "p012_b022",
+          "p012_b023",
+          "p012_b024",
+          "p012_b025",
+          "p012_b026",
+          "p012_b027",
+          "p012_b028",
+          "p012_b029"
+        ],
+        "name": "보상 함수",
+        "unit": "",
+        "value": "r_reach^t = -4||x_sword^t - x*||^2"
+      },
+      {
+        "applies_to": "reach",
+        "evidence_ids": [
+          "p012_b018"
+        ],
+        "name": "종료 조건",
+        "unit": "",
+        "value": "검 끝이 목표 위치 x*에 도달"
+      },
+      {
+        "applies_to": "location",
+        "evidence_ids": [
+          "p012_b029",
+          "p012_b030",
+          "p012_b031",
+          "p012_b032",
+          "p012_b033",
+          "p012_b034",
+          "p012_b035",
+          "p012_b036",
+          "p012_b037",
+          "p012_b038",
+          "p012_b039",
+          "p012_b040",
+          "p012_b041"
+        ],
+        "name": "보상 함수",
+        "unit": "",
+        "value": "r_location^t = exp(-0.5||x* - x_root^t||^2)"
+      },
+      {
+        "applies_to": "location",
+        "evidence_ids": [
+          "p012_b029"
+        ],
+        "name": "종료 조건",
+        "unit": "",
+        "value": "루트가 목표 위치 x*에 도달"
+      },
+      {
+        "applies_to": "strike",
+        "evidence_ids": [
+          "p012_b003",
+          "p012_b004",
+          "p012_b005",
+          "p012_b006",
+          "p012_b007",
+          "p012_b008",
+          "p012_b009",
+          "p012_b010",
+          "p012_b011",
+          "p012_b012",
+          "p012_b013"
+        ],
+        "name": "보상 함수",
+        "unit": "",
+        "value": "r_strike^t = 1 - u_up · u*"
+      },
+      {
+        "applies_to": "strike",
+        "evidence_ids": [
+          "p012_b011"
+        ],
+        "name": "종료 조건",
+        "unit": "",
+        "value": "검 이외의 요소로 대상을 터치하면 환경 종료"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p012_b012",
+          "p012_b013"
+        ],
+        "name": "스타일 컨디셔닝",
+        "unit": "",
+        "value": "사용 안 함"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p012_b012",
+          "p012_b013"
+        ],
+        "name": "고수준 정책 학습 방식",
+        "unit": "",
+        "value": "저수준 정책을 직접 제어하며 태스크별 목적 함수 최적화"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b007",
+          "p013_b008",
+          "p013_b009"
+        ],
+        "name": "평가 단위",
+        "unit": "task episodes",
+        "value": "태스크 에피소드"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b007",
+          "p013_b008",
+          "p013_b009"
+        ],
+        "name": "결과 제시 방식",
+        "unit": "",
+        "value": "Figure 8 정성적 시연 이미지 (a) Block, (b) Reach, (c) Location, (d) Strike"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p012_b012"
+        ],
+        "name": "참조 그림",
+        "unit": "",
+        "value": "Figure 8"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p012_b010"
+        ],
+        "name": "부록 섹션",
+        "unit": "",
+        "value": "E.3 Downstream tasks"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p012_b014",
+          "p012_b015",
+          "p012_b016",
+          "p012_b017"
+        ],
+        "name": "태스크 설명",
+        "unit": "",
+        "value": "투사체가 에이전트에게 던져지고 방패로 차단해야 함"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p012_b018",
+          "p012_b019"
+        ],
+        "name": "태스크 설명",
+        "unit": "",
+        "value": "검 끝을 지정된 x* 위치로 가져가야 함"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p012_b029",
+          "p012_b030"
+        ],
+        "name": "태스크 설명",
+        "unit": "",
+        "value": "캐릭터가 목표 위치 x*에 도달해야 함"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p012_b042",
+          "p012_b013"
+        ],
+        "name": "태스크 설명",
+        "unit": "",
+        "value": "대상을 검으로 타격해야 함"
+      }
+    ],
+    "summary": "고수준 정책이 스타일 컨디셔닝 없이 태스크별 보상으로 블록, 리치, 로케이션, 스트라이크 태스크를 직접 해결할 수 있는지 검증하는 실험이다. Figure 8의 네 서브피겨는 각 태스크에서 고수준 정책이 저수준 정책을 제어하는 정성적 시연을 보여준다. 텍스트는 각 태스크의 보상 함수와 종료 조건을 명시하지만, 정량적 성공률, 에피소드 수, 학습 곡선은 보고되지 않았다.",
+    "unresolved": [
+      "고수준 정책의 학습 하이퍼파라미터(학습률, 네트워크 아키텍처, 에피소드 수 등)가 보고되지 않음",
+      "각 태스크의 정량적 성공률 또는 성능 지표가 보고되지 않음",
+      "학습 곡선이나 수렴 여부가 보고되지 않음",
+      "보상 수식의 일부 조각이 누락되어 정확한 수식을 완전히 재구성하기 어려움"
+    ]
+  },
+  "text_coverage_pages": [
+    12,
+    13
+  ],
+  "image_ids": [
+    "image:page_013"
+  ],
+  "tool_history": []
+}

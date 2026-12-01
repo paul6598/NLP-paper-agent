@@ -1,0 +1,51 @@
+{
+  "schema_version": "inventory-alignment-v1",
+  "paper_id": "marl",
+  "review_status": "assistant_draft",
+  "reviewer": "assistant",
+  "human_reviewer": null,
+  "reference_sha256": "5f82ced9ef268ed8f9366e61608ed04a22b7e9e1b52b7dd58d1d30bed28f62c4",
+  "prediction_sha256": "cd8e883479a57ef7751335c4af54ccba3db9ec3b08be1df983d0fd3ffc9a5b86",
+  "pdf_sha256": "1c7d54af463f6a877a7acd95435f357dd9e7945a3d19f950e6fd44da3d542096",
+  "reference_path": "data/marl/inventory_reference.json",
+  "prediction_path": "runs/presentation_eval_20261201/marl/inventory.json",
+  "scope_note": "The revised PDF-only output is matched one-to-one against the fixed development reference; distinguish experiments by intervention and procedure.",
+  "decisions": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "MARL-E01",
+      "reason": "The primary 11v11 baseline comparison. E001 reports the easy cohort with the common methods and protocol."
+    },
+    {
+      "prediction_id": "E002",
+      "gold_id": null,
+      "reason": "The hard cohort uses the same 11v11 comparison protocol already matched to E001."
+    },
+    {
+      "prediction_id": "E003",
+      "gold_id": null,
+      "reason": "The learned policy style radar is a complementary view of the same learned policies in E001."
+    },
+    {
+      "prediction_id": "E004",
+      "gold_id": "MARL-E02",
+      "reason": "The fixed-instruction variants use their own comparative style analysis against adaptive selection."
+    },
+    {
+      "prediction_id": "E005",
+      "gold_id": "MARL-E03",
+      "reason": "The hard-scenario reward coefficient sweep."
+    },
+    {
+      "prediction_id": "E006",
+      "gold_id": "MARL-E04",
+      "reason": "A separately trained counterattack setup with fewer controlled players."
+    },
+    {
+      "prediction_id": "E007",
+      "gold_id": "MARL-E05",
+      "reason": "The per-skill normalized potential trajectory over learning."
+    }
+  ],
+  "missed_gold": []
+}

@@ -1,0 +1,648 @@
+{
+  "experiment": {
+    "question": "HLAS 구성 요소 제거 변형(고정 τ, 항i윈드업 제거)과 베이스라인 저수준 행동 DRL이 전체 HLAS와 비교해 학습 후 성능(위도, 단말 미스, 에피소드 수익)에서 어떤가?",
+    "comparison": "HLAS-Output vs HLAS-Control vs HLAS-Output-Fixed-τ vs HLAS-Output-NoAntiWindUp vs Baseline",
+    "evidence_ids": [
+      "p012_b030",
+      "p012_b031",
+      "p012_b032",
+      "p013_b003"
+    ],
+    "design": {
+      "anchor_id": "p012_b030",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "HLAS-Output",
+        "HLAS-Control",
+        "HLAS-Output-Fixed-τ (τ=4초 고정)",
+        "HLAS-Output-NoAntiWindUp (손실 항 Eq. 13 제거)",
+        "Baseline (매 타임스텝 자세 명령, 항i윈드업 미포함)"
+      ],
+      "evaluation_units": [
+        "1000개 무작위 초기 조건 교란 x0 = x*₀ ± 0.5×∆x"
+      ],
+      "protocol": "Table I 하이퍼파라미터 사용. 각 훈련은 합리적 정상 상태 도달 시까지, 최대 약 35시간 실행. 데이터 포인트는 직전 100개 에피소드 평균 수익. 100-에피소드 이동 평균 유지, 신규 최고 값 시 네트워크 저장. Table II에 명시된 지표로 사후 훈련 평가."
+    },
+    "result_evidence": [
+      {
+        "label": "Table II: HLAS-Output 위도 29.96 deg, Φ 0.305, 단말 미스 거리 34.67, Ψ 0, 단말 미스 0/1000",
+        "role": "outcome",
+        "pages": [
+          13
+        ]
+      },
+      {
+        "label": "Table II: HLAS-Control 위도 31.05 deg, Φ 0.679, 단말 미스 거리 35.26, Ψ 0, 단말 미스 0/1000",
+        "role": "outcome",
+        "pages": [
+          13
+        ]
+      },
+      {
+        "label": "Table II: HLAS-Fixed-τ 위도 27.96 deg, Φ 27.78, 단말 미스 거리 28.94, Ψ 27.78, 단말 미스 955/1000",
+        "role": "outcome",
+        "pages": [
+          13
+        ]
+      },
+      {
+        "label": "Table II: HLAS-NoAntiWindUp 위도 24.72 deg, Φ 2.08, 단말 미스 거리 28.65, Ψ 2.08, 단말 미스 7/1000",
+        "role": "outcome",
+        "pages": [
+          13
+        ]
+      },
+      {
+        "label": "Table II: Baseline 위도 26.39 deg, Φ 1.67, 단말 미스 거리 29.38, Ψ 1.67, 단말 미스 21/1000",
+        "role": "outcome",
+        "pages": [
+          13
+        ]
+      },
+      {
+        "label": "HLAS-Output-Fixed-τ 성능 저조(짧은 지속 시간으로 상태 방문 적음), HLAS-Output-NoAntiWindUp은 행동 평균이 한계 밖으로 drift하여 한계 내로 돌아오지 않음",
+        "role": "outcome",
+        "pages": [
+          12
+        ]
+      },
+      {
+        "label": "Fig. 8: 변형별 훈련 곡선(평균 훈련 수익, 단계 [M])",
+        "role": "supporting_view",
+        "pages": [
+          12
+        ]
+      }
+    ],
+    "setup_pages": [
+      12,
+      13
+    ],
+    "visual_pages": [
+      12,
+      13
+    ],
+    "source_questions": [
+      "HLAS 구성 요소 제거 변형(고정 τ, 항i윈드업 제거)과 베이스라인 저수준 행동 DRL이 전체 HLAS와 비교해 학습 후 성능(위도, 단말 미스, 에피소드 수익)에서 어떤가?"
+    ],
+    "result_pages": [
+      12,
+      13
+    ],
+    "experiment_id": "E002"
+  },
+  "status": "no_new_evidence",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "HLAS-Control slightly outperforms HLAS-Output, suggesting the policy network was sufficiently capable of representing the control dependencies within the system dynamics in this problem.",
+        "evidence_ids": [
+          "p012_b032",
+          "p013_b003"
+        ],
+        "interpretation": "Table II shows HLAS-Control achieves higher latitude (31.05 deg vs 29.96 deg), higher Φ (0.679 vs 0.305), higher terminal miss distance (35.26 vs 34.67), and same 0/1000 terminal misses as HLAS-Output. This supports the claim of slight outperformance on latitude and Φ, though terminal miss distance is marginally worse.",
+        "result": "HLAS-Control: Latitude 31.05 deg, Φ 0.679, Terminal Miss Dist 35.26, Ψ 0, # Terminal Misses 0/1000; HLAS-Output: Latitude 29.96 deg, Φ 0.305, Terminal Miss Dist 34.67, Ψ 0, # Terminal Misses 0/1000."
+      },
+      {
+        "claim": "The HLAS-Output-Fixed-τ variant performs poorly, a possible explanation is the shorter action duration will see fewer states due to the shorter flight time between action samples.",
+        "evidence_ids": [
+          "p012_b032",
+          "p013_b003"
+        ],
+        "interpretation": "Table II shows HLAS-Fixed-τ has much lower latitude (27.96 deg), very high Φ (27.78), high terminal misses (955/1000), and lower return (28.94) compared to HLAS-Output. This strongly supports the claim of poor performance.",
+        "result": "HLAS-Fixed-τ: Latitude 27.96 deg, Φ 27.78, Terminal Miss Dist 28.94, Ψ 27.78, # Terminal Misses 955/1000."
+      },
+      {
+        "claim": "The HLAS-Output-NoAntiWindUp variant also performed poorly. Although it is not shown here, with HLAS-Output-NoAntiWindUp the action mean drifts beyond the action limit in several parts of the trajectory during training and never falls back within limits.",
+        "evidence_ids": [
+          "p012_b032",
+          "p013_b003"
+        ],
+        "interpretation": "Table II shows HLAS-NoAntiWindUp has lower latitude (24.72 deg), elevated Φ (2.08), 7/1000 terminal misses, and lower return (28.65) compared to HLAS-Output. This supports the claim of poor performance relative to HLAS-Output, though it is better than Fixed-τ and Baseline on terminal misses.",
+        "result": "HLAS-NoAntiWindUp: Latitude 24.72 deg, Φ 2.08, Terminal Miss Dist 28.65, Ψ 2.08, # Terminal Misses 7/1000."
+      }
+    ],
+    "conditions": "HLAS-Output, HLAS-Control, HLAS-Output-Fixed-τ (τ=4초 고정), HLAS-Output-NoAntiWindUp (손실 항 Eq. 13 제거), Baseline (매 타임스텝 자세 명령, 항i윈드업 미포함)",
+    "evidence_ids": [
+      "p012_b030",
+      "p012_b031",
+      "p012_b032",
+      "p013_b003"
+    ],
+    "experiment_id": "E002",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p012_b032",
+          "p013_b003"
+        ],
+        "interpretation": "Table II reports undiscounted average episode return only for nominal condition in Φ and Ψ columns, but the averaged undiscounted episode return over 1000 perturbations is not explicitly listed in the visible table rows; the values 34.67, 35.26, 28.94, 28.65, 29.38 appear under 'Terminal Miss Dist.' column in the supplied text labels, creating ambiguity about whether those are returns or distances.",
+        "observation": "Table II columns are Latitude Achieved, Φ (nominal), Terminal Miss Dist., Ψ (nominal), # Terminal Misses. The supplied result labels map 34.67 etc. to '단말 미스 거리' but the table header in image shows 'Undiscounted Ep. Ret. (average)' as a separate column not fully visible in text extraction."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p012_b032",
+          "p013_b003"
+        ],
+        "interpretation": "Results are specific to Problem 1 (maximum latitude crossing) with 1000 randomized initial conditions; they do not generalize to Problem 2 (debris avoidance) which uses only HLAS-Control.",
+        "observation": "Page 12 Section C compares variants for Problem 1; Page 13 Section D states Problem 2 employs HLAS-Control variant only."
+      }
+    ],
+    "key_results": "전체 HLAS-Output과 비교해 HLAS-Control은 위도(31.05 deg vs 29.96 deg)와 Φ(0.679 vs 0.305)에서 약간 우수하며 단말 미스는 둘 다 0/1000이다. HLAS-Output-Fixed-τ(τ=4초 고정)는 위도 27.96 deg, Φ 27.78, 단말 미스 955/1000로 현저히 저조하다. HLAS-Output-NoAntiWindUp은 위도 24.72 deg, Φ 2.08, 단말 미스 7/1000로 저조하다. Baseline은 위도 26.39 deg, Φ 1.67, 단말 미스 21/1000이다. 모든 변형은 전체 HLAS-Output보다 성능이 떨어지거나 유사하며, 특히 고정 τ와 항i윈드업 제거가 학습 후 성능을 크게 저하시킨다.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p013_b003"
+        ],
+        "metric": "Latitude Achieved (deg)",
+        "result": "HLAS-Output: 29.96; HLAS-Control: 31.05; HLAS-Fixed-τ: 27.96; HLAS-NoAntiWindUp: 24.72; Baseline: 26.39"
+      },
+      {
+        "evidence_ids": [
+          "p013_b003"
+        ],
+        "metric": "Φ (nominal)",
+        "result": "HLAS-Output: 0.305; HLAS-Control: 0.679; HLAS-Fixed-τ: 27.78; HLAS-NoAntiWindUp: 2.08; Baseline: 1.67"
+      },
+      {
+        "evidence_ids": [
+          "p013_b003"
+        ],
+        "metric": "Terminal Miss Dist. (nominal)",
+        "result": "HLAS-Output: 34.67; HLAS-Control: 35.26; HLAS-Fixed-τ: 28.94; HLAS-NoAntiWindUp: 28.65; Baseline: 29.38"
+      },
+      {
+        "evidence_ids": [
+          "p013_b003"
+        ],
+        "metric": "Ψ (nominal)",
+        "result": "HLAS-Output: 0; HLAS-Control: 0; HLAS-Fixed-τ: 27.78; HLAS-NoAntiWindUp: 2.08; Baseline: 1.67"
+      },
+      {
+        "evidence_ids": [
+          "p013_b003"
+        ],
+        "metric": "# Terminal Misses (out of 1000)",
+        "result": "HLAS-Output: 0; HLAS-Control: 0; HLAS-Fixed-τ: 955; HLAS-NoAntiWindUp: 7; Baseline: 21"
+      }
+    ],
+    "metrics": [
+      "위도 (Latitude Achieved, deg)",
+      "Φ (nominal)",
+      "단말 미스 거리 (Terminal Miss Dist.)",
+      "Ψ (nominal)",
+      "단말 미스 횟수 (# Terminal Misses out of 1000)"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        13
+      ],
+      "query": "Table II full column headers and all rows to confirm whether 'Undiscounted Ep. Ret. (average)' values are present and distinct from Terminal Miss Dist.",
+      "reason": "The supplied text labels map values like 34.67 to '단말 미스 거리', but the table header in the image suggests a separate 'Undiscounted Ep. Ret. (average)' column may exist. Confirming this resolves ambiguity in metric_results.",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b000"
+        ],
+        "name": "할인 인자 γ",
+        "unit": "",
+        "value": "0.9999"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b000"
+        ],
+        "name": "학습률 LR",
+        "unit": "",
+        "value": "5 × 10⁻⁵"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p013_b000"
+        ],
+        "name": "PPO Clip",
+        "unit": "",
+        "value": "0.2"
+      },
+      {
+        "applies_to": "HLAS-Output",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "τmax, τmin",
+        "unit": "s",
+        "value": "30, 2"
+      },
+      {
+        "applies_to": "HLAS-Output",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "VF Coef",
+        "unit": "",
+        "value": "0.5"
+      },
+      {
+        "applies_to": "HLAS-Output",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "Ent Coef",
+        "unit": "",
+        "value": "0"
+      },
+      {
+        "applies_to": "HLAS-Output",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "AntiWindup",
+        "unit": "",
+        "value": "Yes"
+      },
+      {
+        "applies_to": "HLAS-Output",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "Steps / Proc.",
+        "unit": "",
+        "value": "4096"
+      },
+      {
+        "applies_to": "HLAS-Output",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "Batch Size",
+        "unit": "",
+        "value": "128"
+      },
+      {
+        "applies_to": "HLAS-Control",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "τmax, τmin",
+        "unit": "s",
+        "value": "30, 2"
+      },
+      {
+        "applies_to": "HLAS-Control",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "VF Coef",
+        "unit": "",
+        "value": "0.5"
+      },
+      {
+        "applies_to": "HLAS-Control",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "Ent Coef",
+        "unit": "",
+        "value": "0"
+      },
+      {
+        "applies_to": "HLAS-Control",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "AntiWindup",
+        "unit": "",
+        "value": "Yes"
+      },
+      {
+        "applies_to": "HLAS-Control",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "Steps / Proc.",
+        "unit": "",
+        "value": "4096"
+      },
+      {
+        "applies_to": "HLAS-Control",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "Batch Size",
+        "unit": "",
+        "value": "128"
+      },
+      {
+        "applies_to": "HLAS-Output-NoAntiWindUp",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "τmax, τmin",
+        "unit": "s",
+        "value": "30, 2"
+      },
+      {
+        "applies_to": "HLAS-Output-NoAntiWindUp",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "VF Coef",
+        "unit": "",
+        "value": "0.5"
+      },
+      {
+        "applies_to": "HLAS-Output-NoAntiWindUp",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "Ent Coef",
+        "unit": "",
+        "value": "0"
+      },
+      {
+        "applies_to": "HLAS-Output-NoAntiWindUp",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "AntiWindup",
+        "unit": "",
+        "value": "No"
+      },
+      {
+        "applies_to": "HLAS-Output-NoAntiWindUp",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "Steps / Proc.",
+        "unit": "",
+        "value": "4096"
+      },
+      {
+        "applies_to": "HLAS-Output-NoAntiWindUp",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "Batch Size",
+        "unit": "",
+        "value": "128"
+      },
+      {
+        "applies_to": "HLAS-Output-Fixed-τ",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "τmax, τmin",
+        "unit": "s",
+        "value": "4 [fixed]"
+      },
+      {
+        "applies_to": "HLAS-Output-Fixed-τ",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "VF Coef",
+        "unit": "",
+        "value": "0.5"
+      },
+      {
+        "applies_to": "HLAS-Output-Fixed-τ",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "Ent Coef",
+        "unit": "",
+        "value": "0.001"
+      },
+      {
+        "applies_to": "HLAS-Output-Fixed-τ",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "AntiWindup",
+        "unit": "",
+        "value": "Yes"
+      },
+      {
+        "applies_to": "HLAS-Output-Fixed-τ",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "Steps / Proc.",
+        "unit": "",
+        "value": "4096"
+      },
+      {
+        "applies_to": "HLAS-Output-Fixed-τ",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "Batch Size",
+        "unit": "",
+        "value": "128"
+      },
+      {
+        "applies_to": "Baseline",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "τmax, τmin",
+        "unit": "s",
+        "value": "2 [fixed]"
+      },
+      {
+        "applies_to": "Baseline",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "VF Coef",
+        "unit": "",
+        "value": "100"
+      },
+      {
+        "applies_to": "Baseline",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "Ent Coef",
+        "unit": "",
+        "value": "0.001"
+      },
+      {
+        "applies_to": "Baseline",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "AntiWindup",
+        "unit": "",
+        "value": "No"
+      },
+      {
+        "applies_to": "Baseline",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "Steps / Proc.",
+        "unit": "",
+        "value": "8192"
+      },
+      {
+        "applies_to": "Baseline",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "Batch Size",
+        "unit": "",
+        "value": "256"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p012_b029",
+          "p012_b032"
+        ],
+        "name": "평가 초기 조건 수",
+        "unit": "",
+        "value": "1000"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p012_b029",
+          "p012_b032"
+        ],
+        "name": "초기 조건 교란 범위",
+        "unit": "",
+        "value": "x0 = x*₀ ± 0.5 × ∆x"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p012_b032"
+        ],
+        "name": "훈련 최대 시간",
+        "unit": "시간",
+        "value": "약 35"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p012_b032"
+        ],
+        "name": "데이터 포인트 평균 구간",
+        "unit": "에피소드",
+        "value": "직전 100개 에피소드 평균 수익"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p012_b032"
+        ],
+        "name": "이동 평균 유지 구간",
+        "unit": "에피소드",
+        "value": "100-에피소드 이동 평균"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p012_b032"
+        ],
+        "name": "네트워크 저장 조건",
+        "unit": "",
+        "value": "신규 최고 값 시 저장"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p012_b030",
+          "p012_b031"
+        ],
+        "name": "네트워크 아키텍처",
+        "unit": "",
+        "value": "Section III.D에 설명된 동일 아키텍처 사용"
+      },
+      {
+        "applies_to": "HLAS-Output-Fixed-τ",
+        "evidence_ids": [
+          "p012_b031"
+        ],
+        "name": "작용 지속 시간",
+        "unit": "초",
+        "value": "τh = 4초 고정"
+      },
+      {
+        "applies_to": "HLAS-Output-NoAntiWindUp",
+        "evidence_ids": [
+          "p012_b031"
+        ],
+        "name": "제거된 손실 항",
+        "unit": "",
+        "value": "항i윈드업 손실 항 Eq. (13) 제거 (PPO 서로게이트 목적 Eq. (12)에서)"
+      },
+      {
+        "applies_to": "Baseline",
+        "evidence_ids": [
+          "p012_b031"
+        ],
+        "name": "자세 명령 주기",
+        "unit": "초",
+        "value": "매 타임스텝 (2초마다)"
+      },
+      {
+        "applies_to": "Baseline",
+        "evidence_ids": [
+          "p012_b031"
+        ],
+        "name": "항i윈드업 손실 항 포함 여부",
+        "unit": "",
+        "value": "미포함 (PPO 서로게이트 목적 Eq. (12)에 Eq. (13) 미포함)"
+      }
+    ],
+    "summary": "HLAS 구성 요소 제거 변형과 베이스라인을 전체 HLAS-Output 및 HLAS-Control과 비교한 결과, 고정 τ 변형과 항i윈드업 제거 변형 모두 위도 달성과 단말 미스 측면에서 현저히 저조한 성능을 보였으며, Baseline도 전체 HLAS보다 성능이 떨어졌다. HLAS-Control은 HLAS-Output보다 약간 우수한 위도와 Φ를 기록했다.",
+    "unresolved": [
+      "Table II에 'Undiscounted Ep. Ret. (average)' 열의 실제 수치가 텍스트 추출에서 명확히 분리되지 않아, 위도/Φ/단말 미스 거리 값과 에피소드 수익 값이 혼동될 가능성이 있음."
+    ]
+  },
+  "text_coverage_pages": [
+    12,
+    13
+  ],
+  "image_ids": [
+    "image:page_012",
+    "image:page_013"
+  ],
+  "tool_history": [
+    {
+      "requested_action": {
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "pages": [
+          13
+        ],
+        "query": "Table II full column headers and all rows to confirm whether 'Undiscounted Ep. Ret. (average)' values are present and distinct from Terminal Miss Dist.",
+        "reason": "The supplied text labels map values like 34.67 to '단말 미스 거리', but the table header in the image suggests a separate 'Undiscounted Ep. Ret. (average)' column may exist. Confirming this resolves ambiguity in metric_results.",
+        "tool": "read_pages"
+      },
+      "result": {
+        "tool": "read_pages",
+        "pages": []
+      }
+    }
+  ]
+}

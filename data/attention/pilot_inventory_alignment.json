@@ -1,0 +1,66 @@
+{
+  "schema_version": "inventory-alignment-v1",
+  "paper_id": "attention",
+  "review_status": "assistant_draft",
+  "reviewer": "assistant",
+  "human_reviewer": null,
+  "reference_sha256": "ccef30b726a17831107f965d17a81037083c8a7e1da5d57dd00256b9c76f55bd",
+  "prediction_sha256": "26e8d2f67382bf6da03ea82adc187a2e34552fc31bba2209a796cfad450fc687",
+  "pdf_sha256": "d87d482d5ae7960e2e43d7dd6d21377e60e73e8fce1bf2a01aff7aca8a08c537",
+  "prediction_path": "runs/archive/attention_is_all_you_need_demo/inventory.json",
+  "reference_path": "data/attention/inventory_reference.json",
+  "scope_note": "시연에 사용한 NeurIPS 2017 11쪽 게재 PDF와 동일 SHA-256. 이 판본 기준으로 평가한다.",
+  "decisions": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "ATTN-E01",
+      "reason": "Table 2의 WMT 2014 번역 결과 및 비용 비교를 식별했다."
+    },
+    {
+      "prediction_id": "E002",
+      "gold_id": "ATTN-E02",
+      "reason": "Table 3(A)의 head 수와 key/value 폭 연동 조작을 식별했다."
+    },
+    {
+      "prediction_id": "E003",
+      "gold_id": "ATTN-E03",
+      "reason": "Table 3(B)의 key 폭 조작을 식별했다."
+    },
+    {
+      "prediction_id": "E004",
+      "gold_id": "ATTN-E04",
+      "reason": "Table 3(C)의 크기 조작을 식별했다. 예측의 추가 학습 예산 언급은 발견 매칭과 별도로 내용 채점한다."
+    },
+    {
+      "prediction_id": "E005",
+      "gold_id": "ATTN-E05",
+      "reason": "Table 3(D)의 dropout 조작을 식별했다. label smoothing 요건은 내용 채점에서 검토한다."
+    },
+    {
+      "prediction_id": "E006",
+      "gold_id": "ATTN-E06",
+      "reason": "Table 3(E)의 학습형/고정 위치 인코딩 대조를 식별했다."
+    },
+    {
+      "prediction_id": "E007",
+      "gold_id": null,
+      "reason": "§5.2 훈련 시간과 Table 2 FLOPs는 번역 모델을 훈련하며 보고한 속성이다. 독립 시간 계측 설계를 제시하지 않았다."
+    },
+    {
+      "prediction_id": "E008",
+      "gold_id": null,
+      "reason": "제공된 NeurIPS 11쪽에는 attention 해석 부록의 실제 사례와 비교 설계가 없어 평가 범위에서 실험을 확정할 수 없다."
+    },
+    {
+      "prediction_id": "E009",
+      "gold_id": null,
+      "reason": "§4와 §7은 local/restricted attention을 향후 과제로 적고 평가 결과를 보고하지 않는다."
+    },
+    {
+      "prediction_id": "E010",
+      "gold_id": null,
+      "reason": "§3.5는 외삽 가능성을 동기로 적었다. Table 3(E)는 newstest2013 비교이며 장문 외삽을 따로 측정하지 않는다."
+    }
+  ],
+  "missed_gold": []
+}

@@ -1,0 +1,50 @@
+{
+  "paper_id": "callback_audit",
+  "status": "development_draft",
+  "metric_scope": "experiment_discovery_one_to_one",
+  "tp": 6,
+  "fp": 5,
+  "fn": 0,
+  "precision": 0.5454545454545454,
+  "recall": 1.0,
+  "f1": 0.7058823529411765,
+  "matches": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "ECON-E01"
+    },
+    {
+      "prediction_id": "E002",
+      "gold_id": "ECON-E06"
+    },
+    {
+      "prediction_id": "E005",
+      "gold_id": "ECON-E02"
+    },
+    {
+      "prediction_id": "E006",
+      "gold_id": "ECON-E03"
+    },
+    {
+      "prediction_id": "E007",
+      "gold_id": "ECON-E04"
+    },
+    {
+      "prediction_id": "E008",
+      "gold_id": "ECON-E05"
+    }
+  ],
+  "false_positive_ids": [
+    "E003",
+    "E004",
+    "E009",
+    "E010",
+    "E011"
+  ],
+  "false_negative_ids": [],
+  "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+  "reference_sha256": "93c1776308559109d2c922e1002d8d319bcfd5a67bd30b2d348aefe8e3b7dc05",
+  "prediction_sha256": "e44bffd950c99d1f2e85ec71d616a4f48eac879b902dee18220eb03e680e0ba7",
+  "pdf_sha256": "68959e235f277222d2f3101ac2465c1aecc3ecaa9baaa209228afdcb1ecee834",
+  "alignment_sha256": "878cdb9c8878ceb71eac57a51ff21cbae3bea1a7f020cefde7faa1af88e7b497"
+}

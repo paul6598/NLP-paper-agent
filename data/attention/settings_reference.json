@@ -1,0 +1,2191 @@
+{
+  "schema_version": "reported-settings-v1",
+  "paper_id": "attention",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": true,
+  "scope": "PDF-explicit configurable settings and concrete protocol choices applied to the reference experiments. Measured outcomes, algebraic derivations, unspecified defaults and unrelated experiments are excluded.",
+  "pdf_sha256": "d87d482d5ae7960e2e43d7dd6d21377e60e73e8fce1bf2a01aff7aca8a08c537",
+  "inventory_sha256": "ccef30b726a17831107f965d17a81037083c8a7e1da5d57dd00256b9c76f55bd",
+  "reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "source_note": "Table 3 values are keyed to their columns/variants. BLEU, PPL, training wall time and parameter counts are outcomes or measured descriptors.",
+  "settings": [
+    {
+      "id": "ATTN-S001",
+      "name": "optimizer",
+      "value": "Adam",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E01",
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1–5.3, training and regularization"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S002",
+      "name": "Adam beta 1",
+      "value": "0.9",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E01",
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1–5.3, training and regularization"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S003",
+      "name": "Adam beta 2",
+      "value": "0.98",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E01",
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1–5.3, training and regularization"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S004",
+      "name": "Adam epsilon",
+      "value": "1e-9",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E01",
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1–5.3, training and regularization"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S005",
+      "name": "warmup steps",
+      "value": "4000",
+      "unit": "step",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E01",
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1–5.3, training and regularization"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S006",
+      "name": "learning rate schedule",
+      "value": "linear warmup then inverse square root decay",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E01",
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1–5.3, training and regularization"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S007",
+      "name": "source tokens per batch",
+      "value": "25000",
+      "unit": "token",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E01",
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1–5.3, training and regularization"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S008",
+      "name": "target tokens per batch",
+      "value": "25000",
+      "unit": "token",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E01",
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1–5.3, training and regularization"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S009",
+      "name": "batching criterion",
+      "value": "approximate sequence length",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E01",
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1–5.3, training and regularization"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S010",
+      "name": "GPU model",
+      "value": "NVIDIA P100",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E01",
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1–5.3, training and regularization"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S011",
+      "name": "GPU count",
+      "value": "8",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E01",
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1–5.3, training and regularization"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S012",
+      "name": "beam size",
+      "value": "4",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E01",
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "§6.1 decoding"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S013",
+      "name": "length penalty",
+      "value": "0.6",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E01",
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "§6.1 decoding"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S014",
+      "name": "maximum output length",
+      "value": "input length + 50",
+      "unit": "token",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E01",
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "§6.1 decoding"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S015",
+      "name": "development set",
+      "value": "newstest2013",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "§6.2, model variations"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S016",
+      "name": "checkpoint averaging",
+      "value": "none",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "§6.2, model variations"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S017",
+      "name": "training dataset",
+      "value": "WMT 2014 English-German",
+      "unit": "",
+      "applies_to": "EN-DE",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1, EN–DE training"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S018",
+      "name": "tokenization",
+      "value": "byte pair encoding",
+      "unit": "",
+      "applies_to": "EN-DE",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1, EN–DE training"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S019",
+      "name": "vocabulary size",
+      "value": "37000",
+      "unit": "token",
+      "applies_to": "EN-DE",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1, EN–DE training"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S020",
+      "name": "training sentence pairs",
+      "value": "4.5 million",
+      "unit": "",
+      "applies_to": "EN-DE",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1, EN–DE training"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S021",
+      "name": "training dataset",
+      "value": "WMT 2014 English-French",
+      "unit": "",
+      "applies_to": "EN-FR",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1, EN–FR training"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S022",
+      "name": "tokenization",
+      "value": "wordpiece",
+      "unit": "",
+      "applies_to": "EN-FR",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1, EN–FR training"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S023",
+      "name": "vocabulary size",
+      "value": "32000",
+      "unit": "token",
+      "applies_to": "EN-FR",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1, EN–FR training"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S024",
+      "name": "training sentence pairs",
+      "value": "36 million",
+      "unit": "",
+      "applies_to": "EN-FR",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1, EN–FR training"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S025",
+      "name": "training dataset",
+      "value": "WMT 2014 English-German",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1, EN–DE training"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S026",
+      "name": "tokenization",
+      "value": "byte pair encoding",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1, EN–DE training"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S027",
+      "name": "vocabulary size",
+      "value": "37000",
+      "unit": "token",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1, EN–DE training"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S028",
+      "name": "training sentence pairs",
+      "value": "4.5 million",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§5.1, EN–DE training"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S029",
+      "name": "checkpoints averaged",
+      "value": "5",
+      "unit": "",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "§6.1 model averaging"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S030",
+      "name": "checkpoint interval",
+      "value": "10",
+      "unit": "min",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "§6.1 model averaging"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S031",
+      "name": "checkpoints averaged",
+      "value": "20",
+      "unit": "",
+      "applies_to": "big",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "§6.1 model averaging"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S032",
+      "name": "dropout",
+      "value": "0.1",
+      "unit": "",
+      "applies_to": "big EN-FR",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "§6.1 big Transformer"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S033",
+      "name": "dropout",
+      "value": "0.3",
+      "unit": "",
+      "applies_to": "big EN-DE",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "§6.1 big Transformer"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S034",
+      "name": "encoder/decoder layers",
+      "value": "6",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S035",
+      "name": "model dimension",
+      "value": "512",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S036",
+      "name": "feedforward dimension",
+      "value": "2048",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S037",
+      "name": "attention heads",
+      "value": "8",
+      "unit": "",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S038",
+      "name": "key dimension",
+      "value": "64",
+      "unit": "",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S039",
+      "name": "value dimension",
+      "value": "64",
+      "unit": "",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S040",
+      "name": "dropout",
+      "value": "0.1",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S041",
+      "name": "label smoothing",
+      "value": "0.1",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S042",
+      "name": "training steps",
+      "value": "100000",
+      "unit": "step",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S043",
+      "name": "encoder/decoder layers",
+      "value": "6",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S044",
+      "name": "model dimension",
+      "value": "512",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S045",
+      "name": "feedforward dimension",
+      "value": "2048",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S046",
+      "name": "attention heads",
+      "value": "8",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S047",
+      "name": "key dimension",
+      "value": "64",
+      "unit": "",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S048",
+      "name": "value dimension",
+      "value": "64",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S049",
+      "name": "dropout",
+      "value": "0.1",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S050",
+      "name": "label smoothing",
+      "value": "0.1",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S051",
+      "name": "training steps",
+      "value": "100000",
+      "unit": "step",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S052",
+      "name": "encoder/decoder layers",
+      "value": "6",
+      "unit": "",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S053",
+      "name": "model dimension",
+      "value": "512",
+      "unit": "",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S054",
+      "name": "feedforward dimension",
+      "value": "2048",
+      "unit": "",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S055",
+      "name": "attention heads",
+      "value": "8",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S056",
+      "name": "key dimension",
+      "value": "64",
+      "unit": "",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S057",
+      "name": "value dimension",
+      "value": "64",
+      "unit": "",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S058",
+      "name": "dropout",
+      "value": "0.1",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S059",
+      "name": "label smoothing",
+      "value": "0.1",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S060",
+      "name": "training steps",
+      "value": "100000",
+      "unit": "step",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S061",
+      "name": "encoder/decoder layers",
+      "value": "6",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S062",
+      "name": "model dimension",
+      "value": "512",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S063",
+      "name": "feedforward dimension",
+      "value": "2048",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S064",
+      "name": "attention heads",
+      "value": "8",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S065",
+      "name": "key dimension",
+      "value": "64",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S066",
+      "name": "value dimension",
+      "value": "64",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S067",
+      "name": "dropout",
+      "value": "0.1",
+      "unit": "",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S068",
+      "name": "label smoothing",
+      "value": "0.1",
+      "unit": "",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S069",
+      "name": "training steps",
+      "value": "100000",
+      "unit": "step",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S070",
+      "name": "encoder/decoder layers",
+      "value": "6",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S071",
+      "name": "model dimension",
+      "value": "512",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S072",
+      "name": "feedforward dimension",
+      "value": "2048",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S073",
+      "name": "attention heads",
+      "value": "8",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S074",
+      "name": "key dimension",
+      "value": "64",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S075",
+      "name": "value dimension",
+      "value": "64",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S076",
+      "name": "dropout",
+      "value": "0.1",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S077",
+      "name": "label smoothing",
+      "value": "0.1",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S078",
+      "name": "training steps",
+      "value": "100000",
+      "unit": "step",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row and inherited values"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S079",
+      "name": "encoder/decoder layers",
+      "value": "6",
+      "unit": "",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S080",
+      "name": "model dimension",
+      "value": "512",
+      "unit": "",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S081",
+      "name": "feedforward dimension",
+      "value": "2048",
+      "unit": "",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S082",
+      "name": "attention heads",
+      "value": "8",
+      "unit": "",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S083",
+      "name": "key dimension",
+      "value": "64",
+      "unit": "",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S084",
+      "name": "value dimension",
+      "value": "64",
+      "unit": "",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S085",
+      "name": "dropout",
+      "value": "0.1",
+      "unit": "",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S086",
+      "name": "label smoothing",
+      "value": "0.1",
+      "unit": "",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S087",
+      "name": "training steps",
+      "value": "100000",
+      "unit": "step",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, base row"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S088",
+      "name": "encoder/decoder layers",
+      "value": "6",
+      "unit": "",
+      "applies_to": "big",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, big row"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S089",
+      "name": "model dimension",
+      "value": "1024",
+      "unit": "",
+      "applies_to": "big",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, big row"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S090",
+      "name": "feedforward dimension",
+      "value": "4096",
+      "unit": "",
+      "applies_to": "big",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, big row"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S091",
+      "name": "attention heads",
+      "value": "16",
+      "unit": "",
+      "applies_to": "big",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, big row"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S092",
+      "name": "label smoothing",
+      "value": "0.1",
+      "unit": "",
+      "applies_to": "big",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, big row"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S093",
+      "name": "training steps",
+      "value": "300000",
+      "unit": "step",
+      "applies_to": "big",
+      "experiment_ids": [
+        "ATTN-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3, big row"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S094",
+      "name": "attention heads",
+      "value": "1",
+      "unit": "",
+      "applies_to": "1 heads",
+      "experiment_ids": [
+        "ATTN-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (A)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S095",
+      "name": "key dimension",
+      "value": "512",
+      "unit": "",
+      "applies_to": "1 heads",
+      "experiment_ids": [
+        "ATTN-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (A)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S096",
+      "name": "value dimension",
+      "value": "512",
+      "unit": "",
+      "applies_to": "1 heads",
+      "experiment_ids": [
+        "ATTN-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (A)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S097",
+      "name": "attention heads",
+      "value": "4",
+      "unit": "",
+      "applies_to": "4 heads",
+      "experiment_ids": [
+        "ATTN-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (A)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S098",
+      "name": "key dimension",
+      "value": "128",
+      "unit": "",
+      "applies_to": "4 heads",
+      "experiment_ids": [
+        "ATTN-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (A)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S099",
+      "name": "value dimension",
+      "value": "128",
+      "unit": "",
+      "applies_to": "4 heads",
+      "experiment_ids": [
+        "ATTN-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (A)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S100",
+      "name": "attention heads",
+      "value": "16",
+      "unit": "",
+      "applies_to": "16 heads",
+      "experiment_ids": [
+        "ATTN-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (A)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S101",
+      "name": "key dimension",
+      "value": "32",
+      "unit": "",
+      "applies_to": "16 heads",
+      "experiment_ids": [
+        "ATTN-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (A)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S102",
+      "name": "value dimension",
+      "value": "32",
+      "unit": "",
+      "applies_to": "16 heads",
+      "experiment_ids": [
+        "ATTN-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (A)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S103",
+      "name": "attention heads",
+      "value": "32",
+      "unit": "",
+      "applies_to": "32 heads",
+      "experiment_ids": [
+        "ATTN-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (A)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S104",
+      "name": "key dimension",
+      "value": "16",
+      "unit": "",
+      "applies_to": "32 heads",
+      "experiment_ids": [
+        "ATTN-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (A)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S105",
+      "name": "value dimension",
+      "value": "16",
+      "unit": "",
+      "applies_to": "32 heads",
+      "experiment_ids": [
+        "ATTN-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (A)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S106",
+      "name": "key dimension",
+      "value": "16",
+      "unit": "",
+      "applies_to": "d_k=16",
+      "experiment_ids": [
+        "ATTN-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (B)"
+        }
+      ],
+      "condition_aliases": [
+        "key dimension 16"
+      ]
+    },
+    {
+      "id": "ATTN-S107",
+      "name": "key dimension",
+      "value": "32",
+      "unit": "",
+      "applies_to": "d_k=32",
+      "experiment_ids": [
+        "ATTN-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (B)"
+        }
+      ],
+      "condition_aliases": [
+        "key dimension 32"
+      ]
+    },
+    {
+      "id": "ATTN-S108",
+      "name": "encoder/decoder layers",
+      "value": "2",
+      "unit": "",
+      "applies_to": "N=2",
+      "experiment_ids": [
+        "ATTN-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (C)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S109",
+      "name": "encoder/decoder layers",
+      "value": "4",
+      "unit": "",
+      "applies_to": "N=4",
+      "experiment_ids": [
+        "ATTN-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (C)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S110",
+      "name": "encoder/decoder layers",
+      "value": "8",
+      "unit": "",
+      "applies_to": "N=8",
+      "experiment_ids": [
+        "ATTN-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (C)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S111",
+      "name": "model dimension",
+      "value": "256",
+      "unit": "",
+      "applies_to": "d_model=256",
+      "experiment_ids": [
+        "ATTN-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (C)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S112",
+      "name": "key dimension",
+      "value": "32",
+      "unit": "",
+      "applies_to": "d_model=256",
+      "experiment_ids": [
+        "ATTN-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (C)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S113",
+      "name": "value dimension",
+      "value": "32",
+      "unit": "",
+      "applies_to": "d_model=256",
+      "experiment_ids": [
+        "ATTN-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (C)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S114",
+      "name": "model dimension",
+      "value": "1024",
+      "unit": "",
+      "applies_to": "d_model=1024",
+      "experiment_ids": [
+        "ATTN-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (C)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S115",
+      "name": "key dimension",
+      "value": "128",
+      "unit": "",
+      "applies_to": "d_model=1024",
+      "experiment_ids": [
+        "ATTN-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (C)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S116",
+      "name": "value dimension",
+      "value": "128",
+      "unit": "",
+      "applies_to": "d_model=1024",
+      "experiment_ids": [
+        "ATTN-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (C)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S117",
+      "name": "feedforward dimension",
+      "value": "1024",
+      "unit": "",
+      "applies_to": "d_ff=1024",
+      "experiment_ids": [
+        "ATTN-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (C)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S118",
+      "name": "feedforward dimension",
+      "value": "4096",
+      "unit": "",
+      "applies_to": "d_ff=4096",
+      "experiment_ids": [
+        "ATTN-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (C)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S119",
+      "name": "dropout",
+      "value": "0.0",
+      "unit": "",
+      "applies_to": "dropout=0.0",
+      "experiment_ids": [
+        "ATTN-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (D), checked by column"
+        }
+      ],
+      "condition_aliases": [
+        "Pdrop=0.0"
+      ]
+    },
+    {
+      "id": "ATTN-S120",
+      "name": "dropout",
+      "value": "0.2",
+      "unit": "",
+      "applies_to": "dropout=0.2",
+      "experiment_ids": [
+        "ATTN-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (D), checked by column"
+        }
+      ],
+      "condition_aliases": [
+        "Pdrop=0.2"
+      ]
+    },
+    {
+      "id": "ATTN-S121",
+      "name": "label smoothing",
+      "value": "0.0",
+      "unit": "",
+      "applies_to": "label smoothing=0.0",
+      "experiment_ids": [
+        "ATTN-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (D), checked by column"
+        }
+      ],
+      "condition_aliases": [
+        "epsilon_ls=0.0"
+      ]
+    },
+    {
+      "id": "ATTN-S122",
+      "name": "label smoothing",
+      "value": "0.2",
+      "unit": "",
+      "applies_to": "label smoothing=0.2",
+      "experiment_ids": [
+        "ATTN-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (D), checked by column"
+        }
+      ],
+      "condition_aliases": [
+        "epsilon_ls=0.2"
+      ]
+    },
+    {
+      "id": "ATTN-S123",
+      "name": "positional encoding",
+      "value": "sinusoidal",
+      "unit": "",
+      "applies_to": "base",
+      "experiment_ids": [
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§3.5 and Table 3 (E)"
+        },
+        {
+          "pdf_page": 9,
+          "locator": "§3.5 and Table 3 (E)"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S124",
+      "name": "positional encoding",
+      "value": "learned positional embeddings",
+      "unit": "",
+      "applies_to": "learned",
+      "experiment_ids": [
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 3 (E)"
+        }
+      ],
+      "condition_aliases": [
+        "learned positional embeddings"
+      ]
+    },
+    {
+      "id": "ATTN-S125",
+      "name": "normalization placement",
+      "value": "layer normalization after residual addition",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E01",
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "locator": "§3.1 Transformer architecture"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S126",
+      "name": "feedforward activation",
+      "value": "ReLU",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E01",
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§3.3–3.4"
+        }
+      ]
+    },
+    {
+      "id": "ATTN-S127",
+      "name": "embedding weight tying",
+      "value": "shared across embeddings and pre-softmax transformation",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ATTN-E01",
+        "ATTN-E02",
+        "ATTN-E03",
+        "ATTN-E04",
+        "ATTN-E05",
+        "ATTN-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§3.3–3.4"
+        }
+      ]
+    }
+  ]
+}

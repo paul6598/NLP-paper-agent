@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 def main():
-    out=Path('runs/smooth_action_20261117')
+    out=Path('runs/archive/smooth_action_20261117')
     metrics=json.loads((out/'metrics.json').read_text())
     ref=json.loads(Path('data/smooth_action/reference.json').read_text())
     lines=['# Smooth Action Chunking — 실제 OpenRouter 평가', '',

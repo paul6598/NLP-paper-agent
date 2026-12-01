@@ -1,6 +1,8 @@
 # 평가 기준 397개 전수 검토
 
-**반영 결과 · 기준 319개.** 아래 검토 제안에서 65개를 병합하고 15개를 제외했다. 다시 쓰는 과정에서 주소 효과와 이름 상호작용을 독립 결과로 나누고, Pixels or Positions의 파라미터 비용 비교를 추가해 317개에서 2개가 늘었다. 논문별 `evaluation_revised.jsonl`에서 변경된 항목과 기존 ID를 확인할 수 있고, `scorecard.json`에는 새 기준이 적용됐다. 기존 평가 결과의 기준은 논문별 `archive/scorecard_before_criteria_audit.json`에서 확인할 수 있다.
+이 문서는 검토 당시 12편의 기록이다. 최신 대상과 수는 평가 데이터 목록에 있다. [현재 평가 데이터](README.md)
+
+**당시 반영 결과 · 기준 319개.** 아래 검토 제안에서 65개를 병합하고 15개를 제외했다. 다시 쓰는 과정에서 주소 효과와 이름 상호작용을 독립 결과로 나누고, Pixels or Positions의 파라미터 비용 비교를 추가해 317개에서 2개가 늘었다. 논문별 `evaluation_revised.jsonl`에서 변경된 항목과 기존 ID를 확인할 수 있고, `scorecard.json`에는 새 기준이 적용됐다. 기존 평가 결과의 기준은 논문별 `archive/scorecard_before_criteria_audit.json`에서 확인할 수 있다.
 
 EPV-E05는 현재 실험 발견 목록에 잠정 유지했다. 원문이 요약한 민감도 결과와 역할은 평가할 수 있으며, 구체 값이나 절차가 없는 재현 설정은 이 실험의 분모에서 제외한다. 아래 표는 수정 전 기준 397개에 대한 검토 기록이다.
 
@@ -475,7 +477,7 @@ Soccer-CLIP은 기존 판본 바인딩 문제가 남아 있다. 아래 평가는
 <a id="soccerclip"></a>
 ## Soccer-CLIP
 
-[원래 문항](soccerclip/evaluation_draft.jsonl) · [실험 목록](soccerclip/inventory_reference.json)
+[당시 문항](https://github.com/paul6598/NLP-paper-agent/blob/ed5d164/data/soccerclip/evaluation_draft.jsonl) · [당시 실험 목록](https://github.com/paul6598/NLP-paper-agent/blob/ed5d164/data/soccerclip/inventory_reference.json)
 
 | ID | 기능 | 적용 실험 | 원래 조건 | 근거 위치 | 판정 및 이유 |
 |---|---|---|---|---|---|

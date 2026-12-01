@@ -1,0 +1,470 @@
+{
+  "paper_summary": "본 문서는 SoccerNet-GAR 데이터셋을 소개하고, 동영상(픽셀)과 선수 추적(포지션) 모달리티를 동기화된 조건에서 비교하는 실험들을 포함한다. 주요 비교(Table 2)와 추적 모델의 설계 선택에 대한 아블레이션(Table 3~6, Figure 5)이 독립적 실험으로 식별된다.",
+  "experiments": [
+    {
+      "question": "추적 기반 모델과 동영상 기반 모델의 그룹 활동 인식 성능 및 효율성을 동일한 프로토콜 하에서 비교할 때 어떤 차이가 있는가?",
+      "comparison": "tracking_vs_video_main",
+      "evidence_ids": [
+        "p006_b009",
+        "p006_b000",
+        "p006_b001",
+        "p006_b002",
+        "p006_b005",
+        "p006_b012"
+      ],
+      "design": {
+        "anchor_id": "p006_b009",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "추적(GIN + MaxPool + Positional edges)",
+          "동영상(VideoMAEv2-Base 미세조정)"
+        ],
+        "evaluation_units": [
+          "SoccerNet-GAR 테스트 매치 분할(10개 매치, 13,689 이벤트)"
+        ],
+        "protocol": "동일한 데이터 분할, 교차 엔트로피 손실, 클래스당 에포크당 4,000개 가중 랜덤 샘플링, 균형 정확도와 매크로 F1 보고. 추적 결과는 5개 랜덤 시드 평균±표준편차, 동영상 결과는 단일 실행."
+      },
+      "result_evidence": [
+        {
+          "label": "추적 모델 균형 정확도",
+          "role": "outcome",
+          "pages": [
+            6,
+            6
+          ]
+        },
+        {
+          "label": "추적 모델 매크로 F1",
+          "role": "outcome",
+          "pages": [
+            6,
+            6
+          ]
+        },
+        {
+          "label": "동영상 모델 균형 정확도",
+          "role": "outcome",
+          "pages": [
+            6,
+            6
+          ]
+        },
+        {
+          "label": "동영상 모델 매크로 F1",
+          "role": "outcome",
+          "pages": [
+            6,
+            6
+          ]
+        },
+        {
+          "label": "파라미터 수(180K vs 86.3M) 및 학습 시간(4 vs 28 GPU 시간)",
+          "role": "outcome",
+          "pages": [
+            6,
+            6
+          ]
+        },
+        {
+          "label": "클래스별 혼동 행렬 및 균형 정확도/매크로 F1(Figure 4)",
+          "role": "supporting_view",
+          "pages": [
+            7,
+            7
+          ]
+        },
+        {
+          "label": "파라미터 수 대비 균형 정확도 산점도(Figure 5)",
+          "role": "supporting_view",
+          "pages": [
+            8,
+            8
+          ]
+        }
+      ],
+      "setup_pages": [
+        5,
+        5,
+        6,
+        6
+      ],
+      "visual_pages": [
+        6,
+        7,
+        8
+      ],
+      "source_questions": [
+        "추적 기반 모델과 동영상 기반 모델의 그룹 활동 인식 성능 및 효율성을 동일한 프로토콜 하에서 비교할 때 어떤 차이가 있는가?"
+      ],
+      "result_pages": [
+        6,
+        7,
+        8
+      ],
+      "experiment_id": "E001"
+    },
+    {
+      "question": "동영상 백본 아키텍처(VideoMAE-B vs VideoMAEv2-B)와 학습 방식(고정 vs 미세조정)이 성능에 미치는 영향은 무엇인가?",
+      "comparison": "video_backbone_ablation",
+      "evidence_ids": [
+        "p006_b011",
+        "p006_b003",
+        "p006_b004",
+        "p006_b006"
+      ],
+      "design": {
+        "anchor_id": "p006_b011",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "VideoMAE-B 고정",
+          "VideoMAE-B 미세조정",
+          "VideoMAEv2-B 고정",
+          "VideoMAEv2-B 미세조정"
+        ],
+        "evaluation_units": [
+          "SoccerNet-GAR 검증/테스트 분할"
+        ],
+        "protocol": "Table 3 아블레이션. 동일 데이터 프로토콜, 두 백본 × 두 학습 체제. 균형 정확도와 매크로 F1 보고."
+      },
+      "result_evidence": [
+        {
+          "label": "VideoMAE-B 고정: 34.6% 균형 정확도, 20.6% 매크로 F1",
+          "role": "outcome",
+          "pages": [
+            6,
+            6
+          ]
+        },
+        {
+          "label": "VideoMAE-B 미세조정: 55.2% 균형 정확도, 49.4% 매크로 F1",
+          "role": "outcome",
+          "pages": [
+            6,
+            6
+          ]
+        },
+        {
+          "label": "VideoMAEv2-B 고정: 49.3% 균형 정확도, 30.7% 매크로 F1",
+          "role": "outcome",
+          "pages": [
+            6,
+            6
+          ]
+        },
+        {
+          "label": "VideoMAEv2-B 미세조정: 60.9% 균형 정확도, 50.1% 매크로 F1",
+          "role": "outcome",
+          "pages": [
+            6,
+            6
+          ]
+        },
+        {
+          "label": "미세조정 이득(VideoMAE-B +20.6 pp, VideoMAEv2-B +11.6 pp)",
+          "role": "outcome",
+          "pages": [
+            6,
+            6
+          ]
+        }
+      ],
+      "setup_pages": [
+        5,
+        6
+      ],
+      "visual_pages": [
+        6
+      ],
+      "source_questions": [
+        "동영상 백본 아키텍처(VideoMAE-B vs VideoMAEv2-B)와 학습 방식(고정 vs 미세조정)이 성능에 미치는 영향은 무엇인가?"
+      ],
+      "result_pages": [
+        6
+      ],
+      "experiment_id": "E002"
+    },
+    {
+      "question": "그래프 컨볼루션 연산자(GIN, GraphConv, EdgeConv, GATv2, GEN, GraphSAGE)가 추적 기반 모델 성능에 미치는 영향은 무엇인가?",
+      "comparison": "graph_layer_ablation",
+      "evidence_ids": [
+        "p006_b011",
+        "p007_b017",
+        "p007_b018",
+        "p007_b019",
+        "p007_b020",
+        "p006_b012"
+      ],
+      "design": {
+        "anchor_id": "p006_b011",
+        "separate_comparison": "graph_layer_vs_temporal_and_edge",
+        "varied_conditions": [
+          "GraphConv",
+          "EdgeConv",
+          "GATv2",
+          "GIN",
+          "GEN",
+          "GraphSAGE"
+        ],
+        "evaluation_units": [
+          "SoccerNet-GAR 테스트 분할, 5개 랜덤 시드"
+        ],
+        "protocol": "Table 4 아블레이션. 모든 모델은 MaxPool 시간 집계와 포지션얼 에지 사용, 20층 DeepGCN. 평균±표준편차 보고."
+      },
+      "result_evidence": [
+        {
+          "label": "GraphConv: 76.3±1.1% 균형 정확도, 56.5±1.8% 매크로 F1, 174K 파라미터",
+          "role": "outcome",
+          "pages": [
+            7,
+            7
+          ]
+        },
+        {
+          "label": "EdgeConv: 55.6±12.1% 균형 정확도, 35.3±11.9% 매크로 F1, 174K 파라미터",
+          "role": "outcome",
+          "pages": [
+            7,
+            7
+          ]
+        },
+        {
+          "label": "GATv2: 61.8±5.4% 균형 정확도, 42.7±4.5% 매크로 F1, 177K 파라미터",
+          "role": "outcome",
+          "pages": [
+            7,
+            7
+          ]
+        },
+        {
+          "label": "GIN: 77.8±0.7% 균형 정확도, 57.0±0.9% 매크로 F1, 180K 파라미터",
+          "role": "outcome",
+          "pages": [
+            7,
+            7
+          ]
+        },
+        {
+          "label": "GEN: 72.8±3.0% 균형 정확도, 54.7±3.1% 매크로 F1, 341K 파라미터",
+          "role": "outcome",
+          "pages": [
+            7,
+            7
+          ]
+        },
+        {
+          "label": "GraphSAGE: 75.9±1.1% 균형 정확도, 56.9±1.7% 매크로 F1, 421K 파라미터",
+          "role": "outcome",
+          "pages": [
+            7,
+            7
+          ]
+        }
+      ],
+      "setup_pages": [
+        5,
+        6,
+        7
+      ],
+      "visual_pages": [
+        7
+      ],
+      "source_questions": [
+        "그래프 컨볼루션 연산자(GIN, GraphConv, EdgeConv, GATv2, GEN, GraphSAGE)가 추적 기반 모델 성능에 미치는 영향은 무엇인가?"
+      ],
+      "result_pages": [
+        7
+      ],
+      "experiment_id": "E003"
+    },
+    {
+      "question": "그래프 에지 연결 방식(포지션얼, 완전 연결, 거리 기반, KNN, 볼 중심 변형, 에지 없음)이 추적 모델 성능에 미치는 영향은 무엇인가?",
+      "comparison": "edge_connectivity_ablation",
+      "evidence_ids": [
+        "p007_b027",
+        "p007_b020",
+        "p007_b021",
+        "p007_b028"
+      ],
+      "design": {
+        "anchor_id": "p007_b027",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "No Edges",
+          "Fully Connected",
+          "Ball Distance (r=20m)",
+          "Ball KNN (k=8)",
+          "Distance (r=15m)",
+          "KNN (k=8)",
+          "Positional"
+        ],
+        "evaluation_units": [
+          "SoccerNet-GAR 테스트 분할, 5개 랜덤 시드"
+        ],
+        "protocol": "Table 5 아블레이션. 모든 모델은 GIN 백본과 MaxPool 시간 집계 사용. 평균±표준편차 보고."
+      },
+      "result_evidence": [
+        {
+          "label": "No Edges: 68.9±2.7% 균형 정확도, 47.0±3.1% 매크로 F1",
+          "role": "outcome",
+          "pages": [
+            7,
+            7
+          ]
+        },
+        {
+          "label": "Fully Connected: 71.4±2.4% 균형 정확도, 49.8±1.6% 매크로 F1",
+          "role": "outcome",
+          "pages": [
+            7,
+            7
+          ]
+        },
+        {
+          "label": "Ball Distance (r=20m): 68.6±1.0% 균형 정확도, 45.3±1.3% 매크로 F1",
+          "role": "outcome",
+          "pages": [
+            7,
+            7
+          ]
+        },
+        {
+          "label": "Ball KNN (k=8): 67.0±0.9% 균형 정확도, 45.9±1.0% 매크로 F1",
+          "role": "outcome",
+          "pages": [
+            7,
+            7
+          ]
+        },
+        {
+          "label": "Distance (r=15m): 68.0±1.1% 균형 정확도, 45.4±1.3% 매크로 F1",
+          "role": "outcome",
+          "pages": [
+            7,
+            7
+          ]
+        },
+        {
+          "label": "KNN (k=8): 66.7±1.4% 균형 정확도, 46.4±1.6% 매크로 F1",
+          "role": "outcome",
+          "pages": [
+            7,
+            7
+          ]
+        },
+        {
+          "label": "Positional: 77.8±0.7% 균형 정확도, 57.0±0.9% 매크로 F1",
+          "role": "outcome",
+          "pages": [
+            7,
+            7
+          ]
+        }
+      ],
+      "setup_pages": [
+        5,
+        6,
+        7
+      ],
+      "visual_pages": [
+        7
+      ],
+      "source_questions": [
+        "그래프 에지 연결 방식(포지션얼, 완전 연결, 거리 기반, KNN, 볼 중심 변형, 에지 없음)이 추적 모델 성능에 미치는 영향은 무엇인가?"
+      ],
+      "result_pages": [
+        7
+      ],
+      "experiment_id": "E004"
+    },
+    {
+      "question": "시간 집계 전략(AvgPool, MaxPool, Attention, TCN, BiLSTM)이 추적 모델 성능과 파라미터 효율성에 미치는 영향은 무엇인가?",
+      "comparison": "temporal_aggregation_ablation",
+      "evidence_ids": [
+        "p008_b018",
+        "p007_b023",
+        "p007_b024",
+        "p007_b025",
+        "p007_b026",
+        "p008_b026"
+      ],
+      "design": {
+        "anchor_id": "p008_b018",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "AvgPool",
+          "MaxPool",
+          "Attention",
+          "TCN",
+          "BiLSTM"
+        ],
+        "evaluation_units": [
+          "SoccerNet-GAR 테스트 분할, 5개 랜덤 시드"
+        ],
+        "protocol": "Table 6 아블레이션. 모든 모델은 GIN 백본과 포지션얼 에지 사용, 4.5초 관측 창. 평균±표준편차 보고."
+      },
+      "result_evidence": [
+        {
+          "label": "AvgPool: 66.6±0.9% 균형 정확도, 42.5±1.5% 매크로 F1, 180K 파라미터",
+          "role": "outcome",
+          "pages": [
+            7,
+            7
+          ]
+        },
+        {
+          "label": "MaxPool: 77.8±0.7% 균형 정확도, 57.0±0.9% 매크로 F1, 180K 파라미터",
+          "role": "outcome",
+          "pages": [
+            7,
+            7
+          ]
+        },
+        {
+          "label": "Attention: 77.3±0.9% 균형 정확도, 58.3±1.2% 매크로 F1, 197K 파라미터",
+          "role": "outcome",
+          "pages": [
+            7,
+            7
+          ]
+        },
+        {
+          "label": "TCN: 75.5±0.3% 균형 정확도, 58.4±0.6% 매크로 F1, 205K 파라미터",
+          "role": "outcome",
+          "pages": [
+            7,
+            7
+          ]
+        },
+        {
+          "label": "BiLSTM: 75.3±2.6% 균형 정확도, 57.9±1.0% 매크로 F1, 350K 파라미터",
+          "role": "outcome",
+          "pages": [
+            7,
+            7
+          ]
+        }
+      ],
+      "setup_pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "visual_pages": [
+        7,
+        8
+      ],
+      "source_questions": [
+        "시간 집계 전략(AvgPool, MaxPool, Attention, TCN, BiLSTM)이 추적 모델 성능과 파라미터 효율성에 미치는 영향은 무엇인가?"
+      ],
+      "result_pages": [
+        7
+      ],
+      "experiment_id": "E005"
+    }
+  ],
+  "limitations": [
+    "부록(appendix)에 독립적으로 실행된 추가 실험이나 휴먼 연구, 직접 표현 분석이 텍스트에 명시되지 않아 누락 가능성 있음. Figure 4의 클래스별 결과와 Figure 5의 파라미터-정확도 산점도는 Table 2 및 아블레이션과 동일한 실행에서 파생된 보조 뷰로 처리함."
+  ],
+  "unattached_supporting_evidence": []
+}

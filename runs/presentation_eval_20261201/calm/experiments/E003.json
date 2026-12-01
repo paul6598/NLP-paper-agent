@@ -1,0 +1,182 @@
+{
+  "experiment": {
+    "question": "Does CALM achieve higher perceived generation accuracy than ASE in a human user study?",
+    "comparison": "CALM vs ASE controllability via human rater accuracy",
+    "evidence_ids": [
+      "p006_b020"
+    ],
+    "design": {
+      "anchor_id": "p006_b020",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "CALM",
+        "ASE"
+      ],
+      "evaluation_units": [
+        "human rater judgments"
+      ],
+      "protocol": "Present raters with 40 reference motions and 3 generated motions per reference for each model; ask raters to classify generated motion as similar or not to the reference; report percentage of accurate generations."
+    },
+    "result_evidence": [
+      {
+        "label": "User study accuracy: CALM 78% vs ASE 35%",
+        "role": "outcome",
+        "pages": [
+          6
+        ]
+      }
+    ],
+    "setup_pages": [
+      6
+    ],
+    "visual_pages": [
+      6
+    ],
+    "source_questions": [
+      "Does CALM achieve higher perceived generation accuracy than ASE in a human user study?"
+    ],
+    "result_pages": [
+      6
+    ],
+    "experiment_id": "E003"
+  },
+  "status": "finished",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "CALM enables better control over generated motions compared to ASE, increasing accuracy of perceived generation from 35% to 78%",
+        "evidence_ids": [
+          "p006_b020",
+          "p006_b004"
+        ],
+        "interpretation": "The user study result directly supports the claim: CALM 78% vs ASE 35% accuracy in human rater classification of generated motion similarity to reference.",
+        "result": "CALM 78%, ASE 35%"
+      }
+    ],
+    "conditions": "CALM vs ASE",
+    "evidence_ids": [
+      "p006_b020",
+      "p006_b004"
+    ],
+    "experiment_id": "E003",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p006_b020"
+        ],
+        "interpretation": "The paper does not report the number of human raters, inter-rater agreement, or statistical significance for the user study.",
+        "observation": "Only aggregate accuracy percentages (78% vs 35%) are reported."
+      }
+    ],
+    "key_results": "CALM achieved 78% perceived generation accuracy versus ASE 35% in the human user study, a 43 percentage point difference favoring CALM.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p006_b020",
+          "p006_b004"
+        ],
+        "metric": "Generation accuracy (Controllability)",
+        "result": "CALM 78%; ASE 35%"
+      }
+    ],
+    "metrics": [
+      "percentage of accurate generations"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        6
+      ],
+      "query": "user study rater count or statistical details",
+      "reason": "No further tool needed; all requested evidence is present on page 6.",
+      "tool": "finish"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b020"
+        ],
+        "name": "Reference motions per model",
+        "unit": "",
+        "value": "40"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b020"
+        ],
+        "name": "Generations per reference",
+        "unit": "",
+        "value": "3"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b020"
+        ],
+        "name": "Rater classification task",
+        "unit": "",
+        "value": "classify generated motion as similar or not to reference"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b020"
+        ],
+        "name": "Textual description source",
+        "unit": "",
+        "value": "Juravsky et al. [2022]"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b020",
+          "p006_b004"
+        ],
+        "name": "Metric",
+        "unit": "%",
+        "value": "percentage of accurate generations"
+      },
+      {
+        "applies_to": "CALM",
+        "evidence_ids": [
+          "p006_b004",
+          "p006_b020"
+        ],
+        "name": "Model",
+        "unit": "",
+        "value": "CALM"
+      },
+      {
+        "applies_to": "ASE",
+        "evidence_ids": [
+          "p006_b004",
+          "p006_b020"
+        ],
+        "name": "Model",
+        "unit": "",
+        "value": "ASE"
+      }
+    ],
+    "summary": "In the human user study on page 6, CALM achieved 78% perceived generation accuracy compared to ASE's 35%, supporting the claim that CALM enables better control over generated motions. The study presented raters with 40 reference motions and 3 generations per reference for each model, asking raters to classify generated motion as similar or not to the reference using textual descriptions from Juravsky et al. [2022].",
+    "unresolved": [
+      "Number of human raters not reported",
+      "Inter-rater agreement not reported",
+      "Statistical significance not reported"
+    ]
+  },
+  "text_coverage_pages": [
+    6
+  ],
+  "image_ids": [
+    "image:page_006"
+  ],
+  "tool_history": []
+}

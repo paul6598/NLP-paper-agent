@@ -1,0 +1,328 @@
+{
+  "paper_summary": "Transformer (Attention Is All You Need): 두 WMT 2014 기계 번역 작업(EN-DE, EN-FR)에서 순 어텐션 인코더-디코더를 평가. Table 2는 기존 모델과의 주 비교, Table 3는 Section 6.2 아키텍처 변형 비교(개발 세트 newstest2013). 부록 시각화나 별도 인간/학습 평가자 연구는 제공된 본문 텍스트에 없음.",
+  "experiments": [
+    {
+      "question": "Transformer가 기존 최신 기계 번역 모델(단일 모델 및 앙상블)보다 번역 품질(BLEU)과 학습 비용(FLOPs)에서 우수한가?",
+      "comparison": "Transformer(base, big) vs 기존 최신 모델(ByteNet, Deep-Att+PosUnk, GNMT+RL, ConvS2S, MoE 및 해당 앙상블)",
+      "evidence_ids": [
+        "p008_b000",
+        "p008_b001",
+        "p008_b002",
+        "p008_b003",
+        "p008_b004",
+        "p008_b005",
+        "p008_b006",
+        "p008_b007",
+        "p008_b008",
+        "p008_b009",
+        "p008_b010",
+        "p008_b011",
+        "p008_b012",
+        "p008_b013",
+        "p008_b014",
+        "p008_b015",
+        "p008_b016",
+        "p008_b017",
+        "p008_b018"
+      ],
+      "design": {
+        "anchor_id": "p008_b000",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "모델 아키텍처(기존 최신 모델 vs Transformer base/big)"
+        ],
+        "evaluation_units": [
+          "WMT 2014 newstest2014 EN-DE 테스트 세트",
+          "WMT 2014 newstest2014 EN-FR 테스트 세트"
+        ],
+        "protocol": "Table 2에 나열된 각 모델을 해당 테스트 세트에서 BLEU로 평가하고, 학습 시간 × GPU 수 × GPU 단정밀도 추산 성능으로 학습 비용(FLOPs)을 산정. Transformer는 빔 서치(빔 크기 4, 길이 패널티 α=0.6), 최대 출력 길이 입력 길이+50, 체크포인트 평균화(베이스 마지막 5개, 빅 마지막 20개) 적용. 개발 세트에서 하이퍼파라미터 선택."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 2 BLEU 및 학습 비용 비교(전체 모델 행)",
+          "role": "outcome",
+          "pages": [
+            8
+          ]
+        }
+      ],
+      "setup_pages": [
+        8
+      ],
+      "visual_pages": [
+        8
+      ],
+      "source_questions": [
+        "Transformer가 기존 최신 기계 번역 모델(단일 모델 및 앙상블)보다 번역 품질(BLEU)과 학습 비용(FLOPs)에서 우수한가?"
+      ],
+      "result_pages": [
+        8
+      ],
+      "experiment_id": "E001"
+    },
+    {
+      "question": "Transformer 구성 요소(어텐션 헤드 수/차원, 인코더-디코더 층 수 N, FFN 크기, 드롭아웃, 라벨 스무딩, 위치 인코딩 유형)가 EN-DE 개발 세트 BLEU에 미치는 개별 효과는?",
+      "comparison": "Table 3 아키텍처 변형 행들 vs 베이스 모델(동일 개발 세트 newstest2013, 빔 서치, 체크포인트 평균화 없음)",
+      "evidence_ids": [
+        "p008_b019",
+        "p008_b020",
+        "p008_b021",
+        "p009_b000",
+        "p009_b001",
+        "p009_b002",
+        "p009_b003",
+        "p009_b004",
+        "p009_b005",
+        "p009_b006",
+        "p009_b007",
+        "p009_b008",
+        "p009_b009",
+        "p009_b010"
+      ],
+      "design": {
+        "anchor_id": "p008_b019",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "Table 3 행 (A) 헤드 수 h 및 dk/dv(계산량 고정)",
+          "Table 3 행 (B) 어텐션 키 크기 dk",
+          "Table 3 행 (C) 인코더-디코더 층 수 N",
+          "Table 3 행 (D) 드롭아웃 Pdrop 및 라벨 스무딩 εls",
+          "Table 3 행 (E) 학습된 위치 임베딩 vs 사인usoidal 위치 인코딩"
+        ],
+        "evaluation_units": [
+          "WMT 2014 EN-DE 개발 세트 newstest2013(per-wordpiece PPL, BLEU)"
+        ],
+        "protocol": "베이스 모델에서 한 요인씩 변경하여 newstest2013에서 평가. 빔 서치 사용(6.1절과 동일)하되 체크포인트 평균화는 미적용. Table 3에 미기재 값은 베이스 모델과 동일."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 3 행 (A): 헤드 수/차원 변형 BLEU(24.9~25.8)",
+          "role": "outcome",
+          "pages": [
+            9
+          ]
+        },
+        {
+          "label": "Table 3 행 (B): dk 축소 시 BLEU 하락(25.8→25.1)",
+          "role": "outcome",
+          "pages": [
+            9
+          ]
+        },
+        {
+          "label": "Table 3 행 (C): 층 수 N 증가 시 BLEU 향상(25.3→26.0)",
+          "role": "outcome",
+          "pages": [
+            9
+          ]
+        },
+        {
+          "label": "Table 3 행 (D): 드롭아웃/라벨 스무딩 제거 시 BLEU 하락(25.8→24.6/25.3)",
+          "role": "outcome",
+          "pages": [
+            9
+          ]
+        },
+        {
+          "label": "Table 3 행 (E): 학습된 위치 인코딩 vs 사인usoidal, 거의 동일한 BLEU(25.7 vs 25.8)",
+          "role": "outcome",
+          "pages": [
+            9
+          ]
+        },
+        {
+          "label": "Table 3 base 및 big 모델 BLEU(25.8, 26.4)와 params/학습 스텝",
+          "role": "supporting_view",
+          "pages": [
+            9
+          ]
+        }
+      ],
+      "setup_pages": [
+        8,
+        9
+      ],
+      "visual_pages": [
+        9
+      ],
+      "source_questions": [
+        "Transformer 구성 요소(어텐션 헤드 수/차원, 인코더-디코더 층 수 N, FFN 크기, 드롭아웃, 라벨 스무딩, 위치 인코딩 유형)가 EN-DE 개발 세트 BLEU에 미치는 개별 효과는?"
+      ],
+      "result_pages": [
+        9
+      ],
+      "experiment_id": "E002"
+    },
+    {
+      "question": "Transformer가 기존 모델보다 병렬화 가능하고 학습 시간이 짧은가(실측 학습 시간/비용)?",
+      "comparison": "Transformer(base, big) vs 기존 모델의 학습 시간 및 GPU 일수(실측 프로토콜)",
+      "evidence_ids": [
+        "p007_b007",
+        "p007_b008",
+        "p008_b014",
+        "p008_b015",
+        "p008_b016",
+        "p008_b017",
+        "p008_b018"
+      ],
+      "design": {
+        "anchor_id": "p007_b007",
+        "separate_comparison": "실측 학습 시간/비용 비교(Table 2의 FLOPs 추정과는 별도 설계)",
+        "varied_conditions": [
+          "모델 크기(base vs big)"
+        ],
+        "evaluation_units": [
+          "8 NVIDIA P100 GPU 한 대 머신"
+        ],
+        "protocol": "베이스 모델: 100,000 스텝(약 12시간), 스텝당 약 0.4초. 빅 모델: 300,000 스텝(3.5일), 스텝당 1.0초. Table 2의 FLOPs는 학습 시간 × GPU 수 × GPU 지속 단정밀도 성능(K80 2.8, K40 3.7, M40 6.0, P100 9.5 TFLOPS)으로 추정(별도 계산이 아닌 실측 기반 설계)."
+      },
+      "result_evidence": [
+        {
+          "label": "베이스 12시간/8 P100, 빅 3.5일/8 P100; 스텝 시간 0.4초 vs 1.0초",
+          "role": "outcome",
+          "pages": [
+            7
+          ]
+        },
+        {
+          "label": "Table 2 학습 비용(FLOPs) 열과 본문 '훈련 비용의 극히 일부' 주장",
+          "role": "supporting_view",
+          "pages": [
+            8
+          ]
+        }
+      ],
+      "setup_pages": [
+        7,
+        8
+      ],
+      "visual_pages": [
+        8
+      ],
+      "source_questions": [
+        "Transformer가 기존 모델보다 병렬화 가능하고 학습 시간이 짧은가(실측 학습 시간/비용)?"
+      ],
+      "result_pages": [
+        7,
+        8
+      ],
+      "experiment_id": "E003"
+    },
+    {
+      "question": "사인usoidal 위치 인코딩이 학습된 위치 임베딩과 거의 동일한 결과를 내는가?",
+      "comparison": "사인usoidal 위치 인코딩 vs 학습된 위치 임베딩[8](Table 3 행 E)",
+      "evidence_ids": [
+        "p006_b007",
+        "p009_b009",
+        "p009_b010"
+      ],
+      "design": {
+        "anchor_id": "p006_b007",
+        "separate_comparison": "위치 인코딩 유형만 다름(나머지 설정은 베이스와 동일)",
+        "varied_conditions": [
+          "위치 인코딩: 사인usoidal vs 학습된 임베딩"
+        ],
+        "evaluation_units": [
+          "WMT 2014 EN-DE 개발 세트 newstest2013(BLEU, PPL)"
+        ],
+        "protocol": "Table 3 행 (E)에서 위치 인코딩만 교체하고 나머지는 베이스 모델과 동일하게 유지하여 평가."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 3 행 (E): 학습된 위치 임베딩 BLEU 25.7, 사인usoidal 베이스 25.8(거의 동일)",
+          "role": "outcome",
+          "pages": [
+            9
+          ]
+        }
+      ],
+      "setup_pages": [
+        6,
+        9
+      ],
+      "visual_pages": [
+        9
+      ],
+      "source_questions": [
+        "사인usoidal 위치 인코딩이 학습된 위치 임베딩과 거의 동일한 결과를 내는가?"
+      ],
+      "result_pages": [
+        9
+      ],
+      "experiment_id": "E004"
+    },
+    {
+      "question": "Table 1의 층 유형별 복잡도/경로 길이 비교는 실측 실험인가?",
+      "comparison": "없음(이론적 복잡도 분석만, 실측 미수행)",
+      "evidence_ids": [
+        "p006_b000",
+        "p006_b001",
+        "p006_b013",
+        "p007_b000",
+        "p007_b001"
+      ],
+      "design": {
+        "anchor_id": "p006_b000",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "층 유형(self-attention, recurrent, convolutional, restricted self-attention)"
+        ],
+        "evaluation_units": [
+          "이론적 복잡도(O 표기), 순차 연산 수, 최대 경로 길이"
+        ],
+        "protocol": "실측 학습/평가 미수행. 수식 기반 복잡도 및 경로 길이 표만 제시(향후 연구로 제한적 어텐션 탐구 계획만 언급)."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 1: 층 유형별 복잡도/순차 연산/최대 경로 길이(이론 표기)",
+          "role": "outcome",
+          "pages": [
+            6
+          ]
+        }
+      ],
+      "setup_pages": [
+        6,
+        7
+      ],
+      "visual_pages": [
+        6
+      ],
+      "source_questions": [
+        "Table 1의 층 유형별 복잡도/경로 길이 비교는 실측 실험인가?"
+      ],
+      "result_pages": [
+        6
+      ],
+      "experiment_id": "E005"
+    },
+    {
+      "question": "어텐션 분포의 해석 가능성 예시는 부록에 제시되는가?",
+      "comparison": "없음(제공된 본문 텍스트에 부록 시각화/실측 결과 미포함)",
+      "evidence_ids": [
+        "p007_b002"
+      ],
+      "design": {
+        "anchor_id": "p007_b002",
+        "separate_comparison": "",
+        "varied_conditions": [],
+        "evaluation_units": [],
+        "protocol": "본문에서 '부록에 예시 제시'라고만 언급할 뿐, 제공된 페이지(1~11)에는 부록 어텐션 시각화나 독립 실측 비교가 포함되지 않음."
+      },
+      "result_evidence": [],
+      "setup_pages": [
+        7
+      ],
+      "visual_pages": [],
+      "source_questions": [
+        "어텐션 분포의 해석 가능성 예시는 부록에 제시되는가?"
+      ],
+      "result_pages": [],
+      "experiment_id": "E006"
+    }
+  ],
+  "limitations": [
+    "제공된 텍스트는 본문과 참조문헌까지만 포함하고 실제 부록(어텐션 시각화 등)은 누락되어 부록 내 독립 실측 비교 여부를 확인할 수 없음. Table 3의 행/열 정렬이 텍스트에서 일부 모호하여 개별 변형 행의 정확한 N/dmodel/dff 값은 이미지 확인이 필요할 수 있음. 인간 평가, 학습된 평가자 비교, 직접 표현 분석, 별도 타이밍 벤치마크는 제공된 텍스트에 없음."
+  ],
+  "unattached_supporting_evidence": []
+}

@@ -1,0 +1,1453 @@
+{
+  "scope": "reported-settings-v1",
+  "annotation_status": "assistant_draft",
+  "end_to_end": {
+    "tp": 19,
+    "fp": 94,
+    "fn": 187,
+    "precision": 0.168141592920354,
+    "recall": 0.09223300970873786,
+    "f1": 0.11912225705329153
+  },
+  "matched_experiments": {
+    "tp": 19,
+    "fp": 94,
+    "fn": 187,
+    "precision": 0.168141592920354,
+    "recall": 0.09223300970873786,
+    "f1": 0.11912225705329153
+  },
+  "rows": [
+    {
+      "gold_id": "PIXELS-E01",
+      "prediction_id": "E001",
+      "status": "finished",
+      "matched": [
+        {
+          "setting_id": "PIXELS-S011",
+          "prediction": {
+            "applies_to": "추적(GIN + MaxPool + Positional edges)",
+            "evidence_ids": [
+              "p005_b013"
+            ],
+            "name": "Node feature dimension",
+            "unit": "",
+            "value": "8"
+          }
+        },
+        {
+          "setting_id": "PIXELS-S012",
+          "prediction": {
+            "applies_to": "추적(GIN + MaxPool + Positional edges)",
+            "evidence_ids": [
+              "p005_b013"
+            ],
+            "name": "Node embedding dimension",
+            "unit": "",
+            "value": "128"
+          }
+        },
+        {
+          "setting_id": "PIXELS-S022",
+          "prediction": {
+            "applies_to": "추적(GIN + MaxPool + Positional edges)",
+            "evidence_ids": [
+              "p005_b013"
+            ],
+            "name": "Optimizer",
+            "unit": "",
+            "value": "Adam"
+          }
+        },
+        {
+          "setting_id": "PIXELS-S023",
+          "prediction": {
+            "applies_to": "추적(GIN + MaxPool + Positional edges)",
+            "evidence_ids": [
+              "p005_b013"
+            ],
+            "name": "Learning rate",
+            "unit": "",
+            "value": "10^-3"
+          }
+        },
+        {
+          "setting_id": "PIXELS-S024",
+          "prediction": {
+            "applies_to": "추적(GIN + MaxPool + Positional edges)",
+            "evidence_ids": [
+              "p005_b013"
+            ],
+            "name": "Scheduler",
+            "unit": "",
+            "value": "ReduceLROnPlateau"
+          }
+        },
+        {
+          "setting_id": "PIXELS-S025",
+          "prediction": {
+            "applies_to": "추적(GIN + MaxPool + Positional edges)",
+            "evidence_ids": [
+              "p005_b013"
+            ],
+            "name": "Batch size",
+            "unit": "",
+            "value": "32"
+          }
+        },
+        {
+          "setting_id": "PIXELS-S032",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p005_b013",
+              "p006_b007"
+            ],
+            "name": "Weighted random sampling per class per epoch",
+            "unit": "samples",
+            "value": "4,000"
+          }
+        },
+        {
+          "setting_id": "PIXELS-S049",
+          "prediction": {
+            "applies_to": "추적(GIN + MaxPool + Positional edges)",
+            "evidence_ids": [
+              "p005_b013",
+              "p006_b009"
+            ],
+            "name": "Temporal aggregation",
+            "unit": "",
+            "value": "MaxPool"
+          }
+        },
+        {
+          "setting_id": "PIXELS-S050",
+          "prediction": {
+            "applies_to": "추적(GIN + MaxPool + Positional edges)",
+            "evidence_ids": [
+              "p005_b013",
+              "p006_b009"
+            ],
+            "name": "Edge connectivity",
+            "unit": "",
+            "value": "positional role-based"
+          }
+        },
+        {
+          "setting_id": "PIXELS-S099",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p005_b009",
+              "p006_b007",
+              "p006_b008"
+            ],
+            "name": "Loss function",
+            "unit": "",
+            "value": "Cross-entropy"
+          }
+        },
+        {
+          "setting_id": "PIXELS-S100",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b007"
+            ],
+            "name": "Gradient clipping max norm",
+            "unit": "",
+            "value": "1.0"
+          }
+        }
+      ],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b007"
+          ],
+          "name": "Data augmentation for tracking",
+          "unit": "",
+          "value": "team flip, spatial flips, temporal jittering"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b007"
+          ],
+          "name": "Data augmentation for video",
+          "unit": "",
+          "value": "horizontal flip, color jitter"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b007"
+          ],
+          "name": "Primary metrics",
+          "unit": "",
+          "value": "balanced accuracy, macro F1"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013",
+            "p006_b009"
+          ],
+          "name": "Hardware",
+          "unit": "",
+          "value": "single V100 GPU"
+        },
+        {
+          "applies_to": "추적(GIN + MaxPool + Positional edges)",
+          "evidence_ids": [
+            "p005_b013",
+            "p006_b009"
+          ],
+          "name": "Backbone",
+          "unit": "",
+          "value": "20-layer DeepGCN with GIN layers"
+        },
+        {
+          "applies_to": "추적(GIN + MaxPool + Positional edges)",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "Classifier",
+          "unit": "",
+          "value": "two-layer MLP (hidden 256, output 10)"
+        },
+        {
+          "applies_to": "추적(GIN + MaxPool + Positional edges)",
+          "evidence_ids": [
+            "p006_b000",
+            "p006_b001",
+            "p006_b002"
+          ],
+          "name": "Parameters",
+          "unit": "",
+          "value": "180K"
+        },
+        {
+          "applies_to": "추적(GIN + MaxPool + Positional edges)",
+          "evidence_ids": [
+            "p006_b009",
+            "p006_b012"
+          ],
+          "name": "Random seeds",
+          "unit": "",
+          "value": "5 (mean ± std reported)"
+        },
+        {
+          "applies_to": "동영상(VideoMAEv2-Base 미세조정)",
+          "evidence_ids": [
+            "p005_b013",
+            "p006_b000",
+            "p006_b001",
+            "p006_b002"
+          ],
+          "name": "Backbone",
+          "unit": "",
+          "value": "VideoMAEv2-Base"
+        },
+        {
+          "applies_to": "동영상(VideoMAEv2-Base 미세조정)",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "Training regime",
+          "unit": "",
+          "value": "end-to-end finetuned"
+        },
+        {
+          "applies_to": "동영상(VideoMAEv2-Base 미세조정)",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "Classifier",
+          "unit": "",
+          "value": "two-layer MLP (hidden 512, output 10)"
+        },
+        {
+          "applies_to": "동영상(VideoMAEv2-Base 미세조정)",
+          "evidence_ids": [
+            "p006_b000",
+            "p006_b001",
+            "p006_b002"
+          ],
+          "name": "Parameters",
+          "unit": "",
+          "value": "86.3M"
+        },
+        {
+          "applies_to": "동영상(VideoMAEv2-Base 미세조정)",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "Optimizer",
+          "unit": "",
+          "value": "AdamW"
+        },
+        {
+          "applies_to": "동영상(VideoMAEv2-Base 미세조정)",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "Weight decay",
+          "unit": "",
+          "value": "10^-4"
+        },
+        {
+          "applies_to": "동영상(VideoMAEv2-Base 미세조정)",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "Batch size",
+          "unit": "",
+          "value": "8"
+        },
+        {
+          "applies_to": "동영상(VideoMAEv2-Base 미세조정)",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "Learning rate",
+          "unit": "",
+          "value": "5 × 10^-5"
+        },
+        {
+          "applies_to": "동영상(VideoMAEv2-Base 미세조정)",
+          "evidence_ids": [
+            "p006_b009",
+            "p006_b012"
+          ],
+          "name": "Random seeds",
+          "unit": "",
+          "value": "1 (single run)"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "PIXELS-S001",
+        "PIXELS-S002",
+        "PIXELS-S003",
+        "PIXELS-S004",
+        "PIXELS-S005",
+        "PIXELS-S006",
+        "PIXELS-S007",
+        "PIXELS-S008",
+        "PIXELS-S009",
+        "PIXELS-S010",
+        "PIXELS-S013",
+        "PIXELS-S014",
+        "PIXELS-S015",
+        "PIXELS-S016",
+        "PIXELS-S017",
+        "PIXELS-S018",
+        "PIXELS-S019",
+        "PIXELS-S020",
+        "PIXELS-S021",
+        "PIXELS-S026",
+        "PIXELS-S027",
+        "PIXELS-S028",
+        "PIXELS-S029",
+        "PIXELS-S030",
+        "PIXELS-S031",
+        "PIXELS-S033",
+        "PIXELS-S034",
+        "PIXELS-S035",
+        "PIXELS-S036",
+        "PIXELS-S037",
+        "PIXELS-S038",
+        "PIXELS-S039",
+        "PIXELS-S040",
+        "PIXELS-S041",
+        "PIXELS-S044",
+        "PIXELS-S045",
+        "PIXELS-S046",
+        "PIXELS-S047",
+        "PIXELS-S048",
+        "PIXELS-S101",
+        "PIXELS-S103"
+      ]
+    },
+    {
+      "gold_id": "PIXELS-E02",
+      "prediction_id": "E002",
+      "status": "finished",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b006",
+            "p006_b007",
+            "p006_b011"
+          ],
+          "name": "데이터셋 분할",
+          "unit": "",
+          "value": "SoccerNet-GAR 검증/테스트 분할"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b007"
+          ],
+          "name": "평가 지표",
+          "unit": "",
+          "value": "균형 정확도, 매크로 F1"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "클래스 가중치 랜덤 샘플링",
+          "unit": "샘플/클래스/에폭",
+          "value": "4,000"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b007"
+          ],
+          "name": "비디오 데이터 증강",
+          "unit": "",
+          "value": "수평 플립, 컬러 지터"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b007"
+          ],
+          "name": "그래디언트 클리핑",
+          "unit": "최대 노름",
+          "value": "1.0"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "옵티마이저",
+          "unit": "",
+          "value": "AdamW"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "가중치 감쇠",
+          "unit": "",
+          "value": "10^-4"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b000",
+            "p006_b003",
+            "p006_b004"
+          ],
+          "name": "클래서파이어",
+          "unit": "",
+          "value": "두 층 MLP (은닉 차원 512, 출력 차원 10)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b000"
+          ],
+          "name": "파라미터 수",
+          "unit": "M",
+          "value": "86.3M"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "GPU",
+          "unit": "",
+          "value": "단일 V100"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b007"
+          ],
+          "name": "실행 횟수",
+          "unit": "회",
+          "value": "단일 실행 (비디오 결과)"
+        },
+        {
+          "applies_to": "VideoMAE-B 고정",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "배치 크기",
+          "unit": "",
+          "value": "64"
+        },
+        {
+          "applies_to": "VideoMAE-B 고정",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "학습률",
+          "unit": "",
+          "value": "10^-4"
+        },
+        {
+          "applies_to": "VideoMAE-B 미세조정",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "배치 크기",
+          "unit": "",
+          "value": "16"
+        },
+        {
+          "applies_to": "VideoMAE-B 미세조정",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "학습률",
+          "unit": "",
+          "value": "10^-4"
+        },
+        {
+          "applies_to": "VideoMAEv2-B 고정",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "배치 크기",
+          "unit": "",
+          "value": "64"
+        },
+        {
+          "applies_to": "VideoMAEv2-B 고정",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "학습률",
+          "unit": "",
+          "value": "10^-4"
+        },
+        {
+          "applies_to": "VideoMAEv2-B 미세조정",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "배치 크기",
+          "unit": "",
+          "value": "8"
+        },
+        {
+          "applies_to": "VideoMAEv2-B 미세조정",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "학습률",
+          "unit": "",
+          "value": "5 × 10^-5"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "PIXELS-S001",
+        "PIXELS-S002",
+        "PIXELS-S003",
+        "PIXELS-S004",
+        "PIXELS-S005",
+        "PIXELS-S006",
+        "PIXELS-S007",
+        "PIXELS-S008",
+        "PIXELS-S009",
+        "PIXELS-S026",
+        "PIXELS-S027",
+        "PIXELS-S028",
+        "PIXELS-S029",
+        "PIXELS-S030",
+        "PIXELS-S031",
+        "PIXELS-S032",
+        "PIXELS-S033",
+        "PIXELS-S034",
+        "PIXELS-S035",
+        "PIXELS-S036",
+        "PIXELS-S037",
+        "PIXELS-S038",
+        "PIXELS-S039",
+        "PIXELS-S051",
+        "PIXELS-S052",
+        "PIXELS-S053",
+        "PIXELS-S054",
+        "PIXELS-S099",
+        "PIXELS-S100",
+        "PIXELS-S103"
+      ]
+    },
+    {
+      "gold_id": "PIXELS-E03",
+      "prediction_id": "E003",
+      "status": "recheck_budget_exhausted",
+      "matched": [
+        {
+          "setting_id": "PIXELS-S095",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p005_b013"
+            ],
+            "name": "최적화기",
+            "unit": "",
+            "value": "Adam"
+          }
+        },
+        {
+          "setting_id": "PIXELS-S096",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p005_b013"
+            ],
+            "name": "학습률",
+            "unit": "",
+            "value": "10^-3"
+          }
+        },
+        {
+          "setting_id": "PIXELS-S098",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p005_b013"
+            ],
+            "name": "배치 크기",
+            "unit": "",
+            "value": "32"
+          }
+        }
+      ],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b011",
+            "p007_b021"
+          ],
+          "name": "시간 집계",
+          "unit": "",
+          "value": "MaxPool"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b011",
+            "p007_b021"
+          ],
+          "name": "에지 연결 방식",
+          "unit": "",
+          "value": "포지션얼 에지 (Positional edges)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b011",
+            "p007_b021"
+          ],
+          "name": "아키텍처",
+          "unit": "",
+          "value": "20층 DeepGCN, 잔차 연결, 레이어 정규화"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013",
+            "p006_b012"
+          ],
+          "name": "노드 특성 차원",
+          "unit": "",
+          "value": "8차원 입력 특성을 128차원 임베딩으로 투영"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013",
+            "p006_b012"
+          ],
+          "name": "분류기",
+          "unit": "",
+          "value": "2층 MLP (은닉 차원 256, 출력 차원 10)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b012",
+            "p007_b021"
+          ],
+          "name": "평가 데이터셋",
+          "unit": "",
+          "value": "SoccerNet-GAR 테스트 분할"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b012",
+            "p007_b021"
+          ],
+          "name": "랜덤 시드 수",
+          "unit": "",
+          "value": "5"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b012",
+            "p007_b021"
+          ],
+          "name": "결과 보고 방식",
+          "unit": "",
+          "value": "평균 ± 표준편차"
+        },
+        {
+          "applies_to": "GraphConv",
+          "evidence_ids": [
+            "p007_b017",
+            "p007_b018"
+          ],
+          "name": "그래프 컨볼루션 연산자",
+          "unit": "",
+          "value": "GraphConv"
+        },
+        {
+          "applies_to": "GraphConv",
+          "evidence_ids": [
+            "p007_b017",
+            "p007_b018"
+          ],
+          "name": "파라미터 수",
+          "unit": "",
+          "value": "174K"
+        },
+        {
+          "applies_to": "EdgeConv",
+          "evidence_ids": [
+            "p007_b017",
+            "p007_b018"
+          ],
+          "name": "그래프 컨볼루션 연산자",
+          "unit": "",
+          "value": "EdgeConv"
+        },
+        {
+          "applies_to": "EdgeConv",
+          "evidence_ids": [
+            "p007_b017",
+            "p007_b018"
+          ],
+          "name": "파라미터 수",
+          "unit": "",
+          "value": "174K"
+        },
+        {
+          "applies_to": "GATv2",
+          "evidence_ids": [
+            "p007_b017",
+            "p007_b018"
+          ],
+          "name": "그래프 컨볼루션 연산자",
+          "unit": "",
+          "value": "GATv2"
+        },
+        {
+          "applies_to": "GATv2",
+          "evidence_ids": [
+            "p007_b017",
+            "p007_b018"
+          ],
+          "name": "파라미터 수",
+          "unit": "",
+          "value": "177K"
+        },
+        {
+          "applies_to": "GIN",
+          "evidence_ids": [
+            "p007_b017",
+            "p007_b018"
+          ],
+          "name": "그래프 컨볼루션 연산자",
+          "unit": "",
+          "value": "GIN"
+        },
+        {
+          "applies_to": "GIN",
+          "evidence_ids": [
+            "p007_b017",
+            "p007_b018"
+          ],
+          "name": "파라미터 수",
+          "unit": "",
+          "value": "180K"
+        },
+        {
+          "applies_to": "GEN",
+          "evidence_ids": [
+            "p007_b017",
+            "p007_b018"
+          ],
+          "name": "그래프 컨볼루션 연산자",
+          "unit": "",
+          "value": "GEN"
+        },
+        {
+          "applies_to": "GEN",
+          "evidence_ids": [
+            "p007_b017",
+            "p007_b018"
+          ],
+          "name": "파라미터 수",
+          "unit": "",
+          "value": "341K"
+        },
+        {
+          "applies_to": "GraphSAGE",
+          "evidence_ids": [
+            "p007_b017",
+            "p007_b018"
+          ],
+          "name": "그래프 컨볼루션 연산자",
+          "unit": "",
+          "value": "GraphSAGE"
+        },
+        {
+          "applies_to": "GraphSAGE",
+          "evidence_ids": [
+            "p007_b017",
+            "p007_b018"
+          ],
+          "name": "파라미터 수",
+          "unit": "",
+          "value": "421K"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "스케줄러",
+          "unit": "",
+          "value": "ReduceLROnPlateau"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "클래스당 샘플링 수",
+          "unit": "",
+          "value": "4,000"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b007"
+          ],
+          "name": "그래디언트 클리핑",
+          "unit": "",
+          "value": "최대 노름 1.0"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b007"
+          ],
+          "name": "데이터 증강 (추적)",
+          "unit": "",
+          "value": "팀 플립, 공간 플립, 시간 지터링"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b014"
+          ],
+          "name": "누락 엔티티 처리",
+          "unit": "",
+          "value": "센티널 좌표 (-2.0, 정규화 후), 그래프 메시지 전달에서 제외"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "GPU",
+          "unit": "",
+          "value": "단일 V100"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "PIXELS-S001",
+        "PIXELS-S002",
+        "PIXELS-S003",
+        "PIXELS-S004",
+        "PIXELS-S005",
+        "PIXELS-S006",
+        "PIXELS-S007",
+        "PIXELS-S008",
+        "PIXELS-S009",
+        "PIXELS-S032",
+        "PIXELS-S033",
+        "PIXELS-S042",
+        "PIXELS-S043",
+        "PIXELS-S055",
+        "PIXELS-S056",
+        "PIXELS-S057",
+        "PIXELS-S058",
+        "PIXELS-S059",
+        "PIXELS-S060",
+        "PIXELS-S061",
+        "PIXELS-S062",
+        "PIXELS-S083",
+        "PIXELS-S084",
+        "PIXELS-S085",
+        "PIXELS-S086",
+        "PIXELS-S087",
+        "PIXELS-S088",
+        "PIXELS-S089",
+        "PIXELS-S090",
+        "PIXELS-S091",
+        "PIXELS-S092",
+        "PIXELS-S093",
+        "PIXELS-S094",
+        "PIXELS-S097",
+        "PIXELS-S099",
+        "PIXELS-S100",
+        "PIXELS-S102"
+      ]
+    },
+    {
+      "gold_id": "PIXELS-E04",
+      "prediction_id": "E004",
+      "status": "no_new_evidence",
+      "matched": [
+        {
+          "setting_id": "PIXELS-S096",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p005_b013"
+            ],
+            "name": "학습률",
+            "unit": "",
+            "value": "10^-3"
+          }
+        },
+        {
+          "setting_id": "PIXELS-S098",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p005_b013"
+            ],
+            "name": "배치 크기",
+            "unit": "",
+            "value": "32"
+          }
+        }
+      ],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b020",
+            "p007_b021",
+            "p007_b027"
+          ],
+          "name": "데이터셋 분할",
+          "unit": "",
+          "value": "SoccerNet-GAR 테스트 분할"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b020",
+            "p007_b021",
+            "p007_b027"
+          ],
+          "name": "랜덤 시드 수",
+          "unit": "",
+          "value": "5"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013",
+            "p007_b020",
+            "p007_b021"
+          ],
+          "name": "백본 아키텍처",
+          "unit": "",
+          "value": "20-layer DeepGCN with GIN layers"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013",
+            "p007_b020",
+            "p007_b021"
+          ],
+          "name": "시간 집계",
+          "unit": "",
+          "value": "MaxPool"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013",
+            "p007_b020",
+            "p007_b021"
+          ],
+          "name": "파라미터 수",
+          "unit": "",
+          "value": "180K"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013",
+            "p007_b020",
+            "p007_b021"
+          ],
+          "name": "노드 특성 차원",
+          "unit": "",
+          "value": "8"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013",
+            "p007_b020",
+            "p007_b021"
+          ],
+          "name": "노드 임베딩 차원",
+          "unit": "",
+          "value": "128"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013",
+            "p007_b020",
+            "p007_b021"
+          ],
+          "name": "클래서 hidden dimension",
+          "unit": "",
+          "value": "256"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013",
+            "p007_b020",
+            "p007_b021"
+          ],
+          "name": "클래서 출력 차원",
+          "unit": "",
+          "value": "10"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "옵티마이저",
+          "unit": "",
+          "value": "Adam"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "학습률 스케줄러",
+          "unit": "",
+          "value": "ReduceLROnPlateau"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "클래스당 에포크 샘플 수",
+          "unit": "",
+          "value": "4,000"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "그래디언트 클리핑 최대 노름",
+          "unit": "",
+          "value": "1.0"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "데이터 증강 (추적)",
+          "unit": "",
+          "value": "팀 플립, 공간 플립, 시간 지터링"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b010",
+            "p005_b012"
+          ],
+          "name": "누락 엔티티 처리",
+          "unit": "",
+          "value": "센티널 좌표 (-2.0, 정규화 후) 및 그래프 메시지 전달에서 제외"
+        },
+        {
+          "applies_to": "No Edges",
+          "evidence_ids": [
+            "p005_b010",
+            "p007_b020"
+          ],
+          "name": "에지 연결 방식",
+          "unit": "",
+          "value": "에지 없음 (독립 노드 처리)"
+        },
+        {
+          "applies_to": "Fully Connected",
+          "evidence_ids": [
+            "p005_b010",
+            "p007_b020"
+          ],
+          "name": "에지 연결 방식",
+          "unit": "",
+          "value": "완전 연결 (모든 노드 연결)"
+        },
+        {
+          "applies_to": "Ball Distance (r=20m)",
+          "evidence_ids": [
+            "p005_b010",
+            "p007_b020"
+          ],
+          "name": "에지 연결 방식",
+          "unit": "",
+          "value": "볼 중심 거리 기반 (반경 r=20m)"
+        },
+        {
+          "applies_to": "Ball KNN (k=8)",
+          "evidence_ids": [
+            "p005_b010",
+            "p007_b020"
+          ],
+          "name": "에지 연결 방식",
+          "unit": "",
+          "value": "볼 중심 KNN (k=8)"
+        },
+        {
+          "applies_to": "Distance (r=15m)",
+          "evidence_ids": [
+            "p005_b010",
+            "p007_b020"
+          ],
+          "name": "에지 연결 방식",
+          "unit": "",
+          "value": "거리 기반 (반경 r=15m)"
+        },
+        {
+          "applies_to": "KNN (k=8)",
+          "evidence_ids": [
+            "p005_b010",
+            "p007_b020"
+          ],
+          "name": "에지 연결 방식",
+          "unit": "",
+          "value": "KNN (k=8)"
+        },
+        {
+          "applies_to": "Positional",
+          "evidence_ids": [
+            "p005_b012",
+            "p007_b020"
+          ],
+          "name": "에지 연결 방식",
+          "unit": "",
+          "value": "포지션얼 (전술 역할 기반: 골키퍼-수비수-미드필더-포워드 인접 라인 연결, 볼은 모든 엔티티에 연결)"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "PIXELS-S001",
+        "PIXELS-S002",
+        "PIXELS-S003",
+        "PIXELS-S004",
+        "PIXELS-S005",
+        "PIXELS-S006",
+        "PIXELS-S007",
+        "PIXELS-S008",
+        "PIXELS-S009",
+        "PIXELS-S032",
+        "PIXELS-S033",
+        "PIXELS-S042",
+        "PIXELS-S043",
+        "PIXELS-S063",
+        "PIXELS-S064",
+        "PIXELS-S065",
+        "PIXELS-S066",
+        "PIXELS-S067",
+        "PIXELS-S068",
+        "PIXELS-S069",
+        "PIXELS-S070",
+        "PIXELS-S071",
+        "PIXELS-S072",
+        "PIXELS-S073",
+        "PIXELS-S074",
+        "PIXELS-S075",
+        "PIXELS-S083",
+        "PIXELS-S084",
+        "PIXELS-S085",
+        "PIXELS-S086",
+        "PIXELS-S087",
+        "PIXELS-S088",
+        "PIXELS-S089",
+        "PIXELS-S090",
+        "PIXELS-S091",
+        "PIXELS-S092",
+        "PIXELS-S093",
+        "PIXELS-S094",
+        "PIXELS-S095",
+        "PIXELS-S097",
+        "PIXELS-S099",
+        "PIXELS-S100",
+        "PIXELS-S102"
+      ]
+    },
+    {
+      "gold_id": "PIXELS-E05",
+      "prediction_id": "E005",
+      "status": "no_new_evidence",
+      "matched": [
+        {
+          "setting_id": "PIXELS-S095",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p005_b013"
+            ],
+            "name": "Optimizer",
+            "unit": "",
+            "value": "Adam"
+          }
+        },
+        {
+          "setting_id": "PIXELS-S096",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p005_b013"
+            ],
+            "name": "Learning rate",
+            "unit": "",
+            "value": "10^-3"
+          }
+        },
+        {
+          "setting_id": "PIXELS-S098",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p005_b013"
+            ],
+            "name": "Batch size",
+            "unit": "",
+            "value": "32"
+          }
+        }
+      ],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b009",
+            "p005_b013",
+            "p006_b007",
+            "p007_b026",
+            "p008_b018"
+          ],
+          "name": "Backbone",
+          "unit": "",
+          "value": "GIN"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b026",
+            "p008_b018"
+          ],
+          "name": "Edge connectivity",
+          "unit": "",
+          "value": "Positional edges"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b018"
+          ],
+          "name": "Observation window",
+          "unit": "seconds",
+          "value": "4.5"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "Scheduler",
+          "unit": "",
+          "value": "ReduceLROnPlateau"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b013"
+          ],
+          "name": "Weighted random sampling",
+          "unit": "samples per class per epoch",
+          "value": "4,000"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b007"
+          ],
+          "name": "Data augmentation (tracking)",
+          "unit": "",
+          "value": "team flip, spatial flips, temporal jittering"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b007"
+          ],
+          "name": "Gradient clipping",
+          "unit": "max norm",
+          "value": "1.0"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b007",
+            "p007_b026"
+          ],
+          "name": "Metrics",
+          "unit": "",
+          "value": "balanced accuracy, macro F1"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b026"
+          ],
+          "name": "Random seeds",
+          "unit": "",
+          "value": "5"
+        },
+        {
+          "applies_to": "varied",
+          "evidence_ids": [
+            "p007_b025",
+            "p007_b026",
+            "p008_b018"
+          ],
+          "name": "Temporal aggregation strategy",
+          "unit": "",
+          "value": "AvgPool, MaxPool, Attention, TCN, BiLSTM"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "PIXELS-S001",
+        "PIXELS-S002",
+        "PIXELS-S003",
+        "PIXELS-S004",
+        "PIXELS-S005",
+        "PIXELS-S006",
+        "PIXELS-S007",
+        "PIXELS-S008",
+        "PIXELS-S009",
+        "PIXELS-S032",
+        "PIXELS-S033",
+        "PIXELS-S042",
+        "PIXELS-S043",
+        "PIXELS-S076",
+        "PIXELS-S077",
+        "PIXELS-S078",
+        "PIXELS-S079",
+        "PIXELS-S080",
+        "PIXELS-S081",
+        "PIXELS-S082",
+        "PIXELS-S083",
+        "PIXELS-S084",
+        "PIXELS-S085",
+        "PIXELS-S086",
+        "PIXELS-S087",
+        "PIXELS-S088",
+        "PIXELS-S089",
+        "PIXELS-S090",
+        "PIXELS-S091",
+        "PIXELS-S092",
+        "PIXELS-S093",
+        "PIXELS-S094",
+        "PIXELS-S097",
+        "PIXELS-S099",
+        "PIXELS-S100",
+        "PIXELS-S102"
+      ]
+    }
+  ],
+  "paper_id": "pixels",
+  "scorecard_sha256": "087c877110b244602e3374bc7a74f0403145ae470d9921fd74ff6a97c747347d",
+  "discovery": {
+    "paper_id": "pixels",
+    "status": "development_draft",
+    "metric_scope": "experiment_discovery_one_to_one",
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "matches": [
+      {
+        "prediction_id": "E001",
+        "gold_id": "PIXELS-E01"
+      },
+      {
+        "prediction_id": "E002",
+        "gold_id": "PIXELS-E02"
+      },
+      {
+        "prediction_id": "E003",
+        "gold_id": "PIXELS-E03"
+      },
+      {
+        "prediction_id": "E004",
+        "gold_id": "PIXELS-E04"
+      },
+      {
+        "prediction_id": "E005",
+        "gold_id": "PIXELS-E05"
+      }
+    ],
+    "false_positive_ids": [],
+    "false_negative_ids": [],
+    "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+    "reference_sha256": "e510662fe34fb9fa7c556d8f569997035446fdbe586b868368337bbb372ea6fb",
+    "prediction_sha256": "a5901215051adf16d1fc8ed7402961ee6acb202f1d582e9f39b0a634ce7bc356",
+    "pdf_sha256": "1acc1663742b364fa782a4bca8326c13af9ce8696085443c01a27c6a46457d58",
+    "alignment_sha256": "f5af30b2d9586c05aa1bfc4fd92a2ce65ae56b3023097dd77df46236eefe1bce"
+  }
+}

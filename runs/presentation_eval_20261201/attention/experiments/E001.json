@@ -1,0 +1,559 @@
+{
+  "experiment": {
+    "question": "Transformer가 기존 최신 기계 번역 모델(단일 모델 및 앙상블)보다 번역 품질(BLEU)과 학습 비용(FLOPs)에서 우수한가?",
+    "comparison": "Transformer(base, big) vs 기존 최신 모델(ByteNet, Deep-Att+PosUnk, GNMT+RL, ConvS2S, MoE 및 해당 앙상블)",
+    "evidence_ids": [
+      "p008_b000",
+      "p008_b001",
+      "p008_b002",
+      "p008_b003",
+      "p008_b004",
+      "p008_b005",
+      "p008_b006",
+      "p008_b007",
+      "p008_b008",
+      "p008_b009",
+      "p008_b010",
+      "p008_b011",
+      "p008_b012",
+      "p008_b013",
+      "p008_b014",
+      "p008_b015",
+      "p008_b016",
+      "p008_b017",
+      "p008_b018"
+    ],
+    "design": {
+      "anchor_id": "p008_b000",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "모델 아키텍처(기존 최신 모델 vs Transformer base/big)"
+      ],
+      "evaluation_units": [
+        "WMT 2014 newstest2014 EN-DE 테스트 세트",
+        "WMT 2014 newstest2014 EN-FR 테스트 세트"
+      ],
+      "protocol": "Table 2에 나열된 각 모델을 해당 테스트 세트에서 BLEU로 평가하고, 학습 시간 × GPU 수 × GPU 단정밀도 추산 성능으로 학습 비용(FLOPs)을 산정. Transformer는 빔 서치(빔 크기 4, 길이 패널티 α=0.6), 최대 출력 길이 입력 길이+50, 체크포인트 평균화(베이스 마지막 5개, 빅 마지막 20개) 적용. 개발 세트에서 하이퍼파라미터 선택."
+    },
+    "result_evidence": [
+      {
+        "label": "Table 2 BLEU 및 학습 비용 비교(전체 모델 행)",
+        "role": "outcome",
+        "pages": [
+          8
+        ]
+      }
+    ],
+    "setup_pages": [
+      8
+    ],
+    "visual_pages": [
+      8
+    ],
+    "source_questions": [
+      "Transformer가 기존 최신 기계 번역 모델(단일 모델 및 앙상블)보다 번역 품질(BLEU)과 학습 비용(FLOPs)에서 우수한가?"
+    ],
+    "result_pages": [
+      8
+    ],
+    "experiment_id": "E001"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "Table 2 캡션: Transformer가 이전 최신 모델보다 BLEU 점수가 더 좋으며 학습 비용은 그 일부에 불과함",
+        "evidence_ids": [
+          "p008_b000",
+          "p008_b010",
+          "p008_b011",
+          "p008_b003",
+          "p008_b004",
+          "p008_b005",
+          "p008_b006",
+          "p008_b007",
+          "p008_b008",
+          "p008_b009"
+        ],
+        "interpretation": "Table 2 수치로 직접 뒷받침됨. EN-DE에서 base(27.3)와 big(28.4)이 모든 단일 모델 및 앙상블을 상회하며, EN-FR에서 big(41.0)은 모든 단일 모델을 상회하고 앙상블(41.29)과 유사함. 학습 비용도 base(3.3·10^18)와 big(2.3·10^19)이 경쟁 모델보다 현저히 낮음.",
+        "result": "Table 2의 모든 모델 행에 대한 BLEU 및 FLOPs 수치."
+      },
+      {
+        "claim": "섹션 6.1: EN-DE에서 big Transformer가 이전 최신 모델(앙상블 포함)보다 2.0 BLEU 이상 우수하며 28.4 BLEU로 신기술 달성",
+        "evidence_ids": [
+          "p008_b015",
+          "p008_b011",
+          "p008_b008",
+          "p008_b009"
+        ],
+        "interpretation": "직접 뒷받침됨. big(28.4) > GNMT+RL 앙상블(26.30), ConvS2S 앙상블(26.36). 학습 시간 3.5일, 8 P100 GPU도 명시됨.",
+        "result": "EN-DE big Transformer BLEU 28.4, 이전 앙상블 대비 +2.0 이상."
+      },
+      {
+        "claim": "섹션 6.1: EN-FR에서 big Transformer가 모든 이전에 발표된 단일 모델을 능가하며 이전 최신 단일 모델 학습 비용의 1/4 미만",
+        "evidence_ids": [
+          "p008_b016",
+          "p008_b011",
+          "p008_b006"
+        ],
+        "interpretation": "직접 뒷받침됨. big(41.0) > MoE 단일(40.56), 비용 2.3·10^19 < MoE 1.2·10^20(약 1/5 이하). 앙상블 ConvS2S(41.29)보다는 낮음.",
+        "result": "EN-FR big Transformer BLEU 41.0, 단일 모델 중 최고, 비용 1/4 미만."
+      },
+      {
+        "claim": "섹션 6.1: base 모델도 모든 이전에 발표된 모델과 앙상블을 경쟁 모델 학습 비용의 일부로 능가함",
+        "evidence_ids": [
+          "p008_b015",
+          "p008_b010",
+          "p008_b003",
+          "p008_b004",
+          "p008_b005",
+          "p008_b006",
+          "p008_b007",
+          "p008_b008",
+          "p008_b009"
+        ],
+        "interpretation": "부분적/혼합. EN-DE base(27.3)는 모든 경쟁 모델(단일 및 앙상블)보다 높고 비용 3.3·10^18은 훨씬 낮음. EN-FR base(38.1)는 단일 모델 중 일부(ByteNet 23.75는 EN-DE만, Deep-Att 39.2는 EN-FR만 있으나 비용 없음)보다 높지만 ConvS2S 단일(40.46), MoE 단일(40.56), 앙상블들보다는 낮음. 따라서 \"모든 모델을 능가\"는 EN-DE에 한정되고 EN-FR에서는 단일 모델 중 일부에만 적용됨.",
+        "result": "EN-DE base가 모든 경쟁 모델 BLEU 상회 및 비용 현저히 낮음; EN-FR base는 일부 단일 모델보다 낮음."
+      },
+      {
+        "claim": "섹션 6.1: EN-FR big 모델 학습 시 dropout rate P_drop = 0.1 사용(0.3 대신)",
+        "evidence_ids": [
+          "p008_b016"
+        ],
+        "interpretation": "방법 선택의 직접 명시. 결과 수치와는 별개의 실험 설정 설명.",
+        "result": "EN-FR big 모델에 dropout 0.1 적용."
+      },
+      {
+        "claim": "섹션 6.1: 추론 시 빔 서치(빔 크기 4, 길이 패널티 α=0.6), 최대 출력 길이 입력 길이+50, 체크포인트 평균화(베이스 마지막 5개, 빅 마지막 20개)",
+        "evidence_ids": [
+          "p008_b017"
+        ],
+        "interpretation": "평가 프로토콜의 직접 명시. Table 2 결과 생성에 사용된 측정 조건.",
+        "result": "추론 설정 명시됨."
+      }
+    ],
+    "conditions": "모델 아키텍처(기존 최신 모델 vs Transformer base/big)",
+    "evidence_ids": [
+      "p008_b000",
+      "p008_b001",
+      "p008_b002",
+      "p008_b003",
+      "p008_b004",
+      "p008_b005",
+      "p008_b006",
+      "p008_b007",
+      "p008_b008",
+      "p008_b009",
+      "p008_b010",
+      "p008_b011",
+      "p008_b012",
+      "p008_b013",
+      "p008_b014",
+      "p008_b015",
+      "p008_b016",
+      "p008_b017",
+      "p008_b018"
+    ],
+    "experiment_id": "E001",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p008_b003",
+          "p008_b004"
+        ],
+        "interpretation": "ByteNet과 Deep-Att+PosUnk의 일부 셀이 공백으로 보고되어 EN-DE/EN-FR 간 직접 비교가 부분적으로 제한됨.",
+        "observation": "ByteNet은 EN-DE BLEU 23.75만, Deep-Att+PosUnk는 EN-FR BLEU 39.2만 명시; 해당 비용/다른 언어 방향 셀은 표에서 비어 있음."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p008_b018",
+          "p008_b022"
+        ],
+        "interpretation": "학습 비용은 학습 시간 × GPU 수 × GPU 단정밀도 추산 성능으로 산정된 추정치이며, 실제 측정된 FLOPs가 아님.",
+        "observation": "비용 산정 방식이 명시되지만 모델별 실제 GPU 종류/시간 세부치는 표에 제공되지 않음."
+      },
+      {
+        "category": "unknown",
+        "evidence_ids": [
+          "p008_b003",
+          "p008_b004"
+        ],
+        "interpretation": "ByteNet과 Deep-Att+PosUnk의 누락된 BLEU/비용 셀 값은 제공된 텍스트에서 확인할 수 없음.",
+        "observation": "Table 2에서 해당 셀이 공백으로 표시됨."
+      }
+    ],
+    "key_results": "EN-DE: Transformer big(28.4 BLEU)이 모든 이전 단일 모델 및 앙상블을 2.0 BLEU 이상 상회하며 신기술 달성; base(27.3)도 모든 경쟁 모델 상회. 학습 비용: big(2.3·10^19 FLOPs), base(3.3·10^18 FLOPs)로 경쟁 모델(최대 1.1·10^21)보다 현저히 낮음. EN-FR: Transformer big(41.0 BLEU)이 모든 이전 단일 모델을 상회하며 이전 최신 단일 모델 비용의 1/4 미만; 앙상블 ConvS2S(41.29)보다는 약간 낮음. base(38.1)는 일부 단일 모델보다 낮음. 추론: 빔 크기 4, 길이 패널티 0.6, 최대 출력 길이 입력+50, 체크포인트 평균화(베이스 5개, 빅 20개), 라벨 스무딩 0.1.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p008_b003"
+        ],
+        "metric": "BLEU",
+        "result": "23.75 (EN-DE만 보고, EN-FR 셀 공백, 비용 셀 공백)"
+      },
+      {
+        "evidence_ids": [
+          "p008_b004"
+        ],
+        "metric": "BLEU",
+        "result": "39.2 (EN-FR만 보고, EN-DE 셀 공백)"
+      },
+      {
+        "evidence_ids": [
+          "p008_b004"
+        ],
+        "metric": "Training Cost (FLOPs)",
+        "result": "EN-FR 1.0·10^20 (EN-DE 셀 공백)"
+      },
+      {
+        "evidence_ids": [
+          "p008_b005"
+        ],
+        "metric": "BLEU",
+        "result": "EN-DE 24.6, EN-FR 39.92"
+      },
+      {
+        "evidence_ids": [
+          "p008_b005"
+        ],
+        "metric": "Training Cost (FLOPs)",
+        "result": "EN-DE 2.3·10^19, EN-FR 1.4·10^20"
+      },
+      {
+        "evidence_ids": [
+          "p008_b006"
+        ],
+        "metric": "BLEU",
+        "result": "EN-DE 25.16, EN-FR 40.46"
+      },
+      {
+        "evidence_ids": [
+          "p008_b006"
+        ],
+        "metric": "Training Cost (FLOPs)",
+        "result": "EN-DE 9.6·10^18, EN-FR 1.5·10^20"
+      },
+      {
+        "evidence_ids": [
+          "p008_b007"
+        ],
+        "metric": "BLEU",
+        "result": "EN-DE 26.03, EN-FR 40.56"
+      },
+      {
+        "evidence_ids": [
+          "p008_b007"
+        ],
+        "metric": "Training Cost (FLOPs)",
+        "result": "EN-DE 2.0·10^19, EN-FR 1.2·10^20"
+      },
+      {
+        "evidence_ids": [
+          "p008_b008"
+        ],
+        "metric": "BLEU",
+        "result": "EN-FR 40.4 (앙상블, EN-DE 셀 공백)"
+      },
+      {
+        "evidence_ids": [
+          "p008_b008"
+        ],
+        "metric": "Training Cost (FLOPs)",
+        "result": "EN-FR 8.0·10^20"
+      },
+      {
+        "evidence_ids": [
+          "p008_b009"
+        ],
+        "metric": "BLEU",
+        "result": "EN-DE 26.30, EN-FR 41.16"
+      },
+      {
+        "evidence_ids": [
+          "p008_b009"
+        ],
+        "metric": "Training Cost (FLOPs)",
+        "result": "EN-DE 1.8·10^20, EN-FR 1.1·10^21"
+      },
+      {
+        "evidence_ids": [
+          "p008_b010"
+        ],
+        "metric": "BLEU",
+        "result": "EN-DE 26.36, EN-FR 41.29"
+      },
+      {
+        "evidence_ids": [
+          "p008_b010"
+        ],
+        "metric": "Training Cost (FLOPs)",
+        "result": "EN-DE 7.7·10^19, EN-FR 1.2·10^21"
+      },
+      {
+        "evidence_ids": [
+          "p008_b011"
+        ],
+        "metric": "BLEU",
+        "result": "EN-DE 27.3, EN-FR 38.1"
+      },
+      {
+        "evidence_ids": [
+          "p008_b011"
+        ],
+        "metric": "Training Cost (FLOPs)",
+        "result": "EN-DE/EN-FR 통합 3.3·10^18 (열 구분 없음)"
+      },
+      {
+        "evidence_ids": [
+          "p008_b012"
+        ],
+        "metric": "BLEU",
+        "result": "EN-DE 28.4, EN-FR 41.0"
+      },
+      {
+        "evidence_ids": [
+          "p008_b012"
+        ],
+        "metric": "Training Cost (FLOPs)",
+        "result": "EN-DE/EN-FR 통합 2.3·10^19 (열 구분 없음)"
+      }
+    ],
+    "metrics": [
+      "BLEU (newstest2014 테스트 세트)",
+      "Training Cost (FLOPs, 학습 시간 × GPU 수 × GPU 단정밀도 추산 성능)"
+    ],
+    "next_action": {
+      "bbox": [
+        200,
+        130,
+        800,
+        300
+      ],
+      "pages": [
+        8
+      ],
+      "query": "Table 2의 빈 셀(ByteNet EN-FR/비용, Deep-Att+PosUnk EN-DE/비용 등)을 확대하여 누락된 수치 여부 확인",
+      "reason": "Table 2에서 일부 모델의 BLEU 및 학습 비용 셀이 공백으로 보여 정확한 비교를 위해 누락 여부를 확인해야 함.",
+      "tool": "zoom"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b017"
+        ],
+        "name": "beam size",
+        "unit": "",
+        "value": "4"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b017"
+        ],
+        "name": "length penalty α",
+        "unit": "",
+        "value": "0.6"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b017"
+        ],
+        "name": "maximum output length during inference",
+        "unit": "tokens",
+        "value": "input length + 50"
+      },
+      {
+        "applies_to": "Transformer base",
+        "evidence_ids": [
+          "p008_b017"
+        ],
+        "name": "checkpoint averaging count",
+        "unit": "checkpoints",
+        "value": "last 5"
+      },
+      {
+        "applies_to": "Transformer big",
+        "evidence_ids": [
+          "p008_b017"
+        ],
+        "name": "checkpoint averaging count",
+        "unit": "checkpoints",
+        "value": "last 20"
+      },
+      {
+        "applies_to": "Transformer base",
+        "evidence_ids": [
+          "p008_b017"
+        ],
+        "name": "checkpoint write interval",
+        "unit": "minutes",
+        "value": "10"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b012"
+        ],
+        "name": "label smoothing ε_ls",
+        "unit": "",
+        "value": "0.1"
+      },
+      {
+        "applies_to": "Transformer big (EN-FR)",
+        "evidence_ids": [
+          "p008_b016"
+        ],
+        "name": "dropout rate P_drop",
+        "unit": "",
+        "value": "0.1"
+      },
+      {
+        "applies_to": "Transformer big (EN-DE, 기본값)",
+        "evidence_ids": [
+          "p008_b016"
+        ],
+        "name": "dropout rate P_drop",
+        "unit": "",
+        "value": "0.3"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b018",
+          "p008_b022"
+        ],
+        "name": "training cost estimation",
+        "unit": "FLOPs",
+        "value": "training time × number of GPUs × sustained single-precision capacity of each GPU"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b022"
+        ],
+        "name": "GPU sustained single-precision capacity (K80)",
+        "unit": "TFLOPS",
+        "value": "2.8"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b022"
+        ],
+        "name": "GPU sustained single-precision capacity (K40)",
+        "unit": "TFLOPS",
+        "value": "3.7"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b022"
+        ],
+        "name": "GPU sustained single-precision capacity (M40)",
+        "unit": "TFLOPS",
+        "value": "6.0"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b022"
+        ],
+        "name": "GPU sustained single-precision capacity (P100)",
+        "unit": "TFLOPS",
+        "value": "9.5"
+      },
+      {
+        "applies_to": "Transformer big (EN-DE)",
+        "evidence_ids": [
+          "p008_b015"
+        ],
+        "name": "training time",
+        "unit": "days",
+        "value": "3.5"
+      },
+      {
+        "applies_to": "Transformer big (EN-DE)",
+        "evidence_ids": [
+          "p008_b015"
+        ],
+        "name": "number of GPUs",
+        "unit": "GPUs",
+        "value": "8"
+      },
+      {
+        "applies_to": "Transformer big (EN-DE)",
+        "evidence_ids": [
+          "p008_b015"
+        ],
+        "name": "GPU type",
+        "unit": "",
+        "value": "P100"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b017"
+        ],
+        "name": "development set for hyperparameter selection",
+        "unit": "",
+        "value": "newstest2013"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b000",
+          "p008_b001",
+          "p008_b002"
+        ],
+        "name": "evaluation test set",
+        "unit": "",
+        "value": "WMT 2014 newstest2014 EN-DE and EN-FR"
+      }
+    ],
+    "summary": "Transformer(base, big)이 WMT 2014 EN-DE 및 EN-FR에서 기존 최신 단일 모델 및 앙상블보다 BLEU가 높고 학습 비용(FLOPs)이 낮은지 Table 2로 비교. EN-DE에서 big(28.4)과 base(27.3)이 모든 경쟁 모델을 상회하며 비용도 현저히 낮음. EN-FR에서 big(41.0)이 모든 단일 모델을 상회하고 앙상블과 유사하며 비용은 1/4 미만. base(38.1)는 일부 단일 모델보다 낮음. 추론 프로토콜(빔 4, α=0.6, 최대 길이 입력+50, 체크포인트 평균화)과 라벨 스무딩 0.1이 적용됨.",
+    "unresolved": [
+      "ByteNet과 Deep-Att+PosUnk의 Table 2에서 일부 BLEU/비용 셀이 공백으로 보고되어 정확한 값 확인 불가",
+      "Table 2의 Transformer 비용 열이 언어 방향별로 구분되지 않아 EN-DE/EN-FR 개별 비용 할당 불명확"
+    ]
+  },
+  "text_coverage_pages": [
+    8
+  ],
+  "image_ids": [
+    "image:page_008",
+    "image:E001_step_0_tool"
+  ],
+  "tool_history": [
+    {
+      "requested_action": {
+        "bbox": [
+          200,
+          130,
+          800,
+          300
+        ],
+        "pages": [
+          8
+        ],
+        "query": "Table 2의 빈 셀(ByteNet EN-FR/비용, Deep-Att+PosUnk EN-DE/비용 등)을 확대하여 누락된 수치 여부 확인",
+        "reason": "Table 2에서 일부 모델의 BLEU 및 학습 비용 셀이 공백으로 보여 정확한 비교를 위해 누락 여부를 확인해야 함.",
+        "tool": "zoom"
+      },
+      "result": {
+        "tool": "zoom",
+        "page": 8,
+        "bbox": [
+          200,
+          130,
+          800,
+          300
+        ],
+        "image_id": "image:E001_step_0_tool"
+      }
+    }
+  ]
+}

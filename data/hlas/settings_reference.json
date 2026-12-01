@@ -1,0 +1,1888 @@
+{
+  "schema_version": "reported-settings-v1",
+  "paper_id": "hlas",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": true,
+  "scope": "PDF-explicit configurable settings and concrete protocol choices applied to the reference experiments. Measured outcomes, algebraic derivations, unspecified defaults and unrelated experiments are excluded.",
+  "pdf_sha256": "1d5a16ce4befc8cb6d8463dd43f167aff47765d1850638e4727e9fc1754e07ae",
+  "inventory_sha256": "efabf6e43dc6882a64d4f6fba77dfa8cab8c302182795c0fd4b5132e8e78439d",
+  "reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "source_note": "Table I settings are attached to the variants for the long-range experiment. Obstacle-map coefficients are annotated where explicitly stated for that setup. The training horizon and checkpoint selection rules were checked in §V.C.2.",
+  "settings": [
+    {
+      "id": "HLAS-S001",
+      "name": "training algorithm",
+      "value": "PPO",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02",
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§V common simulator and PPO"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S002",
+      "name": "parallel environments",
+      "value": "6",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02",
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§V common simulator and PPO"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S003",
+      "name": "shared hidden layers",
+      "value": "2",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02",
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§V common simulator and PPO"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S004",
+      "name": "shared hidden layer width",
+      "value": "256",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02",
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§V common simulator and PPO"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S005",
+      "name": "split hidden layer width",
+      "value": "256",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02",
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§V common simulator and PPO"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S006",
+      "name": "activation",
+      "value": "ReLU",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02",
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§V common simulator and PPO"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S007",
+      "name": "integration method",
+      "value": "fourth-order Runge-Kutta",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02",
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§V common simulator and PPO"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S008",
+      "name": "integration step",
+      "value": "2",
+      "unit": "s",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02",
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§V common simulator and PPO"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S009",
+      "name": "GPU model",
+      "value": "NVIDIA Quadro P3200 GPU",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02",
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§V common simulator and PPO"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S010",
+      "name": "CPU frequency",
+      "value": "2.6",
+      "unit": "GHz",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02",
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§V common simulator and PPO"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S011",
+      "name": "angle of attack controller time constant",
+      "value": "1",
+      "unit": "s",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02",
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§V.A simulator constraints"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S012",
+      "name": "bank controller time constant",
+      "value": "1",
+      "unit": "s",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02",
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§V.A simulator constraints"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S013",
+      "name": "minimum altitude",
+      "value": "20",
+      "unit": "km",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02",
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§V.A simulator constraints"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S014",
+      "name": "minimum velocity",
+      "value": "600",
+      "unit": "m/s",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02",
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§V.A simulator constraints"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S015",
+      "name": "flight path angle bounds",
+      "value": "-20 to 20",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02",
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§V.A simulator constraints"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S016",
+      "name": "angle of attack command bounds",
+      "value": "-45 to 45",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02",
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§V.A simulator constraints"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S017",
+      "name": "bank angle command bounds",
+      "value": "-89 to 89",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02",
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "§V.A simulator constraints"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S018",
+      "name": "instantaneous reward",
+      "value": "0",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C long-range reentry"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S019",
+      "name": "altitude reward scale",
+      "value": "250",
+      "unit": "m",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C long-range reentry"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S020",
+      "name": "velocity reward scale",
+      "value": "8",
+      "unit": "m/s",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C long-range reentry"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S021",
+      "name": "flight path angle reward scale",
+      "value": "0.1",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C long-range reentry"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S022",
+      "name": "terminal reward cap",
+      "value": "1",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C long-range reentry"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S023",
+      "name": "altitude termination tolerance",
+      "value": "500",
+      "unit": "m",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C long-range reentry"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S024",
+      "name": "velocity termination tolerance",
+      "value": "16",
+      "unit": "m/s",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C long-range reentry"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S025",
+      "name": "flight path angle termination tolerance",
+      "value": "0.5",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C long-range reentry"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S026",
+      "name": "initialization distribution",
+      "value": "uniform",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C long-range reentry"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S027",
+      "name": "altitude perturbation radius",
+      "value": "4",
+      "unit": "km",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C long-range reentry"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S028",
+      "name": "velocity perturbation radius",
+      "value": "390",
+      "unit": "m/s",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C long-range reentry"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S029",
+      "name": "longitude perturbation radius",
+      "value": "2",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C long-range reentry"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S030",
+      "name": "latitude perturbation radius",
+      "value": "2",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C long-range reentry"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S031",
+      "name": "flight path angle perturbation radius",
+      "value": "2",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C long-range reentry"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S032",
+      "name": "heading perturbation radius",
+      "value": "2",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C long-range reentry"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S033",
+      "name": "angle of attack perturbation radius",
+      "value": "0",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C long-range reentry"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S034",
+      "name": "bank perturbation radius",
+      "value": "0",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C long-range reentry"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S035",
+      "name": "polynomial order",
+      "value": "1",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C.1 action profiles"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S036",
+      "name": "solver",
+      "value": "IPOPT",
+      "unit": "",
+      "applies_to": "NLP",
+      "experiment_ids": [
+        "HLAS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C.1 nonlinear programming"
+        },
+        {
+          "pdf_page": 12,
+          "locator": "§V.C.1 nonlinear programming"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S037",
+      "name": "modeling tool",
+      "value": "Pyomo",
+      "unit": "",
+      "applies_to": "NLP",
+      "experiment_ids": [
+        "HLAS-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§V.C.1 nonlinear programming"
+        },
+        {
+          "pdf_page": 12,
+          "locator": "§V.C.1 nonlinear programming"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S038",
+      "name": "evaluation initial conditions",
+      "value": "1000",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "§V.C.2 and Table II"
+        },
+        {
+          "pdf_page": 13,
+          "locator": "§V.C.2 and Table II"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S039",
+      "name": "discount factor",
+      "value": "0.9999",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I caption"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S040",
+      "name": "learning rate",
+      "value": "5e-5",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I caption"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S041",
+      "name": "PPO clip",
+      "value": "0.2",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I caption"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S042",
+      "name": "maximum action duration",
+      "value": "30",
+      "unit": "s",
+      "applies_to": "HLAS-Output",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Output"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S043",
+      "name": "minimum action duration",
+      "value": "2",
+      "unit": "s",
+      "applies_to": "HLAS-Output",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Output"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S044",
+      "name": "value function coefficient",
+      "value": "0.5",
+      "unit": "",
+      "applies_to": "HLAS-Output",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Output"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S045",
+      "name": "entropy coefficient",
+      "value": "0",
+      "unit": "",
+      "applies_to": "HLAS-Output",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Output"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S046",
+      "name": "anti-windup",
+      "value": "yes",
+      "unit": "",
+      "applies_to": "HLAS-Output",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Output"
+        }
+      ],
+      "equivalents": [
+        {
+          "value": "enabled",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S047",
+      "name": "steps per processor",
+      "value": "4096",
+      "unit": "step",
+      "applies_to": "HLAS-Output",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Output"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S048",
+      "name": "batch size",
+      "value": "128",
+      "unit": "",
+      "applies_to": "HLAS-Output",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Output"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S049",
+      "name": "maximum action duration",
+      "value": "30",
+      "unit": "s",
+      "applies_to": "HLAS-Control",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Control"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S050",
+      "name": "minimum action duration",
+      "value": "2",
+      "unit": "s",
+      "applies_to": "HLAS-Control",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Control"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S051",
+      "name": "value function coefficient",
+      "value": "0.5",
+      "unit": "",
+      "applies_to": "HLAS-Control",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Control"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S052",
+      "name": "entropy coefficient",
+      "value": "0",
+      "unit": "",
+      "applies_to": "HLAS-Control",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Control"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S053",
+      "name": "anti-windup",
+      "value": "yes",
+      "unit": "",
+      "applies_to": "HLAS-Control",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Control"
+        }
+      ],
+      "equivalents": [
+        {
+          "value": "enabled",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S054",
+      "name": "steps per processor",
+      "value": "4096",
+      "unit": "step",
+      "applies_to": "HLAS-Control",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Control"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S055",
+      "name": "batch size",
+      "value": "128",
+      "unit": "",
+      "applies_to": "HLAS-Control",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Control"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S056",
+      "name": "maximum action duration",
+      "value": "30",
+      "unit": "s",
+      "applies_to": "HLAS-Output-NoAntiWindUp",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Output-NoAntiWindUp"
+        }
+      ],
+      "condition_aliases": [
+        "HLAS-NoAntiWindUp",
+        "NoAntiWindUp",
+        "No Anti-Windup"
+      ]
+    },
+    {
+      "id": "HLAS-S057",
+      "name": "minimum action duration",
+      "value": "2",
+      "unit": "s",
+      "applies_to": "HLAS-Output-NoAntiWindUp",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Output-NoAntiWindUp"
+        }
+      ],
+      "condition_aliases": [
+        "HLAS-NoAntiWindUp",
+        "NoAntiWindUp",
+        "No Anti-Windup"
+      ]
+    },
+    {
+      "id": "HLAS-S058",
+      "name": "value function coefficient",
+      "value": "0.5",
+      "unit": "",
+      "applies_to": "HLAS-Output-NoAntiWindUp",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Output-NoAntiWindUp"
+        }
+      ],
+      "condition_aliases": [
+        "HLAS-NoAntiWindUp",
+        "NoAntiWindUp",
+        "No Anti-Windup"
+      ]
+    },
+    {
+      "id": "HLAS-S059",
+      "name": "entropy coefficient",
+      "value": "0",
+      "unit": "",
+      "applies_to": "HLAS-Output-NoAntiWindUp",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Output-NoAntiWindUp"
+        }
+      ],
+      "condition_aliases": [
+        "HLAS-NoAntiWindUp",
+        "NoAntiWindUp",
+        "No Anti-Windup"
+      ]
+    },
+    {
+      "id": "HLAS-S060",
+      "name": "anti-windup",
+      "value": "no",
+      "unit": "",
+      "applies_to": "HLAS-Output-NoAntiWindUp",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Output-NoAntiWindUp"
+        }
+      ],
+      "condition_aliases": [
+        "HLAS-NoAntiWindUp",
+        "NoAntiWindUp",
+        "No Anti-Windup"
+      ],
+      "equivalents": [
+        {
+          "value": "disabled",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S061",
+      "name": "steps per processor",
+      "value": "4096",
+      "unit": "step",
+      "applies_to": "HLAS-Output-NoAntiWindUp",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Output-NoAntiWindUp"
+        }
+      ],
+      "condition_aliases": [
+        "HLAS-NoAntiWindUp",
+        "NoAntiWindUp",
+        "No Anti-Windup"
+      ]
+    },
+    {
+      "id": "HLAS-S062",
+      "name": "batch size",
+      "value": "128",
+      "unit": "",
+      "applies_to": "HLAS-Output-NoAntiWindUp",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Output-NoAntiWindUp"
+        }
+      ],
+      "condition_aliases": [
+        "HLAS-NoAntiWindUp",
+        "NoAntiWindUp",
+        "No Anti-Windup"
+      ]
+    },
+    {
+      "id": "HLAS-S063",
+      "name": "fixed action duration",
+      "value": "4",
+      "unit": "s",
+      "applies_to": "HLAS-Output-Fixed-τ",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Output-Fixed-τ"
+        }
+      ],
+      "condition_aliases": [
+        "HLAS-Fixed-τ",
+        "Fixed-τ",
+        "Fixed tau"
+      ]
+    },
+    {
+      "id": "HLAS-S064",
+      "name": "value function coefficient",
+      "value": "0.5",
+      "unit": "",
+      "applies_to": "HLAS-Output-Fixed-τ",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Output-Fixed-τ"
+        }
+      ],
+      "condition_aliases": [
+        "HLAS-Fixed-τ",
+        "Fixed-τ",
+        "Fixed tau"
+      ]
+    },
+    {
+      "id": "HLAS-S065",
+      "name": "entropy coefficient",
+      "value": "0.001",
+      "unit": "",
+      "applies_to": "HLAS-Output-Fixed-τ",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Output-Fixed-τ"
+        }
+      ],
+      "condition_aliases": [
+        "HLAS-Fixed-τ",
+        "Fixed-τ",
+        "Fixed tau"
+      ]
+    },
+    {
+      "id": "HLAS-S066",
+      "name": "anti-windup",
+      "value": "yes",
+      "unit": "",
+      "applies_to": "HLAS-Output-Fixed-τ",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Output-Fixed-τ"
+        }
+      ],
+      "condition_aliases": [
+        "HLAS-Fixed-τ",
+        "Fixed-τ",
+        "Fixed tau"
+      ],
+      "equivalents": [
+        {
+          "value": "enabled",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S067",
+      "name": "steps per processor",
+      "value": "4096",
+      "unit": "step",
+      "applies_to": "HLAS-Output-Fixed-τ",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Output-Fixed-τ"
+        }
+      ],
+      "condition_aliases": [
+        "HLAS-Fixed-τ",
+        "Fixed-τ",
+        "Fixed tau"
+      ]
+    },
+    {
+      "id": "HLAS-S068",
+      "name": "batch size",
+      "value": "128",
+      "unit": "",
+      "applies_to": "HLAS-Output-Fixed-τ",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for HLAS-Output-Fixed-τ"
+        }
+      ],
+      "condition_aliases": [
+        "HLAS-Fixed-τ",
+        "Fixed-τ",
+        "Fixed tau"
+      ]
+    },
+    {
+      "id": "HLAS-S069",
+      "name": "fixed action duration",
+      "value": "2",
+      "unit": "s",
+      "applies_to": "Baseline",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for Baseline"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S070",
+      "name": "value function coefficient",
+      "value": "100",
+      "unit": "",
+      "applies_to": "Baseline",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for Baseline"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S071",
+      "name": "entropy coefficient",
+      "value": "0.001",
+      "unit": "",
+      "applies_to": "Baseline",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for Baseline"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S072",
+      "name": "anti-windup",
+      "value": "no",
+      "unit": "",
+      "applies_to": "Baseline",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for Baseline"
+        }
+      ],
+      "equivalents": [
+        {
+          "value": "disabled",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S073",
+      "name": "steps per processor",
+      "value": "8192",
+      "unit": "step",
+      "applies_to": "Baseline",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for Baseline"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S074",
+      "name": "batch size",
+      "value": "256",
+      "unit": "",
+      "applies_to": "Baseline",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "Table I row for Baseline"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S075",
+      "name": "agent variant",
+      "value": "HLAS-Control",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S076",
+      "name": "target altitude",
+      "value": "24384",
+      "unit": "m",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S077",
+      "name": "target altitude tolerance",
+      "value": "1000",
+      "unit": "m",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S078",
+      "name": "target longitude",
+      "value": "0",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S079",
+      "name": "target longitude tolerance",
+      "value": "1",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S080",
+      "name": "target latitude",
+      "value": "50",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S081",
+      "name": "target latitude tolerance",
+      "value": "1",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S082",
+      "name": "initialization geometry",
+      "value": "semicircle surrounding target",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S083",
+      "name": "semicircle radius",
+      "value": "50",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S084",
+      "name": "semicircle radius perturbation",
+      "value": "5",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S085",
+      "name": "initial heading error radius",
+      "value": "5",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S086",
+      "name": "initial altitude",
+      "value": "79248 ± 2000",
+      "unit": "m",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S087",
+      "name": "initial velocity",
+      "value": "7802 ± 100",
+      "unit": "m/s",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S088",
+      "name": "initial flight path angle",
+      "value": "-1 ± 1",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S089",
+      "name": "instantaneous reward",
+      "value": "0",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S090",
+      "name": "performance reward",
+      "value": "0",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S091",
+      "name": "terminal reward cap",
+      "value": "1",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S092",
+      "name": "C0",
+      "value": "5",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S093",
+      "name": "altitude reward scale",
+      "value": "1000",
+      "unit": "m",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S094",
+      "name": "longitude reward scale",
+      "value": "1",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S095",
+      "name": "latitude reward scale",
+      "value": "1",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S096",
+      "name": "altitude termination tolerance",
+      "value": "500",
+      "unit": "m",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S097",
+      "name": "longitude termination tolerance",
+      "value": "1",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S098",
+      "name": "latitude termination tolerance",
+      "value": "1",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S099",
+      "name": "polynomial order",
+      "value": "1",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S100",
+      "name": "collision termination",
+      "value": "on obstacle intersection",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S101",
+      "name": "evaluation initial conditions",
+      "value": "100",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§V.D, obstacle map"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S102",
+      "name": "PPO implementation",
+      "value": "Stable Baselines3",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E01",
+        "HLAS-E02",
+        "HLAS-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§III.D, PPO implementation"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S103",
+      "name": "training time limit",
+      "value": "35",
+      "unit": "h",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "§V.C.2, approximately 35 hours"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S104",
+      "name": "return smoothing window",
+      "value": "100",
+      "unit": "episode",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "§V.C.2, learning curve and checkpoint selection"
+        }
+      ]
+    },
+    {
+      "id": "HLAS-S105",
+      "name": "checkpoint selection",
+      "value": "highest previous 100-episode moving average",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "HLAS-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "§V.C.2, checkpoint selection"
+        }
+      ]
+    }
+  ]
+}

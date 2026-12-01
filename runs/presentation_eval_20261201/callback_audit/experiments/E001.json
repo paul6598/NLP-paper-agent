@@ -1,0 +1,418 @@
+{
+  "experiment": {
+    "question": "이름의 인종적 음성(White vs African-American)이 인터뷰 콜백률에 미치는 평균 효과",
+    "comparison": "이름 인종 조작(백인풍 이름 vs 아프리카계 미국인풍 이름), 이력서 품질(고/저)은 세포 내에서 무작위 배정",
+    "evidence_ids": [
+      "p004_b002",
+      "p002_b002",
+      "p006_b004",
+      "p006_b006"
+    ],
+    "design": {
+      "anchor_id": "p004_b002",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "White-sounding name",
+        "African-American-sounding name"
+      ],
+      "evaluation_units": [
+        "개별 발송 이력서(전체 4,870건, 광고 1,300개 이상)"
+      ],
+      "protocol": "보스턴과 시카고 구인 광고에 이력서 발송(팩스/우편), 동일 광고에 고품질 2부·저품질 2부 중 하나를 인종 이름 무작위 배정, 고용주 콜백/이메일 회신을 해당 이력서-광고 쌍에 매칭, 우편 연락은 측정 불가(가상 주소). 수집 기간 보스턴 2001년 7월~2002년 1월, 시카고 2001년 7월~2002년 5월."
+    },
+    "result_evidence": [
+      {
+        "label": "전체 샘플 콜백률: White 9.65% vs African-American 6.45%, 차이 3.20%p(50%), p=0.0000",
+        "role": "outcome",
+        "pages": [
+          7,
+          8
+        ]
+      },
+      {
+        "label": "도시별: Chicago 8.06% vs 5.40% (p=0.0057), Boston 11.63% vs 7.76% (p=0.0023)",
+        "role": "outcome",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "label": "성별/직종별: Females 9.89% vs 6.63%, Females administrative 10.46% vs 6.55%, Females sales 8.37% vs 6.83%(p=0.3523), Males 8.87% vs 5.83%(p=0.0513)",
+        "role": "outcome",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "label": "고용주-광고 수준 처우 분포: Equal treatment 88.13%, Whites favored 8.39%, African-Americans favored 3.48%, 대칭성 검정 p<0.0000",
+        "role": "outcome",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "label": "백인 이름은 약 8년 추가 경력과 동등한 콜백 효과(Table 5 경험 계수 기준)",
+        "role": "supporting_view",
+        "pages": [
+          8
+        ]
+      }
+    ],
+    "setup_pages": [
+      4,
+      5,
+      6
+    ],
+    "visual_pages": [
+      7,
+      8,
+      9
+    ],
+    "source_questions": [
+      "이름의 인종적 음성(White vs African-American)이 인터뷰 콜백률에 미치는 평균 효과"
+    ],
+    "result_pages": [
+      7,
+      8,
+      9
+    ],
+    "experiment_id": "E001"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "이름의 인종적 음성만으로 콜백 격차가 설명되며, 백인 이름은 약 8년 추가 경력과 동등한 효과를 가진다.",
+        "evidence_ids": [
+          "p002_b004",
+          "p008_b004"
+        ],
+        "interpretation": "실험 결과는 이름 조작만으로 50% 콜백 격차가 발생함을 보여주며, Table 5 경험 계수를 통해 약 8년 경력과 동등하다고 벤치마크한다. 이는 인과적 귀인을 강화하지만, 이름과 인종의 혼동 가능성은 Section IV에서 논의된다.",
+        "result": "전체 샘플 White 9.65% vs African-American 6.45%, 차이 3.20%p(50%), p=0.0000; 백인 이름 효과 ≈ 8년 추가 경력."
+      },
+      {
+        "claim": "고용주-광고 수준에서 백인 선호가 아프리카계 미국인 선호보다 통계적으로 유의하게 높다.",
+        "evidence_ids": [
+          "p009_b001",
+          "p009_b004"
+        ],
+        "interpretation": "광고 단위 대칭성 검정 결과 Whites favored 8.39% vs African-Americans favored 3.48%, p<0.0000로 백인 선호가 더 빈번함을 뒷받침한다.",
+        "result": "Equal treatment 88.13%, Whites favored 8.39%, African-Americans favored 3.48%, p<0.0000."
+      }
+    ],
+    "conditions": "White-sounding name vs African-American-sounding name; 이력서 품질(고/저)은 세포 내에서 무작위 배정",
+    "evidence_ids": [
+      "p004_b002",
+      "p002_b002",
+      "p006_b004",
+      "p006_b006",
+      "p007_b001",
+      "p007_b006",
+      "p008_b002",
+      "p009_b001"
+    ],
+    "experiment_id": "E001",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p006_b007"
+        ],
+        "interpretation": "우편 연락은 가상 주소로 측정 불가하므로 콜백 결과에 포함되지 않으며, 이는 결과 측정의 한계로 남는다.",
+        "observation": "고용주의 우편 연락은 추적 불가."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p007_b014"
+        ],
+        "interpretation": "콜백은 인터뷰 초청을 측정할 뿐 최종 채용이나 임금 격차로 일반화할 수 없으며, 이는 연구 결과의 적용 범위를 제한한다.",
+        "observation": "결과 측정은 콜백으로 한정되며 채용/임금 결과는 측정 불가."
+      }
+    ],
+    "key_results": "전체 샘플에서 백인풍 이름 이력서의 콜백률은 9.65%로 아프리카계 미국인풍 이름 6.45%보다 3.20%p(50%) 높으며 p=0.0000로 유의하다. 도시별로 Chicago(8.06% vs 5.40%, p=0.0057)와 Boston(11.63% vs 7.76%, p=0.0023) 모두 유의한 격차가 있다. 성별/직종별로는 Females(9.89% vs 6.63%, p=0.0003), Females administrative(10.46% vs 6.55%, p=0.0003)에서 유의하나 Females sales(8.37% vs 6.83%, p=0.3523)와 Males(8.87% vs 5.83%, p=0.0513)에서는 유의 수준 미달 또는 경계적이다. 고용주-광고 수준에서는 Equal treatment 88.13%, Whites favored 8.39%, African-Americans favored 3.48%로 대칭성 검정 p<0.0000이다. 백인 이름 효과는 약 8년 추가 경력과 동등하다는 보조적 관점이 있다.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p007_b001",
+          "p007_b006",
+          "p008_b002"
+        ],
+        "metric": "콜백률(%)",
+        "result": "White 9.65 vs African-American 6.45, 차이 3.20%p(50%), p=0.0000"
+      },
+      {
+        "evidence_ids": [
+          "p007_b001",
+          "p007_b006"
+        ],
+        "metric": "도시별 콜백률(%)",
+        "result": "Chicago White 8.06 vs African-American 5.40 (p=0.0057); Boston White 11.63 vs African-American 7.76 (p=0.0023)"
+      },
+      {
+        "evidence_ids": [
+          "p007_b001",
+          "p007_b006"
+        ],
+        "metric": "성별/직종별 콜백률(%)",
+        "result": "Females 9.89 vs 6.63 (p=0.0003); Females administrative 10.46 vs 6.55 (p=0.0003); Females sales 8.37 vs 6.83 (p=0.3523); Males 8.87 vs 5.83 (p=0.0513)"
+      },
+      {
+        "evidence_ids": [
+          "p009_b001",
+          "p009_b004"
+        ],
+        "metric": "고용주-광고 수준 처우 분포(%)",
+        "result": "Equal treatment 88.13; Whites favored 8.39; African-Americans favored 3.48; 대칭성 검정 p<0.0000"
+      }
+    ],
+    "metrics": [
+      "콜백률(%)",
+      "퍼센트 차이(percentage points)",
+      "p-value(비율 검정)",
+      "고용주-광고 수준 처우 분포(%)",
+      "대칭성 검정 p-value"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        5
+      ],
+      "query": "Table 5 경험 계수와 백인 이름 효과 8년 동등성 주장의 수치적 근거를 확인하기 위해 Table 5가 포함된 페이지를 읽는다.",
+      "reason": "Table 5가 제공된 페이지에 없어 '약 8년 추가 경력' 주장의 수치적 근거를 확인할 수 없으므로, Table 5가 있는 페이지를 읽어 누락된 설정을 보완한다.",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b004",
+          "p006_b005"
+        ],
+        "name": "이력서 품질 수준",
+        "unit": "",
+        "value": "고품질 2부, 저품질 2부"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b004",
+          "p006_b005"
+        ],
+        "name": "이름 인종 배정",
+        "unit": "",
+        "value": "고품질 1부와 저품질 1부에 아프리카계 미국인풍 이름, 나머지 고품질 1부와 저품질 1부에 백인풍 이름 무작위 배정"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b004",
+          "p006_b005"
+        ],
+        "name": "성별 이름 사용 규칙",
+        "unit": "",
+        "value": "세일즈 직종은 남녀 이름 모두 사용, 행정/사무직은 거의 전적으로 여성 이름 사용"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b004",
+          "p006_b005"
+        ],
+        "name": "전화번호 배정",
+        "unit": "",
+        "value": "인종/성별/도시/이력서 품질 셀별 동일한 가상 전화번호 사용"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b003"
+        ],
+        "name": "우편 주소 배정",
+        "unit": "",
+        "value": "보스턴과 시카고 5자리 우편번호별 최대 3개 주소, 이력서 전체에 무작위 배정"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b003"
+        ],
+        "name": "이메일 주소 배정",
+        "unit": "",
+        "value": "도시별 4개 중립 이메일 주소, 대부분 고품질 이력서에 추가"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b004",
+          "p006_b005"
+        ],
+        "name": "서식 및 커버레터",
+        "unit": "",
+        "value": "글꼴, 레이아웃, 커버레터 스타일 무작위 선택"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b004",
+          "p006_b005"
+        ],
+        "name": "발송 방식",
+        "unit": "",
+        "value": "팩스(일부 우편)"
+      },
+      {
+        "applies_to": "Boston",
+        "evidence_ids": [
+          "p006_b009"
+        ],
+        "name": "수집 기간",
+        "unit": "",
+        "value": "2001년 7월~2002년 1월"
+      },
+      {
+        "applies_to": "Chicago",
+        "evidence_ids": [
+          "p006_b009"
+        ],
+        "name": "수집 기간",
+        "unit": "",
+        "value": "2001년 7월~2002년 5월"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b009"
+        ],
+        "name": "광고 출처",
+        "unit": "",
+        "value": "The Boston Globe와 The Chicago Tribune 일요일판 구인 광고"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b009"
+        ],
+        "name": "직종 범주",
+        "unit": "",
+        "value": "세일즈, 행정 지원, 사무, 고객 서비스"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b009"
+        ],
+        "name": "광고 제외 기준",
+        "unit": "",
+        "value": "지원자가 전화하거나 직접 방문하도록 요구하는 광고 제외"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b008"
+        ],
+        "name": "콜백 측정 정의",
+        "unit": "",
+        "value": "전화 또는 이메일 회신으로 인터뷰 초청 여부 측정, 고용주 메시지 내용으로 이력서-광고 쌍에 매칭"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b007"
+        ],
+        "name": "측정 불가 결과",
+        "unit": "",
+        "value": "가상 주소로 인한 우편 연락은 측정 불가"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b008"
+        ],
+        "name": "이메일 회신 비율",
+        "unit": "",
+        "value": "매우 적음"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b009"
+        ],
+        "name": "동일 광고 내 동일 이름 중복 금지",
+        "unit": "",
+        "value": "하나의 광고에 동일한 이름을 가진 이력서 여러 부 발송 금지"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b008"
+        ],
+        "name": "광고당 이력서 발송 수",
+        "unit": "",
+        "value": "대부분 4부(고품질 2, 저품질 2), 이력서 은행에 적합한 이력서가 부족한 경우 2부"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b009"
+        ],
+        "name": "평등 고용주 명시 여부 기록",
+        "unit": "",
+        "value": "광고가 'Equal Opportunity Employer'를 명시하는지 기록"
+      }
+    ],
+    "summary": "백인풍 이름 이력서의 콜백률이 아프리카계 미국인풍 이름보다 유의하게 높으며, 도시별 및 일부 하위집단에서 일관된 인종 격차가 관찰된다. 고용주-광고 수준에서도 백인 선호가 더 빈번하다. 일부 하위집단(판매직 여성, 남성 전체)에서는 유의성이 낮거나 경계적이며, 우편 연락 측정 불가와 콜백만으로 채용 결과를 일반화할 수 없는 한계가 있다.",
+    "unresolved": [
+      "Table 5 경험 계수 수치 및 '약 8년 추가 경력' 주장의 정확한 수치적 근거",
+      "Table 3 이력서 특성 비교의 구체적 수치"
+    ]
+  },
+  "text_coverage_pages": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "image_ids": [
+    "image:page_007",
+    "image:page_008",
+    "image:page_009",
+    "image:page_005"
+  ],
+  "tool_history": [
+    {
+      "step": "E001_step_0",
+      "excluded_unsourced_findings": 1
+    },
+    {
+      "requested_action": {
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "pages": [
+          5
+        ],
+        "query": "Table 5 경험 계수와 백인 이름 효과 8년 동등성 주장의 수치적 근거를 확인하기 위해 Table 5가 포함된 페이지를 읽는다.",
+        "reason": "Table 5가 제공된 페이지에 없어 '약 8년 추가 경력' 주장의 수치적 근거를 확인할 수 없으므로, Table 5가 있는 페이지를 읽어 누락된 설정을 보완한다.",
+        "tool": "read_pages"
+      },
+      "result": {
+        "tool": "read_pages",
+        "pages": [
+          5
+        ]
+      }
+    }
+  ]
+}

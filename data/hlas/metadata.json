@@ -12,5 +12,6 @@
   "inventory_coverage_complete": true,
   "result_setting_coverage": "selected_checks_not_exhaustive",
   "known_gaps": [],
-  "history_note": "v1 문항은 archive/evaluation_v1.jsonl로 보존. HLAS/CALM은 기존 출력을 본 뒤 기준을 보완했으므로 독립 test가 아니다."
+  "history_note": "v1 문항은 archive/evaluation_v1.jsonl로 보존. HLAS/CALM은 기존 출력을 본 뒤 기준을 보완했으므로 독립 test가 아니다.",
+  "rubric_revision": "2026-11-30-source-reviewed"
 }

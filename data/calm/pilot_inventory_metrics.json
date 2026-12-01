@@ -4,10 +4,10 @@
   "metric_scope": "experiment_discovery_one_to_one",
   "tp": 6,
   "fp": 1,
-  "fn": 2,
+  "fn": 7,
   "precision": 0.8571428571428571,
-  "recall": 0.75,
-  "f1": 0.8,
+  "recall": 0.46153846153846156,
+  "f1": 0.6,
   "matches": [
     {
       "prediction_id": "E001",
@@ -27,7 +27,7 @@
     },
     {
       "prediction_id": "E006",
-      "gold_id": "CALM-E07"
+      "gold_id": "CALM-E11"
     },
     {
       "prediction_id": "E007",
@@ -39,11 +39,16 @@
   ],
   "false_negative_ids": [
     "CALM-E03",
-    "CALM-E06"
+    "CALM-E06",
+    "CALM-E09",
+    "CALM-E10",
+    "CALM-E12",
+    "CALM-E13",
+    "CALM-E14"
   ],
   "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
-  "reference_sha256": "2c7e043c3a790f99aa3f1acd68242825aa6156eb35c1a675a7633709ef7d1a06",
+  "reference_sha256": "cfccb7f18e0c5abea11d89dc86742611c8ff73175093c36dc3c8feb3694f45e5",
   "prediction_sha256": "bbd21ad55a68a0c2ff71b33b5caad07b2a0f1fce035649a761e3c684d342ab06",
   "pdf_sha256": "913d4ccaceda14a2ca39f7e080e679d948225894f5721aed8d3115551d78d285",
-  "alignment_sha256": "31144b588323164276cf6b84df5a4ec13a347ebd82c2eea657e9cf172d1befde"
+  "alignment_sha256": "b6a545379ae57e60e6f7750e62e1d3830a5d84d19d557885b2256e44e743d759"
 }

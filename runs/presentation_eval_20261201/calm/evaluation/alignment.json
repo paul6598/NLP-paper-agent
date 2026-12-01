@@ -1,0 +1,83 @@
+{
+  "schema_version": "inventory-alignment-v1",
+  "paper_id": "calm",
+  "review_status": "assistant_draft",
+  "reviewer": "assistant",
+  "human_reviewer": null,
+  "reference_sha256": "cfccb7f18e0c5abea11d89dc86742611c8ff73175093c36dc3c8feb3694f45e5",
+  "prediction_sha256": "33dde56f832b423e62b5d4b698ff54c1db6405488a0c6382f13518bdda72a8d7",
+  "pdf_sha256": "913d4ccaceda14a2ca39f7e080e679d948225894f5721aed8d3115551d78d285",
+  "reference_path": "data/calm/inventory_reference.json",
+  "prediction_path": "runs/presentation_eval_20261201/calm/inventory.json",
+  "scope_note": "The revised PDF-only output is matched one-to-one against the fixed development reference; distinguish experiments by intervention and procedure.",
+  "decisions": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "CALM-E09",
+      "reason": "Table 1 broad pre-training comparison explicitly locates the encoder Fisher metric, and its most direct text evidence is the encoder experiment. Controllability is emitted separately."
+    },
+    {
+      "prediction_id": "E002",
+      "gold_id": null,
+      "reason": "Table 2 compound candidate combines the dedicated heading and FSM outputs already emitted as E010 and E009."
+    },
+    {
+      "prediction_id": "E003",
+      "gold_id": "CALM-E01",
+      "reason": "The controllability study identifies human raters and the 40 x 3 protocol."
+    },
+    {
+      "prediction_id": "E004",
+      "gold_id": "CALM-E04",
+      "reason": "Table 3 negative sample and latent regularization ablation design."
+    },
+    {
+      "prediction_id": "E005",
+      "gold_id": "CALM-E05",
+      "reason": "Sequential skill changes within a long episode in E.2 / Figure 7."
+    },
+    {
+      "prediction_id": "E006",
+      "gold_id": "CALM-E11",
+      "reason": "Appendix E.3 compound candidate explicitly includes the projectile-shield block reward; one candidate gets one match."
+    },
+    {
+      "prediction_id": "E007",
+      "gold_id": "CALM-E08",
+      "reason": "Appendix F inter-class distances and t-SNE."
+    },
+    {
+      "prediction_id": "E008",
+      "gold_id": "CALM-E06",
+      "reason": "Separate sprint to crouch latent-interpolation procedure."
+    },
+    {
+      "prediction_id": "E009",
+      "gold_id": "CALM-E03",
+      "reason": "Separate FSM zero-shot location and strike design."
+    },
+    {
+      "prediction_id": "E010",
+      "gold_id": "CALM-E02",
+      "reason": "Separate fixed-style, changing-heading control procedure."
+    }
+  ],
+  "missed_gold": [
+    {
+      "gold_id": "CALM-E10",
+      "reason": "Random-latent diversity and its trained classifier are folded into the broad E001 candidate."
+    },
+    {
+      "gold_id": "CALM-E12",
+      "reason": "Sword-tip task with its own reward was folded into E006."
+    },
+    {
+      "gold_id": "CALM-E13",
+      "reason": "Locomotion-to-location task with its own reward was folded into E006."
+    },
+    {
+      "gold_id": "CALM-E14",
+      "reason": "Sword strike task with its own reward was folded into E006."
+    }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "experiment": {
+    "question": "How many parameters do the methods use at inference and during training?",
+    "comparison": "Parameter count comparison: DDQN, TempoRL, UTE, RARe-sh, RARe-se on grid and continuous environments",
+    "evidence_ids": [
+      "p021_b011",
+      "p022_b004",
+      "p023_b000"
+    ],
+    "design": {
+      "anchor_id": "p021_b011",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "DDQN",
+        "TempoRL",
+        "UTE",
+        "RARe-sh",
+        "RARe-se"
+      ],
+      "evaluation_units": [
+        "network parameter counts (no training runs)"
+      ],
+      "protocol": "Count inference parameters (action network + skip network + TAAC critic where applicable) and training parameters (online + target critics, RARe-se evaluation critic, excluding optimizer states); Tables 11 and 12."
+    },
+    "result_evidence": [
+      {
+        "label": "Table 11 parameters on discrete environments",
+        "role": "outcome",
+        "pages": [
+          22
+        ]
+      },
+      {
+        "label": "Table 12 parameters on continuous environments",
+        "role": "outcome",
+        "pages": [
+          23
+        ]
+      }
+    ],
+    "setup_pages": [
+      21,
+      22,
+      23
+    ],
+    "visual_pages": [
+      22,
+      23
+    ],
+    "source_questions": [
+      "How many parameters do the methods use at inference and during training?"
+    ],
+    "result_pages": [
+      22,
+      23
+    ],
+    "experiment_id": "E007"
+  },
+  "status": "finished",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "RARe-sh and RARe-se require exactly the same number of inference parameters as TempoRL, so expected skip evaluation adds no inference overhead.",
+        "evidence_ids": [
+          "p021_b011",
+          "p022_b006",
+          "p023_b002"
+        ],
+        "interpretation": "Table 11 and Table 12 confirm identical inference counts for TempoRL, RARe-sh, and RARe-se across all listed environments.",
+        "result": "Supported"
+      },
+      {
+        "claim": "During training, RARe-sh also matches TempoRL, while RARe-se adds the evaluation critic and its target network.",
+        "evidence_ids": [
+          "p021_b011",
+          "p022_b006",
+          "p023_b003"
+        ],
+        "interpretation": "Table 11 and Table 12 show RARe-se training counts are higher than RARe-sh/TempoRL by exactly the size of an additional critic pair (e.g., Grid: 53,526 vs 32,270; MountainCar: 31,824 vs 22,862).",
+        "result": "Supported"
+      },
+      {
+        "claim": "UTE is larger because it keeps its whole ensemble.",
+        "evidence_ids": [
+          "p021_b011",
+          "p022_b006",
+          "p023_b002",
+          "p023_b003"
+        ],
+        "interpretation": "UTE inference and training counts are significantly higher than TempoRL/RARe variants in all environments (e.g., Grid inference 120,768 vs 21,642).",
+        "result": "Supported"
+      },
+      {
+        "claim": "TAAC is close to the other methods because it uses the same hidden width.",
+        "evidence_ids": [
+          "p021_b011",
+          "p023_b002",
+          "p023_b003"
+        ],
+        "interpretation": "TAAC counts are comparable to DDPG/TempoRL/RARe-sh in continuous environments (e.g., MountainCar inference 8,962 vs 9,483), except HalfCheetah where only TAAC and RARe-se are compared.",
+        "result": "Supported"
+      }
+    ],
+    "conditions": "DDQN, TempoRL, UTE, RARe-sh, RARe-se",
+    "evidence_ids": [
+      "p021_b011",
+      "p022_b004",
+      "p022_b005",
+      "p022_b006",
+      "p023_b000",
+      "p023_b001",
+      "p023_b002",
+      "p023_b003"
+    ],
+    "experiment_id": "E007",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p022_b006",
+          "p023_b002",
+          "p023_b003"
+        ],
+        "interpretation": "DDQN and TempoRL are not compared on non-stationary grid environments (dashes in Table 11). TAAC, DDQN, TempoRL, UTE, RARe-sh are not compared on Pendulum/HalfCheetah (dashes in Table 12).",
+        "observation": "Table 11 and Table 12 contain dashes for method/environment combinations outside the comparison scope."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p021_b011"
+        ],
+        "interpretation": "Parameter counts exclude optimizer states as per the paper's counting protocol.",
+        "observation": "Tables 11 and 12 captions state training counts exclude optimizer states."
+      }
+    ],
+    "key_results": "Table 11 (discrete): Grid inference: DDQN 10,628; TempoRL 21,642; UTE 120,768; RARe-sh 21,642; RARe-se 21,642. Grid training: DDQN 21,256; TempoRL 32,270; UTE 131,396; RARe-sh 32,270; RARe-se 53,526. Non-stationary inference: UTE 31,522; RARe-sh 10,250; RARe-se 10,250. Non-stationary training: UTE 36,454; RARe-sh 15,182; RARe-se 25,046. Table 12 (continuous): Inference MountainCar: DDPG 4,417; TAAC 8,962; TempoRL 9,483; UTE 55,077; RARe-sh 9,483; RARe-se 9,483. Training MountainCar: DDPG 17,796; TAAC 17,925; TempoRL 22,862; UTE 68,456; RARe-sh 22,862; RARe-se 31,824. HalfCheetah compares TAAC and RARe-se only: TAAC inference 145,671 / training 291,343; RARe-se inference 145,163 / training 505,877.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p022_b006"
+        ],
+        "metric": "Grid inference parameters",
+        "result": "DDQN 10,628; TempoRL 21,642; UTE 120,768; RARe-sh 21,642; RARe-se 21,642"
+      },
+      {
+        "evidence_ids": [
+          "p022_b006"
+        ],
+        "metric": "Grid training parameters",
+        "result": "DDQN 21,256; TempoRL 32,270; UTE 131,396; RARe-sh 32,270; RARe-se 53,526"
+      },
+      {
+        "evidence_ids": [
+          "p022_b006"
+        ],
+        "metric": "Non-stationary inference parameters",
+        "result": "UTE 31,522; RARe-sh 10,250; RARe-se 10,250"
+      },
+      {
+        "evidence_ids": [
+          "p022_b006"
+        ],
+        "metric": "Non-stationary training parameters",
+        "result": "UTE 36,454; RARe-sh 15,182; RARe-se 25,046"
+      },
+      {
+        "evidence_ids": [
+          "p023_b002"
+        ],
+        "metric": "Continuous inference parameters (MountainCar, PointMaze, Goal, Button)",
+        "result": "MountainCar: DDPG 4,417; TAAC 8,962; TempoRL 9,483; UTE 55,077; RARe-sh 9,483; RARe-se 9,483. PointMaze: DDPG 17,922; TAAC 36,227; TempoRL 37,132; UTE 210,022; RARe-sh 37,132; RARe-se 37,132. Goal: DDPG 8,194; TAAC 16,579; TempoRL 16,711; UTE 93,364; RARe-sh 16,711; RARe-se 16,711. Button: DDPG 9,218; TAAC 18,627; TempoRL 18,759; UTE 104,628; RARe-sh 18,759; RARe-se 18,759."
+      },
+      {
+        "evidence_ids": [
+          "p023_b002",
+          "p023_b003"
+        ],
+        "metric": "Continuous inference/training parameters (Pendulum, HalfCheetah)",
+        "result": "Pendulum inference: TAAC 9,090; RARe-se 9,611. Pendulum training: TAAC 18,181; RARe-se 32,272. HalfCheetah inference: TAAC 145,671; RARe-se 145,163. HalfCheetah training: TAAC 291,343; RARe-se 505,877."
+      },
+      {
+        "evidence_ids": [
+          "p023_b003"
+        ],
+        "metric": "Continuous training parameters (MountainCar, PointMaze, Goal, Button)",
+        "result": "MountainCar: DDPG 17,796; TAAC 17,925; TempoRL 22,862; UTE 68,456; RARe-sh 22,862; RARe-se 31,824. PointMaze: DDPG 71,942; TAAC 72,455; TempoRL 91,152; UTE 264,042; RARe-sh 91,152; RARe-se 127,250. Goal: DDPG 32,902; TAAC 33,159; TempoRL 41,419; UTE 118,072; RARe-sh 41,419; RARe-se 57,933. Button: DDPG 36,998; TAAC 37,255; TempoRL 46,539; UTE 132,408; RARe-sh 46,539; RARe-se 65,101."
+      }
+    ],
+    "metrics": [
+      "inference parameter count",
+      "training parameter count"
+    ],
+    "next_action": {
+      "bbox": [],
+      "pages": [],
+      "query": "",
+      "reason": "All parameter counts for the specified methods and environments are explicitly tabulated in Tables 11 and 12 on pages 22 and 23. No further evidence is needed.",
+      "tool": "finish"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p021_b011"
+        ],
+        "name": "Inference parameter scope",
+        "unit": "",
+        "value": "action network and skip network, plus the critic of TAAC"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p021_b011"
+        ],
+        "name": "Training parameter scope",
+        "unit": "",
+        "value": "online and target critics, RARe-se evaluation critic"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p021_b011",
+          "p022_b004",
+          "p023_b000"
+        ],
+        "name": "Excluded items",
+        "unit": "",
+        "value": "optimizer states"
+      },
+      {
+        "applies_to": "DDQN, TempoRL, UTE, RARe-sh, RARe-se",
+        "evidence_ids": [
+          "p022_b006"
+        ],
+        "name": "Grid inference parameters",
+        "unit": "parameters",
+        "value": "DDQN 10,628; TempoRL 21,642; UTE 120,768; RARe-sh 21,642; RARe-se 21,642"
+      },
+      {
+        "applies_to": "DDQN, TempoRL, UTE, RARe-sh, RARe-se",
+        "evidence_ids": [
+          "p022_b006"
+        ],
+        "name": "Grid training parameters",
+        "unit": "parameters",
+        "value": "DDQN 21,256; TempoRL 32,270; UTE 131,396; RARe-sh 32,270; RARe-se 53,526"
+      },
+      {
+        "applies_to": "UTE, RARe-sh, RARe-se",
+        "evidence_ids": [
+          "p022_b006"
+        ],
+        "name": "Non-stationary inference parameters",
+        "unit": "parameters",
+        "value": "UTE 31,522; RARe-sh 10,250; RARe-se 10,250"
+      },
+      {
+        "applies_to": "UTE, RARe-sh, RARe-se",
+        "evidence_ids": [
+          "p022_b006"
+        ],
+        "name": "Non-stationary training parameters",
+        "unit": "parameters",
+        "value": "UTE 36,454; RARe-sh 15,182; RARe-se 25,046"
+      },
+      {
+        "applies_to": "DDPG, TAAC, TempoRL, UTE, RARe-sh, RARe-se",
+        "evidence_ids": [
+          "p023_b002"
+        ],
+        "name": "MountainCar inference parameters",
+        "unit": "parameters",
+        "value": "DDPG 4,417; TAAC 8,962; TempoRL 9,483; UTE 55,077; RARe-sh 9,483; RARe-se 9,483"
+      },
+      {
+        "applies_to": "DDPG, TAAC, TempoRL, UTE, RARe-sh, RARe-se",
+        "evidence_ids": [
+          "p023_b002"
+        ],
+        "name": "PointMaze inference parameters",
+        "unit": "parameters",
+        "value": "DDPG 17,922; TAAC 36,227; TempoRL 37,132; UTE 210,022; RARe-sh 37,132; RARe-se 37,132"
+      },
+      {
+        "applies_to": "DDPG, TAAC, TempoRL, UTE, RARe-sh, RARe-se",
+        "evidence_ids": [
+          "p023_b002"
+        ],
+        "name": "Goal inference parameters",
+        "unit": "parameters",
+        "value": "DDPG 8,194; TAAC 16,579; TempoRL 16,711; UTE 93,364; RARe-sh 16,711; RARe-se 16,711"
+      },
+      {
+        "applies_to": "DDPG, TAAC, TempoRL, UTE, RARe-sh, RARe-se",
+        "evidence_ids": [
+          "p023_b002"
+        ],
+        "name": "Button inference parameters",
+        "unit": "parameters",
+        "value": "DDPG 9,218; TAAC 18,627; TempoRL 18,759; UTE 104,628; RARe-sh 18,759; RARe-se 18,759"
+      },
+      {
+        "applies_to": "TAAC, RARe-se",
+        "evidence_ids": [
+          "p023_b002"
+        ],
+        "name": "Pendulum inference parameters",
+        "unit": "parameters",
+        "value": "TAAC 9,090; RARe-se 9,611"
+      },
+      {
+        "applies_to": "TAAC, RARe-se",
+        "evidence_ids": [
+          "p023_b002"
+        ],
+        "name": "HalfCheetah inference parameters",
+        "unit": "parameters",
+        "value": "TAAC 145,671; RARe-se 145,163"
+      },
+      {
+        "applies_to": "DDPG, TAAC, TempoRL, UTE, RARe-sh, RARe-se",
+        "evidence_ids": [
+          "p023_b003"
+        ],
+        "name": "MountainCar training parameters",
+        "unit": "parameters",
+        "value": "DDPG 17,796; TAAC 17,925; TempoRL 22,862; UTE 68,456; RARe-sh 22,862; RARe-se 31,824"
+      },
+      {
+        "applies_to": "DDPG, TAAC, TempoRL, UTE, RARe-sh, RARe-se",
+        "evidence_ids": [
+          "p023_b003"
+        ],
+        "name": "PointMaze training parameters",
+        "unit": "parameters",
+        "value": "DDPG 71,942; TAAC 72,455; TempoRL 91,152; UTE 264,042; RARe-sh 91,152; RARe-se 127,250"
+      },
+      {
+        "applies_to": "DDPG, TAAC, TempoRL, UTE, RARe-sh, RARe-se",
+        "evidence_ids": [
+          "p023_b003"
+        ],
+        "name": "Goal training parameters",
+        "unit": "parameters",
+        "value": "DDPG 32,902; TAAC 33,159; TempoRL 41,419; UTE 118,072; RARe-sh 41,419; RARe-se 57,933"
+      },
+      {
+        "applies_to": "DDPG, TAAC, TempoRL, UTE, RARe-sh, RARe-se",
+        "evidence_ids": [
+          "p023_b003"
+        ],
+        "name": "Button training parameters",
+        "unit": "parameters",
+        "value": "DDPG 36,998; TAAC 37,255; TempoRL 46,539; UTE 132,408; RARe-sh 46,539; RARe-se 65,101"
+      },
+      {
+        "applies_to": "TAAC, RARe-se",
+        "evidence_ids": [
+          "p023_b003"
+        ],
+        "name": "Pendulum training parameters",
+        "unit": "parameters",
+        "value": "TAAC 18,181; RARe-se 32,272"
+      },
+      {
+        "applies_to": "TAAC, RARe-se",
+        "evidence_ids": [
+          "p023_b003"
+        ],
+        "name": "HalfCheetah training parameters",
+        "unit": "parameters",
+        "value": "TAAC 291,343; RARe-se 505,877"
+      }
+    ],
+    "summary": "Tables 11 and 12 report parameter counts for DDQN, TempoRL, UTE, RARe-sh, and RARe-se. Inference counts include action/skip networks (and TAAC critic). Training counts include online/target critics and RARe-se evaluation critic, excluding optimizer states. RARe-sh matches TempoRL in inference and training; RARe-se matches TempoRL in inference but adds an evaluation critic for training. UTE is largest due to its ensemble. TAAC is comparable to DDPG/TempoRL/RARe-sh.",
+    "unresolved": []
+  },
+  "text_coverage_pages": [
+    21,
+    22,
+    23
+  ],
+  "image_ids": [
+    "image:page_022",
+    "image:page_023"
+  ],
+  "tool_history": [
+    {
+      "step": "E007_step_0",
+      "excluded_unsourced_findings": 1
+    }
+  ]
+}

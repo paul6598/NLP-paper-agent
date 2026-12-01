@@ -4,22 +4,22 @@
   "review_status": "assistant_draft",
   "reviewer": "assistant",
   "human_reviewer": null,
-  "reference_sha256": "2c7e043c3a790f99aa3f1acd68242825aa6156eb35c1a675a7633709ef7d1a06",
+  "reference_sha256": "cfccb7f18e0c5abea11d89dc86742611c8ff73175093c36dc3c8feb3694f45e5",
   "prediction_sha256": "bbd21ad55a68a0c2ff71b33b5caad07b2a0f1fce035649a761e3c684d342ab06",
   "pdf_sha256": "913d4ccaceda14a2ca39f7e080e679d948225894f5721aed8d3115551d78d285",
-  "prediction_path": "runs/calm_evaluation/inventory.json",
+  "prediction_path": "runs/archive/calm_evaluation/inventory.json",
   "reference_path": "data/calm/inventory_reference.json",
-  "scope_note": "기존 실행을 본 뒤 재작성한 기준으로 채점한 개발용 진단. 새로운 API 실행·독립 평가가 아님.",
+  "scope_note": "원문 대조를 반영한 채점표에 기존 출력의 실험 목록을 일대일로 대응한 개발 진단이다.",
   "decisions": [
     {
       "prediction_id": "E001",
       "gold_id": "CALM-E01",
-      "reason": "Table 1의 CALM 대 ASE 사전학습 모델 비교. 세 outcome을 포함."
+      "reason": "Table 1의 세 평가를 합쳤다. 하나의 예측은 그중 명시된 제어 정확도에만 대응한다."
     },
     {
       "prediction_id": "E002",
       "gold_id": "CALM-E02",
-      "reason": "Heading과 FSM zero-shot을 한 항목에 합침. design의 varied_conditions와 평가 절차가 Heading을 중심으로 기술하여 Heading 한 항목에만 대응. CALM-E03은 독립 항목 누락."
+      "reason": "Heading과 FSM을 한 항목에 묶었다. 직접 식별한 학습된 Heading에 대응하고 FSM을 한 번 더 세지 않았다."
     },
     {
       "prediction_id": "E003",
@@ -38,8 +38,8 @@
     },
     {
       "prediction_id": "E006",
-      "gold_id": "CALM-E07",
-      "reason": "Appendix E.3의 직접 task reward로 고수준 정책을 학습한 네 과제군을 식별."
+      "gold_id": "CALM-E11",
+      "reason": "Fig. 8의 과제별 보상 훈련을 한 항목에 묶었다. 언급된 Block에 한 번만 대응한다."
     },
     {
       "prediction_id": "E007",
@@ -55,6 +55,26 @@
     {
       "gold_id": "CALM-E06",
       "reason": "§8.1.1/Fig. 3(e)의 두 endpoint 사이 연속 latent 보간 설계가 독립적으로 추출되지 않음."
+    },
+    {
+      "gold_id": "CALM-E09",
+      "reason": "Table 1의 표현 응집도를 제어성·다양성과 묶어서 하나로 보고했다."
+    },
+    {
+      "gold_id": "CALM-E10",
+      "reason": "Table 1의 무작위 latent 생성 다양성을 별도 항목으로 보고하지 않았다."
+    },
+    {
+      "gold_id": "CALM-E12",
+      "reason": "Block 등 다른 과제와 한 보상 설계 항목에 묶여 개별 정책 학습으로 기록되지 않았다."
+    },
+    {
+      "gold_id": "CALM-E13",
+      "reason": "Block 등 다른 과제와 한 보상 설계 항목에 묶여 개별 정책 학습으로 기록되지 않았다."
+    },
+    {
+      "gold_id": "CALM-E14",
+      "reason": "Block 등 다른 과제와 한 보상 설계 항목에 묶여 개별 정책 학습으로 기록되지 않았다."
     }
   ]
 }

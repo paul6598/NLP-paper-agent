@@ -1,0 +1,316 @@
+{
+  "experiment": {
+    "question": "질문 유형(Yes/No, Multiple Choice, Open) × 오디오 이벤트 수 조합별로 마스킹 방식과 사고 모드의 정확도 및 ∆Interaction은 어떻게 다른가?",
+    "comparison": "질문 유형 × 오디오 이벤트 수 × 마스킹 방식 × 사고 모드",
+    "evidence_ids": [
+      "p016_b017",
+      "p016_b004"
+    ],
+    "design": {
+      "anchor_id": "p016_b017",
+      "separate_comparison": "질문 유형 × 오디오 이벤트 수 세부 분석",
+      "varied_conditions": [
+        "Yes/No",
+        "Multiple Choice",
+        "Open"
+      ],
+      "evaluation_units": [
+        "질문 유형 및 이벤트 수별 모델 예측"
+      ],
+      "protocol": "Table 3와 동일한 실행 결과를 질문 유형과 오디오 이벤트 수로 교차 분류하여 정확도와 ∆Interaction을 부록에 보고함."
+    },
+    "result_evidence": [
+      {
+        "label": "Table 8 질문 유형 × 오디오 이벤트 수",
+        "role": "outcome",
+        "pages": [
+          16
+        ]
+      }
+    ],
+    "setup_pages": [
+      16
+    ],
+    "visual_pages": [
+      16
+    ],
+    "source_questions": [
+      "질문 유형(Yes/No, Multiple Choice, Open) × 오디오 이벤트 수 조합별로 마스킹 방식과 사고 모드의 정확도 및 ∆Interaction은 어떻게 다른가?"
+    ],
+    "result_pages": [
+      16
+    ],
+    "experiment_id": "E005"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "Yes/No와 Open 질문에서 1 Event 조건이 모든 마스킹 방식에서 가장 높은 정확도를 보이며, GT 마스킹이 Yes/No 1 Event에서 큰 상호작용 이득(+7.8 pp)을 제공한다.",
+        "evidence_ids": [
+          "p016_b017",
+          "p016_b011"
+        ],
+        "interpretation": "Table 8의 Yes No 1 Event 행은 Thinking GT 77.5%로 해당 조건 중 최고 정확도를 기록하고 ΔInteraction GT +7.8 pp를 보여 주장과 일치한다. Open 1 Event는 Thinking GT 54.2%로 해당 행 중 최고이며 ΔInteraction GT +1.0 pp로 긍정적이다.",
+        "result": "지원됨(강함)"
+      },
+      {
+        "claim": "MCQ 질문은 2개 이상의 오디오 이벤트 비교를 요구하므로 마스킹 필요성이 감소하며, AGM은 MCQ 1 Event와 2 Events에서 NoMask에 수렴하거나 그 아래로 떨어진다.",
+        "evidence_ids": [
+          "p016_b017",
+          "p016_b011"
+        ],
+        "interpretation": "Table 8에서 MCQ 1 Event는 AGM 56.3% < NoMask 57.0%, MCQ 2 Events는 AGM 50.9% < NoMask 51.1%로 AGM이 NoMask보다 낮아 주장과 일치한다. 다만 MCQ 2 Events에서 GT 47.7%는 NoMask 51.1%보다 더 낮아 마스킹 불필요성 주장보다 강한 성능 저하를 보인다.",
+        "result": "지원됨(부분적)"
+      },
+      {
+        "claim": "AGM은 Open과 Yes/No 질문에서 1 Event에 도움이 되지만 MCQ에서는 수렴하거나 그 아래로 떨어진다.",
+        "evidence_ids": [
+          "p016_b017",
+          "p016_b011"
+        ],
+        "interpretation": "Open 1 Event: AGM 53.2% > NoMask 52.8% (도움). Yes No 1 Event: AGM 73.8% > NoMask 70.9% (도움). MCQ 1 Event: AGM 56.3% < NoMask 57.0% (아래). MCQ 2 Events: AGM 50.9% < NoMask 51.1% (아래). 주장과 일치한다.",
+        "result": "지원됨(강함)"
+      }
+    ],
+    "conditions": "질문 유형(Multiple Choice, Open, Yes No) × 오디오 이벤트 수(Complete Match, 1 Event, 2 Events) × 마스킹 방식(NoMask, AGM, GT) × 사고 모드(Thinking, Non-Thinking)",
+    "evidence_ids": [
+      "p016_b011",
+      "p016_b017"
+    ],
+    "experiment_id": "E005",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p016_b011"
+        ],
+        "interpretation": "부록 Table 8은 정확도와 ΔInteraction만 보고하며, 사고 모드별 Thinking/Rationale 점수나 세부 샘플 수 등은 제공하지 않는다.",
+        "observation": "Table 8에는 정확도(%)와 ΔInteraction(pp)만 포함된다."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p016_b011"
+        ],
+        "interpretation": "오디오 이벤트 수는 Complete Match, 1 Event, 2 Events 세 범주로만 제한되며, 3개 이상 이벤트 조건은 보고되지 않는다.",
+        "observation": "Table 8의 Audio Events 열에 세 값만 존재한다."
+      },
+      {
+        "category": "unknown",
+        "evidence_ids": [
+          "p016_b011"
+        ],
+        "interpretation": "ΔInteraction의 통계적 유의성(p-value, 신뢰구간 등)은 보고되지 않아 수치적 차이의 신뢰성을 판단할 수 없다.",
+        "observation": "Table 8에 유의성 표시가 없다."
+      },
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p016_b011"
+        ],
+        "interpretation": "각 조건별 샘플 수(문항 수)가 명시되지 않아 정확도 비교의 대표성을 평가하기 어렵다.",
+        "observation": "Table 8에 N 또는 샘플 수 열이 없다."
+      }
+    ],
+    "key_results": "Yes No 1 Event가 Thinking GT 77.5%로 전체 최고 정확도를 기록하고 ΔInteraction GT +7.8 pp로 가장 큰 상호작용 이득을 보인다. Open 1 Event도 Thinking GT 54.2%로 해당 행 최고이며 ΔInteraction GT +1.0 pp로 긍정적이다. 반면 MCQ는 1 Event(Thinking AGM 56.3% < NoMask 57.0%)와 2 Events(Thinking AGM 50.9% < NoMask 51.1%)에서 AGM이 NoMask보다 낮아 마스킹 이득이 약하거나 역전된다. Complete Match 조건에서는 모든 질문 유형에서 마스킹 이득이 작다(ΔInteraction ±1.7 pp 이내). Non-Thinking 모드는 전반적으로 Thinking보다 정확도가 낮거나 유사하며, ΔInteraction 부호는 Thinking과 일치하지 않는 경우가 많다(예: Yes No 2 Events Thinking GT ΔInteraction −1.5 vs Non-Thinking GT 정확도 75.3% > NoMask 73.4%).",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p016_b011"
+        ],
+        "metric": "Accuracy (%)",
+        "result": "Multiple Choice Complete Match: Thinking NoMask 53.2, AGM 53.0, GT 53.9; Non-Thinking NoMask 50.6, AGM 50.0, GT 51.0. ΔInteraction AGM +0.4, GT +0.3 pp."
+      },
+      {
+        "evidence_ids": [
+          "p016_b011"
+        ],
+        "metric": "Accuracy (%)",
+        "result": "Multiple Choice 1 Event: Thinking NoMask 57.0, AGM 56.3, GT 52.7; Non-Thinking NoMask 52.7, AGM 54.2, GT 50.2. ΔInteraction AGM −2.2, GT −1.8 pp."
+      },
+      {
+        "evidence_ids": [
+          "p016_b011"
+        ],
+        "metric": "Accuracy (%)",
+        "result": "Multiple Choice 2 Events: Thinking NoMask 51.1, AGM 50.9, GT 47.7; Non-Thinking NoMask 48.7, AGM 50.0, GT 47.0. ΔInteraction AGM −1.5, GT −1.7 pp."
+      },
+      {
+        "evidence_ids": [
+          "p016_b011"
+        ],
+        "metric": "Accuracy (%)",
+        "result": "Open Complete Match: Thinking NoMask 35.6, AGM 36.1, GT 36.2; Non-Thinking NoMask 36.1, AGM 35.5, GT 36.3. ΔInteraction AGM +1.1, GT +0.4 pp."
+      },
+      {
+        "evidence_ids": [
+          "p016_b011"
+        ],
+        "metric": "Accuracy (%)",
+        "result": "Open 1 Event: Thinking NoMask 52.8, AGM 53.2, GT 54.2; Non-Thinking NoMask 52.3, AGM 52.3, GT 52.7. ΔInteraction AGM +0.4, GT +1.0 pp."
+      },
+      {
+        "evidence_ids": [
+          "p016_b011"
+        ],
+        "metric": "Accuracy (%)",
+        "result": "Open 2 Events: Thinking NoMask 43.1, AGM 43.0, GT 43.6; Non-Thinking NoMask 43.3, AGM 43.7, GT 43.2. ΔInteraction AGM −0.5, GT +0.6 pp."
+      },
+      {
+        "evidence_ids": [
+          "p016_b011"
+        ],
+        "metric": "Accuracy (%)",
+        "result": "Yes No Complete Match: Thinking NoMask 72.7, AGM 73.2, GT 74.2; Non-Thinking NoMask 72.4, AGM 72.4, GT 72.8. ΔInteraction AGM +0.5, GT +1.1 pp."
+      },
+      {
+        "evidence_ids": [
+          "p016_b011"
+        ],
+        "metric": "Accuracy (%)",
+        "result": "Yes No 1 Event: Thinking NoMask 70.9, AGM 73.8, GT 77.5; Non-Thinking NoMask 72.5, AGM 72.8, GT 71.3. ΔInteraction AGM +2.6, GT +7.8 pp."
+      },
+      {
+        "evidence_ids": [
+          "p016_b011"
+        ],
+        "metric": "Accuracy (%)",
+        "result": "Yes No 2 Events: Thinking NoMask 75.8, AGM 74.8, GT 76.2; Non-Thinking NoMask 73.4, AGM 73.6, GT 75.3. ΔInteraction AGM −1.2, GT −1.5 pp."
+      }
+    ],
+    "metrics": [
+      "정확도(Accuracy, %)",
+      "ΔInteraction (pp)"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        16
+      ],
+      "query": "Table 8 전체 행과 ΔInteraction 정의, 부록 C.2 본문 주장 재확인",
+      "reason": "Table 8의 모든 9개 행과 ΔInteraction 수치를 이미 확보했으나, 부록 C.2 본문의 주장과 표 간 불일치(예: MCQ 2 Events GT 값)를 최종 확인하기 위해 페이지 전체를 다시 읽는다.",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p016_b000",
+          "p016_b004"
+        ],
+        "name": "정확도 단위",
+        "unit": "%",
+        "value": "%"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p016_b004"
+        ],
+        "name": "ΔInteraction 단위",
+        "unit": "pp",
+        "value": "pp"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p016_b004"
+        ],
+        "name": "ΔInteraction 정의",
+        "unit": "",
+        "value": "(Acc_method^T − Acc_method^N) − (Acc_NoMask^T − Acc_NoMask^N)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p016_b000"
+        ],
+        "name": "마스킹 방식",
+        "unit": "",
+        "value": "NoMask, AGM, GT"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p016_b000"
+        ],
+        "name": "사고 모드",
+        "unit": "",
+        "value": "Thinking, Non-Thinking"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p016_b011"
+        ],
+        "name": "질문 유형",
+        "unit": "",
+        "value": "Multiple Choice, Open, Yes No"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p016_b011"
+        ],
+        "name": "오디오 이벤트 수",
+        "unit": "",
+        "value": "Complete Match, 1 Event, 2 Events"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p016_b000"
+        ],
+        "name": "GT 마스킹 정의",
+        "unit": "",
+        "value": "ground-truth masking based source separation"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p016_b000"
+        ],
+        "name": "NoMask 정의",
+        "unit": "",
+        "value": "without using source separation"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p016_b000"
+        ],
+        "name": "AGM 정의",
+        "unit": "",
+        "value": "audio grounding model based source separation"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p016_b017"
+        ],
+        "name": "보고 출처",
+        "unit": "",
+        "value": "Table 8 (부록 C.2 Question Type x Audio Events)"
+      }
+    ],
+    "summary": "Table 8은 질문 유형 × 오디오 이벤트 수 × 마스킹 방식 × 사고 모드에 대한 정확도와 ΔInteraction을 보고한다. Yes No 1 Event가 Thinking GT 77.5%로 최고 정확도와 ΔInteraction GT +7.8 pp를 기록하며 마스킹 이득이 가장 크다. Open 1 Event도 긍정적이다. 반면 MCQ는 1 Event와 2 Events에서 AGM이 NoMask보다 낮아 마스킹 이득이 약하거나 역전된다. Non-Thinking 모드는 전반적으로 Thinking보다 낮거나 유사하며 ΔInteraction 부호가 일관되지 않다.",
+    "unresolved": [
+      "ΔInteraction의 통계적 유의성(p-value, 신뢰구간) 미보고",
+      "각 조건별 샘플 수(문항 수) 미보고",
+      "Thinking/Rationale 점수의 질문 유형 × 이벤트 수 세부 분석 미보고"
+    ]
+  },
+  "text_coverage_pages": [
+    16
+  ],
+  "image_ids": [
+    "image:page_016"
+  ],
+  "tool_history": []
+}

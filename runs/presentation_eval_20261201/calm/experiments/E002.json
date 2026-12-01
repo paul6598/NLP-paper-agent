@@ -1,0 +1,573 @@
+{
+  "experiment": {
+    "question": "How accurately does CALM perform directional motion control (heading) and zero-shot location/strike tasks across locomotion styles and finishing motions?",
+    "comparison": "CALM directional control and zero-shot task solution by locomotion style and finishing motion",
+    "evidence_ids": [
+      "p006_b018",
+      "p006_b005",
+      "p006_b006",
+      "p006_b007",
+      "p006_b008"
+    ],
+    "design": {
+      "anchor_id": "p006_b018",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "run",
+        "walk",
+        "crouch-walk"
+      ],
+      "evaluation_units": [
+        "episodes / trials per style-finishing combination"
+      ],
+      "protocol": "Use the pre-trained CALM low-level policy and high-level heading policy. For heading, condition on a fixed style and vary direction at random timesteps; measure style success via human raters and direction via cosine distance. For zero-shot location and strike, compose motions via FSM without further training; report success/accuracy per style and finishing motion (stand idle, celebrate, crouch idle, kick, shield charge, sword swipe)."
+    },
+    "result_evidence": [
+      {
+        "label": "Table 2 heading and zero-shot task scores",
+        "role": "outcome",
+        "pages": [
+          6
+        ]
+      }
+    ],
+    "setup_pages": [
+      6,
+      7
+    ],
+    "visual_pages": [
+      6
+    ],
+    "source_questions": [
+      "How accurately does CALM perform directional motion control (heading) and zero-shot location/strike tasks across locomotion styles and finishing motions?"
+    ],
+    "result_pages": [
+      6
+    ],
+    "experiment_id": "E002"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "CALM learns a semantically meaningful latent representation and a directable policy; high-level policy controls direction of style-constrained locomotion (run, walk with raised shield, walk crouching) without further training for unseen tasks.",
+        "evidence_ids": [
+          "p006_b018",
+          "p006_b019",
+          "p006_b008",
+          "p007_b000"
+        ],
+        "interpretation": "Table 2 and Section 8.2.1 report style success (human raters) and direction cosine distance for heading, plus per-ending scores for zero-shot location and strike across run/walk/crouch-walk and six finishing motions. Results are high but not perfect (e.g., Walk heading style 0.81; some strike/location endings below 1.0), supporting the claim while qualifying that control is strong yet style- and ending-dependent.",
+        "result": "Heading: Run style 1 / score 0.92; Walk style 0.81 / score 0.92; Crouch-walk style 0.94 / score 0.91. Location per style: Run 0.98/0.99/0.96; Walk 0.99/1/0.97; Crouch-walk 0.98/0.99/0.97. Strike per style: Run 0.96/1/0.99; Walk 0.98/1/0.96; Crouch-walk 0.99/1/0.99."
+      }
+    ],
+    "conditions": "Three locomotion styles: run, walk, crouch-walk. Heading: fixed style, direction changed at random timesteps; style success by human raters, direction by cosine distance between requested and actual movement direction. Zero-shot location: endings stand idle (♂), celebrate arms-up (·), crouch idle (l). Zero-shot strike: endings kick (ê), shield charge (æ), sword swipe (s). Composed via FSM without further training; reported as per-ending scores.",
+    "evidence_ids": [
+      "p006_b003",
+      "p006_b005",
+      "p006_b008",
+      "p006_b018",
+      "p006_b019",
+      "p007_b000"
+    ],
+    "experiment_id": "E002",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p006_b003",
+          "p006_b005",
+          "p006_b008",
+          "p007_b000"
+        ],
+        "interpretation": "Table 2 gives per-ending scores but does not state the number of episodes/trials per style-finishing combination, confidence intervals, or whether human-rater style success and cosine distance were aggregated across the same trials.",
+        "observation": "Only mean-style scores and per-ending scores are reported; trial counts and variance for Table 2 are absent."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p006_b018",
+          "p006_b019",
+          "p007_b000"
+        ],
+        "interpretation": "Heading high-level policy was conditioned on jointly learning run, walking with raised shield, and walk crouching; zero-shot results are limited to the six listed finishing motions and three locomotion styles, not arbitrary styles or tasks.",
+        "observation": "Generalization beyond the tested styles/finishing motions is not demonstrated in Table 2."
+      }
+    ],
+    "key_results": "CALM achieves high directional control and zero-shot task scores across styles. Heading style success: run 1, walk 0.81, crouch-walk 0.94; heading direction scores: run 0.92, walk 0.92, crouch-walk 0.91. Location scores by style: run 0.98/0.99/0.96 (stand idle/celebrate/crouch idle), walk 0.99/1/0.97, crouch-walk 0.98/0.99/0.97. Strike scores by style: run 0.96/1/0.99 (kick/shield charge/sword swipe), walk 0.98/1/0.96, crouch-walk 0.99/1/0.99. Walk heading style success is the weakest result (0.81), and several strike/location endings fall short of 1.00, indicating strong but imperfect control.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p006_b003",
+          "p007_b000"
+        ],
+        "metric": "Heading style success (human raters)",
+        "result": "1 (run), 0.81 (walk), 0.94 (crouch-walk)"
+      },
+      {
+        "evidence_ids": [
+          "p006_b003",
+          "p007_b000"
+        ],
+        "metric": "Heading direction score (cosine distance)",
+        "result": "0.92 (run), 0.92 (walk), 0.91 (crouch-walk)"
+      },
+      {
+        "evidence_ids": [
+          "p006_b003",
+          "p007_b000"
+        ],
+        "metric": "Zero-shot location score — stand idle (♂)",
+        "result": "0.98 (run), 0.99 (walk), 0.98 (crouch-walk)"
+      },
+      {
+        "evidence_ids": [
+          "p006_b003",
+          "p007_b000"
+        ],
+        "metric": "Zero-shot location score — celebrate arms-up (·)",
+        "result": "0.99 (run), 1 (walk), 0.99 (crouch-walk)"
+      },
+      {
+        "evidence_ids": [
+          "p006_b003",
+          "p007_b000"
+        ],
+        "metric": "Zero-shot location score — crouch idle (l)",
+        "result": "0.96 (run), 0.97 (walk), 0.97 (crouch-walk)"
+      },
+      {
+        "evidence_ids": [
+          "p006_b003",
+          "p007_b000"
+        ],
+        "metric": "Zero-shot strike score — kick (ê)",
+        "result": "0.96 (run), 0.98 (walk), 0.99 (crouch-walk)"
+      },
+      {
+        "evidence_ids": [
+          "p006_b003",
+          "p007_b000"
+        ],
+        "metric": "Zero-shot strike score — shield charge (æ)",
+        "result": "1 (run), 1 (walk), 1 (crouch-walk)"
+      },
+      {
+        "evidence_ids": [
+          "p006_b003",
+          "p007_b000"
+        ],
+        "metric": "Zero-shot strike score — sword swipe (s)",
+        "result": "0.99 (run), 0.96 (walk), 0.99 (crouch-walk)"
+      }
+    ],
+    "metrics": [
+      "Heading style success (human raters)",
+      "Heading direction score (cosine distance between requested and actual movement direction)",
+      "Zero-shot location score per finishing motion (stand idle, celebrate arms-up, crouch idle)",
+      "Zero-shot strike score per finishing motion (kick, shield charge, sword swipe)"
+    ],
+    "next_action": {
+      "bbox": [
+        520,
+        100,
+        920,
+        260
+      ],
+      "pages": [
+        6
+      ],
+      "query": "Confirm exact symbol-to-score alignment in Table 2 for run/walk/crouch-walk location and strike cells.",
+      "reason": "The supplied text interleaves Table 2 symbols and numbers; a zoom of the Table 2 region on page 6 will resolve which score belongs to each finishing motion symbol before finalizing metric_results.",
+      "tool": "zoom"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b006",
+          "p007_b000"
+        ],
+        "name": "Encoder architecture",
+        "unit": "",
+        "value": "standard MLP mapping E(M) ↦ z"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b006",
+          "p007_b000"
+        ],
+        "name": "Policy and conditional discriminator input head",
+        "unit": "",
+        "value": "additional input head H(z) for latent parsing, followed by MLP π(s, H(z)) ↦ a"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b006",
+          "p007_b000"
+        ],
+        "name": "Action dimension",
+        "unit": "",
+        "value": "a ∈ R^31"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b018",
+          "p006_b019",
+          "p007_b000"
+        ],
+        "name": "Heading styles",
+        "unit": "",
+        "value": "run, walking with raised shield, walk crouching (jointly learned)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b018",
+          "p006_b019",
+          "p007_b000"
+        ],
+        "name": "Heading evaluation protocol",
+        "unit": "",
+        "value": "high-level policy conditioned on fixed style; direction changed at random timesteps"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b018",
+          "p006_b019",
+          "p007_b000"
+        ],
+        "name": "Heading style metric",
+        "unit": "",
+        "value": "success in generating requested style, measured using human raters"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b018",
+          "p006_b019",
+          "p007_b000"
+        ],
+        "name": "Heading direction metric",
+        "unit": "",
+        "value": "cosine distance between requested and actual movement direction"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b008",
+          "p007_b000"
+        ],
+        "name": "Zero-shot task composition",
+        "unit": "",
+        "value": "FSM without further training"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b008",
+          "p007_b000"
+        ],
+        "name": "Location finishing motions",
+        "unit": "",
+        "value": "stand idle (♂), celebrate arms-up (·), crouch idle (l)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b008",
+          "p007_b000"
+        ],
+        "name": "Strike finishing motions",
+        "unit": "",
+        "value": "kick (ê), shield charge (æ), sword swipe (s)"
+      },
+      {
+        "applies_to": "run",
+        "evidence_ids": [
+          "p006_b003",
+          "p007_b000"
+        ],
+        "name": "Heading style success",
+        "unit": "",
+        "value": "1"
+      },
+      {
+        "applies_to": "run",
+        "evidence_ids": [
+          "p006_b003",
+          "p007_b000"
+        ],
+        "name": "Heading direction score",
+        "unit": "",
+        "value": "0.92"
+      },
+      {
+        "applies_to": "run",
+        "evidence_ids": [
+          "p006_b003",
+          "p007_b000"
+        ],
+        "name": "Location score — stand idle",
+        "unit": "",
+        "value": "0.98"
+      },
+      {
+        "applies_to": "run",
+        "evidence_ids": [
+          "p006_b003",
+          "p007_b000"
+        ],
+        "name": "Location score — celebrate arms-up",
+        "unit": "",
+        "value": "0.99"
+      },
+      {
+        "applies_to": "run",
+        "evidence_ids": [
+          "p006_b003",
+          "p007_b000"
+        ],
+        "name": "Location score — crouch idle",
+        "unit": "",
+        "value": "0.96"
+      },
+      {
+        "applies_to": "run",
+        "evidence_ids": [
+          "p006_b003",
+          "p007_b000"
+        ],
+        "name": "Strike score — kick",
+        "unit": "",
+        "value": "0.96"
+      },
+      {
+        "applies_to": "run",
+        "evidence_ids": [
+          "p006_b003",
+          "p007_b000"
+        ],
+        "name": "Strike score — shield charge",
+        "unit": "",
+        "value": "1"
+      },
+      {
+        "applies_to": "run",
+        "evidence_ids": [
+          "p006_b003",
+          "p007_b000"
+        ],
+        "name": "Strike score — sword swipe",
+        "unit": "",
+        "value": "0.99"
+      },
+      {
+        "applies_to": "walk",
+        "evidence_ids": [
+          "p006_b005",
+          "p007_b000"
+        ],
+        "name": "Heading style success",
+        "unit": "",
+        "value": "0.81"
+      },
+      {
+        "applies_to": "walk",
+        "evidence_ids": [
+          "p006_b005",
+          "p007_b000"
+        ],
+        "name": "Heading direction score",
+        "unit": "",
+        "value": "0.92"
+      },
+      {
+        "applies_to": "walk",
+        "evidence_ids": [
+          "p006_b005",
+          "p007_b000"
+        ],
+        "name": "Location score — stand idle",
+        "unit": "",
+        "value": "0.99"
+      },
+      {
+        "applies_to": "walk",
+        "evidence_ids": [
+          "p006_b005",
+          "p007_b000"
+        ],
+        "name": "Location score — celebrate arms-up",
+        "unit": "",
+        "value": "1"
+      },
+      {
+        "applies_to": "walk",
+        "evidence_ids": [
+          "p006_b005",
+          "p007_b000"
+        ],
+        "name": "Location score — crouch idle",
+        "unit": "",
+        "value": "0.97"
+      },
+      {
+        "applies_to": "walk",
+        "evidence_ids": [
+          "p006_b005",
+          "p007_b000"
+        ],
+        "name": "Strike score — kick",
+        "unit": "",
+        "value": "0.98"
+      },
+      {
+        "applies_to": "walk",
+        "evidence_ids": [
+          "p006_b005",
+          "p007_b000"
+        ],
+        "name": "Strike score — shield charge",
+        "unit": "",
+        "value": "1"
+      },
+      {
+        "applies_to": "walk",
+        "evidence_ids": [
+          "p006_b005",
+          "p007_b000"
+        ],
+        "name": "Strike score — sword swipe",
+        "unit": "",
+        "value": "0.96"
+      },
+      {
+        "applies_to": "crouch-walk",
+        "evidence_ids": [
+          "p006_b008",
+          "p007_b000"
+        ],
+        "name": "Heading style success",
+        "unit": "",
+        "value": "0.94"
+      },
+      {
+        "applies_to": "crouch-walk",
+        "evidence_ids": [
+          "p006_b008",
+          "p007_b000"
+        ],
+        "name": "Heading direction score",
+        "unit": "",
+        "value": "0.91"
+      },
+      {
+        "applies_to": "crouch-walk",
+        "evidence_ids": [
+          "p006_b008",
+          "p007_b000"
+        ],
+        "name": "Location score — stand idle",
+        "unit": "",
+        "value": "0.98"
+      },
+      {
+        "applies_to": "crouch-walk",
+        "evidence_ids": [
+          "p006_b008",
+          "p007_b000"
+        ],
+        "name": "Location score — celebrate arms-up",
+        "unit": "",
+        "value": "0.99"
+      },
+      {
+        "applies_to": "crouch-walk",
+        "evidence_ids": [
+          "p006_b008",
+          "p007_b000"
+        ],
+        "name": "Location score — crouch idle",
+        "unit": "",
+        "value": "0.97"
+      },
+      {
+        "applies_to": "crouch-walk",
+        "evidence_ids": [
+          "p006_b008",
+          "p007_b000"
+        ],
+        "name": "Strike score — kick",
+        "unit": "",
+        "value": "0.99"
+      },
+      {
+        "applies_to": "crouch-walk",
+        "evidence_ids": [
+          "p006_b008",
+          "p007_b000"
+        ],
+        "name": "Strike score — shield charge",
+        "unit": "",
+        "value": "1"
+      },
+      {
+        "applies_to": "crouch-walk",
+        "evidence_ids": [
+          "p006_b008",
+          "p007_b000"
+        ],
+        "name": "Strike score — sword swipe",
+        "unit": "",
+        "value": "0.99"
+      }
+    ],
+    "summary": "CALM directional control and zero-shot task solution were evaluated across run, walk, and crouch-walk styles using Table 2. Heading used human-rater style success and cosine-distance direction scores; zero-shot location and strike used per-ending scores for six finishing motions composed via FSM without further training. Results are generally high, with walk heading style success lowest at 0.81 and several task endings below 1.00.",
+    "unresolved": [
+      "Exact number of episodes/trials per style-finishing combination for Table 2",
+      "Variance or confidence intervals for Table 2 heading and zero-shot scores"
+    ]
+  },
+  "text_coverage_pages": [
+    6,
+    7
+  ],
+  "image_ids": [
+    "image:page_006",
+    "image:E002_step_0_tool"
+  ],
+  "tool_history": [
+    {
+      "requested_action": {
+        "bbox": [
+          520,
+          100,
+          920,
+          260
+        ],
+        "pages": [
+          6
+        ],
+        "query": "Confirm exact symbol-to-score alignment in Table 2 for run/walk/crouch-walk location and strike cells.",
+        "reason": "The supplied text interleaves Table 2 symbols and numbers; a zoom of the Table 2 region on page 6 will resolve which score belongs to each finishing motion symbol before finalizing metric_results.",
+        "tool": "zoom"
+      },
+      "result": {
+        "tool": "zoom",
+        "page": 6,
+        "bbox": [
+          520,
+          100,
+          920,
+          260
+        ],
+        "image_id": "image:E002_step_0_tool"
+      }
+    }
+  ]
+}

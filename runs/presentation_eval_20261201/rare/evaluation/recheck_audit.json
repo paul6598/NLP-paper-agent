@@ -1,0 +1,53 @@
+{
+  "initial_settings": {
+    "tp": 79,
+    "fp": 204,
+    "fn": 229,
+    "precision": 0.2791519434628975,
+    "recall": 0.2564935064935065,
+    "f1": 0.2673434856175973
+  },
+  "final_settings": {
+    "tp": 79,
+    "fp": 204,
+    "fn": 229,
+    "precision": 0.2791519434628975,
+    "recall": 0.2564935064935065,
+    "f1": 0.2673434856175973
+  },
+  "cases": [
+    {
+      "prediction_id": "E002",
+      "gold_id": "RARE-E02",
+      "tool_result": {
+        "tool": "read_pages",
+        "pages": [
+          27
+        ]
+      },
+      "settings_tp_before": 35,
+      "settings_tp_after": 35,
+      "metric_result_count_before": 4,
+      "metric_result_count_after": 4
+    },
+    {
+      "prediction_id": "E004",
+      "gold_id": "RARE-E06",
+      "tool_result": {
+        "tool": "zoom",
+        "page": 27,
+        "bbox": [
+          180,
+          560,
+          820,
+          660
+        ],
+        "image_id": "image:E004_step_0_tool"
+      },
+      "settings_tp_before": 6,
+      "settings_tp_after": 6,
+      "metric_result_count_before": 6,
+      "metric_result_count_after": 6
+    }
+  ]
+}

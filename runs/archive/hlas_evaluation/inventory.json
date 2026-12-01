@@ -1,0 +1,338 @@
+{
+  "paper_summary": "이 논문은 우주왕복선 재진입 문제를 예시로, 고수준 행동 공간(HLAS) 기반 심층 강화학습(DRL) 궤적 계획 기법을 제시한다. 변수 지속시간 서브트랙토리를 선택하는 HLAS-Output/HLAS-Control 변형, 고정 지속시간/반동방지 미적용/기저라인 변형, 그리고 NLP(IPOPT) 기준과의 비교 실험을 포함한다. 평가 지표는 최종 위도, 단말 오차, 에피소드 반환, 단말 실패 횟수, 계획/학습 시간 등이다.",
+  "experiments": [
+    {
+      "question": "HLAS-Output과 HLAS-Control DRL 정책이 위도 최대화 문제에서 NLP 기준과 비교하여 경로 성능과 계산 시간에 얼마나 도달하는가?",
+      "comparison": "방법(HLAS-Output, HLAS-Control, NLP)이 변하는 비교. 동일한 셔틀 재진입 문제와 명목 초기 조건에서 학습된 정책을 순차 실행하여 최종 위도, 단말 오차, 계획 시간을 측정한다.",
+      "evidence_ids": [
+        "p011_b041",
+        "p011_b040",
+        "p011_b042",
+        "p011_b043",
+        "p011_b044",
+        "p011_b045",
+        "p011_b046",
+        "p011_b047",
+        "p013_b003",
+        "p013_b004",
+        "p013_b005",
+        "p013_b006",
+        "p013_b007",
+        "p013_b008"
+      ],
+      "design": {
+        "anchor_id": "p011_b041",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "HLAS-Output",
+          "HLAS-Control",
+          "NLP(IPOPT)"
+        ],
+        "evaluation_units": [
+          "우주왕복선 재진입 문제(명목 초기 조건)"
+        ],
+        "protocol": "DRL 정책을 학습한 후 명목 초기 조건에서 순차 실행, NLP는 Pyomo/IPOPT로 풀고 최종 위도·단말 오차·해 구하는 시간을 비교한다."
+      },
+      "result_evidence": [
+        {
+          "label": "NLP 최종 위도 32.19 deg, 단말 조건 만족, 해 시간 약 30초",
+          "role": "outcome",
+          "pages": [
+            11,
+            12
+          ]
+        },
+        {
+          "label": "HLAS-Control 최종 위도 31.05 deg(NLP의 96%), 단말 오차 h=128.8 m, v=2.14 m/s, gamma=0.035 deg",
+          "role": "outcome",
+          "pages": [
+            11,
+            12
+          ]
+        },
+        {
+          "label": "HLAS-Output 최종 위도 29.96 deg, HLAS-Control보다 약간 낮음",
+          "role": "outcome",
+          "pages": [
+            11,
+            12
+          ]
+        },
+        {
+          "label": "DRL 정책 실행 시간 약 0.001초(실시간 계획 후보)",
+          "role": "outcome",
+          "pages": [
+            11,
+            12
+          ]
+        },
+        {
+          "label": "Table II: HLAS-Output 위도 29.96 deg, 단말 실패 0/1000; HLAS-Control 위도 31.05 deg, 단말 실패 0/1000",
+          "role": "outcome",
+          "pages": [
+            13
+          ]
+        },
+        {
+          "label": "Fig. 6: 생성된 궤적(HLAS-Output 파랑, HLAS-Control 빨강, NLP 점선 회색)",
+          "role": "supporting_view",
+          "pages": [
+            11
+          ]
+        },
+        {
+          "label": "Fig. 7: 비행 경로각/방위각과 행동 지속시간",
+          "role": "supporting_view",
+          "pages": [
+            12
+          ]
+        },
+        {
+          "label": "Fig. 8: DRL 변형별 학습 곡선",
+          "role": "supporting_view",
+          "pages": [
+            12
+          ]
+        }
+      ],
+      "setup_pages": [
+        9,
+        10,
+        11
+      ],
+      "visual_pages": [
+        11,
+        12,
+        13
+      ],
+      "source_questions": [
+        "HLAS-Output과 HLAS-Control DRL 정책이 위도 최대화 문제에서 NLP 기준과 비교하여 경로 성능과 계산 시간에 얼마나 도달하는가?"
+      ],
+      "result_pages": [
+        11,
+        12,
+        13
+      ],
+      "experiment_id": "E001"
+    },
+    {
+      "question": "HLAS 변형(고정 지속시간, 반동방지 항 제거, 기저라인)이 HLAS-Output/HLAS-Control과 비교하여 학습 안정성과 후학습 성능에 미치는 영향은?",
+      "comparison": "DRL 변형(HLAS-Output-Fixed-τ, HLAS-Output-NoAntiWindUp, Baseline 대 HLAS-Output/HLAS-Control)이 변하는 비교. 동일한 네트워크 구조와 1000개 무작위 초기 조건 교란에서 Table II 지표를 평가한다.",
+      "evidence_ids": [
+        "p012_b030",
+        "p012_b031",
+        "p012_b032",
+        "p012_b033",
+        "p013_b000",
+        "p013_b001",
+        "p013_b002",
+        "p013_b003",
+        "p013_b004",
+        "p013_b005",
+        "p013_b006",
+        "p013_b007",
+        "p013_b008"
+      ],
+      "design": {
+        "anchor_id": "p012_b030",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "HLAS-Output-Fixed-τ",
+          "HLAS-Output-NoAntiWindUp",
+          "Baseline",
+          "HLAS-Output",
+          "HLAS-Control"
+        ],
+        "evaluation_units": [
+          "1000개 무작위 초기 조건 교란(x0 = x*0 ± 0.5 × Δx)"
+        ],
+        "protocol": "Table I 하이퍼파라미터로 각 변형을 학습한 후 Table II의 위도, 단말 오차, 미할인 에피소드 반환, 단말 실패 횟수를 비교한다."
+      },
+      "result_evidence": [
+        {
+          "label": "HLAS-Fixed-τ: 위도 27.96 deg, 단말 실패 955/1000(성능 저하)",
+          "role": "outcome",
+          "pages": [
+            13
+          ]
+        },
+        {
+          "label": "HLAS-NoAntiWindUp: 위도 24.72 deg, 단말 실패 7/1000, 행동 평균이 한계를 벗어남",
+          "role": "outcome",
+          "pages": [
+            12,
+            13
+          ]
+        },
+        {
+          "label": "Baseline: 위도 26.39 deg, 단말 실패 21/1000",
+          "role": "outcome",
+          "pages": [
+            13
+          ]
+        },
+        {
+          "label": "HLAS-Output: 위도 29.96 deg, 단말 실패 0/1000; HLAS-Control: 위도 31.05 deg, 단말 실패 0/1000",
+          "role": "outcome",
+          "pages": [
+            13
+          ]
+        },
+        {
+          "label": "Fig. 8: 변형별 학습 곡선(HLAS-Dynamics, HLAS-Control, HLAS-Dynamics-Fixed τ, HLAS-Dynamics-NoAntiWindUp, Baseline)",
+          "role": "supporting_view",
+          "pages": [
+            12
+          ]
+        }
+      ],
+      "setup_pages": [
+        9,
+        12,
+        13
+      ],
+      "visual_pages": [
+        12,
+        13
+      ],
+      "source_questions": [
+        "HLAS 변형(고정 지속시간, 반동방지 항 제거, 기저라인)이 HLAS-Output/HLAS-Control과 비교하여 학습 안정성과 후학습 성능에 미치는 영향은?"
+      ],
+      "result_pages": [
+        12,
+        13
+      ],
+      "experiment_id": "E002"
+    },
+    {
+      "question": "HLAS-Control DRL 계획자가 정적 잔해물 장애물 회피 문제에서 NLP보다 견고하고 빠르게 실행 가능한 경로를 생성하는가?",
+      "comparison": "방법(HLAS-Control DRL 대 NLP)이 변하는 비교. 100개의 반원형 분포 초기 조건에서 DRL 계획자를 평가하고, NLP는 장애물 부재/존재 두 단계로 시도한다.",
+      "evidence_ids": [
+        "p012_b033",
+        "p013_b014",
+        "p013_b015",
+        "p013_b016",
+        "p013_b017",
+        "p013_b018",
+        "p013_b019",
+        "p013_b020",
+        "p013_b021",
+        "p013_b022",
+        "p013_b023",
+        "p013_b024",
+        "p013_b025",
+        "p013_b026",
+        "p013_b027",
+        "p013_b028",
+        "p013_b029",
+        "p013_b030",
+        "p013_b031",
+        "p013_b032",
+        "p013_b033",
+        "p013_b034",
+        "p014_b000",
+        "p014_b001",
+        "p014_b002",
+        "p014_b003",
+        "p014_b004",
+        "p014_b005",
+        "p014_b006",
+        "p014_b007",
+        "p014_b008",
+        "p014_b009",
+        "p014_b010",
+        "p014_b011",
+        "p014_b012",
+        "p014_b013",
+        "p014_b014",
+        "p014_b015",
+        "p014_b016",
+        "p014_b017",
+        "p014_b018",
+        "p014_b019",
+        "p014_b020",
+        "p014_b021",
+        "p014_b022",
+        "p014_b023",
+        "p014_b024",
+        "p014_b025",
+        "p014_b026",
+        "p014_b027",
+        "p014_b028",
+        "p014_b029",
+        "p014_b030",
+        "p014_b031",
+        "p014_b032",
+        "p014_b033",
+        "p014_b034",
+        "p014_b035",
+        "p014_b036",
+        "p014_b037",
+        "p014_b038",
+        "p014_b039"
+      ],
+      "design": {
+        "anchor_id": "p012_b033",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "HLAS-Control DRL 계획자",
+          "NLP(워밍스타트 포함)"
+        ],
+        "evaluation_units": [
+          "100개 무작위 초기 조건(반원, 반경 50 ± 5 deg), 정적 잔해물 장",
+          "고정 목표 상태(hf = 24384 ± 1000 m, θf = 0 ± 1 deg, φf = 50 ± 1 deg)"
+        ],
+        "protocol": "HLAS-Control 변형으로 약 16시간 오프라인 학습 후 100개 초기 조건에서 목표 도달 및 장애물 비충돌 여부를 평가. NLP는 장애물 부재 해를 초기 추측으로 사용한 두 단계 시도."
+      },
+      "result_evidence": [
+        {
+          "label": "DRL 계획자가 100개 초기 조건 모두에서 허용 오차 내 목표 도달, 장애물 미충돌",
+          "role": "outcome",
+          "pages": [
+            14
+          ]
+        },
+        {
+          "label": "NLP는 일관된 해 구하기 어려움, 디스크리테이션에 민감, 일부 경우 장애물 사이에 갇혀 경계 조건 불만족",
+          "role": "outcome",
+          "pages": [
+            14
+          ]
+        },
+        {
+          "label": "Fig. 9: 100개 무작위 초기 조건에서의 DRL 계획자 결과(잔해물 장, 목표 지점)",
+          "role": "supporting_view",
+          "pages": [
+            14
+          ]
+        },
+        {
+          "label": "Fig. 10: 도전적 초기 조건에서 DRL(빨강) 대 NLP(회색) 비교, NLP 궤적이 두 장애물 사이에 갇힘",
+          "role": "supporting_view",
+          "pages": [
+            14
+          ]
+        }
+      ],
+      "setup_pages": [
+        12,
+        13,
+        14
+      ],
+      "visual_pages": [
+        14
+      ],
+      "source_questions": [
+        "HLAS-Control DRL 계획자가 정적 잔해물 장애물 회피 문제에서 NLP보다 견고하고 빠르게 실행 가능한 경로를 생성하는가?"
+      ],
+      "result_pages": [
+        14
+      ],
+      "experiment_id": "E003"
+    }
+  ],
+  "limitations": [
+    "논문 본문에 Table II의 수치 값이 일부 누락되거나 불완전하게 추출된 셀이 있어(예: HLAS-Fixed-τ의 단말 오차/반환 열 정렬) 정확한 수치 매핑에 불확실성이 남을 수 있다. Problem 2의 정량적 성공률 표(예: NLP 성공/실패 횟수)는 본문에 명시적 수치로 제시되지 않고 서술적으로만 설명된다. 학습 시간(약 16시간, 35시간 상한 등)은 하드웨어 종속적이며 별도 측정 표가 없다."
+  ],
+  "unattached_supporting_evidence": []
+}

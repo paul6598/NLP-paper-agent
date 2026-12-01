@@ -1,0 +1,36 @@
+{
+  "paper_id": "novel_inner_life",
+  "status": "development_draft",
+  "metric_scope": "experiment_discovery_one_to_one",
+  "tp": 3,
+  "fp": 3,
+  "fn": 0,
+  "precision": 0.5,
+  "recall": 1.0,
+  "f1": 0.6666666666666666,
+  "matches": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "LIT-E01"
+    },
+    {
+      "prediction_id": "E003",
+      "gold_id": "LIT-E02"
+    },
+    {
+      "prediction_id": "E004",
+      "gold_id": "LIT-E03"
+    }
+  ],
+  "false_positive_ids": [
+    "E002",
+    "E005",
+    "E006"
+  ],
+  "false_negative_ids": [],
+  "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+  "reference_sha256": "d76346bf002531f2d4c9ef4187f220d661c6f6aea268de8e0e190b5e3d3d6946",
+  "prediction_sha256": "7a81a4e8a62ec0752fcde76ec5ca907c2e2cdfa785fda8e52761ac5bbb7004a2",
+  "pdf_sha256": "949f8e9901c1230da2fe39adbf7db735447ce4eddbe83efd7bc103b64eefe3f6",
+  "alignment_sha256": "8f412c39ad8bf64f8e511b630caa6cb5130fddc84f3476ecd174367490e758be"
+}

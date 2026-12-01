@@ -1,0 +1,477 @@
+{
+  "paper_summary": "CALM learns a conditional adversarial latent motion representation and low-level policy, then a high-level policy for direction control, enabling zero-shot task solving via FSM. Empirical comparisons are concentrated in Section 8 (Tables 1–2, user study) and Appendix E/F (Table 3 ablation, Figures 7–10 qualitative and latent analyses).",
+  "experiments": [
+    {
+      "question": "Does CALM's pre-trained encoder and low-level policy outperform ASE in encoder quality, diversity, and controllability?",
+      "comparison": "CALM vs ASE on pre-training quantitative metrics",
+      "evidence_ids": [
+        "p006_b012",
+        "p006_b001",
+        "p006_b002",
+        "p006_b003",
+        "p006_b004"
+      ],
+      "design": {
+        "anchor_id": "p006_b012",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "CALM",
+          "ASE"
+        ],
+        "evaluation_units": [
+          "motion classes / sub-motions",
+          "generated motions from random latents",
+          "human-rated generations"
+        ],
+        "protocol": "Train CALM and ASE low-level encoders/policies on the same 160-clip motion dataset; evaluate Fisher's concentration coefficient (encoder quality), Inception Score (diversity from random latents), and generation accuracy via human raters (40 references × 3 generations each). Report means and standard errors where applicable."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 1 pre-training quantitative comparison",
+          "role": "outcome",
+          "pages": [
+            6
+          ]
+        }
+      ],
+      "setup_pages": [
+        6
+      ],
+      "visual_pages": [
+        6
+      ],
+      "source_questions": [
+        "Does CALM's pre-trained encoder and low-level policy outperform ASE in encoder quality, diversity, and controllability?"
+      ],
+      "result_pages": [
+        6
+      ],
+      "experiment_id": "E001"
+    },
+    {
+      "question": "How accurately does CALM perform directional motion control (heading) and zero-shot location/strike tasks across locomotion styles and finishing motions?",
+      "comparison": "CALM directional control and zero-shot task solution by locomotion style and finishing motion",
+      "evidence_ids": [
+        "p006_b018",
+        "p006_b005",
+        "p006_b006",
+        "p006_b007",
+        "p006_b008"
+      ],
+      "design": {
+        "anchor_id": "p006_b018",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "run",
+          "walk",
+          "crouch-walk"
+        ],
+        "evaluation_units": [
+          "episodes / trials per style-finishing combination"
+        ],
+        "protocol": "Use the pre-trained CALM low-level policy and high-level heading policy. For heading, condition on a fixed style and vary direction at random timesteps; measure style success via human raters and direction via cosine distance. For zero-shot location and strike, compose motions via FSM without further training; report success/accuracy per style and finishing motion (stand idle, celebrate, crouch idle, kick, shield charge, sword swipe)."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 2 heading and zero-shot task scores",
+          "role": "outcome",
+          "pages": [
+            6
+          ]
+        }
+      ],
+      "setup_pages": [
+        6,
+        7
+      ],
+      "visual_pages": [
+        6
+      ],
+      "source_questions": [
+        "How accurately does CALM perform directional motion control (heading) and zero-shot location/strike tasks across locomotion styles and finishing motions?"
+      ],
+      "result_pages": [
+        6
+      ],
+      "experiment_id": "E002"
+    },
+    {
+      "question": "Does CALM achieve higher perceived generation accuracy than ASE in a human user study?",
+      "comparison": "CALM vs ASE controllability via human rater accuracy",
+      "evidence_ids": [
+        "p006_b020"
+      ],
+      "design": {
+        "anchor_id": "p006_b020",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "CALM",
+          "ASE"
+        ],
+        "evaluation_units": [
+          "human rater judgments"
+        ],
+        "protocol": "Present raters with 40 reference motions and 3 generated motions per reference for each model; ask raters to classify generated motion as similar or not to the reference; report percentage of accurate generations."
+      },
+      "result_evidence": [
+        {
+          "label": "User study accuracy: CALM 78% vs ASE 35%",
+          "role": "outcome",
+          "pages": [
+            6
+          ]
+        }
+      ],
+      "setup_pages": [
+        6
+      ],
+      "visual_pages": [
+        6
+      ],
+      "source_questions": [
+        "Does CALM achieve higher perceived generation accuracy than ASE in a human user study?"
+      ],
+      "result_pages": [
+        6
+      ],
+      "experiment_id": "E003"
+    },
+    {
+      "question": "Does removing negative samples or latent regularization from CALM pre-training degrade encoder quality, diversity, and accuracy?",
+      "comparison": "Ablation: full CALM vs w/o negative samples vs w/o negative samples and w/o regularization",
+      "evidence_ids": [
+        "p011_b027",
+        "p012_b001",
+        "p012_b002"
+      ],
+      "design": {
+        "anchor_id": "p011_b027",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "full CALM",
+          "w/o negative samples",
+          "w/o negative samples, w/o regularization"
+        ],
+        "evaluation_units": [
+          "motion files / generated motions"
+        ],
+        "protocol": "Train ablated pre-training variants on the same motion dataset; evaluate concentration coefficient (↓), generation score (↑), and accuracy (↑) as in Table 1 metrics."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 3 pre-training ablation results",
+          "role": "outcome",
+          "pages": [
+            12
+          ]
+        }
+      ],
+      "setup_pages": [
+        11,
+        12
+      ],
+      "visual_pages": [
+        12
+      ],
+      "source_questions": [
+        "Does removing negative samples or latent regularization from CALM pre-training degrade encoder quality, diversity, and accuracy?"
+      ],
+      "result_pages": [
+        12
+      ],
+      "experiment_id": "E004"
+    },
+    {
+      "question": "Can the CALM low-level controller transition naturally between skills on demand in a long episode?",
+      "comparison": "Sequential skill transitions within a single long CALM episode",
+      "evidence_ids": [
+        "p011_b030",
+        "p013_b001",
+        "p013_b002",
+        "p013_b003",
+        "p013_b004",
+        "p013_b005",
+        "p013_b006"
+      ],
+      "design": {
+        "anchor_id": "p011_b030",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "idle/battle ready",
+          "sprint",
+          "walk slow",
+          "bounce walking",
+          "attack combo",
+          "shield charge",
+          "sword swipe left",
+          "walk backward",
+          "kick",
+          "run forward shield raised",
+          "turn left",
+          "roar hands up",
+          "crouch idle",
+          "crouch walk"
+        ],
+        "evaluation_units": [
+          "3-second motion segments in a single long episode"
+        ],
+        "protocol": "Run the low-level policy on a long episode; every 3 seconds sample a new motion clip from the reference dataset and condition the low-level policy on its latent; record sequential transitions."
+      },
+      "result_evidence": [
+        {
+          "label": "Figure 7 sequential skill transitions",
+          "role": "outcome",
+          "pages": [
+            13
+          ]
+        }
+      ],
+      "setup_pages": [
+        11,
+        12
+      ],
+      "visual_pages": [
+        13
+      ],
+      "source_questions": [
+        "Can the CALM low-level controller transition naturally between skills on demand in a long episode?"
+      ],
+      "result_pages": [
+        13
+      ],
+      "experiment_id": "E005"
+    },
+    {
+      "question": "Can a high-level policy directly solve standard hierarchical tasks (block, reach, location, strike) with task-specific rewards without style conditioning?",
+      "comparison": "Direct reward-based high-level control on block, reach, location, strike tasks",
+      "evidence_ids": [
+        "p012_b010",
+        "p013_b007",
+        "p013_b008",
+        "p013_b009"
+      ],
+      "design": {
+        "anchor_id": "p012_b010",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "block",
+          "reach",
+          "location",
+          "strike"
+        ],
+        "evaluation_units": [
+          "task episodes"
+        ],
+        "protocol": "Train a high-level policy directly on each task with task-specific reward (e.g., projectile blocked by shield, sword tip to goal, root to goal, strike target) and termination conditions; evaluate task solution qualitatively and via learned behavior."
+      },
+      "result_evidence": [
+        {
+          "label": "Figure 8 standard hierarchical task solving",
+          "role": "outcome",
+          "pages": [
+            13
+          ]
+        }
+      ],
+      "setup_pages": [
+        12
+      ],
+      "visual_pages": [
+        13
+      ],
+      "source_questions": [
+        "Can a high-level policy directly solve standard hierarchical tasks (block, reach, location, strike) with task-specific rewards without style conditioning?"
+      ],
+      "result_pages": [
+        13
+      ],
+      "experiment_id": "E006"
+    },
+    {
+      "question": "Does CALM cluster semantically similar motion classes closer in latent space than ASE?",
+      "comparison": "CALM vs ASE latent-space class proximity",
+      "evidence_ids": [
+        "p012_b038",
+        "p014_b001",
+        "p014_b002",
+        "p014_b003",
+        "p014_b004"
+      ],
+      "design": {
+        "anchor_id": "p012_b038",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "CALM",
+          "ASE"
+        ],
+        "evaluation_units": [
+          "motion class pairs"
+        ],
+        "protocol": "Encode each reference motion with each method's encoder; compute average pairwise distance between motion groups; compare diagonal (within-class) distances and inspect t-SNE of CALM representation."
+      },
+      "result_evidence": [
+        {
+          "label": "Figure 9 distance between motion classes; Figure 10 CALM t-SNE",
+          "role": "outcome",
+          "pages": [
+            14,
+            15
+          ]
+        }
+      ],
+      "setup_pages": [
+        12,
+        14
+      ],
+      "visual_pages": [
+        15
+      ],
+      "source_questions": [
+        "Does CALM cluster semantically similar motion classes closer in latent space than ASE?"
+      ],
+      "result_pages": [
+        14,
+        15
+      ],
+      "experiment_id": "E007"
+    },
+    {
+      "question": "Does CALM smoothly interpolate between semantically connected motions (sprint to crouching idle)?",
+      "comparison": "Latent interpolation demonstration within CALM",
+      "evidence_ids": [
+        "p006_b013",
+        "p007_b004"
+      ],
+      "design": {
+        "anchor_id": "p006_b013",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "sprint encoding",
+          "crouching idle encoding",
+          "interpolated encodings over time"
+        ],
+        "evaluation_units": [
+          "time steps in interpolation"
+        ],
+        "protocol": "Encode 'sprint' and 'crouching idle' motions; linearly interpolate between their latents over time; condition the low-level policy on the interpolated latents and observe motion transition."
+      },
+      "result_evidence": [
+        {
+          "label": "Figure 3e interpolation from sprinting to crouching-idle",
+          "role": "outcome",
+          "pages": [
+            7
+          ]
+        }
+      ],
+      "setup_pages": [
+        6
+      ],
+      "visual_pages": [
+        7
+      ],
+      "source_questions": [
+        "Does CALM smoothly interpolate between semantically connected motions (sprint to crouching idle)?"
+      ],
+      "result_pages": [
+        7
+      ],
+      "experiment_id": "E008"
+    },
+    {
+      "question": "Can CALM solve unseen multi-step tasks (location, strike) zero-shot via FSM without further training?",
+      "comparison": "Zero-shot FSM task solving on location and strike",
+      "evidence_ids": [
+        "p008_b003",
+        "p008_b004",
+        "p008_b005"
+      ],
+      "design": {
+        "anchor_id": "p008_b003",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "location task",
+          "strike task"
+        ],
+        "evaluation_units": [
+          "task episodes"
+        ],
+        "protocol": "Combine the pre-trained low-level controller and high-level locomotion policy; use an FSM to sequence reference motions (e.g., run toward target then kick/sword/shield) without task-specific training or reward redesign; evaluate task completion qualitatively and via Table 2 scores."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 2 zero-shot task solution and Figure 5 inference examples",
+          "role": "outcome",
+          "pages": [
+            6,
+            7
+          ]
+        }
+      ],
+      "setup_pages": [
+        8
+      ],
+      "visual_pages": [
+        7
+      ],
+      "source_questions": [
+        "Can CALM solve unseen multi-step tasks (location, strike) zero-shot via FSM without further training?"
+      ],
+      "result_pages": [
+        6,
+        7
+      ],
+      "experiment_id": "E009"
+    },
+    {
+      "question": "Does CALM enable style-constrained locomotion (heading) via a single high-level controller across run/walk/crouch-walk?",
+      "comparison": "Single high-level controller heading control across styles",
+      "evidence_ids": [
+        "p006_b018",
+        "p007_b005",
+        "p007_b006",
+        "p007_b007"
+      ],
+      "design": {
+        "anchor_id": "p006_b018",
+        "separate_comparison": "heading vs zero-shot task",
+        "varied_conditions": [
+          "run",
+          "walk with shield up",
+          "crouch-walk"
+        ],
+        "evaluation_units": [
+          "heading episodes"
+        ],
+        "protocol": "Train one high-level policy jointly on run, walk with raised shield, and crouch-walk; condition on fixed style and vary direction at random timesteps; quantify style success (human raters) and direction (cosine distance)."
+      },
+      "result_evidence": [
+        {
+          "label": "Figure 4 heading examples and Table 2 heading column",
+          "role": "outcome",
+          "pages": [
+            7
+          ]
+        }
+      ],
+      "setup_pages": [
+        6,
+        7
+      ],
+      "visual_pages": [
+        7
+      ],
+      "source_questions": [
+        "Does CALM enable style-constrained locomotion (heading) via a single high-level controller across run/walk/crouch-walk?"
+      ],
+      "result_pages": [
+        7
+      ],
+      "experiment_id": "E010"
+    }
+  ],
+  "limitations": [
+    "Table 2 appears to report CALM-only scores across styles/finishing motions rather than a direct CALM-vs-ASE row comparison; the ASE comparison is explicit in Table 1 and the user-study accuracy paragraph. Some qualitative figures (Figures 3, 4, 5, 7, 8) are demonstrations rather than controlled comparisons with baselines. Exact numeric values for several Table 2 cells are not fully legible in the supplied text, so those cells are retained as designs with image pages linked but values left for analysis."
+  ],
+  "unattached_supporting_evidence": []
+}

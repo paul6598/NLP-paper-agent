@@ -1,0 +1,61 @@
+{
+  "schema_version": "inventory-alignment-v1",
+  "paper_id": "audio",
+  "review_status": "assistant_draft",
+  "reviewer": "assistant",
+  "human_reviewer": null,
+  "reference_sha256": "23c8a3d27bd3758f69aba1c157956500f1506da24599ad90a97f3010272b13ae",
+  "prediction_sha256": "3fbaf429c0850be530967b62d722cece5b40606f0c3e101ad5e882b52df48ed9",
+  "pdf_sha256": "3884323c4cdd8736f9651a07c0cca3cb6cd262ba2e92c9ed509982ac5a78efaf",
+  "reference_path": "data/audio/inventory_reference.json",
+  "prediction_path": "runs/presentation_eval_20261201/audio/inventory.json",
+  "scope_note": "The revised PDF-only output is matched one-to-one against the fixed development reference; distinguish experiments by intervention and procedure.",
+  "decisions": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "AUDIO-E02",
+      "reason": "Table 1 human quality review on the synthetic QA data."
+    },
+    {
+      "prediction_id": "E002",
+      "gold_id": "AUDIO-E01",
+      "reason": "Primary factorial comparison across masking conditions and thinking modes, with subgroup evidence."
+    },
+    {
+      "prediction_id": "E003",
+      "gold_id": null,
+      "reason": "Overlap is a subgroup breakdown of the same masking and thinking runs."
+    },
+    {
+      "prediction_id": "E004",
+      "gold_id": null,
+      "reason": "Event count is a subgroup breakdown of the same runs."
+    },
+    {
+      "prediction_id": "E005",
+      "gold_id": null,
+      "reason": "Question type crossed with event count is a subgroup breakdown of the same runs."
+    },
+    {
+      "prediction_id": "E006",
+      "gold_id": null,
+      "reason": "Question type crossed with overlap is a subgroup breakdown of the same runs."
+    },
+    {
+      "prediction_id": "E007",
+      "gold_id": null,
+      "reason": "The BAT baseline is part of the primary benchmark, which E002 already covers."
+    },
+    {
+      "prediction_id": "E008",
+      "gold_id": null,
+      "reason": "Reported rationale and answer ratings are related outcomes of the main benchmark; this does not identify the separate GT error-type analysis."
+    }
+  ],
+  "missed_gold": [
+    {
+      "gold_id": "AUDIO-E03",
+      "reason": "Table 6 error categories for GT masking and thinking modes were not identified as a standalone analysis."
+    }
+  ]
+}

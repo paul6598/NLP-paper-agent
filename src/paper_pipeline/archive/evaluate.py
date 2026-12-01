@@ -132,7 +132,7 @@ def score(record, reference, allowed):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--out',type=Path,default=Path('runs/smooth_action_20261117'))
+    parser.add_argument('--out',type=Path,default=Path('runs/archive/smooth_action_20261117'))
     parser.add_argument('--reference',type=Path,default=Path('data/smooth_action/reference.json'))
     parser.add_argument('--focus',action='store_true',help='Post-hoc reread of N04,V01,V02, separately scored')
     args=parser.parse_args();out=args.out

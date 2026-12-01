@@ -1,0 +1,1734 @@
+{
+  "schema_version": "reported-settings-v1",
+  "paper_id": "calm",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": true,
+  "scope": "PDF-explicit configurable settings and concrete protocol choices applied to the reference experiments. Measured outcomes, algebraic derivations, unspecified defaults and unrelated experiments are excluded.",
+  "pdf_sha256": "913d4ccaceda14a2ca39f7e080e679d948225894f5721aed8d3115551d78d285",
+  "inventory_sha256": "cfccb7f18e0c5abea11d89dc86742611c8ff73175093c36dc3c8feb3694f45e5",
+  "reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "source_note": "Shared low-level values are attached to the CALM component. Heading, FSM and the four individually trained reward tasks retain separate configurations. Shared CALM setup is given model-specific scope where the comparison includes ASE. For experiments within the CALM family it applies to all conditions.",
+  "settings": [
+    {
+      "id": "CALM-S001",
+      "name": "character degrees of freedom",
+      "value": "37",
+      "unit": "",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E01",
+        "CALM-E08",
+        "CALM-E09",
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S002",
+      "name": "state dimension",
+      "value": "120",
+      "unit": "",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E01",
+        "CALM-E08",
+        "CALM-E09",
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S003",
+      "name": "latent dimension",
+      "value": "64",
+      "unit": "",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E01",
+        "CALM-E08",
+        "CALM-E09",
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S004",
+      "name": "action dimension",
+      "value": "31",
+      "unit": "",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E01",
+        "CALM-E08",
+        "CALM-E09",
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S005",
+      "name": "controller",
+      "value": "proportional-derivative controllers at joints",
+      "unit": "",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E01",
+        "CALM-E08",
+        "CALM-E09",
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S006",
+      "name": "motion encoder clip length",
+      "value": "2",
+      "unit": "s",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E01",
+        "CALM-E08",
+        "CALM-E09",
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S007",
+      "name": "low-level control frequency",
+      "value": "30",
+      "unit": "Hz",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E01",
+        "CALM-E08",
+        "CALM-E09",
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S008",
+      "name": "frames per clip",
+      "value": "60",
+      "unit": "frame",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E01",
+        "CALM-E08",
+        "CALM-E09",
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S009",
+      "name": "short clip padding",
+      "value": "zero padding",
+      "unit": "",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E01",
+        "CALM-E08",
+        "CALM-E09",
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S010",
+      "name": "long clip window",
+      "value": "random contiguous window",
+      "unit": "",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E01",
+        "CALM-E08",
+        "CALM-E09",
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S011",
+      "name": "discriminator transition length",
+      "value": "10",
+      "unit": "step",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E01",
+        "CALM-E08",
+        "CALM-E09",
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S012",
+      "name": "network layer type",
+      "value": "fully connected",
+      "unit": "",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E01",
+        "CALM-E08",
+        "CALM-E09",
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S013",
+      "name": "training algorithm",
+      "value": "PPO",
+      "unit": "",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E01",
+        "CALM-E08",
+        "CALM-E09",
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§7 implementation and training"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S014",
+      "name": "simulation environment",
+      "value": "IsaacGym",
+      "unit": "",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E01",
+        "CALM-E08",
+        "CALM-E09",
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§7 implementation and training"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S015",
+      "name": "GPU model",
+      "value": "NVIDIA A100",
+      "unit": "",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E01",
+        "CALM-E08",
+        "CALM-E09",
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§7 implementation and training"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S016",
+      "name": "GPU count",
+      "value": "1",
+      "unit": "",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E01",
+        "CALM-E08",
+        "CALM-E09",
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§7 implementation and training"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S017",
+      "name": "parallel environments",
+      "value": "4096",
+      "unit": "",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E01",
+        "CALM-E08",
+        "CALM-E09",
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§7 implementation and training"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S018",
+      "name": "training reference clips",
+      "value": "160",
+      "unit": "",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E01",
+        "CALM-E08",
+        "CALM-E09",
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§7 implementation and training"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S019",
+      "name": "latent geometry",
+      "value": "hypersphere",
+      "unit": "",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E01",
+        "CALM-E08",
+        "CALM-E09",
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§7 implementation and training"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S020",
+      "name": "low-level training steps",
+      "value": "5 billion",
+      "unit": "step",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E01",
+        "CALM-E08",
+        "CALM-E09",
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§7 implementation and training"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S021",
+      "name": "high-level control frequency",
+      "value": "6",
+      "unit": "Hz",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E02",
+        "CALM-E03",
+        "CALM-E11",
+        "CALM-E12",
+        "CALM-E13",
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§7 implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S022",
+      "name": "reference motions",
+      "value": "40",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.1 experiment 3 and Appendix D"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "§8.1 experiment 3 and Appendix D"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S023",
+      "name": "generations per reference",
+      "value": "3",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.1 experiment 3 and Appendix D"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "§8.1 experiment 3 and Appendix D"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S024",
+      "name": "rater labels",
+      "value": "similar or not",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.1 experiment 3 and Appendix D"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "§8.1 experiment 3 and Appendix D"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S025",
+      "name": "initial state sampling",
+      "value": "random from dataset",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.1 experiment 3 and Appendix D"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "§8.1 experiment 3 and Appendix D"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S026",
+      "name": "conditioning encoder",
+      "value": "each method uses its own encoder",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.1 experiment 3 and Appendix D"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "§8.1 experiment 3 and Appendix D"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S027",
+      "name": "rater input",
+      "value": "reference motion and textual description",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.1 experiment 3 and Appendix D"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "§8.1 experiment 3 and Appendix D"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S028",
+      "name": "styles",
+      "value": "run, walking with raised shield, crouch-walk",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.2.1 Heading"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S029",
+      "name": "style during evaluation",
+      "value": "fixed",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.2.1 Heading"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S030",
+      "name": "direction change timing",
+      "value": "random timesteps",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.2.1 Heading"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S031",
+      "name": "style evaluation",
+      "value": "human raters",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.2.1 Heading"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S032",
+      "name": "direction evaluation",
+      "value": "cosine distance",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.2.1 Heading"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S033",
+      "name": "training mode",
+      "value": "zero-shot FSM",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Table 2 and §8.2.2"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "Table 2 and §8.2.2"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S034",
+      "name": "goal direction reference frame",
+      "value": "character-local",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Table 2 and §8.2.2"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "Table 2 and §8.2.2"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S035",
+      "name": "locomotion styles",
+      "value": "run, walk, crouch-walk",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Table 2 and §8.2.2"
+        },
+        {
+          "pdf_page": 8,
+          "locator": "Table 2 and §8.2.2"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S036",
+      "name": "finishing motions",
+      "value": "stand idle, arms-up celebration, crouch idle",
+      "unit": "",
+      "applies_to": "location",
+      "experiment_ids": [
+        "CALM-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Table 2"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S037",
+      "name": "finishing motions",
+      "value": "kick, shield charge, sword swipe",
+      "unit": "",
+      "applies_to": "strike",
+      "experiment_ids": [
+        "CALM-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Table 2"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S038",
+      "name": "negative samples",
+      "value": "on",
+      "unit": "",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "Appendix E.1 and Table 3"
+        },
+        {
+          "pdf_page": 12,
+          "locator": "Appendix E.1 and Table 3"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S039",
+      "name": "latent regularization",
+      "value": "on",
+      "unit": "",
+      "applies_to": "CALM",
+      "experiment_ids": [
+        "CALM-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "Appendix E.1 and Table 3"
+        },
+        {
+          "pdf_page": 12,
+          "locator": "Appendix E.1 and Table 3"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S040",
+      "name": "negative samples",
+      "value": "off",
+      "unit": "",
+      "applies_to": "without negative samples",
+      "experiment_ids": [
+        "CALM-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "Appendix E.1 and Table 3"
+        },
+        {
+          "pdf_page": 12,
+          "locator": "Appendix E.1 and Table 3"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S041",
+      "name": "latent regularization",
+      "value": "on",
+      "unit": "",
+      "applies_to": "without negative samples",
+      "experiment_ids": [
+        "CALM-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "Appendix E.1 and Table 3"
+        },
+        {
+          "pdf_page": 12,
+          "locator": "Appendix E.1 and Table 3"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S042",
+      "name": "negative samples",
+      "value": "off",
+      "unit": "",
+      "applies_to": "without negative samples and regularization",
+      "experiment_ids": [
+        "CALM-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "Appendix E.1 and Table 3"
+        },
+        {
+          "pdf_page": 12,
+          "locator": "Appendix E.1 and Table 3"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S043",
+      "name": "latent regularization",
+      "value": "off",
+      "unit": "",
+      "applies_to": "without negative samples and regularization",
+      "experiment_ids": [
+        "CALM-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "Appendix E.1 and Table 3"
+        },
+        {
+          "pdf_page": 12,
+          "locator": "Appendix E.1 and Table 3"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S044",
+      "name": "skill change interval",
+      "value": "3",
+      "unit": "s",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "Appendix E.2 and Figure 7"
+        },
+        {
+          "pdf_page": 13,
+          "locator": "Appendix E.2 and Figure 7"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S045",
+      "name": "evaluation episodes",
+      "value": "1",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "Appendix E.2 and Figure 7"
+        },
+        {
+          "pdf_page": 13,
+          "locator": "Appendix E.2 and Figure 7"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S046",
+      "name": "conditioning update",
+      "value": "new reference motion encoded and supplied to low-level policy",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "Appendix E.2 and Figure 7"
+        },
+        {
+          "pdf_page": 13,
+          "locator": "Appendix E.2 and Figure 7"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S047",
+      "name": "latent interpolation endpoints",
+      "value": "sprint and crouching idle",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.1.1 and Figure 3e"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "§8.1.1 and Figure 3e"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S048",
+      "name": "interpolation timing",
+      "value": "over time",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.1.1 and Figure 3e"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "§8.1.1 and Figure 3e"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S049",
+      "name": "motion categories",
+      "value": "5",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E08"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "Appendix F latent space"
+        },
+        {
+          "pdf_page": 14,
+          "locator": "Appendix F latent space"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S050",
+      "name": "category names",
+      "value": "walking, sword attacks, shield attacks, turning, idle",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E08"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "Appendix F latent space"
+        },
+        {
+          "pdf_page": 14,
+          "locator": "Appendix F latent space"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S051",
+      "name": "embedding visualization",
+      "value": "t-SNE",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E08"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "Appendix F latent space"
+        },
+        {
+          "pdf_page": 14,
+          "locator": "Appendix F latent space"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S052",
+      "name": "motion class definition",
+      "value": "sub-motions within one motion file",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E09"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.1 experiment 1 and Appendix D"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "§8.1 experiment 1 and Appendix D"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S053",
+      "name": "sliding-window duration",
+      "value": "2",
+      "unit": "s",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E09"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.1 experiment 1 and Appendix D"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "§8.1 experiment 1 and Appendix D"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S054",
+      "name": "evaluation statistic",
+      "value": "Fisher class separability",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E09"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.1 experiment 1 and Appendix D"
+        },
+        {
+          "pdf_page": 11,
+          "locator": "§8.1 experiment 1 and Appendix D"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S055",
+      "name": "latent sampling",
+      "value": "random",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.1 experiment 2"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S056",
+      "name": "classifier training input",
+      "value": "reference motion sequences",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.1 experiment 2"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S057",
+      "name": "classifier target",
+      "value": "originating motion index",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.1 experiment 2"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S058",
+      "name": "evaluation metric",
+      "value": "Inception Score",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E10"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§8.1 experiment 2"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S059",
+      "name": "task observation dimension",
+      "value": "18",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E11"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A.4.1"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S060",
+      "name": "reward for shield block",
+      "value": "1",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E11"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "Eq. 10 block rewards"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S061",
+      "name": "reward without shield block",
+      "value": "0",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E11"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "Eq. 10 block rewards"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S062",
+      "name": "goal observation dimension",
+      "value": "3",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E12"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A.4.2"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S063",
+      "name": "reach distance reward coefficient",
+      "value": "4",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E12"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "Eq. 11 reach rewards"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S064",
+      "name": "location distance reward coefficient",
+      "value": "0.5",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E13"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "Eq. 12 location rewards"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S065",
+      "name": "strike objective",
+      "value": "one minus dot product of global up and target up",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "Eq. 13 and termination"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S066",
+      "name": "termination condition",
+      "value": "target contact with anything other than the sword",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 12,
+          "locator": "Eq. 13 and termination"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S067",
+      "name": "character degrees of freedom",
+      "value": "37",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02",
+        "CALM-E03",
+        "CALM-E04",
+        "CALM-E05",
+        "CALM-E06",
+        "CALM-E11",
+        "CALM-E12",
+        "CALM-E13",
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S068",
+      "name": "state dimension",
+      "value": "120",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02",
+        "CALM-E03",
+        "CALM-E04",
+        "CALM-E05",
+        "CALM-E06",
+        "CALM-E11",
+        "CALM-E12",
+        "CALM-E13",
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S069",
+      "name": "latent dimension",
+      "value": "64",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02",
+        "CALM-E03",
+        "CALM-E04",
+        "CALM-E05",
+        "CALM-E06",
+        "CALM-E11",
+        "CALM-E12",
+        "CALM-E13",
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S070",
+      "name": "action dimension",
+      "value": "31",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02",
+        "CALM-E03",
+        "CALM-E04",
+        "CALM-E05",
+        "CALM-E06",
+        "CALM-E11",
+        "CALM-E12",
+        "CALM-E13",
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S071",
+      "name": "controller",
+      "value": "proportional-derivative controllers at joints",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02",
+        "CALM-E03",
+        "CALM-E04",
+        "CALM-E05",
+        "CALM-E06",
+        "CALM-E11",
+        "CALM-E12",
+        "CALM-E13",
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S072",
+      "name": "motion encoder clip length",
+      "value": "2",
+      "unit": "s",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02",
+        "CALM-E03",
+        "CALM-E04",
+        "CALM-E05",
+        "CALM-E06",
+        "CALM-E11",
+        "CALM-E12",
+        "CALM-E13",
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S073",
+      "name": "low-level control frequency",
+      "value": "30",
+      "unit": "Hz",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02",
+        "CALM-E03",
+        "CALM-E04",
+        "CALM-E05",
+        "CALM-E06",
+        "CALM-E11",
+        "CALM-E12",
+        "CALM-E13",
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S074",
+      "name": "frames per clip",
+      "value": "60",
+      "unit": "frame",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02",
+        "CALM-E03",
+        "CALM-E04",
+        "CALM-E05",
+        "CALM-E06",
+        "CALM-E11",
+        "CALM-E12",
+        "CALM-E13",
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S075",
+      "name": "short clip padding",
+      "value": "zero padding",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02",
+        "CALM-E03",
+        "CALM-E04",
+        "CALM-E05",
+        "CALM-E06",
+        "CALM-E11",
+        "CALM-E12",
+        "CALM-E13",
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S076",
+      "name": "long clip window",
+      "value": "random contiguous window",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02",
+        "CALM-E03",
+        "CALM-E04",
+        "CALM-E05",
+        "CALM-E06",
+        "CALM-E11",
+        "CALM-E12",
+        "CALM-E13",
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S077",
+      "name": "discriminator transition length",
+      "value": "10",
+      "unit": "step",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02",
+        "CALM-E03",
+        "CALM-E04",
+        "CALM-E05",
+        "CALM-E06",
+        "CALM-E11",
+        "CALM-E12",
+        "CALM-E13",
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S078",
+      "name": "network layer type",
+      "value": "fully connected",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02",
+        "CALM-E03",
+        "CALM-E04",
+        "CALM-E05",
+        "CALM-E06",
+        "CALM-E11",
+        "CALM-E12",
+        "CALM-E13",
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "Appendix A–B common implementation"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S079",
+      "name": "training algorithm",
+      "value": "PPO",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02",
+        "CALM-E03",
+        "CALM-E04",
+        "CALM-E05",
+        "CALM-E06",
+        "CALM-E11",
+        "CALM-E12",
+        "CALM-E13",
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§7 implementation and training"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S080",
+      "name": "simulation environment",
+      "value": "IsaacGym",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02",
+        "CALM-E03",
+        "CALM-E04",
+        "CALM-E05",
+        "CALM-E06",
+        "CALM-E11",
+        "CALM-E12",
+        "CALM-E13",
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§7 implementation and training"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S081",
+      "name": "GPU model",
+      "value": "NVIDIA A100",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02",
+        "CALM-E03",
+        "CALM-E04",
+        "CALM-E05",
+        "CALM-E06",
+        "CALM-E11",
+        "CALM-E12",
+        "CALM-E13",
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§7 implementation and training"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S082",
+      "name": "GPU count",
+      "value": "1",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02",
+        "CALM-E03",
+        "CALM-E04",
+        "CALM-E05",
+        "CALM-E06",
+        "CALM-E11",
+        "CALM-E12",
+        "CALM-E13",
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§7 implementation and training"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S083",
+      "name": "parallel environments",
+      "value": "4096",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02",
+        "CALM-E03",
+        "CALM-E04",
+        "CALM-E05",
+        "CALM-E06",
+        "CALM-E11",
+        "CALM-E12",
+        "CALM-E13",
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§7 implementation and training"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S084",
+      "name": "training reference clips",
+      "value": "160",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02",
+        "CALM-E03",
+        "CALM-E04",
+        "CALM-E05",
+        "CALM-E06",
+        "CALM-E11",
+        "CALM-E12",
+        "CALM-E13",
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§7 implementation and training"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S085",
+      "name": "latent geometry",
+      "value": "hypersphere",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02",
+        "CALM-E03",
+        "CALM-E04",
+        "CALM-E05",
+        "CALM-E06",
+        "CALM-E11",
+        "CALM-E12",
+        "CALM-E13",
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§7 implementation and training"
+        }
+      ]
+    },
+    {
+      "id": "CALM-S086",
+      "name": "low-level training steps",
+      "value": "5 billion",
+      "unit": "step",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "CALM-E02",
+        "CALM-E03",
+        "CALM-E04",
+        "CALM-E05",
+        "CALM-E06",
+        "CALM-E11",
+        "CALM-E12",
+        "CALM-E13",
+        "CALM-E14"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§7 implementation and training"
+        }
+      ]
+    }
+  ]
+}

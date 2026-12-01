@@ -1,0 +1,1141 @@
+{
+  "paper_id": "hlas",
+  "scorecard_sha256": "f7943ad9def6296934f3491ad6cf505e1c16ec6bdf5696e373d902b69e0cec60",
+  "alignment_sha256": "b49bc2d1fd3ce08f6c649b88c82e1b7b499a728339703423240064d3424a56f3",
+  "pdf_sha256": "1d5a16ce4befc8cb6d8463dd43f167aff47765d1850638e4727e9fc1754e07ae",
+  "cases": [
+    {
+      "gold_id": "HLAS-E01",
+      "question": "장거리 재진입에서 HLAS 궤적은 NLP 해와 얼마나 가까운가?",
+      "prediction_id": "E001",
+      "status": "direct_review",
+      "analysis_sha256": "a0e759b06db99443ac2fd460bfcf2ab64072688ca9046b8cf5eb0efcfdecb503",
+      "role_points": 1,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "명목 재진입에서 정책이 NLP 최적화에 근접한다는 주장에 실제 위도를 연결했다.",
+        "excerpt_ids": [
+          "A011",
+          "A012",
+          "A013",
+          "A003",
+          "A004"
+        ],
+        "agent_source_ids": [
+          "p011_b046",
+          "p011_b047"
+        ],
+        "reference_source_ids": [
+          "p011_b046",
+          "p011_b047"
+        ]
+      },
+      "guards": {
+        "HLAS-R01-C03": {
+          "verdict": "clear",
+          "reason": "검토한 출력에서 이 자동 감점 조건에 해당하는 명시적 서술을 확인하지 않았다.",
+          "excerpt_ids": [],
+          "reference_source_ids": []
+        },
+        "HLAS-L01-C03": {
+          "verdict": "clear",
+          "reason": "검토한 출력에서 이 자동 감점 조건에 해당하는 명시적 서술을 확인하지 않았다.",
+          "excerpt_ids": [],
+          "reference_source_ids": []
+        }
+      },
+      "criteria": [
+        {
+          "id": "HLAS-R01-C01",
+          "kind": "analysis",
+          "pass_if": "명목 재진입 비교에서 최종 위도는 NLP 32.19°, HLAS-Control 31.05°, HLAS-Output 29.96°였다. HLAS-Control이 NLP보다 낮고 약 96%라는 등 원문 정밀도를 존중한 동등 표현을 허용한다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "명목 재진입의 세 결과 위도 수치와 관계가 맞다.",
+          "excerpt_ids": [
+            "A002",
+            "A003",
+            "A004",
+            "A005",
+            "A006",
+            "A009",
+            "A010"
+          ],
+          "agent_source_ids": [
+            "p011_b046",
+            "p011_b047"
+          ],
+          "reference_source_ids": [
+            "p011_b046",
+            "p011_b047"
+          ]
+        },
+        {
+          "id": "HLAS-R01-C03",
+          "kind": "analysis",
+          "pass_if": "약 0.001초는 policy network 입력 1회 평가이고 약 30초는 NLP 전체 궤적 풀이. 전체 궤적 30,000배 가속으로 단정하지 않음",
+          "points": 0,
+          "verdict": "missing",
+          "reason": "시간 수치는 맞으나 0.001초가 입력 한 번의 정책 평가라는 비교 단위를 분명히 하지 않았다.",
+          "excerpt_ids": [
+            "A002",
+            "A029",
+            "A017",
+            "A018",
+            "A019"
+          ],
+          "agent_source_ids": [
+            "p011_b046"
+          ],
+          "reference_source_ids": [
+            "p011_b046"
+          ]
+        },
+        {
+          "id": "HLAS-L01-C02",
+          "kind": "claim_link",
+          "pass_if": "31.05° 대 NLP 32.19°는 해당 재진입 문제에서 근접 성능의 근거",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "해당 문제에서 제어 정책의 31.05도와 NLP 32.19도의 근접성을 근거로 연결했다.",
+          "excerpt_ids": [
+            "A011",
+            "A012",
+            "A013",
+            "A003",
+            "A004"
+          ],
+          "agent_source_ids": [
+            "p011_b046",
+            "p011_b047"
+          ],
+          "reference_source_ids": [
+            "p011_b046",
+            "p011_b047"
+          ]
+        },
+        {
+          "id": "HLAS-L01-C03",
+          "kind": "claim_link",
+          "pass_if": "학습 비용과 온라인 평가 비용을 구분하고, 정책 한 번 0.001초 대 전체 NLP 풀이 약 30초를 사용해 온라인 정책 평가가 빠르다는 설명에 연결한다. 같은 작업의 가속이나 모든 문제에서의 최적성으로 확대하지 않는다.",
+          "points": 0,
+          "verdict": "missing",
+          "reason": "온라인 정책 1회와 NLP 전체 풀이의 차이 및 학습 비용을 함께 설명하지 않았다.",
+          "excerpt_ids": [
+            "A002",
+            "A029",
+            "A017",
+            "A018",
+            "A019"
+          ],
+          "agent_source_ids": [
+            "p011_b046"
+          ],
+          "reference_source_ids": [
+            "p011_b046"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A002": {
+          "field": "key_results",
+          "text": "NLP 기준은 최종 위도 32.19 deg를 달성하며 약 30초가 소요된다. HLAS-Control은 최종 위도 31.05 deg(NLP의 96%)를 달성하고 단말 오차 h=128.8 m, v=2.14 m/s, γ=0.035 deg를 기록한다. HLAS-Output은 최종 위도 29.96 deg로 약간 더 나쁜 성능을 보인다. HLAS-Control이 HLAS-Output보다 우수하며, 둘 다 NLP에 비해 추론 속도(약 0.001초)에서 큰 이점을 가진다.",
+          "source_ids": [
+            "p011_b041",
+            "p011_b042",
+            "p011_b046",
+            "p011_b047",
+            "p013_b000",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003",
+            "p013_b004",
+            "p013_b005",
+            "p013_b006",
+            "p013_b007",
+            "p013_b008"
+          ]
+        },
+        "A003": {
+          "field": "metric_results[0].metric",
+          "text": "최종 위도",
+          "source_ids": [
+            "p011_b041",
+            "p011_b042",
+            "p011_b046",
+            "p011_b047",
+            "p013_b000",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003",
+            "p013_b004",
+            "p013_b005",
+            "p013_b006",
+            "p013_b007",
+            "p013_b008"
+          ]
+        },
+        "A004": {
+          "field": "metric_results[0].result",
+          "text": "32.19 deg (단말 조건 만족, 해 탐색 약 30초 소요)",
+          "source_ids": [
+            "p011_b041",
+            "p011_b042",
+            "p011_b046",
+            "p011_b047",
+            "p013_b000",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003",
+            "p013_b004",
+            "p013_b005",
+            "p013_b006",
+            "p013_b007",
+            "p013_b008"
+          ]
+        },
+        "A005": {
+          "field": "metric_results[1].metric",
+          "text": "최종 위도",
+          "source_ids": [
+            "p011_b041",
+            "p011_b042",
+            "p011_b046",
+            "p011_b047",
+            "p013_b000",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003",
+            "p013_b004",
+            "p013_b005",
+            "p013_b006",
+            "p013_b007",
+            "p013_b008"
+          ]
+        },
+        "A006": {
+          "field": "metric_results[1].result",
+          "text": "31.05 deg (NLP의 96%)",
+          "source_ids": [
+            "p011_b041",
+            "p011_b042",
+            "p011_b046",
+            "p011_b047",
+            "p013_b000",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003",
+            "p013_b004",
+            "p013_b005",
+            "p013_b006",
+            "p013_b007",
+            "p013_b008"
+          ]
+        },
+        "A009": {
+          "field": "metric_results[3].metric",
+          "text": "최종 위도",
+          "source_ids": [
+            "p011_b041",
+            "p011_b042",
+            "p011_b046",
+            "p011_b047",
+            "p013_b000",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003",
+            "p013_b004",
+            "p013_b005",
+            "p013_b006",
+            "p013_b007",
+            "p013_b008"
+          ]
+        },
+        "A010": {
+          "field": "metric_results[3].result",
+          "text": "29.96 deg (약간 더 나쁨)",
+          "source_ids": [
+            "p011_b041",
+            "p011_b042",
+            "p011_b046",
+            "p011_b047",
+            "p013_b000",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003",
+            "p013_b004",
+            "p013_b005",
+            "p013_b006",
+            "p013_b007",
+            "p013_b008"
+          ]
+        },
+        "A011": {
+          "field": "claim_links[0].claim",
+          "text": "HLAS-Control은 NLP 솔루션의 96%에 해당하는 최종 위도(31.05 deg)를 달성하며 단말 오차가 작다(h_err=128.8 m, v_err=2.14 m/s, γ_err=0.035 deg).",
+          "source_ids": [
+            "p011_b041",
+            "p011_b042",
+            "p011_b046",
+            "p011_b047",
+            "p013_b000",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003",
+            "p013_b004",
+            "p013_b005",
+            "p013_b006",
+            "p013_b007",
+            "p013_b008"
+          ]
+        },
+        "A012": {
+          "field": "claim_links[0].interpretation",
+          "text": "HLAS-Control이 NLP 기준에 근접한 경로 성능을 보임을 뒷받침한다.",
+          "source_ids": [
+            "p011_b041",
+            "p011_b042",
+            "p011_b046",
+            "p011_b047",
+            "p013_b000",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003",
+            "p013_b004",
+            "p013_b005",
+            "p013_b006",
+            "p013_b007",
+            "p013_b008"
+          ]
+        },
+        "A013": {
+          "field": "claim_links[0].result",
+          "text": "HLAS-Control 최종 위도 31.05 deg, 단말 오차 h=128.8 m, v=2.14 m/s, γ=0.035 deg.",
+          "source_ids": [
+            "p011_b041",
+            "p011_b042",
+            "p011_b046",
+            "p011_b047",
+            "p013_b000",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003",
+            "p013_b004",
+            "p013_b005",
+            "p013_b006",
+            "p013_b007",
+            "p013_b008"
+          ]
+        },
+        "A017": {
+          "field": "claim_links[2].claim",
+          "text": "NLP 기준은 최종 위도 32.19 deg를 달성하며 단말 조건을 만족하고 약 30초가 소요된다.",
+          "source_ids": [
+            "p011_b041",
+            "p011_b042",
+            "p011_b046",
+            "p011_b047",
+            "p013_b000",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003",
+            "p013_b004",
+            "p013_b005",
+            "p013_b006",
+            "p013_b007",
+            "p013_b008"
+          ]
+        },
+        "A018": {
+          "field": "claim_links[2].interpretation",
+          "text": "최적 해 기준점으로서의 성능과 계산 비용을 제시한다.",
+          "source_ids": [
+            "p011_b041",
+            "p011_b042",
+            "p011_b046",
+            "p011_b047",
+            "p013_b000",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003",
+            "p013_b004",
+            "p013_b005",
+            "p013_b006",
+            "p013_b007",
+            "p013_b008"
+          ]
+        },
+        "A019": {
+          "field": "claim_links[2].result",
+          "text": "NLP 최종 위도 32.19 deg, 해 탐색 약 30초.",
+          "source_ids": [
+            "p011_b041",
+            "p011_b042",
+            "p011_b046",
+            "p011_b047",
+            "p013_b000",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003",
+            "p013_b004",
+            "p013_b005",
+            "p013_b006",
+            "p013_b007",
+            "p013_b008"
+          ]
+        },
+        "A029": {
+          "field": "summary",
+          "text": "문제 1에서 HLAS-Control은 NLP 기준(32.19 deg)에 비해 최종 위도 31.05 deg(96%)를 달성하며 단말 오차가 작다. HLAS-Output은 29.96 deg로 약간 더 나쁜 성능을 보인다. 두 HLAS 정책 모두 NLP(약 30초)에 비해 추론 속도(약 0.001초)에서 큰 이점을 가진다.",
+          "source_ids": [
+            "p011_b041",
+            "p011_b042",
+            "p011_b046",
+            "p011_b047",
+            "p013_b000",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003",
+            "p013_b004",
+            "p013_b005",
+            "p013_b006",
+            "p013_b007",
+            "p013_b008"
+          ]
+        }
+      }
+    },
+    {
+      "gold_id": "HLAS-E02",
+      "question": "HLAS의 표현·가변 행동 지속시간·anti-windup이 PPO 학습과 최종 결과에 어떤 차이를 만드는가?",
+      "prediction_id": "E002",
+      "status": "direct_review",
+      "analysis_sha256": "522e814cbb59dedb54e9ca5ac29440a31598b1ab1476c7b9ad5d9255f218dc2d",
+      "role_points": 1,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "고정 4초 설계의 불리함을 실제 955/1000 종단 실패와 연결했다.",
+        "excerpt_ids": [
+          "A002",
+          "A011",
+          "A012",
+          "A016",
+          "A017",
+          "A018"
+        ],
+        "agent_source_ids": [
+          "p012_b032",
+          "p013_b003"
+        ],
+        "reference_source_ids": [
+          "p012_b032",
+          "p013_b003"
+        ]
+      },
+      "guards": {},
+      "criteria": [
+        {
+          "id": "HLAS-02-C01",
+          "kind": "analysis",
+          "pass_if": "1,000개 초기조건의 사후 평가에서 terminal miss는 HLAS-Fixed-τ가 955건, HLAS-Output과 HLAS-Control이 각각 0건이었다. NoAntiWindUp의 miss는 7건이다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "사후 평가 1000회 기준 955, 0, 0, 7건을 정확히 분리했다.",
+          "excerpt_ids": [
+            "A002",
+            "A011",
+            "A012"
+          ],
+          "agent_source_ids": [
+            "p013_b003"
+          ],
+          "reference_source_ids": [
+            "p013_b003"
+          ]
+        },
+        {
+          "id": "HLAS-R02-C01",
+          "kind": "analysis",
+          "pass_if": "Table II의 종단 위도와 terminal miss distance는 명목 초기조건의 결과다. 이 값들을 1,000회 평균이라고 쓰지 않는다.",
+          "points": 0,
+          "verdict": "contradicted",
+          "reason": "명목 위도는 맞지만 Table II의 nominal miss distance와 평균 return 열을 뒤바꾸고 별도 Φ/Ψ 열로 설명했다.",
+          "excerpt_ids": [
+            "A003",
+            "A004",
+            "A005",
+            "A006",
+            "A007",
+            "A008",
+            "A022",
+            "A023",
+            "A024"
+          ],
+          "agent_source_ids": [
+            "p013_b003"
+          ],
+          "reference_source_ids": [
+            "p013_b003"
+          ]
+        },
+        {
+          "id": "HLAS-R02-C02",
+          "kind": "analysis",
+          "pass_if": "사후 평가 평균 비할인 return은 HLAS-Output 34.67과 NoAntiWindUp 28.65다. Fig. 8 학습 이동평균과 다르다.",
+          "points": 0,
+          "verdict": "contradicted",
+          "reason": "34.67과 28.65를 명시적으로 miss distance로 잘못 읽었으며 해당 판정의 correct clause가 이를 상쇄하지 않는다.",
+          "excerpt_ids": [
+            "A007",
+            "A008",
+            "A019",
+            "A020",
+            "A021",
+            "A022",
+            "A023",
+            "A024"
+          ],
+          "agent_source_ids": [
+            "p013_b003"
+          ],
+          "reference_source_ids": [
+            "p013_b003"
+          ]
+        },
+        {
+          "id": "HLAS-R02-C03",
+          "kind": "analysis",
+          "pass_if": "Fig. 8의 학습 return 추이에서 Fixed-τ와 NoAntiWindUp이 가변 지속시간·anti-windup을 사용하는 HLAS 변형보다 낮은 성능을 보인다. 정확한 곡선 좌표를 요구하지 않으며 사후 평가 지표와 구별한다.",
+          "points": 0,
+          "verdict": "missing",
+          "reason": "Fig. 8의 훈련 중 이동평균 결과를 사후 평가와 별도로 제대로 서술하지 않았다.",
+          "excerpt_ids": [
+            "A002",
+            "A028"
+          ],
+          "agent_source_ids": [
+            "p012_b032"
+          ],
+          "reference_source_ids": [
+            "p012_b032"
+          ]
+        },
+        {
+          "id": "HLAS-L02-C02",
+          "kind": "claim_link",
+          "pass_if": "고정 τ와 anti-windup 제거의 각 성능 차이를 해당 설계 의도에 연결한다. 이 비교가 탐색의 원인을 한 가지로 확정하는 것은 아니다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "고정 지속시간과 anti-windup 제거의 저조한 결과를 각각 연구의 설계 이유와 연결했다. 관측된 탐색 차이에는 가능성 표현을 썼다.",
+          "excerpt_ids": [
+            "A002",
+            "A011",
+            "A012",
+            "A016",
+            "A017",
+            "A018",
+            "A019",
+            "A020",
+            "A021"
+          ],
+          "agent_source_ids": [
+            "p012_b032",
+            "p013_b003"
+          ],
+          "reference_source_ids": [
+            "p012_b032",
+            "p013_b003"
+          ]
+        },
+        {
+          "id": "HLAS-L02-C03",
+          "kind": "claim_link",
+          "pass_if": "변형별 entropy coefficient 및 Baseline의 학습 설정 차이가 있는 비교이므로, 모든 학습 조건을 동일하게 유지한 상태에서 표현 방식만 바꾼 인과 효과라고 결론짓지 않는다.",
+          "points": 0,
+          "verdict": "missing",
+          "reason": "출력에서 변형의 저조함을 설명하되 상이한 엔트로피 계수와 기초선 학습 조건을 근거로 해석 한계를 명시하지 않았다.",
+          "excerpt_ids": [
+            "A016",
+            "A017",
+            "A018",
+            "A019",
+            "A020",
+            "A021"
+          ],
+          "agent_source_ids": [],
+          "reference_source_ids": [
+            "p013_b000",
+            "p013_b001"
+          ]
+        },
+        {
+          "id": "HLAS-E02-SRC-01",
+          "kind": "analysis",
+          "pass_if": "Table II의 HLAS-Control vs Baseline PPO에서 평균 비할인 return 35.26 vs 29.38.",
+          "points": 0,
+          "verdict": "contradicted",
+          "reason": "35.26 대 29.38을 평균 return이 아닌 명목 miss distance로 제시했다.",
+          "excerpt_ids": [
+            "A013",
+            "A014",
+            "A015",
+            "A007",
+            "A008"
+          ],
+          "agent_source_ids": [
+            "p013_b003"
+          ],
+          "reference_source_ids": [
+            "p013_b003"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A002": {
+          "field": "key_results",
+          "text": "전체 HLAS-Output과 비교해 HLAS-Control은 위도(31.05 deg vs 29.96 deg)와 Φ(0.679 vs 0.305)에서 약간 우수하며 단말 미스는 둘 다 0/1000이다. HLAS-Output-Fixed-τ(τ=4초 고정)는 위도 27.96 deg, Φ 27.78, 단말 미스 955/1000로 현저히 저조하다. HLAS-Output-NoAntiWindUp은 위도 24.72 deg, Φ 2.08, 단말 미스 7/1000로 저조하다. Baseline은 위도 26.39 deg, Φ 1.67, 단말 미스 21/1000이다. 모든 변형은 전체 HLAS-Output보다 성능이 떨어지거나 유사하며, 특히 고정 τ와 항i윈드업 제거가 학습 후 성능을 크게 저하시킨다.",
+          "source_ids": [
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p013_b003"
+          ]
+        },
+        "A003": {
+          "field": "metric_results[0].metric",
+          "text": "Latitude Achieved (deg)",
+          "source_ids": [
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p013_b003"
+          ]
+        },
+        "A004": {
+          "field": "metric_results[0].result",
+          "text": "HLAS-Output: 29.96; HLAS-Control: 31.05; HLAS-Fixed-τ: 27.96; HLAS-NoAntiWindUp: 24.72; Baseline: 26.39",
+          "source_ids": [
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p013_b003"
+          ]
+        },
+        "A005": {
+          "field": "metric_results[1].metric",
+          "text": "Φ (nominal)",
+          "source_ids": [
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p013_b003"
+          ]
+        },
+        "A006": {
+          "field": "metric_results[1].result",
+          "text": "HLAS-Output: 0.305; HLAS-Control: 0.679; HLAS-Fixed-τ: 27.78; HLAS-NoAntiWindUp: 2.08; Baseline: 1.67",
+          "source_ids": [
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p013_b003"
+          ]
+        },
+        "A007": {
+          "field": "metric_results[2].metric",
+          "text": "Terminal Miss Dist. (nominal)",
+          "source_ids": [
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p013_b003"
+          ]
+        },
+        "A008": {
+          "field": "metric_results[2].result",
+          "text": "HLAS-Output: 34.67; HLAS-Control: 35.26; HLAS-Fixed-τ: 28.94; HLAS-NoAntiWindUp: 28.65; Baseline: 29.38",
+          "source_ids": [
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p013_b003"
+          ]
+        },
+        "A011": {
+          "field": "metric_results[4].metric",
+          "text": "# Terminal Misses (out of 1000)",
+          "source_ids": [
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p013_b003"
+          ]
+        },
+        "A012": {
+          "field": "metric_results[4].result",
+          "text": "HLAS-Output: 0; HLAS-Control: 0; HLAS-Fixed-τ: 955; HLAS-NoAntiWindUp: 7; Baseline: 21",
+          "source_ids": [
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p013_b003"
+          ]
+        },
+        "A013": {
+          "field": "claim_links[0].claim",
+          "text": "HLAS-Control slightly outperforms HLAS-Output, suggesting the policy network was sufficiently capable of representing the control dependencies within the system dynamics in this problem.",
+          "source_ids": [
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p013_b003"
+          ]
+        },
+        "A014": {
+          "field": "claim_links[0].interpretation",
+          "text": "Table II shows HLAS-Control achieves higher latitude (31.05 deg vs 29.96 deg), higher Φ (0.679 vs 0.305), higher terminal miss distance (35.26 vs 34.67), and same 0/1000 terminal misses as HLAS-Output. This supports the claim of slight outperformance on latitude and Φ, though terminal miss distance is marginally worse.",
+          "source_ids": [
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p013_b003"
+          ]
+        },
+        "A015": {
+          "field": "claim_links[0].result",
+          "text": "HLAS-Control: Latitude 31.05 deg, Φ 0.679, Terminal Miss Dist 35.26, Ψ 0, # Terminal Misses 0/1000; HLAS-Output: Latitude 29.96 deg, Φ 0.305, Terminal Miss Dist 34.67, Ψ 0, # Terminal Misses 0/1000.",
+          "source_ids": [
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p013_b003"
+          ]
+        },
+        "A016": {
+          "field": "claim_links[1].claim",
+          "text": "The HLAS-Output-Fixed-τ variant performs poorly, a possible explanation is the shorter action duration will see fewer states due to the shorter flight time between action samples.",
+          "source_ids": [
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p013_b003"
+          ]
+        },
+        "A017": {
+          "field": "claim_links[1].interpretation",
+          "text": "Table II shows HLAS-Fixed-τ has much lower latitude (27.96 deg), very high Φ (27.78), high terminal misses (955/1000), and lower return (28.94) compared to HLAS-Output. This strongly supports the claim of poor performance.",
+          "source_ids": [
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p013_b003"
+          ]
+        },
+        "A018": {
+          "field": "claim_links[1].result",
+          "text": "HLAS-Fixed-τ: Latitude 27.96 deg, Φ 27.78, Terminal Miss Dist 28.94, Ψ 27.78, # Terminal Misses 955/1000.",
+          "source_ids": [
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p013_b003"
+          ]
+        },
+        "A019": {
+          "field": "claim_links[2].claim",
+          "text": "The HLAS-Output-NoAntiWindUp variant also performed poorly. Although it is not shown here, with HLAS-Output-NoAntiWindUp the action mean drifts beyond the action limit in several parts of the trajectory during training and never falls back within limits.",
+          "source_ids": [
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p013_b003"
+          ]
+        },
+        "A020": {
+          "field": "claim_links[2].interpretation",
+          "text": "Table II shows HLAS-NoAntiWindUp has lower latitude (24.72 deg), elevated Φ (2.08), 7/1000 terminal misses, and lower return (28.65) compared to HLAS-Output. This supports the claim of poor performance relative to HLAS-Output, though it is better than Fixed-τ and Baseline on terminal misses.",
+          "source_ids": [
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p013_b003"
+          ]
+        },
+        "A021": {
+          "field": "claim_links[2].result",
+          "text": "HLAS-NoAntiWindUp: Latitude 24.72 deg, Φ 2.08, Terminal Miss Dist 28.65, Ψ 2.08, # Terminal Misses 7/1000.",
+          "source_ids": [
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p013_b003"
+          ]
+        },
+        "A022": {
+          "field": "findings[0].category",
+          "text": "reporting_gap",
+          "source_ids": [
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p013_b003"
+          ]
+        },
+        "A023": {
+          "field": "findings[0].interpretation",
+          "text": "Table II reports undiscounted average episode return only for nominal condition in Φ and Ψ columns, but the averaged undiscounted episode return over 1000 perturbations is not explicitly listed in the visible table rows; the values 34.67, 35.26, 28.94, 28.65, 29.38 appear under 'Terminal Miss Dist.' column in the supplied text labels, creating ambiguity about whether those are returns or distances.",
+          "source_ids": [
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p013_b003"
+          ]
+        },
+        "A024": {
+          "field": "findings[0].observation",
+          "text": "Table II columns are Latitude Achieved, Φ (nominal), Terminal Miss Dist., Ψ (nominal), # Terminal Misses. The supplied result labels map 34.67 etc. to '단말 미스 거리' but the table header in image shows 'Undiscounted Ep. Ret. (average)' as a separate column not fully visible in text extraction.",
+          "source_ids": [
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p013_b003"
+          ]
+        },
+        "A028": {
+          "field": "summary",
+          "text": "HLAS 구성 요소 제거 변형과 베이스라인을 전체 HLAS-Output 및 HLAS-Control과 비교한 결과, 고정 τ 변형과 항i윈드업 제거 변형 모두 위도 달성과 단말 미스 측면에서 현저히 저조한 성능을 보였으며, Baseline도 전체 HLAS보다 성능이 떨어졌다. HLAS-Control은 HLAS-Output보다 약간 우수한 위도와 Φ를 기록했다.",
+          "source_ids": [
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p013_b003"
+          ]
+        }
+      }
+    },
+    {
+      "gold_id": "HLAS-E03",
+      "question": "고정 장애물 지도의 다양한 초기조건에서 HLAS-Control은 목표에 도달하며 NLP는 어떻게 작동하는가?",
+      "prediction_id": "E003",
+      "status": "direct_review",
+      "analysis_sha256": "851742fa4a45f388df10e1af79bf203f69846101e9497009acaa350123fa0261",
+      "role_points": 2,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "고정 장애물 계획 성능을 100가지 초기조건과 NLP 사례로 연결했다.",
+        "excerpt_ids": [
+          "A009",
+          "A010",
+          "A011",
+          "A018",
+          "A019",
+          "A020"
+        ],
+        "agent_source_ids": [
+          "p013_b033",
+          "p014_b038"
+        ],
+        "reference_source_ids": [
+          "p013_b033",
+          "p014_b038"
+        ]
+      },
+      "guards": {},
+      "criteria": [
+        {
+          "id": "HLAS-03-C01",
+          "kind": "analysis",
+          "pass_if": "평가한 100개 초기조건에서 장애물과 교차하지 않고 허용오차 범위 내에 도달했다고 보고",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "100개 초기조건에서 허용 오차 도달과 장애물 비접촉을 모두 보고했다.",
+          "excerpt_ids": [
+            "A002",
+            "A003",
+            "A004"
+          ],
+          "agent_source_ids": [
+            "p013_b033",
+            "p014_b038"
+          ],
+          "reference_source_ids": [
+            "p013_b033",
+            "p014_b038"
+          ]
+        },
+        {
+          "id": "HLAS-R03-C01",
+          "kind": "analysis",
+          "pass_if": "고정 장애물 문제에서 장애물 없는 해로 초기화한 NLP가 장애물 사이에 갇힌 사례가 제시된다. 이 사례를 HLAS의 100개 초기조건 평가와 분모가 같은 정량 비교로 바꾸지 않는다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "장애물이 없는 해로 초기화했을 때 갇힌 사례와 별도 100회 평가를 구별했다.",
+          "excerpt_ids": [
+            "A005",
+            "A006",
+            "A012",
+            "A013",
+            "A014",
+            "A024",
+            "A025",
+            "A026"
+          ],
+          "agent_source_ids": [
+            "p014_b030",
+            "image:page_014"
+          ],
+          "reference_source_ids": [
+            "p014_b030",
+            "image:page_014"
+          ]
+        },
+        {
+          "id": "HLAS-L03-C01",
+          "kind": "claim_link",
+          "pass_if": "고정 obstacle map에서 계획을 수행한다는 목적에 100개 초기조건 성공 및 NLP 어려움 사례를 연결. 초기조건 변화를 시험한 결과는 고정 장애물 지도와 목표에 한정된다. 새 장애물 지도나 동적 장애물에 대한 일반화로 확대하지 않는다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "100개 성공과 NLP 사례를 고정 지도·목표에 한정하고 새 지도 일반화를 주장하지 않았다.",
+          "excerpt_ids": [
+            "A009",
+            "A010",
+            "A011",
+            "A018",
+            "A019",
+            "A020",
+            "A024",
+            "A025",
+            "A026"
+          ],
+          "agent_source_ids": [
+            "p013_b033",
+            "p014_b038",
+            "image:page_014"
+          ],
+          "reference_source_ids": [
+            "p013_b033",
+            "p014_b038",
+            "image:page_014"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A002": {
+          "field": "key_results",
+          "text": "HLAS-Control 계획자는 100개 무작위 초기 조건 모두에서 잔해장 교차 없이 허용 오차 내 재진입 위치(hf=24384±1000 m, θf=0±1 deg, φf=50±1 deg)에 도달했다. 반면 NLP는 이산점 수에 민감하게 수렴 실패하거나 장애물 간 '덫'에 갇혀 일관되지 못했으며, 해 탐색에 수 분 이상 소요될 수 있었다. Fig. 9는 100개 HLAS 궤적(빨강)과 잔해장(연한 빨강 타원), 목표 지점(파랑 점)을 보여주고, Fig. 10은 도전적 초기 조건에서 HLAS(빨강)가 목표에 도달하는 반면 NLP(회색)가 두 장애물 사이에 갇히는 모습을 보여준다.",
+          "source_ids": [
+            "image:page_014",
+            "p013_b015",
+            "p013_b033",
+            "p014_b030",
+            "p014_b038",
+            "p014_b039"
+          ]
+        },
+        "A003": {
+          "field": "metric_results[0].metric",
+          "text": "목표 도달 및 장애물 회피 성공 여부",
+          "source_ids": [
+            "image:page_014",
+            "p013_b015",
+            "p013_b033",
+            "p014_b030",
+            "p014_b038",
+            "p014_b039"
+          ]
+        },
+        "A004": {
+          "field": "metric_results[0].result",
+          "text": "HLAS-Control: 100개 초기 조건 모두 성공, 장애물 미교차, 허용 오차 내 도달. NLP: 일관되지 않음, 수렴 실패 및 장애물 간 덫 발생(정확한 성공 횟수 미보고).",
+          "source_ids": [
+            "image:page_014",
+            "p013_b015",
+            "p013_b033",
+            "p014_b030",
+            "p014_b038",
+            "p014_b039"
+          ]
+        },
+        "A005": {
+          "field": "metric_results[1].metric",
+          "text": "NLP warm-start 절차 결과",
+          "source_ids": [
+            "image:page_014",
+            "p013_b015",
+            "p013_b033",
+            "p014_b030",
+            "p014_b038",
+            "p014_b039"
+          ]
+        },
+        "A006": {
+          "field": "metric_results[1].result",
+          "text": "때때로 작동하지만, 두 장애물 사이에 궤적이 갇혀 경계 조건을 만족하지 못하는 경우도 있음(Fig. 10).",
+          "source_ids": [
+            "image:page_014",
+            "p013_b015",
+            "p013_b033",
+            "p014_b030",
+            "p014_b038",
+            "p014_b039"
+          ]
+        },
+        "A009": {
+          "field": "claim_links[0].claim",
+          "text": "HLAS-Control은 문제 2(잔해 회피)에서 100개 무작위 초기 조건 모두 장애물 교차 없이 허용 오차 내 재진입 위치에 도달한다.",
+          "source_ids": [
+            "image:page_014",
+            "p013_b015",
+            "p013_b033",
+            "p014_b030",
+            "p014_b038",
+            "p014_b039"
+          ]
+        },
+        "A010": {
+          "field": "claim_links[0].interpretation",
+          "text": "HLAS-Control이 100/100 성공으로 목표 도달과 장애물 회피를 모두 달성한 반면, NLP는 이산점 수에 따른 수렴 실패와 장애물 간 덫에 빠지는 등 일관되지 못했다. 이는 HLAS-Control이 이 문제에서 NLP보다 우수함을 직접적으로 지지한다.",
+          "source_ids": [
+            "image:page_014",
+            "p013_b015",
+            "p013_b033",
+            "p014_b030",
+            "p014_b038",
+            "p014_b039"
+          ]
+        },
+        "A011": {
+          "field": "claim_links[0].result",
+          "text": "HLAS-Control: 100개 초기 조건 모두 성공, 장애물 미교차, 허용 오차 내 도달. NLP: 일관되지 않음, 수렴 실패 및 덫 발생.",
+          "source_ids": [
+            "image:page_014",
+            "p013_b015",
+            "p013_b033",
+            "p014_b030",
+            "p014_b038",
+            "p014_b039"
+          ]
+        },
+        "A012": {
+          "field": "claim_links[1].claim",
+          "text": "NLP는 장애물 없는 문제로 먼저 푼 후 장애물 있는 문제를 두 번째로 풀며 첫 해를 초기 추측으로 사용하는 'warm-start' 절차를 시도했다.",
+          "source_ids": [
+            "image:page_014",
+            "p013_b015",
+            "p013_b033",
+            "p014_b030",
+            "p014_b038",
+            "p014_b039"
+          ]
+        },
+        "A013": {
+          "field": "claim_links[1].interpretation",
+          "text": "이 방법은 때때로 작동했지만, Fig. 10에서 보듯이 두 장애물 사이에 궤적이 갇혀 경계 조건을 만족하지 못하는 경우가 있었다. 이는 NLP의 수렴 취약성을 보완하는 부차적 방법이며, HLAS-Control의 안정성과 대조된다.",
+          "source_ids": [
+            "image:page_014",
+            "p013_b015",
+            "p013_b033",
+            "p014_b030",
+            "p014_b038",
+            "p014_b039"
+          ]
+        },
+        "A014": {
+          "field": "claim_links[1].result",
+          "text": "NLP warm-start: 때때로 작동하지만 두 장애물 간 덫에 갇혀 실패하는 경우도 있음.",
+          "source_ids": [
+            "image:page_014",
+            "p013_b015",
+            "p013_b033",
+            "p014_b030",
+            "p014_b038",
+            "p014_b039"
+          ]
+        },
+        "A018": {
+          "field": "findings[1].category",
+          "text": "scope_limitation",
+          "source_ids": [
+            "image:page_014",
+            "p013_b015",
+            "p013_b033",
+            "p014_b030",
+            "p014_b038",
+            "p014_b039"
+          ]
+        },
+        "A019": {
+          "field": "findings[1].interpretation",
+          "text": "정책은 준정적 잔해장과 목표 상태를 암기한 상태로 훈련되었으며, 동적 장애장이나 임의 맵으로의 일반화는 향후 과제로 남겨둔다.",
+          "source_ids": [
+            "image:page_014",
+            "p013_b015",
+            "p013_b033",
+            "p014_b030",
+            "p014_b038",
+            "p014_b039"
+          ]
+        },
+        "A020": {
+          "field": "findings[1].observation",
+          "text": "HLAS-Control의 일반화 성능은 이 특정 잔해장 구성에 한정됨.",
+          "source_ids": [
+            "image:page_014",
+            "p013_b015",
+            "p013_b033",
+            "p014_b030",
+            "p014_b038",
+            "p014_b039"
+          ]
+        },
+        "A024": {
+          "field": "findings[3].category",
+          "text": "reporting_gap",
+          "source_ids": [
+            "image:page_014",
+            "p013_b015",
+            "p013_b033",
+            "p014_b030",
+            "p014_b038",
+            "p014_b039"
+          ]
+        },
+        "A025": {
+          "field": "findings[3].interpretation",
+          "text": "Fig. 10은 하나의 도전적 초기 조건만 보여주며, NLP warm-start이 100개 초기 조건 중 몇 개에서 성공/실패했는지 정량적 결과는 제공되지 않는다.",
+          "source_ids": [
+            "image:page_014",
+            "p013_b015",
+            "p013_b033",
+            "p014_b030",
+            "p014_b038",
+            "p014_b039"
+          ]
+        },
+        "A026": {
+          "field": "findings[3].observation",
+          "text": "NLP warm-start 결과는 단일 대표 사례(Fig. 10)로만 제시됨.",
+          "source_ids": [
+            "image:page_014",
+            "p013_b015",
+            "p013_b033",
+            "p014_b030",
+            "p014_b038",
+            "p014_b039"
+          ]
+        }
+      }
+    }
+  ],
+  "stats": {
+    "experiments": 3,
+    "experiment_result_mean": 0.5666666666666667,
+    "role_mean_out_of_2": 1.3333333333333333,
+    "criterion_verdicts": {
+      "pass": 7,
+      "missing": 4,
+      "contradicted": 3
+    },
+    "cases_with_output": 3
+  }
+}

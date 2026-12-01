@@ -1,0 +1,413 @@
+{
+  "experiment": {
+    "question": "관련 오디오 이벤트 수(1개/2개/Complete match)가 사고 모드 하에서 마스킹 방식별 정확도에 미치는 영향은?",
+    "comparison": "오디오 이벤트 수 × 마스킹 방식 (사고 모드 정확도)",
+    "evidence_ids": [
+      "p007_b023",
+      "p007_b011"
+    ],
+    "design": {
+      "anchor_id": "p007_b023",
+      "separate_comparison": "이벤트 수별 정확도",
+      "varied_conditions": [
+        "1 Event",
+        "2 events",
+        "Complete match"
+      ],
+      "evaluation_units": [
+        "이벤트 수별 장면에 대한 모델 예측"
+      ],
+      "protocol": "Table 3와 동일한 사고 모드 실행 결과를 관련 오디오 이벤트 수(1개, 2개, 전체 일치)로 나누어 정확도를 비교함."
+    },
+    "result_evidence": [
+      {
+        "label": "Table 5 오디오 이벤트 수별 정확도",
+        "role": "outcome",
+        "pages": [
+          7
+        ]
+      }
+    ],
+    "setup_pages": [
+      6,
+      7
+    ],
+    "visual_pages": [
+      7
+    ],
+    "source_questions": [
+      "관련 오디오 이벤트 수(1개/2개/Complete match)가 사고 모드 하에서 마스킹 방식별 정확도에 미치는 영향은?"
+    ],
+    "result_pages": [
+      7
+    ],
+    "experiment_id": "E004"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "Table 5 요약: 사고 모드에서 1 Event 조건이 가장 강한 개선을 보이며 GT+Thinking이 68.7%에 도달하고 +4.4% gain을 기록한다.",
+        "evidence_ids": [
+          "p007_b023",
+          "p007_b011",
+          "image:page_007"
+        ],
+        "interpretation": "본 실험 결과는 해당 주장을 직접 뒷받침한다. 1 Event는 GT 68.7%로 가장 높고, 2 events는 GT 53.8%로 오히려 NoMask 54.1%보다 낮아 마스킹 품질과 이벤트 수의 상호작용이 단순하지 않음을 보여준다.",
+        "result": "Table 5 사고 모드 정확도: Complete match (NoMask 48.4, AGM 48.6, GT 49.2), 1 Event (NoMask 64.3, AGM 66.2, GT 68.7), 2 events (NoMask 54.1, AGM 53.7, GT 53.8). 단위: %."
+      }
+    ],
+    "conditions": "사고 모드(Thinking) 하에서 관련 오디오 이벤트 수(Complete match / 1 Event / 2 events) × 마스킹 방식(NoMask / AGM / GT).",
+    "evidence_ids": [
+      "p007_b011",
+      "p007_b023",
+      "image:page_007"
+    ],
+    "experiment_id": "E004",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p007_b011",
+          "image:page_007"
+        ],
+        "interpretation": "Table 5는 사고 모드 정확도만 보고하며, 비사고 모드(Non-Thinking) 기준선이나 ∆Interaction이 이벤트 수별로 보고되지 않아 마스킹 방식별 사고 효과의 크기를 이벤트 수 단위로 정량화할 수 없다.",
+        "observation": "Table 5에 사고 모드 정확도만 존재하고 비사고 모드 결과가 누락됨."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p007_b011",
+          "p007_b023",
+          "image:page_007"
+        ],
+        "interpretation": "완전 일치(Complete match) 장면에서 모든 마스킹 방식의 정확도가 49% 내외로 낮아, 관련 이벤트가 모두 포함된 복잡한 장면에서는 사고 모드와 마스킹 모두 성능 향상이 제한적임을 시사한다.",
+        "observation": "Complete match: NoMask 48.4%, AGM 48.6%, GT 49.2%로 세 방식 간 차이가 미미함."
+      },
+      {
+        "category": "unknown",
+        "evidence_ids": [
+          "p007_b011",
+          "image:page_007"
+        ],
+        "interpretation": "각 이벤트 수 조건에 속한 장면(샘플) 수나 가중치 정보가 보고되지 않아, 전체 정확도 대비 이 조건들의 대표성이 불확실하다.",
+        "observation": "Table 5에 조건별 샘플 수/가중치 누락."
+      },
+      {
+        "category": "unknown",
+        "evidence_ids": [
+          "p007_b011",
+          "image:page_007"
+        ],
+        "interpretation": "통계적 유의성 검정(p-value, 신뢰구간 등)이 보고되지 않아 마스킹 방식 간 차이의 신뢰성을 판단할 수 없다.",
+        "observation": "Table 5에 유의성 검정 결과 누락."
+      },
+      {
+        "category": "unknown",
+        "evidence_ids": [
+          "p007_b011",
+          "image:page_007"
+        ],
+        "interpretation": "Table 5는 사고 모드만 포함하므로, 비사고 모드와의 비교를 통한 사고 효과(∆Interaction)를 이벤트 수별로 산출할 수 없다.",
+        "observation": "비사고 모드 결과가 Table 5에 없음."
+      },
+      {
+        "category": "unknown",
+        "evidence_ids": [
+          "p007_b011",
+          "image:page_007"
+        ],
+        "interpretation": "1 Event와 2 events 조건의 정확도 차이(예: GT 68.7% vs 53.8%)가 통계적으로 유의한지 여부를 확인할 근거가 없다.",
+        "observation": "조건 간 통계적 비교 근거 누락."
+      }
+    ],
+    "key_results": "사고 모드에서 관련 오디오 이벤트 수에 따라 마스킹 방식별 정확도가 크게 달라진다. 1 Event 조건에서 GT+Thinking이 68.7%로 가장 높고 AGM 66.2%, NoMask 64.3% 순이며, 마스킹 품질에 따른 성능 격차가 뚜렷하다. 2 events 조건에서는 NoMask 54.1%, AGM 53.7%, GT 53.8%로 세 방식이 거의 동일하고 GT가 NoMask보다 오히려 낮아 마스킹 이점이 사라진다. Complete match 조건에서는 NoMask 48.4%, AGM 48.6%, GT 49.2%로 모두 낮고 방식 간 차이가 미미하다. 따라서 마스킹의 이점은 단일 이벤트 장면에서 가장 두드러지며, 다중 이벤트나 전체 일치 장면에서는 시간 기반 마스킹만으로는 잔여 소음으로 인해 제한적임을 시사한다.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p007_b011",
+          "image:page_007"
+        ],
+        "metric": "Accuracy (%)",
+        "result": "Complete match: NoMask 48.4, AGM 48.6, GT 49.2; 1 Event: NoMask 64.3, AGM 66.2, GT 68.7; 2 events: NoMask 54.1, AGM 53.7, GT 53.8. 사고 모드(Thinking). 단위: %."
+      }
+    ],
+    "metrics": [
+      "정확도(Accuracy, %)",
+      "마스킹 방식(NoMask, AGM, GT)",
+      "관련 오디오 이벤트 수(Complete match, 1 Event, 2 events)"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        7
+      ],
+      "query": "Table 5 사고 모드 정확도와 비사고 모드 비교, 조건별 샘플 수, 유의성 검정 여부 확인",
+      "reason": "Table 5가 사고 모드만 보고하므로 비사고 모드 결과, 조건별 샘플 수, 유의성 검정 여부를 확인하기 위해 페이지 7 전체를 다시 읽거나 확대할 필요가 있다.",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b011",
+          "p006_b012"
+        ],
+        "name": "학습 에폭 수",
+        "unit": "에폭",
+        "value": "10"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b011",
+          "p006_b012"
+        ],
+        "name": "학습률(공간 오디오 인코더)",
+        "unit": "",
+        "value": "5e-6"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b011",
+          "p006_b012"
+        ],
+        "name": "학습률(Qformer 프로젝션)",
+        "unit": "",
+        "value": "1e-4"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b011",
+          "p006_b012"
+        ],
+        "name": "학습률(Qwen3 4B thinking LLM)",
+        "unit": "",
+        "value": "2e-5"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b011",
+          "p006_b012"
+        ],
+        "name": "손실 함수",
+        "unit": "",
+        "value": "cross-entropy"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b011",
+          "p006_b012"
+        ],
+        "name": "GPU 장치",
+        "unit": "",
+        "value": "4 A100"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b000"
+        ],
+        "name": "장치당 배치 크기",
+        "unit": "",
+        "value": "8"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b000"
+        ],
+        "name": "LoRA alpha",
+        "unit": "",
+        "value": "16"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b000"
+        ],
+        "name": "LoRA r",
+        "unit": "",
+        "value": "8"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b004"
+        ],
+        "name": "AGM 프레임 점수 글로벌 임계값",
+        "unit": "",
+        "value": "0.8"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b004"
+        ],
+        "name": "AGM 이벤트 경계 정제 중간 필터",
+        "unit": "초",
+        "value": "0.3"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b004"
+        ],
+        "name": "AGM 마스킹 방식",
+        "unit": "",
+        "value": "시간 기반 마스킹(감지된 이벤트 스팬 외 파형 영역을 0으로 제거; 경계 미검출 시 마스킹 미적용)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b008"
+        ],
+        "name": "메인 아키텍처",
+        "unit": "",
+        "value": "BAT 공간 오디오 인코더(펜ultimate 레이어 수정, 시간 인식 지원) + Qformer 프로젝션 모듈 + Qwen 3 4B thinking LLM"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b008"
+        ],
+        "name": "추론 시 소스 분리 사용 여부",
+        "unit": "",
+        "value": "사용(인퍼런스 전처리 단계)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b008"
+        ],
+        "name": "생성 요구사항",
+        "unit": "",
+        "value": "답변과 근거(rationale) 동시 생성"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b007",
+          "p007_b000"
+        ],
+        "name": "평가 지표",
+        "unit": "%",
+        "value": "정확도(Accuracy)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p007_b000"
+        ],
+        "name": "∆Interaction 정의",
+        "unit": "pp",
+        "value": "(Acc_method^T − Acc_method^N) − (Acc_NoMask^T − Acc_NoMask^N)"
+      },
+      {
+        "applies_to": "1 Event",
+        "evidence_ids": [
+          "p007_b011",
+          "image:page_007"
+        ],
+        "name": "마스킹 방식",
+        "unit": "",
+        "value": "NoMask / AGM / GT"
+      },
+      {
+        "applies_to": "2 events",
+        "evidence_ids": [
+          "p007_b011",
+          "image:page_007"
+        ],
+        "name": "마스킹 방식",
+        "unit": "",
+        "value": "NoMask / AGM / GT"
+      },
+      {
+        "applies_to": "Complete match",
+        "evidence_ids": [
+          "p007_b011",
+          "image:page_007"
+        ],
+        "name": "마스킹 방식",
+        "unit": "",
+        "value": "NoMask / AGM / GT"
+      },
+      {
+        "applies_to": "1 Event",
+        "evidence_ids": [
+          "p007_b011",
+          "image:page_007"
+        ],
+        "name": "관련 오디오 이벤트 수",
+        "unit": "",
+        "value": "1 Event"
+      },
+      {
+        "applies_to": "2 events",
+        "evidence_ids": [
+          "p007_b011",
+          "image:page_007"
+        ],
+        "name": "관련 오디오 이벤트 수",
+        "unit": "",
+        "value": "2 events"
+      },
+      {
+        "applies_to": "Complete match",
+        "evidence_ids": [
+          "p007_b011",
+          "image:page_007"
+        ],
+        "name": "관련 오디오 이벤트 수",
+        "unit": "",
+        "value": "Complete match"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p007_b011",
+          "p007_b023",
+          "image:page_007"
+        ],
+        "name": "추론 모드",
+        "unit": "",
+        "value": "Thinking"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p007_b011",
+          "image:page_007"
+        ],
+        "name": "평가 단위",
+        "unit": "",
+        "value": "이벤트 수별 장면에 대한 모델 예측"
+      }
+    ],
+    "summary": "Table 5(사고 모드, 정확도 %): Complete match — NoMask 48.4, AGM 48.6, GT 49.2; 1 Event — NoMask 64.3, AGM 66.2, GT 68.7; 2 events — NoMask 54.1, AGM 53.7, GT 53.8. 단일 이벤트에서 마스킹 품질에 따른 격차가 가장 크고, 2 events/Complete match에서는 마스킹 이점이 약화되거나 사라진다.",
+    "unresolved": [
+      "비사고 모드(Non-Thinking) 이벤트 수별 정확도 누락",
+      "조건별 장면(샘플) 수 및 가중치 누락",
+      "마스킹 방식 간 차이의 통계적 유의성(p-value/신뢰구간) 누락",
+      "1 Event vs 2 events vs Complete match 간 통계적 비교 근거 누락"
+    ]
+  },
+  "text_coverage_pages": [
+    6,
+    7
+  ],
+  "image_ids": [
+    "image:page_007"
+  ],
+  "tool_history": []
+}

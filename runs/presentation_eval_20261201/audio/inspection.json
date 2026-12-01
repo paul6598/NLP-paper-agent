@@ -1,0 +1,3267 @@
+{
+  "paper_id": "audio",
+  "inventory": {
+    "paper_summary": "The paper proposes a movement-centric spatial audio QA framework with thinking mode and query-conditioned source separation, and evaluates accuracy across masking regimes (NoMask/AGM/GT) and thinking vs non-thinking, plus a human dataset evaluation.",
+    "experiments": [
+      {
+        "question": "인간 평가자가 합성된 공간 오디오 QA 데이터셋의 답변 정확성, 추론 품질, 접지도를 1~5 척도로 어떻게 평가하는가?",
+        "comparison": "인간 평가 (200개 무작위 샘플) 대 3가지 품질 척도",
+        "evidence_ids": [
+          "p004_b012",
+          "p004_b001"
+        ],
+        "design": {
+          "anchor_id": "p004_b012",
+          "separate_comparison": "인간 데이터셋 품질 평가",
+          "varied_conditions": [
+            "Answer Accuracy",
+            "Reasoning Quality",
+            "Groundedness"
+          ],
+          "evaluation_units": [
+            "200개 무작위 선별 샘플"
+          ],
+          "protocol": "200개 무작위 선별된 합성 공간 오디오 QA 샘플에 대해 인간 평가자가 1~5 척도로 답변 정확성, 추론 품질, 접지도를 채점함 (Table 1)."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 1 인간 평가 점수",
+            "role": "outcome",
+            "pages": [
+              4
+            ]
+          }
+        ],
+        "setup_pages": [
+          4
+        ],
+        "visual_pages": [
+          4
+        ],
+        "source_questions": [
+          "인간 평가자가 합성된 공간 오디오 QA 데이터셋의 답변 정확성, 추론 품질, 접지도를 1~5 척도로 어떻게 평가하는가?"
+        ],
+        "result_pages": [
+          4
+        ],
+        "experiment_id": "E001"
+      },
+      {
+        "question": "소스 마스킹 방식(NoMask/AGM/GT)과 사고 모드(Thinking/Non-Thinking)가 전체 정확도 및 사고 상호작용 효과에 미치는 영향은?",
+        "comparison": "마스킹 방식 × 사고 모드 (전체 정확도, ∆Interaction)",
+        "evidence_ids": [
+          "p006_b007",
+          "p007_b000"
+        ],
+        "design": {
+          "anchor_id": "p006_b007",
+          "separate_comparison": "전체 정확도 및 사고 상호작용",
+          "varied_conditions": [
+            "NoMask",
+            "AGM",
+            "GT"
+          ],
+          "evaluation_units": [
+            "모델 예측 답변 (키워드 매치 / GPT-5-mini 평가)"
+          ],
+          "protocol": "4개 A100 GPU에서 10 에폭 미세조정 후, 추론 시 소스 분리 전처리(NoMask/AGM/GT)와 사고 모드 유무를 교차 적용하여 정확도를 측정함. ∆Interaction = (Acc_method^T − Acc_method^N) − (Acc_NoMask^T − Acc_NoMask^N)."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 3 전체 정확도 및 ∆Interaction",
+            "role": "outcome",
+            "pages": [
+              7
+            ]
+          },
+          {
+            "label": "Table 7 전체 코어 메트릭 (정확도, 사고/근거 평균)",
+            "role": "outcome",
+            "pages": [
+              16
+            ]
+          },
+          {
+            "label": "Table 6 GT 마스킹 기준 사고/비사고 오류 카테고리 비교",
+            "role": "supporting_view",
+            "pages": [
+              8
+            ]
+          },
+          {
+            "label": "Table 10 질적 모델 응답 예시",
+            "role": "supporting_view",
+            "pages": [
+              17,
+              18,
+              19,
+              20,
+              21
+            ]
+          }
+        ],
+        "setup_pages": [
+          5,
+          6
+        ],
+        "visual_pages": [
+          7
+        ],
+        "source_questions": [
+          "소스 마스킹 방식(NoMask/AGM/GT)과 사고 모드(Thinking/Non-Thinking)가 전체 정확도 및 사고 상호작용 효과에 미치는 영향은?"
+        ],
+        "result_pages": [
+          7,
+          8,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "experiment_id": "E002"
+      },
+      {
+        "question": "오디오 이벤트 중첩 여부(No overlap/Overlap)가 사고 모드 하에서 마스킹 방식별 정확도에 미치는 영향은?",
+        "comparison": "중첩 범주 × 마스킹 방식 (사고 모드 정확도)",
+        "evidence_ids": [
+          "p007_b019",
+          "p007_b008"
+        ],
+        "design": {
+          "anchor_id": "p007_b019",
+          "separate_comparison": "중첩 여부별 정확도",
+          "varied_conditions": [
+            "No overlap",
+            "Overlap"
+          ],
+          "evaluation_units": [
+            "중첩/비중첩 장면에 대한 모델 예측"
+          ],
+          "protocol": "Table 3와 동일한 사고 모드 실행 결과를 중첩 여부(No overlap / Overlap)로 나누어 정확도를 비교함."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 4 중첩 범주별 정확도",
+            "role": "outcome",
+            "pages": [
+              7
+            ]
+          }
+        ],
+        "setup_pages": [
+          6,
+          7
+        ],
+        "visual_pages": [
+          7
+        ],
+        "source_questions": [
+          "오디오 이벤트 중첩 여부(No overlap/Overlap)가 사고 모드 하에서 마스킹 방식별 정확도에 미치는 영향은?"
+        ],
+        "result_pages": [
+          7
+        ],
+        "experiment_id": "E003"
+      },
+      {
+        "question": "관련 오디오 이벤트 수(1개/2개/Complete match)가 사고 모드 하에서 마스킹 방식별 정확도에 미치는 영향은?",
+        "comparison": "오디오 이벤트 수 × 마스킹 방식 (사고 모드 정확도)",
+        "evidence_ids": [
+          "p007_b023",
+          "p007_b011"
+        ],
+        "design": {
+          "anchor_id": "p007_b023",
+          "separate_comparison": "이벤트 수별 정확도",
+          "varied_conditions": [
+            "1 Event",
+            "2 events",
+            "Complete match"
+          ],
+          "evaluation_units": [
+            "이벤트 수별 장면에 대한 모델 예측"
+          ],
+          "protocol": "Table 3와 동일한 사고 모드 실행 결과를 관련 오디오 이벤트 수(1개, 2개, 전체 일치)로 나누어 정확도를 비교함."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 5 오디오 이벤트 수별 정확도",
+            "role": "outcome",
+            "pages": [
+              7
+            ]
+          }
+        ],
+        "setup_pages": [
+          6,
+          7
+        ],
+        "visual_pages": [
+          7
+        ],
+        "source_questions": [
+          "관련 오디오 이벤트 수(1개/2개/Complete match)가 사고 모드 하에서 마스킹 방식별 정확도에 미치는 영향은?"
+        ],
+        "result_pages": [
+          7
+        ],
+        "experiment_id": "E004"
+      },
+      {
+        "question": "질문 유형(Yes/No, Multiple Choice, Open) × 오디오 이벤트 수 조합별로 마스킹 방식과 사고 모드의 정확도 및 ∆Interaction은 어떻게 다른가?",
+        "comparison": "질문 유형 × 오디오 이벤트 수 × 마스킹 방식 × 사고 모드",
+        "evidence_ids": [
+          "p016_b017",
+          "p016_b004"
+        ],
+        "design": {
+          "anchor_id": "p016_b017",
+          "separate_comparison": "질문 유형 × 오디오 이벤트 수 세부 분석",
+          "varied_conditions": [
+            "Yes/No",
+            "Multiple Choice",
+            "Open"
+          ],
+          "evaluation_units": [
+            "질문 유형 및 이벤트 수별 모델 예측"
+          ],
+          "protocol": "Table 3와 동일한 실행 결과를 질문 유형과 오디오 이벤트 수로 교차 분류하여 정확도와 ∆Interaction을 부록에 보고함."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 8 질문 유형 × 오디오 이벤트 수",
+            "role": "outcome",
+            "pages": [
+              16
+            ]
+          }
+        ],
+        "setup_pages": [
+          16
+        ],
+        "visual_pages": [
+          16
+        ],
+        "source_questions": [
+          "질문 유형(Yes/No, Multiple Choice, Open) × 오디오 이벤트 수 조합별로 마스킹 방식과 사고 모드의 정확도 및 ∆Interaction은 어떻게 다른가?"
+        ],
+        "result_pages": [
+          16
+        ],
+        "experiment_id": "E005"
+      },
+      {
+        "question": "질문 유형 × 중첩 여부 조합별로 마스킹 방식과 사고 모드의 정확도 및 ∆Interaction은 어떻게 다른가?",
+        "comparison": "질문 유형 × 중첩 여부 × 마스킹 방식 × 사고 모드",
+        "evidence_ids": [
+          "p017_b004",
+          "p017_b000"
+        ],
+        "design": {
+          "anchor_id": "p017_b004",
+          "separate_comparison": "질문 유형 × 중첩 세부 분석",
+          "varied_conditions": [
+            "Yes/No",
+            "Multiple Choice",
+            "Open"
+          ],
+          "evaluation_units": [
+            "질문 유형 및 중첩 여부별 모델 예측"
+          ],
+          "protocol": "Table 3와 동일한 실행 결과를 질문 유형과 중첩 여부로 교차 분류하여 정확도와 ∆Interaction을 부록에 보고함."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 9 질문 유형 × 중첩",
+            "role": "outcome",
+            "pages": [
+              17
+            ]
+          }
+        ],
+        "setup_pages": [
+          17
+        ],
+        "visual_pages": [
+          17
+        ],
+        "source_questions": [
+          "질문 유형 × 중첩 여부 조합별로 마스킹 방식과 사고 모드의 정확도 및 ∆Interaction은 어떻게 다른가?"
+        ],
+        "result_pages": [
+          17
+        ],
+        "experiment_id": "E006"
+      },
+      {
+        "question": "BAT 베이스라인과 제안 모델의 전체 정확도는 어떻게 다른가?",
+        "comparison": "BAT 대 제안 모델 (전체 정확도)",
+        "evidence_ids": [
+          "p002_b004",
+          "p006_b003"
+        ],
+        "design": {
+          "anchor_id": "p002_b004",
+          "separate_comparison": "BAT 베이스라인 비교",
+          "varied_conditions": [
+            "BAT",
+            "제안 모델 (NoMask/AGM/GT)"
+          ],
+          "evaluation_units": [
+            "전체 테스트 세트 예측"
+          ],
+          "protocol": "BAT 베이스라인을 정적 소스 기반 SAQA 모델로 설정하고, 제안 모델의 전체 정확도(Table 3 Overall 행)와 비교함."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 3 Overall 행 (BAT vs 제안 모델)",
+            "role": "outcome",
+            "pages": [
+              7
+            ]
+          }
+        ],
+        "setup_pages": [
+          2,
+          6
+        ],
+        "visual_pages": [
+          7
+        ],
+        "source_questions": [
+          "BAT 베이스라인과 제안 모델의 전체 정확도는 어떻게 다른가?"
+        ],
+        "result_pages": [
+          7
+        ],
+        "experiment_id": "E007"
+      },
+      {
+        "question": "사고 추론 단계, 근거, 개방형 답변의 품질을 GPT-5-mini가 1~5 척도로 어떻게 평가하는가?",
+        "comparison": "마스킹 방식 × 사고 모드 (사고 평균, 근거 평균, 1~5 척도)",
+        "evidence_ids": [
+          "p004_b008",
+          "p016_b000"
+        ],
+        "design": {
+          "anchor_id": "p004_b008",
+          "separate_comparison": "LLM-as-judge 추론/근거 품질 평가",
+          "varied_conditions": [
+            "NoMask",
+            "AGM",
+            "GT"
+          ],
+          "evaluation_units": [
+            "생성된 사고 단계, 근거, 개방형 답변"
+          ],
+          "protocol": "GPT-5-mini를 사용하여 사고 단계(논리적 일관성, 단계 완결성, 사실 정확성, 그라운드 트루스 정렬), 근거(간결성, 정확성, 명확성), 개방형 답변(사실 정확성, 의미 유사성)을 1~5 척도로 평가함. Table 7에 사고 평균과 근거 평균을 보고함."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 7 사고 평균 및 근거 평균",
+            "role": "outcome",
+            "pages": [
+              16
+            ]
+          }
+        ],
+        "setup_pages": [
+          4,
+          12,
+          13,
+          14,
+          15
+        ],
+        "visual_pages": [
+          16
+        ],
+        "source_questions": [
+          "사고 추론 단계, 근거, 개방형 답변의 품질을 GPT-5-mini가 1~5 척도로 어떻게 평가하는가?"
+        ],
+        "result_pages": [
+          16
+        ],
+        "experiment_id": "E008"
+      }
+    ],
+    "limitations": [
+      "Table 7의 사고/근거 평균이 Table 3와 동일한 모델 실행 결과에서 파생되는지, 별도 LLM-as-judge 실행인지 텍스트에서 명시적으로 구분되지 않음. Table 6 오류 카테고리 분석의 생성 기준(어떤 샘플/실행 기반)도 불명확하여 별도 비교로 간주할지 보조 뷰로 간주할지 경계가 불분명함. 부록 Table 8/9는 Table 3와 동일한 실행 결과의 재분할이므로 별도 실험으로 간주하지 않음."
+    ],
+    "unattached_supporting_evidence": []
+  },
+  "experiments": [
+    {
+      "experiment": {
+        "question": "인간 평가자가 합성된 공간 오디오 QA 데이터셋의 답변 정확성, 추론 품질, 접지도를 1~5 척도로 어떻게 평가하는가?",
+        "comparison": "인간 평가 (200개 무작위 샘플) 대 3가지 품질 척도",
+        "evidence_ids": [
+          "p004_b012",
+          "p004_b001"
+        ],
+        "design": {
+          "anchor_id": "p004_b012",
+          "separate_comparison": "인간 데이터셋 품질 평가",
+          "varied_conditions": [
+            "Answer Accuracy",
+            "Reasoning Quality",
+            "Groundedness"
+          ],
+          "evaluation_units": [
+            "200개 무작위 선별 샘플"
+          ],
+          "protocol": "200개 무작위 선별된 합성 공간 오디오 QA 샘플에 대해 인간 평가자가 1~5 척도로 답변 정확성, 추론 품질, 접지도를 채점함 (Table 1)."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 1 인간 평가 점수",
+            "role": "outcome",
+            "pages": [
+              4
+            ]
+          }
+        ],
+        "setup_pages": [
+          4
+        ],
+        "visual_pages": [
+          4
+        ],
+        "source_questions": [
+          "인간 평가자가 합성된 공간 오디오 QA 데이터셋의 답변 정확성, 추론 품질, 접지도를 1~5 척도로 어떻게 평가하는가?"
+        ],
+        "result_pages": [
+          4
+        ],
+        "experiment_id": "E001"
+      },
+      "status": "finished",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "인간 평가 점수가 높다는 것은 생성된 질문이 답변 가능하고, 추론 사슬이 일관되며, 질문이 해당 오디오 씬에 잘 접지되어 있음을 나타낸다.",
+            "evidence_ids": [
+              "p004_b012",
+              "p004_b001",
+              "p004_b003"
+            ],
+            "interpretation": "Table 1의 세 척도 모두 4.93~4.97로 매우 높게 나타나, 저자의 질적 주장(답변 가능성, 추론 일관성, 접지성)을 수치적으로 뒷받침한다.",
+            "result": "Answer Accuracy 4.93, Reasoning Quality 4.94, Groundedness 4.97 (1~5 척도, 200개 무작위 샘플)"
+          }
+        ],
+        "conditions": "세 척도(Answer Accuracy, Reasoning Quality, Groundedness)에 대해 동일한 200개 무작위 선별 합성 공간 오디오 QA 샘플을 1~5 척도로 채점함.",
+        "evidence_ids": [
+          "p004_b001",
+          "p004_b002",
+          "p004_b003",
+          "p004_b012"
+        ],
+        "experiment_id": "E001",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p004_b001",
+              "p004_b012"
+            ],
+            "interpretation": "평가자 수, 채점 절차, 간섭자 간 신뢰도 등 인간 평가 프로토콜의 세부 설정은 본문에서 명시되지 않음.",
+            "observation": "Table 1에는 점수만 보고되며, 평가자 구성이나 채점 방법에 대한 설명이 없음."
+          }
+        ],
+        "key_results": "인간 평가자가 합성된 공간 오디오 QA 데이터셋의 세 품질 척도를 모두 매우 높게 평가함: Answer Accuracy 4.93, Reasoning Quality 4.94, Groundedness 4.97 (1~5 척도, 200개 무작위 샘플). 이는 생성된 질문이 답변 가능하고 추론 사슬이 일관되며 질문이 해당 오디오 씬에 잘 접지되어 있음을 시사함.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p004_b003",
+              "image:page_004"
+            ],
+            "metric": "Answer Accuracy",
+            "result": "4.93 (1~5 척도, higher is better)"
+          },
+          {
+            "evidence_ids": [
+              "p004_b003",
+              "image:page_004"
+            ],
+            "metric": "Reasoning Quality",
+            "result": "4.94 (1~5 척도, higher is better)"
+          },
+          {
+            "evidence_ids": [
+              "p004_b003",
+              "image:page_004"
+            ],
+            "metric": "Groundedness",
+            "result": "4.97 (1~5 척도, higher is better)"
+          }
+        ],
+        "metrics": [
+          "Answer Accuracy",
+          "Reasoning Quality",
+          "Groundedness"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pages": [],
+          "query": "",
+          "reason": "Table 1의 세 점수와 평가 설계(1~5 척도, 200개 무작위 샘플, 3개 척도)가 페이지 4 텍스트와 이미지에서 모두 명시적으로 확인되어 추가 정보 수집이 불필요함.",
+          "tool": "finish"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p004_b001",
+              "p004_b012",
+              "image:page_004"
+            ],
+            "name": "평가 척도",
+            "unit": "",
+            "value": "1~5 (higher is better)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p004_b001",
+              "p004_b012",
+              "image:page_004"
+            ],
+            "name": "샘플 수",
+            "unit": "개",
+            "value": "200개 무작위 선별 샘플"
+          },
+          {
+            "applies_to": "Answer Accuracy",
+            "evidence_ids": [
+              "p004_b003",
+              "image:page_004"
+            ],
+            "name": "Metric",
+            "unit": "",
+            "value": "Answer Accuracy"
+          },
+          {
+            "applies_to": "Reasoning Quality",
+            "evidence_ids": [
+              "p004_b003",
+              "image:page_004"
+            ],
+            "name": "Metric",
+            "unit": "",
+            "value": "Reasoning Quality"
+          },
+          {
+            "applies_to": "Groundedness",
+            "evidence_ids": [
+              "p004_b003",
+              "image:page_004"
+            ],
+            "name": "Metric",
+            "unit": "",
+            "value": "Groundedness"
+          }
+        ],
+        "summary": "인간 평가자는 합성된 공간 오디오 QA 데이터셋의 답변 정확성(4.93), 추론 품질(4.94), 접지도(4.97)를 1~5 척도로 모두 매우 높게 평가했으며, 이는 데이터셋 품질이 높음을 나타냄.",
+        "unresolved": [
+          "평가자 수",
+          "채점자 간 신뢰도(inter-rater reliability)",
+          "구체적 채점 절차/지침"
+        ]
+      },
+      "text_coverage_pages": [
+        4
+      ],
+      "image_ids": [
+        "image:page_004"
+      ],
+      "tool_history": []
+    },
+    {
+      "experiment": {
+        "question": "소스 마스킹 방식(NoMask/AGM/GT)과 사고 모드(Thinking/Non-Thinking)가 전체 정확도 및 사고 상호작용 효과에 미치는 영향은?",
+        "comparison": "마스킹 방식 × 사고 모드 (전체 정확도, ∆Interaction)",
+        "evidence_ids": [
+          "p006_b007",
+          "p007_b000"
+        ],
+        "design": {
+          "anchor_id": "p006_b007",
+          "separate_comparison": "전체 정확도 및 사고 상호작용",
+          "varied_conditions": [
+            "NoMask",
+            "AGM",
+            "GT"
+          ],
+          "evaluation_units": [
+            "모델 예측 답변 (키워드 매치 / GPT-5-mini 평가)"
+          ],
+          "protocol": "4개 A100 GPU에서 10 에폭 미세조정 후, 추론 시 소스 분리 전처리(NoMask/AGM/GT)와 사고 모드 유무를 교차 적용하여 정확도를 측정함. ∆Interaction = (Acc_method^T − Acc_method^N) − (Acc_NoMask^T − Acc_NoMask^N)."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 3 전체 정확도 및 ∆Interaction",
+            "role": "outcome",
+            "pages": [
+              7
+            ]
+          },
+          {
+            "label": "Table 7 전체 코어 메트릭 (정확도, 사고/근거 평균)",
+            "role": "outcome",
+            "pages": [
+              16
+            ]
+          },
+          {
+            "label": "Table 6 GT 마스킹 기준 사고/비사고 오류 카테고리 비교",
+            "role": "supporting_view",
+            "pages": [
+              8
+            ]
+          },
+          {
+            "label": "Table 10 질적 모델 응답 예시",
+            "role": "supporting_view",
+            "pages": [
+              17,
+              18,
+              19,
+              20,
+              21
+            ]
+          }
+        ],
+        "setup_pages": [
+          5,
+          6
+        ],
+        "visual_pages": [
+          7
+        ],
+        "source_questions": [
+          "소스 마스킹 방식(NoMask/AGM/GT)과 사고 모드(Thinking/Non-Thinking)가 전체 정확도 및 사고 상호작용 효과에 미치는 영향은?"
+        ],
+        "result_pages": [
+          7,
+          8,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "experiment_id": "E002"
+      },
+      "status": "recheck_budget_exhausted",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "전체적으로 GT 마스킹이 가장 높은 정확도를 보이며(56.1%), AGM(55.0%)과 NoMask(54.3%)보다 우수하고, 사고 모드가 마스킹이 있을 때 더 큰 성능 향상을 가져 ∆Interaction이 양수임을 보여준다.",
+            "evidence_ids": [
+              "p006_b007",
+              "p007_b000",
+              "image:page_007"
+            ],
+            "interpretation": "전체 정확도와 ∆Interaction 모두 GT > AGM > NoMask 순서이며, 사고 모드 효과는 마스킹 품질과 양의 상호작용을 보임. GT의 ∆Interaction +1.8 pp는 NoMask 대비 사고 모드의 추가 이점을 정량화함.",
+            "result": "전체 정확도: Thinking GT 56.1% > AGM 55.0% > NoMask 54.3%; Non-Thinking GT 54.1% ≈ AGM 54.0% ≈ NoMask 54.1%. ∆Interaction: AGM +0.8 pp, GT +1.8 pp."
+          },
+          {
+            "claim": "예/아니오 질문에서 GT 마스킹과 사고 모드의 조합이 가장 큰 이점을 주며(∆Interaction +4.5 pp), 다중선택 질문에서는 마스킹이 사고 모드 효과를 약화시키거나 무력화할 수 있다(∆Interaction 음수).",
+            "evidence_ids": [
+              "p007_b000",
+              "p007_b001",
+              "p007_b002",
+              "p007_b003",
+              "p007_b004",
+              "image:page_007"
+            ],
+            "interpretation": "질문 유형별로 혼합된 결과: Yes_No는 GT에서 사고 모드 이점이 큼(+4.5 pp), Multiple Choice는 AGM/GT 모두 음수 ∆Interaction(-0.1, -0.2 pp)로 사고 모드가 마스킹 하에서 더 나쁘거나 유사함. Open은 소폭 양수(+0.6, +0.5 pp).",
+            "result": "Yes_No: Thinking NoMask 72.1/AGM 73.8/GT 76.3 vs Non-Thinking 72.6/72.8/72.3; ∆Interaction AGM +1.5, GT +4.5. Multiple Choice: Thinking 53.1/52.9/52.8 vs Non-Thinking 50.4/50.3/50.3; ∆Interaction AGM -0.1, GT -0.2. Open: Thinking 41.0/41.4/41.8 vs Non-Thinking 41.2/41.0/41.5; ∆Interaction AGM +0.6, GT +0.5."
+          },
+          {
+            "claim": "GT 마스킹 하에서 사고 모드는 모든 오류 카테고리에서 오류 비율을 낮추며, 특히 근거-답변 불일치(-5.4%p), 거리/깊이(-3.9%p), 측면 방향(-3.1%p)에서 감소폭이 큼.",
+            "evidence_ids": [
+              "p008_b000",
+              "p008_b002",
+              "p008_b003",
+              "p008_b004",
+              "p008_b005",
+              "p008_b022"
+            ],
+            "interpretation": "Table 6은 정량적 오류 카테고리 비교로, 사고 모드가 GT 마스킹과 결합될 때 추론 일관성과 공간 기하학 정밀도를 개선함을 시사함. 단, 값은 백분율 오류 비율이며 정확도가 아님.",
+            "result": "Thinking vs Non-Thinking (GT 마스킹): Lateral Direction 18.5→15.4, Attribute Swapping 15.7→14.4, Source Misidentification 14.5→13.3, Distance/Depth 14.2→10.3, Crossing Center 11.7→8.9, Temporal Sequence 7.8→5.5, Rationale-Answer Mismatch 9.5→4.1, Magnitude Errors 2.9→2.7."
+          },
+          {
+            "claim": "사고 모드는 추론 지연 비용을 동반하며(평균 6.19초 vs 2.36초, 약 2.6배 느림), 마스킹이 없을 때 정확도 이득이 미미해 실용적 이점이 제한적일 수 있음.",
+            "evidence_ids": [
+              "p007_b022",
+              "p007_b017"
+            ],
+            "interpretation": "지연 시간은 정확도 결과가 아닌 부가적 측정치이나, 실험 설계와 결과 해석에 관련된 맥락 정보임. NoMask에서 사고 모드 정확도 이득은 +0.2%에 불과함.",
+            "result": "추론 시간: Thinking 6.19초 vs Non-Thinking 2.36초 (평균). NoMask 사고 모드 정확도 개선: +0.2%."
+          }
+        ],
+        "conditions": "마스킹 방식(NoMask, AGM, GT) × 사고 모드(Thinking, Non-Thinking). 평가 단위는 모델 예측 답변(키워드 매치 / GPT-5-mini 평가). ∆Interaction = (Acc_method^T − Acc_method^N) − (Acc_NoMask^T − Acc_NoMask^N).",
+        "evidence_ids": [
+          "p006_b007",
+          "p007_b000",
+          "p007_b001",
+          "p007_b002",
+          "p007_b003",
+          "p007_b004",
+          "image:page_007"
+        ],
+        "experiment_id": "E002",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p007_b000",
+              "image:page_007"
+            ],
+            "interpretation": "Table 3의 BAT 열은 별도 기준선 모델의 결과로, 주 비교 조건(NoMask/AGM/GT × Thinking/Non-Thinking)에 포함되지 않음. BAT 값이 왜 전체 행에 단일 열로만 들어가는지, 그리고 BAT의 사고/비사고 구분이 없는지 설명이 부족함.",
+            "observation": "Table 3에 BAT 기준선 열이 존재하지만 사고/비사고 분할이 없으며, 주 실험 조건과의 관계성이 명확히 서술되지 않음."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p007_b022",
+              "p008_b009"
+            ],
+            "interpretation": "시간 기반 마스킹의 한계로 중첩된 무관 음향이 완전히 억제되지 않으며, 이는 다중 음원 장면에서 마스킹 효과를 제한함. 또한 사고 모드의 추론 지연이 NoMask 조건에서는 정확도 이득을 상쇄할 수 있음.",
+            "observation": "중첩 장면에서 모든 마스킹 방식의 성능이 하락하며(Table 4), NoMask에서 사고 모드 정확도 개선은 +0.2%에 불과함."
+          },
+          {
+            "category": "unknown",
+            "evidence_ids": [
+              "p007_b000",
+              "image:page_007"
+            ],
+            "interpretation": "Table 3의 Yes_No 행에서 Non-Thinking NoMask(72.6%)가 Thinking NoMask(72.1%)보다 높은 역전 현상이 발생하며, 이는 사고 모드가 항상 유리하지 않음을 보여줌. 원인(과적합, 평가 편차 등)은 본문에서 설명되지 않음.",
+            "observation": "Yes_No 조건에서 NoMask 사고 모드 정확도가 비사고 모드보다 0.5%p 낮음(72.1 vs 72.6)."
+          },
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p006_b007",
+              "p007_b000",
+              "image:page_007"
+            ],
+            "interpretation": "본문(p006_b007)에서 전체 정확도를 Thinking 기준으로 GT 56.1, AGM 55.0, NoMask 54.3이라고 서술했으나, Table 3 이미지에서는 Thinking Overall이 NoMask 54.3, AGM 55.0, GT 56.1로 일치함. 다만 본문에서 Non-Thinking Overall 값(54.1, 54.0, 54.1)은 명시되지 않고 Table 3에만 있음.",
+            "observation": "본문 요약과 Table 3의 전체 정확도 값은 일치하나, Non-Thinking 전체 정확도는 본문 서술에 없고 표에만 명시됨."
+          }
+        ],
+        "key_results": "전체 정확도는 GT(56.1%) > AGM(55.0%) > NoMask(54.3%) 순이며, 사고 모드는 마스킹이 있을 때 성능 향상을 더 크게 가져 ∆Interaction이 양수(AGM +0.8 pp, GT +1.8 pp). 그러나 질문 유형별로 혼합: Yes_No는 GT에서 큰 이점(+4.5 pp), Multiple Choice는 음수 ∆Interaction(-0.1, -0.2 pp), Open은 소폭 양수(+0.6, +0.5 pp). GT 마스킹 하 사고 모드는 모든 오류 카테고리에서 오류를 줄이며(특히 근거-답변 불일치 -5.4%p), 추론 지연 비용(6.19초 vs 2.36초)과 NoMask에서의 미미한 이점(+0.2%)은 한계로 남음.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p007_b000",
+              "p007_b007",
+              "image:page_007"
+            ],
+            "metric": "전체 정확도 (%)",
+            "result": "Thinking: NoMask 54.3, AGM 55.0, GT 56.1; Non-Thinking: NoMask 54.1, AGM 54.0, GT 54.1; BAT 기준선 14.7 (사고/비사고 미분할). ∆Interaction: AGM +0.8 pp, GT +1.8 pp."
+          },
+          {
+            "evidence_ids": [
+              "p007_b000",
+              "p007_b001",
+              "p007_b002",
+              "p007_b003",
+              "p007_b004",
+              "image:page_007"
+            ],
+            "metric": "Yes_No 정확도 (%)",
+            "result": "Thinking: NoMask 72.1, AGM 73.8, GT 76.3; Non-Thinking: NoMask 72.6, AGM 72.8, GT 72.3; ∆Interaction: AGM +1.5 pp, GT +4.5 pp."
+          },
+          {
+            "evidence_ids": [
+              "p007_b000",
+              "p007_b001",
+              "p007_b002",
+              "p007_b003",
+              "p007_b004",
+              "image:page_007"
+            ],
+            "metric": "Multiple Choice 정확도 (%)",
+            "result": "Thinking: NoMask 53.1, AGM 52.9, GT 52.8; Non-Thinking: NoMask 50.4, AGM 50.3, GT 50.3; ∆Interaction: AGM -0.1 pp, GT -0.2 pp."
+          },
+          {
+            "evidence_ids": [
+              "p007_b000",
+              "p007_b001",
+              "p007_b002",
+              "p007_b003",
+              "p007_b004",
+              "image:page_007"
+            ],
+            "metric": "Open 정확도 (%)",
+            "result": "Thinking: NoMask 41.0, AGM 41.4, GT 41.8; Non-Thinking: NoMask 41.2, AGM 41.0, GT 41.5; ∆Interaction: AGM +0.6 pp, GT +0.5 pp."
+          },
+          {
+            "evidence_ids": [
+              "p008_b000",
+              "p008_b002",
+              "p008_b003",
+              "p008_b004",
+              "p008_b005",
+              "p008_b022"
+            ],
+            "metric": "오류 카테고리 비율 (%)",
+            "result": "GT 마스킹 기준 Thinking vs Non-Thinking: Lateral Direction 18.5→15.4, Attribute Swapping 15.7→14.4, Source Misidentification 14.5→13.3, Distance/Depth 14.2→10.3, Crossing Center 11.7→8.9, Temporal Sequence 7.8→5.5, Rationale-Answer Mismatch 9.5→4.1, Magnitude Errors 2.9→2.7."
+          },
+          {
+            "evidence_ids": [
+              "p007_b022"
+            ],
+            "metric": "추론 시간 (초)",
+            "result": "Thinking 평균 6.19초 vs Non-Thinking 평균 2.36초 (약 2.6배 느림)."
+          }
+        ],
+        "metrics": [
+          "전체 정확도 (%)",
+          "Yes_No 정확도 (%)",
+          "Multiple Choice 정확도 (%)",
+          "Open 정확도 (%)",
+          "∆Interaction (pp)",
+          "오류 카테고리 비율 (%)",
+          "추론 시간 (초)"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [
+            5
+          ],
+          "query": "실험 설정(학습률, 배치 크기, 에폭, GPU 수, LoRA 하이퍼파라미터, 데이터 전처리 등)의 누락된 세부사항을 확인하기 위해 5페이지 전체를 다시 읽음.",
+          "reason": "설정 섹션에서 학습률, 배치 크기, 에폭 수, GPU 수, LoRA alpha/r 등 주요 하이퍼파라미터가 부분적으로만 보이며, 5페이지에 데이터셋 구성, 소스 분리 전처리 파라미터, 평가 프로토콜 등의 추가 설정이 있을 수 있으므로 전체 페이지 재확인이 필요함.",
+          "tool": "read_pages"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b012"
+            ],
+            "name": "학습률 (spatial audio encoder)",
+            "unit": "",
+            "value": "5e-6"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b012"
+            ],
+            "name": "학습률 (Qformer projection)",
+            "unit": "",
+            "value": "1e-4"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b012"
+            ],
+            "name": "학습률 (Qwen3 4B thinking LLM)",
+            "unit": "",
+            "value": "2e-5"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b000"
+            ],
+            "name": "장치당 배치 크기",
+            "unit": "",
+            "value": "8"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b000"
+            ],
+            "name": "LoRA alpha",
+            "unit": "",
+            "value": "16"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b000"
+            ],
+            "name": "LoRA r",
+            "unit": "",
+            "value": "8"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b012"
+            ],
+            "name": "미세조정 에폭 수",
+            "unit": "",
+            "value": "10"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b012"
+            ],
+            "name": "GPU 수",
+            "unit": "",
+            "value": "4"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b012"
+            ],
+            "name": "GPU 모델",
+            "unit": "",
+            "value": "A100"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b012"
+            ],
+            "name": "손실 함수",
+            "unit": "",
+            "value": "cross-entropy"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b012"
+            ],
+            "name": "학습 전략",
+            "unit": "",
+            "value": "model parallelism-based distributed training"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b001",
+              "p006_b004"
+            ],
+            "name": "소스 분리 전처리 방식",
+            "unit": "",
+            "value": "NoMask / AGM / GT"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b004"
+            ],
+            "name": "AGM 프레임 점수 전역 임계값",
+            "unit": "",
+            "value": "0.8"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b004"
+            ],
+            "name": "AGM 중앙값 필터 크기",
+            "unit": "초",
+            "value": "0.3"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b004"
+            ],
+            "name": "AGM 경계 미검출 시 처리",
+            "unit": "",
+            "value": "마스킹 미적용"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p005_b019"
+            ],
+            "name": "미니배치 샘플링 비율 (중첩:비중첩)",
+            "unit": "",
+            "value": "1:1"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b008"
+            ],
+            "name": "LLM 모델",
+            "unit": "",
+            "value": "Qwen 3 4B thinking"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b008"
+            ],
+            "name": "투영 모듈",
+            "unit": "",
+            "value": "Qformer"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b008"
+            ],
+            "name": "공간 오디오 인코더",
+            "unit": "",
+            "value": "BAT (penultimate layer 수정, temporal awareness 지원)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b008"
+            ],
+            "name": "추론 출력 요구사항",
+            "unit": "",
+            "value": "답변과 근거(rationale) 동시 생성"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b007"
+            ],
+            "name": "평가 메트릭",
+            "unit": "",
+            "value": "정확도(%), ∆Interaction(pp)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p007_b000",
+              "p007_b001",
+              "p007_b002",
+              "p007_b003",
+              "p007_b004"
+            ],
+            "name": "∆Interaction 계산 공식",
+            "unit": "pp",
+            "value": "(Acc_method^T − Acc_method^N) − (Acc_NoMask^T − Acc_NoMask^N)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b007"
+            ],
+            "name": "사고 모드 라벨",
+            "unit": "",
+            "value": "Thinking (T)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b007"
+            ],
+            "name": "비사고 모드 라벨",
+            "unit": "",
+            "value": "Non-Thinking (N)"
+          }
+        ],
+        "summary": "소스 마스킹 방식(NoMask/AGM/GT)과 사고 모드(Thinking/Non-Thinking)의 교차 효과를 전체 정확도와 ∆Interaction으로 평가함. 전체적으로 GT 마스킹이 가장 높은 정확도(56.1%)를 보이며, 사고 모드는 마스킹이 있을 때 더 큰 이점을 가져 ∆Interaction이 양수(AGM +0.8 pp, GT +1.8 pp). 질문 유형별로는 Yes_No에서 GT가 가장 큰 이점(+4.5 pp), Multiple Choice에서 음수 ∆Interaction, Open에서 소폭 양수를 보임. GT 마스킹 하 사고 모드는 모든 오류 카테고리에서 오류를 감소시키며, 특히 근거-답변 불일치(-5.4%p) 감소폭이 큼. 단, 사고 모드는 추론 지연 비용(6.19초 vs 2.36초)을 동반하고 NoMask에서는 정확도 이득이 미미함(+0.2%).",
+        "unresolved": [
+          "Table 3의 BAT 기준선 열이 사고/비사고 분할 없이 단일 값만 주어짐. BAT가 주 비교 조건에 포함되는지, 별도 기준선인지 명확하지 않음.",
+          "Yes_No 조건에서 NoMask 사고 모드(72.1%)가 비사고 모드(72.6%)보다 낮은 역전 현상의 원인이 설명되지 않음.",
+          "데이터셋 구성 세부사항(클래스 수, 샘플 수, train/val/test 분할), 평가 샘플링 프로토콜, 키워드 매치/GPT-5-mini 평가 세부 기준이 누락됨."
+        ]
+      },
+      "text_coverage_pages": [
+        5,
+        6,
+        7,
+        8,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "image_ids": [
+        "image:page_007",
+        "image:page_005"
+      ],
+      "tool_history": [
+        {
+          "requested_action": {
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "pages": [
+              5
+            ],
+            "query": "실험 설정(학습률, 배치 크기, 에폭, GPU 수, LoRA 하이퍼파라미터, 데이터 전처리 등)의 누락된 세부사항을 확인하기 위해 5페이지 전체를 다시 읽음.",
+            "reason": "설정 섹션에서 학습률, 배치 크기, 에폭 수, GPU 수, LoRA alpha/r 등 주요 하이퍼파라미터가 부분적으로만 보이며, 5페이지에 데이터셋 구성, 소스 분리 전처리 파라미터, 평가 프로토콜 등의 추가 설정이 있을 수 있으므로 전체 페이지 재확인이 필요함.",
+            "tool": "read_pages"
+          },
+          "result": {
+            "tool": "read_pages",
+            "pages": [
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "experiment": {
+        "question": "오디오 이벤트 중첩 여부(No overlap/Overlap)가 사고 모드 하에서 마스킹 방식별 정확도에 미치는 영향은?",
+        "comparison": "중첩 범주 × 마스킹 방식 (사고 모드 정확도)",
+        "evidence_ids": [
+          "p007_b019",
+          "p007_b008"
+        ],
+        "design": {
+          "anchor_id": "p007_b019",
+          "separate_comparison": "중첩 여부별 정확도",
+          "varied_conditions": [
+            "No overlap",
+            "Overlap"
+          ],
+          "evaluation_units": [
+            "중첩/비중첩 장면에 대한 모델 예측"
+          ],
+          "protocol": "Table 3와 동일한 사고 모드 실행 결과를 중첩 여부(No overlap / Overlap)로 나누어 정확도를 비교함."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 4 중첩 범주별 정확도",
+            "role": "outcome",
+            "pages": [
+              7
+            ]
+          }
+        ],
+        "setup_pages": [
+          6,
+          7
+        ],
+        "visual_pages": [
+          7
+        ],
+        "source_questions": [
+          "오디오 이벤트 중첩 여부(No overlap/Overlap)가 사고 모드 하에서 마스킹 방식별 정확도에 미치는 영향은?"
+        ],
+        "result_pages": [
+          7
+        ],
+        "experiment_id": "E003"
+      },
+      "status": "recheck_budget_exhausted",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "중첩되지 않은 오디오 이벤트에서 GT 마스킹이 NoMask 대비 +2.9%p, AGM이 +1.4%p 정확도 향상을 제공한다",
+            "evidence_ids": [
+              "p007_b008",
+              "p007_b019"
+            ],
+            "interpretation": "Table 4의 No overlap 행(NoMask 55.0, AGM 56.4, GT 57.9)과 본문 p007_b019의 수치가 일치하며, 사고 모드에서 마스킹 품질이 추론에 미치는 이점을 뒷받침한다.",
+            "result": "No overlap: NoMask 55.0%, AGM 56.4%, GT 57.9%"
+          },
+          {
+            "claim": "중첩 장면에서는 모든 마스킹 방식의 정확도가 하락하지만 상대 순서 NoMask < AGM < GT는 유지된다",
+            "evidence_ids": [
+              "p007_b008",
+              "p007_b019"
+            ],
+            "interpretation": "Table 4 Overlap 행(53.7, 53.7, 54.3)과 본문 p007_b019의 서술이 일치하며, 중첩 시 잔여 소음이 추론을 제한한다는 한계를 시사한다. 단 표에서는 AGM과 NoMask가 동률(53.7%)이므로 엄격한 NoMask < AGM < GT는 성립하지 않으며, 본문 서술과 표 사이에 미묘한 불일치가 존재한다.",
+            "result": "Overlap: NoMask 53.7%, AGM 53.7%, GT 54.3%"
+          }
+        ],
+        "conditions": "사고 모드(Thinking mode) 하에서 오디오 이벤트 중첩 여부(No overlap / Overlap)와 마스킹 방식(NoMask / AGM / GT)을 교차 비교한다.",
+        "evidence_ids": [
+          "p007_b008",
+          "p007_b019"
+        ],
+        "experiment_id": "E003",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p007_b008",
+              "p007_b019"
+            ],
+            "interpretation": "Table 4는 사고 모드 결과만 보고하며, 비사고 모드 중첩 비교 결과는 제공되지 않아 중첩 효과의 사고 모드 의존성을 완전히 판단할 수 없다.",
+            "observation": "Table 4 캡션과 본문이 'thinking mode'로 한정됨."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p007_b008",
+              "p007_b019",
+              "p007_b021"
+            ],
+            "interpretation": "중첩 장면에서 AGM과 NoMask가 동률(53.7%)을 기록하고 GT도 54.3%에 그쳐, 시간 기반 마스킹만으로는 중첩된 무관 이벤트의 잔여 소음을 충분히 제거하지 못한다는 한계가 명시된다.",
+            "observation": "Table 4 Overlap 행과 p007_b021의 'residual noise left in the audio by irrelevant overlapped audio events after time-based masking' 서술."
+          },
+          {
+            "category": "unknown",
+            "evidence_ids": [
+              "p007_b008",
+              "p007_b019"
+            ],
+            "interpretation": "중첩/비중첩 샘플 수, 신뢰구간, 유의성 검정 결과가 보고되지 않아 통계적 신뢰도를 평가할 수 없다.",
+            "observation": "Table 4에 정확도 값만 기재됨."
+          }
+        ],
+        "key_results": "사고 모드에서 중첩되지 않은 장면은 NoMask 55.0%, AGM 56.4%, GT 57.9%로 GT가 가장 높고, 중첩 장면은 NoMask 53.7%, AGM 53.7%, GT 54.3%로 전체적으로 하락하며 AGM은 NoMask와 동률이다. 중첩 여부와 관계없이 상대 순서 NoMask ≤ AGM < GT는 유지된다.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p007_b008",
+              "p007_b019"
+            ],
+            "metric": "정확도(%)",
+            "result": "No overlap / NoMask: 55.0; No overlap / AGM: 56.4; No overlap / GT: 57.9; Overlap / NoMask: 53.7; Overlap / AGM: 53.7; Overlap / GT: 54.3"
+          },
+          {
+            "evidence_ids": [
+              "p007_b019"
+            ],
+            "metric": "NoMask 대비 GT 이득(pp)",
+            "result": "No overlap: +2.9"
+          },
+          {
+            "evidence_ids": [
+              "p007_b019"
+            ],
+            "metric": "NoMask 대비 AGM 이득(pp)",
+            "result": "No overlap: +1.4"
+          }
+        ],
+        "metrics": [
+          "정확도(%)",
+          "NoMask 대비 이득(pp)"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [
+            6
+          ],
+          "query": "실험 설정(모델, 학습, 평가 프로토콜) 전체 텍스트 재확인",
+          "reason": "설정 테이블 작성을 위해 페이지 6의 학습/모델/평가 관련 상세 설정을 다시 읽어야 한다.",
+          "tool": "read_pages"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b008"
+            ],
+            "name": "기본 모델",
+            "unit": "",
+            "value": "BAT 기반 공간 오디오 인코더 + Qformer 프로젝션 + Qwen 3 4B thinking LLM"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b008"
+            ],
+            "name": "추론 시 소스 분리 사용 여부",
+            "unit": "",
+            "value": "사용(인퍼런스 전처리 단계)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b008"
+            ],
+            "name": "출력 요구사항",
+            "unit": "",
+            "value": "정답과 근거(rationale) 생성"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b010",
+              "p006_b011",
+              "p006_b012"
+            ],
+            "name": "학습 에폭",
+            "unit": "epochs",
+            "value": "10"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b010",
+              "p006_b011",
+              "p006_b012"
+            ],
+            "name": "GPU 수",
+            "unit": "개",
+            "value": "4 A100"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b010",
+              "p006_b011",
+              "p006_b012"
+            ],
+            "name": "학습률(공간 오디오 인코더)",
+            "unit": "",
+            "value": "5e-6"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b010",
+              "p006_b011",
+              "p006_b012"
+            ],
+            "name": "학습률(Qformer 프로젝션)",
+            "unit": "",
+            "value": "1e-4"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b010",
+              "p006_b011",
+              "p006_b012"
+            ],
+            "name": "학습률(Qwen3 4B thinking LLM)",
+            "unit": "",
+            "value": "2e-5"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b010",
+              "p006_b011",
+              "p006_b012"
+            ],
+            "name": "손실 함수",
+            "unit": "",
+            "value": "cross-entropy"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b000"
+            ],
+            "name": "장치당 배치 크기",
+            "unit": "",
+            "value": "8"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b000"
+            ],
+            "name": "LoRA alpha",
+            "unit": "",
+            "value": "16"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b000"
+            ],
+            "name": "LoRA r",
+            "unit": "",
+            "value": "8"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b004"
+            ],
+            "name": "AGM 프레임 점수 전역 임계값",
+            "unit": "",
+            "value": "0.8"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b004"
+            ],
+            "name": "AGM 경계 정제 중간 필터 크기",
+            "unit": "초",
+            "value": "0.3"
+          },
+          {
+            "applies_to": "No overlap",
+            "evidence_ids": [
+              "p007_b008",
+              "p007_b019"
+            ],
+            "name": "중첩 범주",
+            "unit": "",
+            "value": "No overlap"
+          },
+          {
+            "applies_to": "Overlap",
+            "evidence_ids": [
+              "p007_b008",
+              "p007_b019"
+            ],
+            "name": "중첩 범주",
+            "unit": "",
+            "value": "Overlap"
+          },
+          {
+            "applies_to": "NoMask",
+            "evidence_ids": [
+              "p007_b008",
+              "p007_b019"
+            ],
+            "name": "마스킹 방식",
+            "unit": "",
+            "value": "NoMask"
+          },
+          {
+            "applies_to": "AGM",
+            "evidence_ids": [
+              "p007_b008",
+              "p007_b019"
+            ],
+            "name": "마스킹 방식",
+            "unit": "",
+            "value": "AGM"
+          },
+          {
+            "applies_to": "GT",
+            "evidence_ids": [
+              "p007_b008",
+              "p007_b019"
+            ],
+            "name": "마스킹 방식",
+            "unit": "",
+            "value": "GT"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p007_b008"
+            ],
+            "name": "평가 모드",
+            "unit": "",
+            "value": "thinking mode"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p007_b008"
+            ],
+            "name": "지표",
+            "unit": "%",
+            "value": "정확도(Accuracy)"
+          }
+        ],
+        "summary": "실험 E003은 사고 모드에서 중첩 여부(No overlap/Overlap) × 마스킹 방식(NoMask/AGM/GT) 비교를 다룬다. Table 4 결과: No overlap은 NoMask 55.0%, AGM 56.4%, GT 57.9%; Overlap은 NoMask 53.7%, AGM 53.7%, GT 54.3%이다. 중첩 시 모든 방식의 정확도가 하락하며, AGM은 NoMask와 동률을 기록해 시간 기반 마스킹의 한계를 보여준다. 상대 순서 NoMask ≤ AGM < GT는 유지된다.",
+        "unresolved": [
+          "중첩/비중첩 샘플 수",
+          "신뢰구간 또는 유의성 검정 결과",
+          "비사고 모드 중첩 비교 결과"
+        ]
+      },
+      "text_coverage_pages": [
+        6,
+        7
+      ],
+      "image_ids": [
+        "image:page_007",
+        "image:page_006"
+      ],
+      "tool_history": [
+        {
+          "requested_action": {
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "pages": [
+              6
+            ],
+            "query": "실험 설정(모델, 학습, 평가 프로토콜) 전체 텍스트 재확인",
+            "reason": "설정 테이블 작성을 위해 페이지 6의 학습/모델/평가 관련 상세 설정을 다시 읽어야 한다.",
+            "tool": "read_pages"
+          },
+          "result": {
+            "tool": "read_pages",
+            "pages": [
+              6
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "experiment": {
+        "question": "관련 오디오 이벤트 수(1개/2개/Complete match)가 사고 모드 하에서 마스킹 방식별 정확도에 미치는 영향은?",
+        "comparison": "오디오 이벤트 수 × 마스킹 방식 (사고 모드 정확도)",
+        "evidence_ids": [
+          "p007_b023",
+          "p007_b011"
+        ],
+        "design": {
+          "anchor_id": "p007_b023",
+          "separate_comparison": "이벤트 수별 정확도",
+          "varied_conditions": [
+            "1 Event",
+            "2 events",
+            "Complete match"
+          ],
+          "evaluation_units": [
+            "이벤트 수별 장면에 대한 모델 예측"
+          ],
+          "protocol": "Table 3와 동일한 사고 모드 실행 결과를 관련 오디오 이벤트 수(1개, 2개, 전체 일치)로 나누어 정확도를 비교함."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 5 오디오 이벤트 수별 정확도",
+            "role": "outcome",
+            "pages": [
+              7
+            ]
+          }
+        ],
+        "setup_pages": [
+          6,
+          7
+        ],
+        "visual_pages": [
+          7
+        ],
+        "source_questions": [
+          "관련 오디오 이벤트 수(1개/2개/Complete match)가 사고 모드 하에서 마스킹 방식별 정확도에 미치는 영향은?"
+        ],
+        "result_pages": [
+          7
+        ],
+        "experiment_id": "E004"
+      },
+      "status": "recheck_budget_exhausted",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "Table 5 요약: 사고 모드에서 1 Event 조건이 가장 강한 개선을 보이며 GT+Thinking이 68.7%에 도달하고 +4.4% gain을 기록한다.",
+            "evidence_ids": [
+              "p007_b023",
+              "p007_b011",
+              "image:page_007"
+            ],
+            "interpretation": "본 실험 결과는 해당 주장을 직접 뒷받침한다. 1 Event는 GT 68.7%로 가장 높고, 2 events는 GT 53.8%로 오히려 NoMask 54.1%보다 낮아 마스킹 품질과 이벤트 수의 상호작용이 단순하지 않음을 보여준다.",
+            "result": "Table 5 사고 모드 정확도: Complete match (NoMask 48.4, AGM 48.6, GT 49.2), 1 Event (NoMask 64.3, AGM 66.2, GT 68.7), 2 events (NoMask 54.1, AGM 53.7, GT 53.8). 단위: %."
+          }
+        ],
+        "conditions": "사고 모드(Thinking) 하에서 관련 오디오 이벤트 수(Complete match / 1 Event / 2 events) × 마스킹 방식(NoMask / AGM / GT).",
+        "evidence_ids": [
+          "p007_b011",
+          "p007_b023",
+          "image:page_007"
+        ],
+        "experiment_id": "E004",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p007_b011",
+              "image:page_007"
+            ],
+            "interpretation": "Table 5는 사고 모드 정확도만 보고하며, 비사고 모드(Non-Thinking) 기준선이나 ∆Interaction이 이벤트 수별로 보고되지 않아 마스킹 방식별 사고 효과의 크기를 이벤트 수 단위로 정량화할 수 없다.",
+            "observation": "Table 5에 사고 모드 정확도만 존재하고 비사고 모드 결과가 누락됨."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p007_b011",
+              "p007_b023",
+              "image:page_007"
+            ],
+            "interpretation": "완전 일치(Complete match) 장면에서 모든 마스킹 방식의 정확도가 49% 내외로 낮아, 관련 이벤트가 모두 포함된 복잡한 장면에서는 사고 모드와 마스킹 모두 성능 향상이 제한적임을 시사한다.",
+            "observation": "Complete match: NoMask 48.4%, AGM 48.6%, GT 49.2%로 세 방식 간 차이가 미미함."
+          },
+          {
+            "category": "unknown",
+            "evidence_ids": [
+              "p007_b011",
+              "image:page_007"
+            ],
+            "interpretation": "각 이벤트 수 조건에 속한 장면(샘플) 수나 가중치 정보가 보고되지 않아, 전체 정확도 대비 이 조건들의 대표성이 불확실하다.",
+            "observation": "Table 5에 조건별 샘플 수/가중치 누락."
+          },
+          {
+            "category": "unknown",
+            "evidence_ids": [
+              "p007_b011",
+              "image:page_007"
+            ],
+            "interpretation": "통계적 유의성 검정(p-value, 신뢰구간 등)이 보고되지 않아 마스킹 방식 간 차이의 신뢰성을 판단할 수 없다.",
+            "observation": "Table 5에 유의성 검정 결과 누락."
+          },
+          {
+            "category": "unknown",
+            "evidence_ids": [
+              "p007_b011",
+              "image:page_007"
+            ],
+            "interpretation": "Table 5는 사고 모드만 포함하므로, 비사고 모드와의 비교를 통한 사고 효과(∆Interaction)를 이벤트 수별로 산출할 수 없다.",
+            "observation": "비사고 모드 결과가 Table 5에 없음."
+          },
+          {
+            "category": "unknown",
+            "evidence_ids": [
+              "p007_b011",
+              "image:page_007"
+            ],
+            "interpretation": "1 Event와 2 events 조건의 정확도 차이(예: GT 68.7% vs 53.8%)가 통계적으로 유의한지 여부를 확인할 근거가 없다.",
+            "observation": "조건 간 통계적 비교 근거 누락."
+          }
+        ],
+        "key_results": "사고 모드에서 관련 오디오 이벤트 수에 따라 마스킹 방식별 정확도가 크게 달라진다. 1 Event 조건에서 GT+Thinking이 68.7%로 가장 높고 AGM 66.2%, NoMask 64.3% 순이며, 마스킹 품질에 따른 성능 격차가 뚜렷하다. 2 events 조건에서는 NoMask 54.1%, AGM 53.7%, GT 53.8%로 세 방식이 거의 동일하고 GT가 NoMask보다 오히려 낮아 마스킹 이점이 사라진다. Complete match 조건에서는 NoMask 48.4%, AGM 48.6%, GT 49.2%로 모두 낮고 방식 간 차이가 미미하다. 따라서 마스킹의 이점은 단일 이벤트 장면에서 가장 두드러지며, 다중 이벤트나 전체 일치 장면에서는 시간 기반 마스킹만으로는 잔여 소음으로 인해 제한적임을 시사한다.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p007_b011",
+              "image:page_007"
+            ],
+            "metric": "Accuracy (%)",
+            "result": "Complete match: NoMask 48.4, AGM 48.6, GT 49.2; 1 Event: NoMask 64.3, AGM 66.2, GT 68.7; 2 events: NoMask 54.1, AGM 53.7, GT 53.8. 사고 모드(Thinking). 단위: %."
+          }
+        ],
+        "metrics": [
+          "정확도(Accuracy, %)",
+          "마스킹 방식(NoMask, AGM, GT)",
+          "관련 오디오 이벤트 수(Complete match, 1 Event, 2 events)"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [
+            7
+          ],
+          "query": "Table 5 사고 모드 정확도와 비사고 모드 비교, 조건별 샘플 수, 유의성 검정 여부 확인",
+          "reason": "Table 5가 사고 모드만 보고하므로 비사고 모드 결과, 조건별 샘플 수, 유의성 검정 여부를 확인하기 위해 페이지 7 전체를 다시 읽거나 확대할 필요가 있다.",
+          "tool": "read_pages"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b011",
+              "p006_b012"
+            ],
+            "name": "학습 에폭 수",
+            "unit": "에폭",
+            "value": "10"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b011",
+              "p006_b012"
+            ],
+            "name": "학습률(공간 오디오 인코더)",
+            "unit": "",
+            "value": "5e-6"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b011",
+              "p006_b012"
+            ],
+            "name": "학습률(Qformer 프로젝션)",
+            "unit": "",
+            "value": "1e-4"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b011",
+              "p006_b012"
+            ],
+            "name": "학습률(Qwen3 4B thinking LLM)",
+            "unit": "",
+            "value": "2e-5"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b011",
+              "p006_b012"
+            ],
+            "name": "손실 함수",
+            "unit": "",
+            "value": "cross-entropy"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b011",
+              "p006_b012"
+            ],
+            "name": "GPU 장치",
+            "unit": "",
+            "value": "4 A100"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b000"
+            ],
+            "name": "장치당 배치 크기",
+            "unit": "",
+            "value": "8"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b000"
+            ],
+            "name": "LoRA alpha",
+            "unit": "",
+            "value": "16"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b000"
+            ],
+            "name": "LoRA r",
+            "unit": "",
+            "value": "8"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b004"
+            ],
+            "name": "AGM 프레임 점수 글로벌 임계값",
+            "unit": "",
+            "value": "0.8"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b004"
+            ],
+            "name": "AGM 이벤트 경계 정제 중간 필터",
+            "unit": "초",
+            "value": "0.3"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b004"
+            ],
+            "name": "AGM 마스킹 방식",
+            "unit": "",
+            "value": "시간 기반 마스킹(감지된 이벤트 스팬 외 파형 영역을 0으로 제거; 경계 미검출 시 마스킹 미적용)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b008"
+            ],
+            "name": "메인 아키텍처",
+            "unit": "",
+            "value": "BAT 공간 오디오 인코더(펜ultimate 레이어 수정, 시간 인식 지원) + Qformer 프로젝션 모듈 + Qwen 3 4B thinking LLM"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b008"
+            ],
+            "name": "추론 시 소스 분리 사용 여부",
+            "unit": "",
+            "value": "사용(인퍼런스 전처리 단계)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b008"
+            ],
+            "name": "생성 요구사항",
+            "unit": "",
+            "value": "답변과 근거(rationale) 동시 생성"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b007",
+              "p007_b000"
+            ],
+            "name": "평가 지표",
+            "unit": "%",
+            "value": "정확도(Accuracy)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p007_b000"
+            ],
+            "name": "∆Interaction 정의",
+            "unit": "pp",
+            "value": "(Acc_method^T − Acc_method^N) − (Acc_NoMask^T − Acc_NoMask^N)"
+          },
+          {
+            "applies_to": "1 Event",
+            "evidence_ids": [
+              "p007_b011",
+              "image:page_007"
+            ],
+            "name": "마스킹 방식",
+            "unit": "",
+            "value": "NoMask / AGM / GT"
+          },
+          {
+            "applies_to": "2 events",
+            "evidence_ids": [
+              "p007_b011",
+              "image:page_007"
+            ],
+            "name": "마스킹 방식",
+            "unit": "",
+            "value": "NoMask / AGM / GT"
+          },
+          {
+            "applies_to": "Complete match",
+            "evidence_ids": [
+              "p007_b011",
+              "image:page_007"
+            ],
+            "name": "마스킹 방식",
+            "unit": "",
+            "value": "NoMask / AGM / GT"
+          },
+          {
+            "applies_to": "1 Event",
+            "evidence_ids": [
+              "p007_b011",
+              "image:page_007"
+            ],
+            "name": "관련 오디오 이벤트 수",
+            "unit": "",
+            "value": "1 Event"
+          },
+          {
+            "applies_to": "2 events",
+            "evidence_ids": [
+              "p007_b011",
+              "image:page_007"
+            ],
+            "name": "관련 오디오 이벤트 수",
+            "unit": "",
+            "value": "2 events"
+          },
+          {
+            "applies_to": "Complete match",
+            "evidence_ids": [
+              "p007_b011",
+              "image:page_007"
+            ],
+            "name": "관련 오디오 이벤트 수",
+            "unit": "",
+            "value": "Complete match"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p007_b011",
+              "p007_b023",
+              "image:page_007"
+            ],
+            "name": "추론 모드",
+            "unit": "",
+            "value": "Thinking"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p007_b011",
+              "image:page_007"
+            ],
+            "name": "평가 단위",
+            "unit": "",
+            "value": "이벤트 수별 장면에 대한 모델 예측"
+          }
+        ],
+        "summary": "Table 5(사고 모드, 정확도 %): Complete match — NoMask 48.4, AGM 48.6, GT 49.2; 1 Event — NoMask 64.3, AGM 66.2, GT 68.7; 2 events — NoMask 54.1, AGM 53.7, GT 53.8. 단일 이벤트에서 마스킹 품질에 따른 격차가 가장 크고, 2 events/Complete match에서는 마스킹 이점이 약화되거나 사라진다.",
+        "unresolved": [
+          "비사고 모드(Non-Thinking) 이벤트 수별 정확도 누락",
+          "조건별 장면(샘플) 수 및 가중치 누락",
+          "마스킹 방식 간 차이의 통계적 유의성(p-value/신뢰구간) 누락",
+          "1 Event vs 2 events vs Complete match 간 통계적 비교 근거 누락"
+        ]
+      },
+      "text_coverage_pages": [
+        6,
+        7
+      ],
+      "image_ids": [
+        "image:page_007"
+      ],
+      "tool_history": []
+    },
+    {
+      "experiment": {
+        "question": "질문 유형(Yes/No, Multiple Choice, Open) × 오디오 이벤트 수 조합별로 마스킹 방식과 사고 모드의 정확도 및 ∆Interaction은 어떻게 다른가?",
+        "comparison": "질문 유형 × 오디오 이벤트 수 × 마스킹 방식 × 사고 모드",
+        "evidence_ids": [
+          "p016_b017",
+          "p016_b004"
+        ],
+        "design": {
+          "anchor_id": "p016_b017",
+          "separate_comparison": "질문 유형 × 오디오 이벤트 수 세부 분석",
+          "varied_conditions": [
+            "Yes/No",
+            "Multiple Choice",
+            "Open"
+          ],
+          "evaluation_units": [
+            "질문 유형 및 이벤트 수별 모델 예측"
+          ],
+          "protocol": "Table 3와 동일한 실행 결과를 질문 유형과 오디오 이벤트 수로 교차 분류하여 정확도와 ∆Interaction을 부록에 보고함."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 8 질문 유형 × 오디오 이벤트 수",
+            "role": "outcome",
+            "pages": [
+              16
+            ]
+          }
+        ],
+        "setup_pages": [
+          16
+        ],
+        "visual_pages": [
+          16
+        ],
+        "source_questions": [
+          "질문 유형(Yes/No, Multiple Choice, Open) × 오디오 이벤트 수 조합별로 마스킹 방식과 사고 모드의 정확도 및 ∆Interaction은 어떻게 다른가?"
+        ],
+        "result_pages": [
+          16
+        ],
+        "experiment_id": "E005"
+      },
+      "status": "recheck_budget_exhausted",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "Yes/No와 Open 질문에서 1 Event 조건이 모든 마스킹 방식에서 가장 높은 정확도를 보이며, GT 마스킹이 Yes/No 1 Event에서 큰 상호작용 이득(+7.8 pp)을 제공한다.",
+            "evidence_ids": [
+              "p016_b017",
+              "p016_b011"
+            ],
+            "interpretation": "Table 8의 Yes No 1 Event 행은 Thinking GT 77.5%로 해당 조건 중 최고 정확도를 기록하고 ΔInteraction GT +7.8 pp를 보여 주장과 일치한다. Open 1 Event는 Thinking GT 54.2%로 해당 행 중 최고이며 ΔInteraction GT +1.0 pp로 긍정적이다.",
+            "result": "지원됨(강함)"
+          },
+          {
+            "claim": "MCQ 질문은 2개 이상의 오디오 이벤트 비교를 요구하므로 마스킹 필요성이 감소하며, AGM은 MCQ 1 Event와 2 Events에서 NoMask에 수렴하거나 그 아래로 떨어진다.",
+            "evidence_ids": [
+              "p016_b017",
+              "p016_b011"
+            ],
+            "interpretation": "Table 8에서 MCQ 1 Event는 AGM 56.3% < NoMask 57.0%, MCQ 2 Events는 AGM 50.9% < NoMask 51.1%로 AGM이 NoMask보다 낮아 주장과 일치한다. 다만 MCQ 2 Events에서 GT 47.7%는 NoMask 51.1%보다 더 낮아 마스킹 불필요성 주장보다 강한 성능 저하를 보인다.",
+            "result": "지원됨(부분적)"
+          },
+          {
+            "claim": "AGM은 Open과 Yes/No 질문에서 1 Event에 도움이 되지만 MCQ에서는 수렴하거나 그 아래로 떨어진다.",
+            "evidence_ids": [
+              "p016_b017",
+              "p016_b011"
+            ],
+            "interpretation": "Open 1 Event: AGM 53.2% > NoMask 52.8% (도움). Yes No 1 Event: AGM 73.8% > NoMask 70.9% (도움). MCQ 1 Event: AGM 56.3% < NoMask 57.0% (아래). MCQ 2 Events: AGM 50.9% < NoMask 51.1% (아래). 주장과 일치한다.",
+            "result": "지원됨(강함)"
+          }
+        ],
+        "conditions": "질문 유형(Multiple Choice, Open, Yes No) × 오디오 이벤트 수(Complete Match, 1 Event, 2 Events) × 마스킹 방식(NoMask, AGM, GT) × 사고 모드(Thinking, Non-Thinking)",
+        "evidence_ids": [
+          "p016_b011",
+          "p016_b017"
+        ],
+        "experiment_id": "E005",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p016_b011"
+            ],
+            "interpretation": "부록 Table 8은 정확도와 ΔInteraction만 보고하며, 사고 모드별 Thinking/Rationale 점수나 세부 샘플 수 등은 제공하지 않는다.",
+            "observation": "Table 8에는 정확도(%)와 ΔInteraction(pp)만 포함된다."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p016_b011"
+            ],
+            "interpretation": "오디오 이벤트 수는 Complete Match, 1 Event, 2 Events 세 범주로만 제한되며, 3개 이상 이벤트 조건은 보고되지 않는다.",
+            "observation": "Table 8의 Audio Events 열에 세 값만 존재한다."
+          },
+          {
+            "category": "unknown",
+            "evidence_ids": [
+              "p016_b011"
+            ],
+            "interpretation": "ΔInteraction의 통계적 유의성(p-value, 신뢰구간 등)은 보고되지 않아 수치적 차이의 신뢰성을 판단할 수 없다.",
+            "observation": "Table 8에 유의성 표시가 없다."
+          },
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p016_b011"
+            ],
+            "interpretation": "각 조건별 샘플 수(문항 수)가 명시되지 않아 정확도 비교의 대표성을 평가하기 어렵다.",
+            "observation": "Table 8에 N 또는 샘플 수 열이 없다."
+          }
+        ],
+        "key_results": "Yes No 1 Event가 Thinking GT 77.5%로 전체 최고 정확도를 기록하고 ΔInteraction GT +7.8 pp로 가장 큰 상호작용 이득을 보인다. Open 1 Event도 Thinking GT 54.2%로 해당 행 최고이며 ΔInteraction GT +1.0 pp로 긍정적이다. 반면 MCQ는 1 Event(Thinking AGM 56.3% < NoMask 57.0%)와 2 Events(Thinking AGM 50.9% < NoMask 51.1%)에서 AGM이 NoMask보다 낮아 마스킹 이득이 약하거나 역전된다. Complete Match 조건에서는 모든 질문 유형에서 마스킹 이득이 작다(ΔInteraction ±1.7 pp 이내). Non-Thinking 모드는 전반적으로 Thinking보다 정확도가 낮거나 유사하며, ΔInteraction 부호는 Thinking과 일치하지 않는 경우가 많다(예: Yes No 2 Events Thinking GT ΔInteraction −1.5 vs Non-Thinking GT 정확도 75.3% > NoMask 73.4%).",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p016_b011"
+            ],
+            "metric": "Accuracy (%)",
+            "result": "Multiple Choice Complete Match: Thinking NoMask 53.2, AGM 53.0, GT 53.9; Non-Thinking NoMask 50.6, AGM 50.0, GT 51.0. ΔInteraction AGM +0.4, GT +0.3 pp."
+          },
+          {
+            "evidence_ids": [
+              "p016_b011"
+            ],
+            "metric": "Accuracy (%)",
+            "result": "Multiple Choice 1 Event: Thinking NoMask 57.0, AGM 56.3, GT 52.7; Non-Thinking NoMask 52.7, AGM 54.2, GT 50.2. ΔInteraction AGM −2.2, GT −1.8 pp."
+          },
+          {
+            "evidence_ids": [
+              "p016_b011"
+            ],
+            "metric": "Accuracy (%)",
+            "result": "Multiple Choice 2 Events: Thinking NoMask 51.1, AGM 50.9, GT 47.7; Non-Thinking NoMask 48.7, AGM 50.0, GT 47.0. ΔInteraction AGM −1.5, GT −1.7 pp."
+          },
+          {
+            "evidence_ids": [
+              "p016_b011"
+            ],
+            "metric": "Accuracy (%)",
+            "result": "Open Complete Match: Thinking NoMask 35.6, AGM 36.1, GT 36.2; Non-Thinking NoMask 36.1, AGM 35.5, GT 36.3. ΔInteraction AGM +1.1, GT +0.4 pp."
+          },
+          {
+            "evidence_ids": [
+              "p016_b011"
+            ],
+            "metric": "Accuracy (%)",
+            "result": "Open 1 Event: Thinking NoMask 52.8, AGM 53.2, GT 54.2; Non-Thinking NoMask 52.3, AGM 52.3, GT 52.7. ΔInteraction AGM +0.4, GT +1.0 pp."
+          },
+          {
+            "evidence_ids": [
+              "p016_b011"
+            ],
+            "metric": "Accuracy (%)",
+            "result": "Open 2 Events: Thinking NoMask 43.1, AGM 43.0, GT 43.6; Non-Thinking NoMask 43.3, AGM 43.7, GT 43.2. ΔInteraction AGM −0.5, GT +0.6 pp."
+          },
+          {
+            "evidence_ids": [
+              "p016_b011"
+            ],
+            "metric": "Accuracy (%)",
+            "result": "Yes No Complete Match: Thinking NoMask 72.7, AGM 73.2, GT 74.2; Non-Thinking NoMask 72.4, AGM 72.4, GT 72.8. ΔInteraction AGM +0.5, GT +1.1 pp."
+          },
+          {
+            "evidence_ids": [
+              "p016_b011"
+            ],
+            "metric": "Accuracy (%)",
+            "result": "Yes No 1 Event: Thinking NoMask 70.9, AGM 73.8, GT 77.5; Non-Thinking NoMask 72.5, AGM 72.8, GT 71.3. ΔInteraction AGM +2.6, GT +7.8 pp."
+          },
+          {
+            "evidence_ids": [
+              "p016_b011"
+            ],
+            "metric": "Accuracy (%)",
+            "result": "Yes No 2 Events: Thinking NoMask 75.8, AGM 74.8, GT 76.2; Non-Thinking NoMask 73.4, AGM 73.6, GT 75.3. ΔInteraction AGM −1.2, GT −1.5 pp."
+          }
+        ],
+        "metrics": [
+          "정확도(Accuracy, %)",
+          "ΔInteraction (pp)"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [
+            16
+          ],
+          "query": "Table 8 전체 행과 ΔInteraction 정의, 부록 C.2 본문 주장 재확인",
+          "reason": "Table 8의 모든 9개 행과 ΔInteraction 수치를 이미 확보했으나, 부록 C.2 본문의 주장과 표 간 불일치(예: MCQ 2 Events GT 값)를 최종 확인하기 위해 페이지 전체를 다시 읽는다.",
+          "tool": "read_pages"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p016_b000",
+              "p016_b004"
+            ],
+            "name": "정확도 단위",
+            "unit": "%",
+            "value": "%"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p016_b004"
+            ],
+            "name": "ΔInteraction 단위",
+            "unit": "pp",
+            "value": "pp"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p016_b004"
+            ],
+            "name": "ΔInteraction 정의",
+            "unit": "",
+            "value": "(Acc_method^T − Acc_method^N) − (Acc_NoMask^T − Acc_NoMask^N)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p016_b000"
+            ],
+            "name": "마스킹 방식",
+            "unit": "",
+            "value": "NoMask, AGM, GT"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p016_b000"
+            ],
+            "name": "사고 모드",
+            "unit": "",
+            "value": "Thinking, Non-Thinking"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p016_b011"
+            ],
+            "name": "질문 유형",
+            "unit": "",
+            "value": "Multiple Choice, Open, Yes No"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p016_b011"
+            ],
+            "name": "오디오 이벤트 수",
+            "unit": "",
+            "value": "Complete Match, 1 Event, 2 Events"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p016_b000"
+            ],
+            "name": "GT 마스킹 정의",
+            "unit": "",
+            "value": "ground-truth masking based source separation"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p016_b000"
+            ],
+            "name": "NoMask 정의",
+            "unit": "",
+            "value": "without using source separation"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p016_b000"
+            ],
+            "name": "AGM 정의",
+            "unit": "",
+            "value": "audio grounding model based source separation"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p016_b017"
+            ],
+            "name": "보고 출처",
+            "unit": "",
+            "value": "Table 8 (부록 C.2 Question Type x Audio Events)"
+          }
+        ],
+        "summary": "Table 8은 질문 유형 × 오디오 이벤트 수 × 마스킹 방식 × 사고 모드에 대한 정확도와 ΔInteraction을 보고한다. Yes No 1 Event가 Thinking GT 77.5%로 최고 정확도와 ΔInteraction GT +7.8 pp를 기록하며 마스킹 이득이 가장 크다. Open 1 Event도 긍정적이다. 반면 MCQ는 1 Event와 2 Events에서 AGM이 NoMask보다 낮아 마스킹 이득이 약하거나 역전된다. Non-Thinking 모드는 전반적으로 Thinking보다 낮거나 유사하며 ΔInteraction 부호가 일관되지 않다.",
+        "unresolved": [
+          "ΔInteraction의 통계적 유의성(p-value, 신뢰구간) 미보고",
+          "각 조건별 샘플 수(문항 수) 미보고",
+          "Thinking/Rationale 점수의 질문 유형 × 이벤트 수 세부 분석 미보고"
+        ]
+      },
+      "text_coverage_pages": [
+        16
+      ],
+      "image_ids": [
+        "image:page_016"
+      ],
+      "tool_history": []
+    },
+    {
+      "experiment": {
+        "question": "질문 유형 × 중첩 여부 조합별로 마스킹 방식과 사고 모드의 정확도 및 ∆Interaction은 어떻게 다른가?",
+        "comparison": "질문 유형 × 중첩 여부 × 마스킹 방식 × 사고 모드",
+        "evidence_ids": [
+          "p017_b004",
+          "p017_b000"
+        ],
+        "design": {
+          "anchor_id": "p017_b004",
+          "separate_comparison": "질문 유형 × 중첩 세부 분석",
+          "varied_conditions": [
+            "Yes/No",
+            "Multiple Choice",
+            "Open"
+          ],
+          "evaluation_units": [
+            "질문 유형 및 중첩 여부별 모델 예측"
+          ],
+          "protocol": "Table 3와 동일한 실행 결과를 질문 유형과 중첩 여부로 교차 분류하여 정확도와 ∆Interaction을 부록에 보고함."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 9 질문 유형 × 중첩",
+            "role": "outcome",
+            "pages": [
+              17
+            ]
+          }
+        ],
+        "setup_pages": [
+          17
+        ],
+        "visual_pages": [
+          17
+        ],
+        "source_questions": [
+          "질문 유형 × 중첩 여부 조합별로 마스킹 방식과 사고 모드의 정확도 및 ∆Interaction은 어떻게 다른가?"
+        ],
+        "result_pages": [
+          17
+        ],
+        "experiment_id": "E006"
+      },
+      "status": "recheck_budget_exhausted",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "Table 9 결과에 따르면, AGM과 GT 마스킹은 모든 질문 유형에서 정답 정확도를 실질적으로 향상시키며, 이는 더 명확한 오디오 입력과 더 정확하고 근거 있는 추론 단계에서 비롯된다. 반면 NoMask 조건은 방향 뒤집기, 잘못된 스윕-스팬 가정, 접근-멀어짐 해석 실수를 자주 보이며, 상세한 추론이 제공되어도 오디오의 작은 모호성이 전체 추론 사슬을 왜곡할 수 있다.",
+            "evidence_ids": [
+              "p017_b006",
+              "p017_b004"
+            ],
+            "interpretation": "Table 9의 정량적 결과는 AGM/GT가 NoMask 대비 정확도를 높이는 경향을 보이며, 특히 Yes No No Overlap GT (+6.5 pp)와 Multiple Choice No Overlap AGM (+3.7 pp)에서 ΔInteraction이 양수이고 크다. 반면 Multiple Choice Overlap에서는 ΔInteraction이 음수(-3.9 pp, -2.2 pp)로 나타나 마스킹이 사고 모드와 상호작용하여 성능을 저하시킬 수도 있음을 시사한다. 이는 주장의 '실질적 개선' 부분을 부분적으로 지지하지만, 모든 조건에서 일관되지는 않음을 보여준다.",
+            "result": "예측된 대로 Table 9의 수치들이 일치하며, 마스킹 방식과 사고 모드 간 상호작용 효과가 질문 유형 및 중첩 여부에 따라 달라진다."
+          }
+        ],
+        "conditions": "질문 유형(Yes No, Multiple Choice, Open) × 중첩 여부(No Overlap, Overlap) × 마스킹 방식(NoMask, AGM, GT) × 사고 모드(Thinking, Non-Thinking)",
+        "evidence_ids": [
+          "p017_b004",
+          "p017_b000"
+        ],
+        "experiment_id": "E006",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p017_b004"
+            ],
+            "interpretation": "Table 9는 정확도와 ΔInteraction만 보고하며, 표준편차, 신뢰구간, 유의성 검정, 샘플 수 등은 제공되지 않아 통계적 신뢰도를 판단할 수 없다.",
+            "observation": "Table 9에 정확도(%)와 ΔInteraction(pp) 외의 불확실도 지표나 표본 크기가 누락됨."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p017_b004"
+            ],
+            "interpretation": "본 실험은 부록의 교차 분류 결과만 제시하며, 모델 아키텍처, 학습 데이터, 오디오 분리 파라미터 등 재현에 필요한 상세 설정은 Table 9 본문에서 명시되지 않았다.",
+            "observation": "Table 9만으로 재현 가능한 전체 실험 설정을 복원할 수 없음."
+          },
+          {
+            "category": "unknown",
+            "evidence_ids": [
+              "p017_b004"
+            ],
+            "interpretation": "ΔInteraction의 계산 공식(예: Thinking-AGM vs Non-Thinking-AGM의 차이 등)이 Table 9에 명시되지 않아 정확한 산출 방식을 알 수 없다.",
+            "observation": "ΔInteraction(pp)의 정의/계산식이 누락됨."
+          }
+        ],
+        "key_results": "Yes No No Overlap: Thinking GT 78.3% (최고), ΔInteraction AGM +1.8 pp, GT +6.5 pp. Yes No Overlap: Thinking GT 74.4%, ΔInteraction AGM +1.2 pp, GT +2.6 pp. Multiple Choice No Overlap: Thinking AGM 55.3% (최고), ΔInteraction AGM +3.7 pp, GT +1.8 pp. Multiple Choice Overlap: Non-Thinking AGM 53.0% (최고), ΔInteraction AGM -3.9 pp, GT -2.2 pp (마스킹이 사고 모드와 음의 상호작용). Open No Overlap: Thinking GT 43.8% (최고), ΔInteraction AGM +1.1 pp, GT +1.2 pp. Open Overlap: Non-Thinking GT 41.0% (최고), ΔInteraction AGM +0.0 pp, GT -0.2 pp. 전체적으로 AGM/GT는 No Overlap 및 Yes No 조건에서 양의 ΔInteraction을 보이나, Multiple Choice Overlap 및 Open Overlap에서는 음의 또는 무의미한 ΔInteraction을 보여 마스킹 효과가 조건에 따라 상이함.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p017_b004"
+            ],
+            "metric": "정확도 (%)",
+            "result": "Thinking NoMask 72.2, AGM 74.4, GT 78.3; Non-Thinking NoMask 72.6, AGM 73.0, GT 72.2; ΔInteraction AGM +1.8, GT +6.5"
+          },
+          {
+            "evidence_ids": [
+              "p017_b004"
+            ],
+            "metric": "정확도 (%)",
+            "result": "Thinking NoMask 72.0, AGM 73.2, GT 74.4; Non-Thinking NoMask 72.6, AGM 72.6, GT 72.4; ΔInteraction AGM +1.2, GT +2.6"
+          },
+          {
+            "evidence_ids": [
+              "p017_b004"
+            ],
+            "metric": "정확도 (%)",
+            "result": "Thinking NoMask 53.2, AGM 55.3, GT 54.2; Non-Thinking NoMask 49.2, AGM 47.6, GT 48.4; ΔInteraction AGM +3.7, GT +1.8"
+          },
+          {
+            "evidence_ids": [
+              "p017_b004"
+            ],
+            "metric": "정확도 (%)",
+            "result": "Thinking NoMask 53.0, AGM 50.5, GT 51.4; Non-Thinking NoMask 51.6, AGM 53.0, GT 52.2; ΔInteraction AGM -3.9, GT -2.2"
+          },
+          {
+            "evidence_ids": [
+              "p017_b004"
+            ],
+            "metric": "정확도 (%)",
+            "result": "Thinking NoMask 42.5, AGM 43.0, GT 43.8; Non-Thinking NoMask 41.8, AGM 41.2, GT 41.9; ΔInteraction AGM +1.1, GT +1.2"
+          },
+          {
+            "evidence_ids": [
+              "p017_b004"
+            ],
+            "metric": "정확도 (%)",
+            "result": "Thinking NoMask 39.6, AGM 39.8, GT 39.8; Non-Thinking NoMask 40.6, AGM 40.8, GT 41.0; ΔInteraction AGM +0.0, GT -0.2"
+          }
+        ],
+        "metrics": [
+          "정확도 (%)",
+          "ΔInteraction (pp)"
+        ],
+        "next_action": {
+          "bbox": [
+            120,
+            100,
+            880,
+            260
+          ],
+          "pages": [
+            17
+          ],
+          "query": "Table 9 전체 셀 값과 ΔInteraction 열을 다시 확인하여 OCR/전사 오류가 없는지 검증",
+          "reason": "Table 9의 모든 수치(특히 Multiple Choice Overlap의 음수 ΔInteraction과 Open Overlap의 +0.0/-0.2)를 이미지에서 직접 재확인하여 전사 정확도를 확보해야 함.",
+          "tool": "zoom"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b004"
+            ],
+            "name": "정확도 단위",
+            "unit": "%",
+            "value": "%"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b004"
+            ],
+            "name": "ΔInteraction 단위",
+            "unit": "pp",
+            "value": "pp"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b004"
+            ],
+            "name": "질문 유형",
+            "unit": "",
+            "value": "Yes No, Multiple Choice, Open"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b004"
+            ],
+            "name": "중첩 여부",
+            "unit": "",
+            "value": "No Overlap, Overlap"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b004"
+            ],
+            "name": "마스킹 방식",
+            "unit": "",
+            "value": "NoMask, AGM, GT"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b004"
+            ],
+            "name": "사고 모드",
+            "unit": "",
+            "value": "Thinking, Non-Thinking"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b004"
+            ],
+            "name": "출처 테이블",
+            "unit": "",
+            "value": "Table 9: Question Type × Overlap"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b004"
+            ],
+            "name": "PDF 페이지",
+            "unit": "",
+            "value": "17"
+          }
+        ],
+        "summary": "Table 9(PDF 17쪽)는 질문 유형 × 중첩 여부 × 마스킹 방식 × 사고 모드 교차 조건에서 정확도(%)와 ΔInteraction(pp)을 보고한다. Yes No No Overlap에서 Thinking GT가 78.3%로 최고이며 ΔInteraction GT +6.5 pp로 가장 크다. Multiple Choice Overlap에서는 Non-Thinking AGM이 53.0%로 최고이나 ΔInteraction이 AGM -3.9 pp, GT -2.2 pp로 음수이다. Open Overlap에서는 모든 조건이 39.6~41.0%로 낮고 ΔInteraction은 +0.0 pp, -0.2 pp로 미미하다. 마스킹 효과는 조건에 따라 상이하며, 통계적 유의성이나 표본 크기는 보고되지 않았다.",
+        "unresolved": [
+          "ΔInteraction(pp)의 계산 공식이 명시되지 않음",
+          "표준편차, 신뢰구간, 유의성 검정, 표본 크기 등 불확실도 지표 누락",
+          "모델 아키텍처, 학습 데이터, 오디오 분리 파라미터 등 재현을 위한 실험 설정 누락"
+        ]
+      },
+      "text_coverage_pages": [
+        17
+      ],
+      "image_ids": [
+        "image:page_017"
+      ],
+      "tool_history": []
+    },
+    {
+      "experiment": {
+        "question": "BAT 베이스라인과 제안 모델의 전체 정확도는 어떻게 다른가?",
+        "comparison": "BAT 대 제안 모델 (전체 정확도)",
+        "evidence_ids": [
+          "p002_b004",
+          "p006_b003"
+        ],
+        "design": {
+          "anchor_id": "p002_b004",
+          "separate_comparison": "BAT 베이스라인 비교",
+          "varied_conditions": [
+            "BAT",
+            "제안 모델 (NoMask/AGM/GT)"
+          ],
+          "evaluation_units": [
+            "전체 테스트 세트 예측"
+          ],
+          "protocol": "BAT 베이스라인을 정적 소스 기반 SAQA 모델로 설정하고, 제안 모델의 전체 정확도(Table 3 Overall 행)와 비교함."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 3 Overall 행 (BAT vs 제안 모델)",
+            "role": "outcome",
+            "pages": [
+              7
+            ]
+          }
+        ],
+        "setup_pages": [
+          2,
+          6
+        ],
+        "visual_pages": [
+          7
+        ],
+        "source_questions": [
+          "BAT 베이스라인과 제안 모델의 전체 정확도는 어떻게 다른가?"
+        ],
+        "result_pages": [
+          7
+        ],
+        "experiment_id": "E007"
+      },
+      "status": "recheck_budget_exhausted",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "BAT는 정적 소스만 지원하고 추론을 제공하지 않는 최초의 엔드투엔드 SAQA 모델이므로 베이스라인으로 사용된다.",
+            "evidence_ids": [
+              "p002_b004"
+            ],
+            "interpretation": "BAT는 정적 소스 기반 SAQA 모델로 설정되며, 제안 모델과 비교 대상이 된다.",
+            "result": "Table 3 Overall 행에서 BAT 정확도는 14.7%이며, 제안 모델(Thinking)은 NoMask 54.3%, AGM 55.0%, GT 56.1%로 모두 BAT보다 약 39~41%p 높다. Non-Thinking 제안 모델도 NoMask 54.1%, AGM 54.0%, GT 54.1%로 BAT보다 약 39~39.4%p 높다."
+          }
+        ],
+        "conditions": "BAT 단일 조건 vs 제안 모델(NoMask/AGM/GT × Thinking/Non-Thinking)",
+        "evidence_ids": [
+          "p002_b004",
+          "p006_b003",
+          "p007_b000",
+          "p007_b005",
+          "p007_b006",
+          "p007_b007"
+        ],
+        "experiment_id": "E007",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p007_b005",
+              "p007_b006",
+              "p007_b007"
+            ],
+            "interpretation": "BAT 열은 마스킹/사고 모드별로 분할되지 않은 단일 값 14.7%만 보고되어, BAT의 NoMask/AGM/GT 또는 Thinking/Non-Thinking 세부 성능은 알 수 없다.",
+            "observation": "Table 3에서 BAT 열은 Overall 14.7% 한 개 값만 존재하며, 제안 모델은 Thinking/Non-Thinking × NoMask/AGM/GT로 세분화되어 있다."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p002_b004",
+              "p006_b003"
+            ],
+            "interpretation": "BAT는 정적 소스만 지원하고 추론을 제공하지 않으므로, 이동 중심/추론이 필요한 전체 테스트 세트에서 구조적으로 불리한 비교이다.",
+            "observation": "논문은 BAT가 정적 소스 기반이며 추론을 제공하지 않는다고 명시하고, BAT 베이스라인이 훈련 형식 질문 오버피팅으로 성능이 낮다고 서술한다."
+          },
+          {
+            "category": "unknown",
+            "evidence_ids": [
+              "p007_b005",
+              "p007_b006",
+              "p007_b007"
+            ],
+            "interpretation": "BAT가 Thinking/Non-Thinking 또는 NoMask/AGM/GT 조건에서 각각 어떤 정확도를 보이는지 보고되지 않아 조건별 격차를 정확히 산출할 수 없다.",
+            "observation": "Table 3 BAT 열에 마스킹/사고 모드별 값이 누락되어 있다."
+          },
+          {
+            "category": "unknown",
+            "evidence_ids": [
+              "p007_b005",
+              "p007_b006",
+              "p007_b007"
+            ],
+            "interpretation": "제안 모델의 Overall 정확도가 BAT보다 39.3~41.4%p 높다는 차이는 직접 계산된 값이며, 논문이 명시한 전체 정확도 격차 수치는 없다.",
+            "observation": "Table 3 Overall 행: BAT 14.7%; 제안 Thinking NoMask 54.3%, AGM 55.0%, GT 56.1%; 제안 Non-Thinking NoMask 54.1%, AGM 54.0%, GT 54.1%."
+          },
+          {
+            "category": "unknown",
+            "evidence_ids": [
+              "p007_b005",
+              "p007_b006",
+              "p007_b007"
+            ],
+            "interpretation": "제안 모델 Thinking GT(56.1%)가 BAT(14.7%)보다 41.4%p 높아 가장 큰 격차를 보이며, Non-Thinking AGM(54.0%)이 39.3%p로 가장 작은 격차이다.",
+            "observation": "제안 모델 전체 정확도(Thinking 기준)는 BAT보다 약 39.6~41.4%p 높다."
+          }
+        ],
+        "key_results": "Table 3 Overall 행에서 BAT 베이스라인은 14.7%이다. 제안 모델은 Thinking 모드에서 NoMask 54.3%, AGM 55.0%, GT 56.1%를 기록하며, Non-Thinking 모드에서는 NoMask 54.1%, AGM 54.0%, GT 54.1%이다. 모든 제안 모델 조건이 BAT보다 약 39.3~41.4%p 높은 전체 정확도를 보이며, Thinking GT가 56.1%로 가장 높다.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p007_b005",
+              "p007_b006",
+              "p007_b007"
+            ],
+            "metric": "Overall accuracy (%)",
+            "result": "BAT 14.7 vs 제안 Thinking NoMask 54.3 (차이 +39.6%p), AGM 55.0 (+40.3%p), GT 56.1 (+41.4%p); 제안 Non-Thinking NoMask 54.1 (+39.4%p), AGM 54.0 (+39.3%p), GT 54.1 (+39.4%p). 단위: %p(퍼센트 포인트). BAT는 마스킹/사고 모드별 분할 없이 단일 값만 보고됨."
+          }
+        ],
+        "metrics": [
+          "전체 정확도(Overall accuracy, %)",
+          "BAT 대 제안 모델 격차(퍼센트 포인트)"
+        ],
+        "next_action": {
+          "bbox": [
+            120,
+            130,
+            880,
+            260
+          ],
+          "pages": [
+            7
+          ],
+          "query": "Table 3 Overall 행과 BAT 열 전체를 확대 확인",
+          "reason": "Table 3 Overall 행의 BAT 값과 제안 모델 NoMask/AGM/GT × Thinking/Non-Thinking 값을 정확히 재확인하기 위해 이미지:page_007의 Table 3 영역을 확대한다.",
+          "tool": "zoom"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b012"
+            ],
+            "name": "학습 에폭",
+            "unit": "epochs",
+            "value": "10"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b000"
+            ],
+            "name": "장치당 배치 크기",
+            "unit": "",
+            "value": "8"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b012"
+            ],
+            "name": "GPU 수 및 종류",
+            "unit": "",
+            "value": "4 A100"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b012"
+            ],
+            "name": "손실 함수",
+            "unit": "",
+            "value": "cross-entropy"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b000"
+            ],
+            "name": "LoRA alpha",
+            "unit": "",
+            "value": "16"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b000"
+            ],
+            "name": "LoRA r",
+            "unit": "",
+            "value": "8"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b012"
+            ],
+            "name": "공간 오디오 인코더 학습률",
+            "unit": "",
+            "value": "5e-6"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b012"
+            ],
+            "name": "Qformer 프로젝션 학습률",
+            "unit": "",
+            "value": "1e-4"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b012"
+            ],
+            "name": "Qwen3 4B Thinking LLM 학습률",
+            "unit": "",
+            "value": "2e-5"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b008"
+            ],
+            "name": "LLM",
+            "unit": "",
+            "value": "Qwen 3 4B thinking"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b008"
+            ],
+            "name": "프로젝션 모듈",
+            "unit": "",
+            "value": "Qformer"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b008"
+            ],
+            "name": "공간 오디오 인코더",
+            "unit": "",
+            "value": "BAT 인코더(끝에서 두 번째 레이어 수정, 시간 인식 지원)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b008"
+            ],
+            "name": "추론 시 소스 분리 사용 여부",
+            "unit": "",
+            "value": "사용(인퍼런스 전처리)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b008"
+            ],
+            "name": "출력 요구사항",
+            "unit": "",
+            "value": "답변과 근거(rationale) 생성"
+          },
+          {
+            "applies_to": "BAT",
+            "evidence_ids": [
+              "p002_b004"
+            ],
+            "name": "소스 이동 지원",
+            "unit": "",
+            "value": "정적 소스만 지원"
+          },
+          {
+            "applies_to": "BAT",
+            "evidence_ids": [
+              "p002_b004"
+            ],
+            "name": "답변 추론 제공",
+            "unit": "",
+            "value": "제공 안 함"
+          },
+          {
+            "applies_to": "제안 모델(NoMask/AGM/GT)",
+            "evidence_ids": [
+              "p007_b005",
+              "p007_b006",
+              "p007_b007"
+            ],
+            "name": "마스킹 조건",
+            "unit": "",
+            "value": "NoMask / AGM / GT"
+          },
+          {
+            "applies_to": "제안 모델(NoMask/AGM/GT)",
+            "evidence_ids": [
+              "p007_b005",
+              "p007_b006",
+              "p007_b007"
+            ],
+            "name": "사고 모드",
+            "unit": "",
+            "value": "Thinking / Non-Thinking"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p007_b000",
+              "p007_b005",
+              "p007_b006",
+              "p007_b007"
+            ],
+            "name": "평가 지표",
+            "unit": "%",
+            "value": "Table 3 Overall 행 정확도"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p007_b000"
+            ],
+            "name": "∆Interaction 정의",
+            "unit": "pp",
+            "value": "(Acc_method^T − Acc_method^N) − (Acc_NoMask^T − Acc_NoMask^N)"
+          }
+        ],
+        "summary": "BAT 베이스라인의 전체 정확도는 14.7%이며, 제안 모델은 Thinking 모드에서 NoMask 54.3%, AGM 55.0%, GT 56.1%, Non-Thinking 모드에서 NoMask 54.1%, AGM 54.0%, GT 54.1%를 기록한다. 모든 제안 모델 조건이 BAT보다 약 39.3~41.4%p 높은 전체 정확도를 보이며, Thinking GT가 56.1%로 가장 높다. BAT는 정적 소스만 지원하고 추론을 제공하지 않으며, Table 3에서 마스킹/사고 모드별 분할 값은 보고되지 않는다.",
+        "unresolved": [
+          "BAT의 NoMask/AGM/GT 및 Thinking/Non-Thinking 세부 정확도(Table 3 BAT 열에 단일 값 14.7%만 존재)",
+          "논문이 직접 명시한 BAT 대 제안 모델 전체 정확도 격차 수치(표에 없으며 계산치만 가능)"
+        ]
+      },
+      "text_coverage_pages": [
+        2,
+        6,
+        7
+      ],
+      "image_ids": [
+        "image:page_007"
+      ],
+      "tool_history": []
+    },
+    {
+      "experiment": {
+        "question": "사고 추론 단계, 근거, 개방형 답변의 품질을 GPT-5-mini가 1~5 척도로 어떻게 평가하는가?",
+        "comparison": "마스킹 방식 × 사고 모드 (사고 평균, 근거 평균, 1~5 척도)",
+        "evidence_ids": [
+          "p004_b008",
+          "p016_b000"
+        ],
+        "design": {
+          "anchor_id": "p004_b008",
+          "separate_comparison": "LLM-as-judge 추론/근거 품질 평가",
+          "varied_conditions": [
+            "NoMask",
+            "AGM",
+            "GT"
+          ],
+          "evaluation_units": [
+            "생성된 사고 단계, 근거, 개방형 답변"
+          ],
+          "protocol": "GPT-5-mini를 사용하여 사고 단계(논리적 일관성, 단계 완결성, 사실 정확성, 그라운드 트루스 정렬), 근거(간결성, 정확성, 명확성), 개방형 답변(사실 정확성, 의미 유사성)을 1~5 척도로 평가함. Table 7에 사고 평균과 근거 평균을 보고함."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 7 사고 평균 및 근거 평균",
+            "role": "outcome",
+            "pages": [
+              16
+            ]
+          }
+        ],
+        "setup_pages": [
+          4,
+          12,
+          13,
+          14,
+          15
+        ],
+        "visual_pages": [
+          16
+        ],
+        "source_questions": [
+          "사고 추론 단계, 근거, 개방형 답변의 품질을 GPT-5-mini가 1~5 척도로 어떻게 평가하는가?"
+        ],
+        "result_pages": [
+          16
+        ],
+        "experiment_id": "E008"
+      },
+      "status": "recheck_budget_exhausted",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "Table 7 reports Thinking Avg and Rationale Avg on 1–5 scales across masking methods and thinking modes.",
+            "evidence_ids": [
+              "p016_b000",
+              "p016_b001",
+              "p016_b002",
+              "p016_b003"
+            ],
+            "interpretation": "사고 추론 단계와 근거 품질은 마스킹 방식(NoMask/AGM/GT)과 사고 모드(Thinking/Non-Thinking)에 따라 Table 7에 1~5 척도 평균으로 보고됨. Non-Thinking 조건의 Thinking Avg는 0.0(평가 대상 아님), Rationale Avg는 약 4.18로 유사함. Thinking 조건에서 GT 마스킹이 사고 평균(3.549)과 근거 평균(4.179) 모두에서 가장 높음.",
+            "result": "Thinking: NoMask 사고 3.507/근거 4.156, AGM 사고 3.522/근거 4.168, GT 사고 3.549/근거 4.179. Non-Thinking: 모든 마스킹에서 사고 0.0, 근거 NoMask 4.182/AGM 4.182/GT 4.180."
+          }
+        ],
+        "conditions": "마스킹 방식(NoMask, AGM, GT) × 사고 모드(Thinking, Non-Thinking)",
+        "evidence_ids": [
+          "p004_b008",
+          "p016_b000",
+          "p016_b001",
+          "p016_b002",
+          "p016_b003"
+        ],
+        "experiment_id": "E008",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p016_b000",
+              "p016_b001",
+              "p016_b002",
+              "p016_b003"
+            ],
+            "interpretation": "Table 7에는 사고 평균과 근거 평균만 보고되며, 개방형 답변의 GPT-5-mini 1~5 척도 평균 점수는 표에 포함되지 않음. 개방형 답변은 정확도(%)로만 보고됨.",
+            "observation": "개방형 답변 품질의 1~5 척도 평균 결과가 Table 7에 누락됨."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p004_b008",
+              "p012_b003",
+              "p013_b000",
+              "p013_b001",
+              "p013_b002",
+              "p013_b003",
+              "p013_b004",
+              "p013_b005",
+              "p013_b006",
+              "p013_b007",
+              "p013_b008",
+              "p013_b009",
+              "p013_b010",
+              "p013_b011",
+              "p014_b000",
+              "p014_b001",
+              "p014_b002",
+              "p014_b003",
+              "p014_b004",
+              "p014_b005",
+              "p014_b006",
+              "p014_b007",
+              "p014_b008",
+              "p014_b009",
+              "p014_b010",
+              "p014_b011",
+              "p014_b012",
+              "p014_b013",
+              "p015_b000",
+              "p015_b001",
+              "p015_b002",
+              "p015_b003",
+              "p015_b004",
+              "p015_b005",
+              "p015_b006",
+              "p015_b007",
+              "p015_b008",
+              "p015_b009",
+              "p015_b010",
+              "p015_b011",
+              "p015_b012",
+              "p015_b013",
+              "p015_b014",
+              "p015_b015",
+              "p015_b016",
+              "p016_b012",
+              "p016_b013"
+            ],
+            "interpretation": "부록 B에 GPT-5-mini 평가 프롬프트와 채점 차원(사고: 논리적 일관성, 단계 완결성, 사실 정확성, 그라운드 트루스 정렬; 근거: 간결성, 정확성, 명확성; 개방형 답변: 사실 정확성, 의미 유사성)이 상세히 명시되어 있으나, Table 7 결과에는 개방형 답변의 1~5 척도 평균이 포함되지 않음.",
+            "observation": "개방형 답변의 1~5 척도 평가 설계는 존재하지만 해당 평균 결과는 보고되지 않음."
+          },
+          {
+            "category": "unknown",
+            "evidence_ids": [
+              "p016_b000",
+              "p016_b001",
+              "p016_b002",
+              "p016_b003"
+            ],
+            "interpretation": "Table 7의 사고 평균과 근거 평균이 어떤 샘플 수나 질문 유형에 걸쳐 계산되었는지(예: 개방형 질문만, 전체 질문 등)는 명시되지 않음.",
+            "observation": "평가 단위(샘플 수, 질문 유형 범위)가 불명확함."
+          }
+        ],
+        "key_results": "Thinking 모드에서 GT 마스킹이 사고 평균(3.549)과 근거 평균(4.179) 모두에서 가장 높으며, AGM이 그 다음, NoMask가 가장 낮음. Non-Thinking 모드에서는 사고 평균이 0.0(평가 불가)이고 근거 평균은 마스킹 방식에 관계없이 약 4.18로 유사함. 사고 추론 단계 품질은 마스킹 방식에 민감하게 반응하나 근거 품질은 상대적으로 안정적임.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p016_b000",
+              "p016_b001",
+              "p016_b002",
+              "p016_b003"
+            ],
+            "metric": "Thinking Avg (1-5)",
+            "result": "Thinking: NoMask 3.507, AGM 3.522, GT 3.549; Non-Thinking: NoMask 0.0, AGM 0.0, GT 0.0"
+          },
+          {
+            "evidence_ids": [
+              "p016_b000",
+              "p016_b001",
+              "p016_b002",
+              "p016_b003"
+            ],
+            "metric": "Rationale Avg (1-5)",
+            "result": "Thinking: NoMask 4.156, AGM 4.168, GT 4.179; Non-Thinking: NoMask 4.182, AGM 4.182, GT 4.180"
+          }
+        ],
+        "metrics": [
+          "Thinking Avg (1-5)",
+          "Rationale Avg (1-5)"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [
+            16
+          ],
+          "query": "Table 7 사고 평균 및 근거 평균 전체 셀 값과 개방형 답변 1~5 척도 결과 누락 여부 확인",
+          "reason": "Table 7의 모든 셀 값을 이미지에서 직접 확인하고, 개방형 답변의 1~5 척도 평균이 보고되지 않았는지 재확인하기 위해 page 16 전체 이미지를 다시 읽음.",
+          "tool": "read_pages"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p004_b008"
+            ],
+            "name": "평가 모델",
+            "unit": "",
+            "value": "GPT-5-mini (Microsoft Azure AI, 2026)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p004_b008",
+              "p012_b003",
+              "p013_b000",
+              "p013_b001",
+              "p013_b002",
+              "p013_b003",
+              "p013_b004",
+              "p013_b005",
+              "p013_b006",
+              "p013_b007",
+              "p013_b008",
+              "p013_b009",
+              "p013_b010",
+              "p013_b011",
+              "p014_b000",
+              "p014_b001",
+              "p014_b002",
+              "p014_b003",
+              "p014_b004",
+              "p014_b005",
+              "p014_b006",
+              "p014_b007",
+              "p014_b008",
+              "p014_b009",
+              "p014_b010",
+              "p014_b011",
+              "p014_b012",
+              "p014_b013",
+              "p015_b000",
+              "p015_b001",
+              "p015_b002",
+              "p015_b003",
+              "p015_b004",
+              "p015_b005",
+              "p015_b006",
+              "p015_b007",
+              "p015_b008",
+              "p015_b009",
+              "p015_b010",
+              "p015_b011",
+              "p015_b012",
+              "p015_b013",
+              "p015_b014",
+              "p015_b015",
+              "p015_b016",
+              "p016_b012",
+              "p016_b013"
+            ],
+            "name": "사고 단계 평가 차원",
+            "unit": "",
+            "value": "논리적 일관성, 단계 완결성, 사실 정확성, 그라운드 트루스 정렬 (각각 0~5)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p014_b004",
+              "p014_b005",
+              "p014_b006",
+              "p014_b007",
+              "p014_b008",
+              "p014_b009",
+              "p014_b010",
+              "p014_b011",
+              "p014_b012",
+              "p014_b013",
+              "p015_b000",
+              "p015_b001",
+              "p015_b002",
+              "p015_b003",
+              "p015_b004",
+              "p015_b005",
+              "p015_b006"
+            ],
+            "name": "근거 평가 차원",
+            "unit": "",
+            "value": "간결성, 정확성, 명확성 (각각 0~5)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p015_b006",
+              "p015_b007",
+              "p015_b008",
+              "p015_b009",
+              "p015_b010",
+              "p015_b011",
+              "p015_b012",
+              "p015_b013",
+              "p015_b014",
+              "p015_b015",
+              "p015_b016",
+              "p016_b012",
+              "p016_b013"
+            ],
+            "name": "개방형 답변 평가 차원",
+            "unit": "",
+            "value": "사실 정확성, 의미 유사성 (각각 0~5)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p004_b010"
+            ],
+            "name": "사고 단계 수",
+            "unit": "",
+            "value": "질문 난이도에 따라 1~3 단계"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p016_b000",
+              "p016_b001",
+              "p016_b002",
+              "p016_b003"
+            ],
+            "name": "마스킹 방식",
+            "unit": "",
+            "value": "NoMask, AGM, GT"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p016_b000",
+              "p016_b001",
+              "p016_b002",
+              "p016_b003"
+            ],
+            "name": "사고 모드",
+            "unit": "",
+            "value": "Thinking, Non-Thinking"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p016_b000",
+              "p016_b001",
+              "p016_b002",
+              "p016_b003"
+            ],
+            "name": "보고 척도",
+            "unit": "",
+            "value": "사고 평균 및 근거 평균은 1~5 척도, 정확도는 %"
+          },
+          {
+            "applies_to": "Thinking",
+            "evidence_ids": [
+              "p016_b000",
+              "p016_b001",
+              "p016_b002",
+              "p016_b003"
+            ],
+            "name": "Thinking Avg (1-5)",
+            "unit": "",
+            "value": "NoMask 3.507, AGM 3.522, GT 3.549"
+          },
+          {
+            "applies_to": "Non-Thinking",
+            "evidence_ids": [
+              "p016_b000",
+              "p016_b001",
+              "p016_b002",
+              "p016_b003"
+            ],
+            "name": "Thinking Avg (1-5)",
+            "unit": "",
+            "value": "NoMask 0.0, AGM 0.0, GT 0.0"
+          },
+          {
+            "applies_to": "Thinking",
+            "evidence_ids": [
+              "p016_b000",
+              "p016_b001",
+              "p016_b002",
+              "p016_b003"
+            ],
+            "name": "Rationale Avg (1-5)",
+            "unit": "",
+            "value": "NoMask 4.156, AGM 4.168, GT 4.179"
+          },
+          {
+            "applies_to": "Non-Thinking",
+            "evidence_ids": [
+              "p016_b000",
+              "p016_b001",
+              "p016_b002",
+              "p016_b003"
+            ],
+            "name": "Rationale Avg (1-5)",
+            "unit": "",
+            "value": "NoMask 4.182, AGM 4.182, GT 4.180"
+          }
+        ],
+        "summary": "GPT-5-mini를 사용한 사고 추론 단계, 근거, 개방형 답변의 1~5 척도 품질 평가는 마스킹 방식(NoMask/AGM/GT) × 사고 모드(Thinking/Non-Thinking)로 비교됨. Table 7에 따르면 Thinking 모드에서 GT 마스킹이 사고 평균(3.549)과 근거 평균(4.179) 모두에서 가장 높고, Non-Thinking 모드에서는 사고 평균이 0.0이며 근거 평균은 약 4.18로 유사함. 개방형 답변의 1~5 척도 평균 결과는 Table 7에 보고되지 않음.",
+        "unresolved": [
+          "개방형 답변의 GPT-5-mini 1~5 척도 평균 점수가 Table 7에 보고되지 않음(정확도 %만 보고됨)",
+          "평가 대상 샘플 수 및 질문 유형 범위(전체 질문 vs 개방형 질문만 등)가 명시되지 않음"
+        ]
+      },
+      "text_coverage_pages": [
+        4,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "image_ids": [
+        "image:page_016"
+      ],
+      "tool_history": []
+    }
+  ],
+  "run_status": {
+    "version": "experiment-agent-v3",
+    "status": "partial",
+    "pdf_sha256": "3884323c4cdd8736f9651a07c0cca3cb6cd262ba2e92c9ed509982ac5a78efaf",
+    "inventory_provisional": true,
+    "n": 8,
+    "analyzed_experiments": 8,
+    "r": 2,
+    "logical_calls_executed": 11,
+    "planned_base_calls": 9,
+    "provider_requests": 11,
+    "cache_hits": 0,
+    "note": "One inventory + one initial call per experiment + bounded extra calls. No final LLM synthesis; no transport retries. Finished is workflow state, not scientific correctness."
+  }
+}

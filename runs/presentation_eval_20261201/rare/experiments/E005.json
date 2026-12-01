@@ -1,0 +1,493 @@
+{
+  "experiment": {
+    "question": "How do open-loop RARe-se and closed-loop TAAC compare in reward AUC across action dimensions (Pendulum vs HalfCheetah)?",
+    "comparison": "RARe-se vs TAAC on Pendulum (action dim 1, 17K steps) and HalfCheetah (action dim 6, 3M steps)",
+    "evidence_ids": [
+      "p026_b044",
+      "p027_b019"
+    ],
+    "design": {
+      "anchor_id": "p026_b044",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "TAAC (closed-loop)",
+        "RARe-se (open-loop)"
+      ],
+      "evaluation_units": [
+        "Pendulum: 20 seeds with 95% bootstrap CI; HalfCheetah: 3 seeds with seed range"
+      ],
+      "protocol": "Train TAAC and RARe-se on Pendulum and HalfCheetah with their respective budgets (Table 8); report normalized reward AUC; note tasks differ in action dimension and budget so loop type is not isolated."
+    },
+    "result_evidence": [
+      {
+        "label": "Table 16 normalized reward AUC of TAAC vs RARe-se",
+        "role": "outcome",
+        "pages": [
+          27
+        ]
+      }
+    ],
+    "setup_pages": [
+      18,
+      19,
+      26,
+      27
+    ],
+    "visual_pages": [
+      27
+    ],
+    "source_questions": [
+      "How do open-loop RARe-se and closed-loop TAAC compare in reward AUC across action dimensions (Pendulum vs HalfCheetah)?"
+    ],
+    "result_pages": [
+      27
+    ],
+    "experiment_id": "E005"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "Table 16 compares closed-loop TAAC with RARe-se: RARe-se scores higher on Pendulum, whereas TAAC scores higher on HalfCheetah; the two tasks differ in both action dimension and budget, so this comparison does not isolate the effect of the loop type.",
+        "evidence_ids": [
+          "p026_b045",
+          "p027_b019",
+          "p027_b021",
+          "p027_b022"
+        ],
+        "interpretation": "The authors explicitly state the directional result and caveat that action dimension and training budget are confounded with loop type.",
+        "result": "Pendulum: TAAC .848[.83, .86] vs RARe-se .877[.86, .89] (RARe-se higher); HalfCheetah: TAAC .605[.53, .68] vs RARe-se .250[.21, .27] (TAAC higher). CIs do not overlap on Pendulum; on HalfCheetah the ranges are clearly separated."
+      }
+    ],
+    "conditions": "Pendulum: action dim 1, 17K training steps, closed-loop TAAC vs open-loop RARe-se; HalfCheetah: action dim 6, 3M training steps, closed-loop TAAC vs open-loop RARe-se.",
+    "evidence_ids": [
+      "p027_b019",
+      "p027_b020",
+      "p027_b021",
+      "p027_b022"
+    ],
+    "experiment_id": "E005",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p027_b019",
+          "p027_b021",
+          "p027_b022"
+        ],
+        "interpretation": "The paper reports aggregate AUC only; per-seed values and raw curves for this specific TAAC vs RARe-se comparison are not separately tabulated beyond Figure 7 and Table 16.",
+        "observation": "Table 16 gives IQM/CI for Pendulum and mean/range for HalfCheetah, but no per-seed table for these two models."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p026_b045",
+          "p027_b019",
+          "p027_b020",
+          "p027_b021",
+          "p027_b022"
+        ],
+        "interpretation": "Because Pendulum and HalfCheetah differ simultaneously in action dimension (1 vs 6) and training budget (17K vs 3M steps), the loop-type effect cannot be causally isolated from these confounds.",
+        "observation": "Authors state the comparison does not isolate loop type; results are mixed by task."
+      },
+      {
+        "category": "unknown",
+        "evidence_ids": [
+          "p027_b019"
+        ],
+        "interpretation": "Table 15 reference scores are cited but not supplied in the provided text, so normalized AUC cannot be re-derived or checked against raw references.",
+        "observation": "Reference scores for Pendulum and HalfCheetah are listed in Table 15, which is not in the supplied pages."
+      }
+    ],
+    "key_results": "On Pendulum (action dim 1, 17K steps), open-loop RARe-se (.877, 95% CI [.86, .89]) exceeds closed-loop TAAC (.848, 95% CI [.83, .86]) in normalized reward AUC; IQM over 20 seeds with bootstrap CI, intervals do not overlap. On HalfCheetah (action dim 6, 3M steps), closed-loop TAAC (.605, seed range [.53, .68]) far exceeds open-loop RARe-se (.250, seed range [.21, .27]); mean over 3 seeds with seed range. The authors caution that action dimension and budget co-vary with loop type, so the loop effect is not isolated.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p027_b021"
+        ],
+        "metric": "normalized reward AUC",
+        "result": "TAAC .848 with 95% bootstrap CI [.83, .86] (IQM over 20 seeds); RARe-se .877 with 95% bootstrap CI [.86, .89] (IQM over 20 seeds). RARe-se higher; CIs non-overlapping."
+      },
+      {
+        "evidence_ids": [
+          "p027_b022"
+        ],
+        "metric": "normalized reward AUC",
+        "result": "TAAC .605 with seed range [.53, .68] (mean over 3 seeds); RARe-se .250 with seed range [.21, .27] (mean over 3 seeds). TAAC much higher; ranges clearly separated."
+      }
+    ],
+    "metrics": [
+      "normalized reward AUC (higher is better)"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        27
+      ],
+      "query": "Table 16 full cell values and caption for TAAC vs RARe-se on Pendulum and HalfCheetah",
+      "reason": "Confirm exact AUC values, CIs/ranges, seed counts, and evaluation protocol from the supplied page image before finalizing.",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "Pendulum",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Training steps",
+        "unit": "steps",
+        "value": "17,000"
+      },
+      {
+        "applies_to": "HalfCheetah",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Training steps",
+        "unit": "steps",
+        "value": "3,000,000"
+      },
+      {
+        "applies_to": "Pendulum",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Warm-up steps",
+        "unit": "steps",
+        "value": "2,000"
+      },
+      {
+        "applies_to": "HalfCheetah",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Warm-up steps",
+        "unit": "steps",
+        "value": "50,000"
+      },
+      {
+        "applies_to": "Pendulum",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Episode limit",
+        "unit": "steps",
+        "value": "200"
+      },
+      {
+        "applies_to": "HalfCheetah",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Episode limit",
+        "unit": "steps",
+        "value": "1,000"
+      },
+      {
+        "applies_to": "Pendulum",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Hidden width",
+        "unit": "",
+        "value": "64"
+      },
+      {
+        "applies_to": "HalfCheetah",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Hidden width",
+        "unit": "",
+        "value": "256"
+      },
+      {
+        "applies_to": "Pendulum",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Maximum skip J",
+        "unit": "",
+        "value": "10"
+      },
+      {
+        "applies_to": "HalfCheetah",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Maximum skip J",
+        "unit": "",
+        "value": "5"
+      },
+      {
+        "applies_to": "Pendulum",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Learning rate schedule",
+        "unit": "",
+        "value": "cosine"
+      },
+      {
+        "applies_to": "HalfCheetah",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Learning rate schedule",
+        "unit": "",
+        "value": "constant"
+      },
+      {
+        "applies_to": "Pendulum",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Replay size",
+        "unit": "",
+        "value": "17,000"
+      },
+      {
+        "applies_to": "HalfCheetah",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Replay size",
+        "unit": "",
+        "value": "100,000"
+      },
+      {
+        "applies_to": "Pendulum",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Skip replay size",
+        "unit": "",
+        "value": "50,000"
+      },
+      {
+        "applies_to": "HalfCheetah",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Skip replay size",
+        "unit": "",
+        "value": "300,000"
+      },
+      {
+        "applies_to": "Pendulum",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Skip ϵ decay steps",
+        "unit": "steps",
+        "value": "15,000"
+      },
+      {
+        "applies_to": "HalfCheetah",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Skip ϵ decay steps",
+        "unit": "steps",
+        "value": "2,950,000"
+      },
+      {
+        "applies_to": "Pendulum",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "σe (RARe-se)",
+        "unit": "",
+        "value": ".05→.001"
+      },
+      {
+        "applies_to": "HalfCheetah",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "σe (RARe-se)",
+        "unit": "",
+        "value": ".05→.001"
+      },
+      {
+        "applies_to": "Pendulum",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Evaluation interval",
+        "unit": "steps",
+        "value": "150"
+      },
+      {
+        "applies_to": "HalfCheetah",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Evaluation interval",
+        "unit": "steps",
+        "value": "5,000"
+      },
+      {
+        "applies_to": "Pendulum",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Evaluation episodes",
+        "unit": "",
+        "value": "5"
+      },
+      {
+        "applies_to": "HalfCheetah",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Evaluation episodes",
+        "unit": "",
+        "value": "3"
+      },
+      {
+        "applies_to": "Pendulum",
+        "evidence_ids": [
+          "p027_b019"
+        ],
+        "name": "Seeds / aggregation",
+        "unit": "",
+        "value": "20 seeds, IQM with 95% bootstrap CI"
+      },
+      {
+        "applies_to": "HalfCheetah",
+        "evidence_ids": [
+          "p027_b019"
+        ],
+        "name": "Seeds / aggregation",
+        "unit": "",
+        "value": "3 seeds, mean with seed range"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p027_b029",
+          "p027_b030",
+          "p027_b031",
+          "p027_b032",
+          "p027_b033",
+          "p027_b034",
+          "p027_b035",
+          "p027_b036",
+          "p027_b037"
+        ],
+        "name": "GPU",
+        "unit": "",
+        "value": "NVIDIA RTX A6000, 48GB memory; at most four used at a time; each run used a single GPU"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p027_b029",
+          "p027_b030",
+          "p027_b031",
+          "p027_b032",
+          "p027_b033",
+          "p027_b034",
+          "p027_b035",
+          "p027_b036",
+          "p027_b037"
+        ],
+        "name": "CUDA / driver",
+        "unit": "",
+        "value": "CUDA 12.3 with NVIDIA driver 545.23.08"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p027_b029",
+          "p027_b030",
+          "p027_b031",
+          "p027_b032",
+          "p027_b033",
+          "p027_b034",
+          "p027_b035",
+          "p027_b036",
+          "p027_b037"
+        ],
+        "name": "CPU",
+        "unit": "",
+        "value": "dual-socket AMD EPYC 7763 @ 2.45GHz, 128 physical cores, 2 NUMA nodes × 64 cores, 1TB memory"
+      },
+      {
+        "applies_to": "Pendulum",
+        "evidence_ids": [
+          "p018_b005"
+        ],
+        "name": "Action space",
+        "unit": "",
+        "value": "one-dimensional torque in [−2, 2]"
+      },
+      {
+        "applies_to": "HalfCheetah",
+        "evidence_ids": [
+          "p018_b006"
+        ],
+        "name": "Action space",
+        "unit": "",
+        "value": "six joint torques"
+      },
+      {
+        "applies_to": "Pendulum",
+        "evidence_ids": [
+          "p018_b005"
+        ],
+        "name": "Reward",
+        "unit": "",
+        "value": "dense reward penalizing angle, angular velocity, and torque every step"
+      },
+      {
+        "applies_to": "HalfCheetah",
+        "evidence_ids": [
+          "p018_b006"
+        ],
+        "name": "Reward",
+        "unit": "",
+        "value": "forward velocity minus control cost 0.1∥a∥²"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p019_b011"
+        ],
+        "name": "Hidden activation",
+        "unit": "",
+        "value": "ReLU"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p019_b011"
+        ],
+        "name": "Critic loss",
+        "unit": "",
+        "value": "Huber loss"
+      }
+    ],
+    "summary": "Table 16 shows RARe-se (open-loop) beats TAAC (closed-loop) on Pendulum (.877 vs .848, non-overlapping 95% bootstrap CIs over 20 seeds) but loses badly on HalfCheetah (.250 vs .605, mean over 3 seeds with seed range). The authors note action dimension (1 vs 6) and budget (17K vs 3M steps) co-vary with loop type, so loop-type causality is not isolated.",
+    "unresolved": [
+      "Table 15 reference scores used for normalization are cited but not supplied in the provided pages.",
+      "Per-seed values for the TAAC vs RARe-se comparison are not reported; only aggregates are available."
+    ]
+  },
+  "text_coverage_pages": [
+    18,
+    19,
+    26,
+    27
+  ],
+  "image_ids": [
+    "image:page_027"
+  ],
+  "tool_history": []
+}

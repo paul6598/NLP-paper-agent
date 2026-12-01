@@ -4,12 +4,12 @@
   "review_status": "assistant_draft",
   "reviewer": "assistant",
   "human_reviewer": null,
-  "reference_sha256": "5c2b439780f342e05eccfc870fc3be77e424aa4b7a466b0e447c222ea5986ab5",
+  "reference_sha256": "efabf6e43dc6882a64d4f6fba77dfa8cab8c302182795c0fd4b5132e8e78439d",
   "prediction_sha256": "8c702cdaac1d416677ca9501d178bb621684b22ab2e241cb4d8780e67e3fe28a",
   "pdf_sha256": "1d5a16ce4befc8cb6d8463dd43f167aff47765d1850638e4727e9fc1754e07ae",
-  "prediction_path": "runs/hlas_evaluation/inventory.json",
+  "prediction_path": "runs/archive/hlas_evaluation/inventory.json",
   "reference_path": "data/hlas/inventory_reference.json",
-  "scope_note": "기존 실행을 본 뒤 재작성한 기준으로 채점한 개발용 진단. 새로운 API 실행·독립 평가가 아님.",
+  "scope_note": "원문 대조를 반영한 채점표에 기존 출력의 실험 목록을 일대일로 대응한 개발 진단이다.",
   "decisions": [
     {
       "prediction_id": "E001",

@@ -40,30 +40,25 @@
       "boundary_rule": "Fig. 4 class breakdown, Fig. 5 전체 구성 요약은 supporting views. 비용의 독립 프로토콜은 없음.",
       "annotation_basis": {
         "analysis": [
-          "tracking은 balanced accuracy/macro F1에서 우수하며 학습시간 약4 vs28 GPU-hours."
-        ],
-        "settings": [
-          "tracking 5 seeds, video single run; 불확실성 비교 조건이 다름."
+          "SoccerNet-GAR balanced accuracy는 tracking 77.8%, fine-tuned VideoMAEv2-B 60.9%다.",
+          "같은 비교의 macro F1은 tracking 57.0%, fine-tuned VideoMAEv2-B 50.1%다.",
+          "같은 비교에서 기본 tracking은 180K 파라미터, 최선 video는 86.3M이다. 파라미터 수를 실시간 실행 시간이나 하드웨어를 통제한 속도 비교로 바꾸지 않는다.",
+          "보고 학습 비용은 tracking 4 GPU hours, video 28 GPU hours. 추론 시간으로 해석하지 않는다."
         ],
         "claim_link": [
-          "구조화된 공간 관계가 해당 task에서 유리하다는 주장 근거. 데이터 양을 직접 줄인 실험이라고 쓰지 않음."
+          "명시적 선수 공간 관계가 group activity recognition에 유용하다는 해석을 SoccerNet-GAR의 tracking/video 비교 결과에 연결. SoccerNet-GAR의 관측된 tracking 이득은 입력과 아키텍처·학습 조건이 다른 두 경로의 비교다. 모든 영상 이해 과제의 우위나 모델 크기만의 인과 효과로 확대하지 않는다."
+        ],
+        "settings": [
+          "모달리티 비교에서 tracking 결과는 5개 seed의 평균±표준편차를, video 결과는 계산 제약으로 단일 실행을 사용한다."
         ],
         "claim_evidence": [
           {
-            "pdf_page": 5,
-            "locator": "§5.1"
+            "pdf_page": 8,
+            "locator": "§7 Conclusion"
           },
           {
             "pdf_page": 6,
-            "locator": "Table 2"
-          },
-          {
-            "pdf_page": 7,
-            "locator": "Fig. 4"
-          },
-          {
-            "pdf_page": 8,
-            "locator": "Fig. 5"
+            "locator": "§5.2, Table 2"
           }
         ]
       }
@@ -92,13 +87,14 @@
       "boundary_rule": "모달리티 간 비교와 별도 video 내부 ablation.",
       "annotation_basis": {
         "analysis": [
-          "VideoMAE-B 34.6→55.2; VideoMAEv2-B 49.3→60.9."
-        ],
-        "settings": [
-          "일반 fine-tune batch16 lr1e-4, VideoMAEv2-B는 batch8 lr5e-5."
+          "VideoMAE-B 34.6→55.2%로 +20.6%p",
+          "VideoMAEv2-B의 balanced accuracy는 동결 49.3%에서 fine-tuned 60.9%로 높아졌다. fine-tuned 절대 점수는 가장 높지만 개선폭은 VideoMAE-B보다 작다."
         ],
         "claim_link": [
           "video representation adaptation의 효과를 검토하나 optimizer 조건 차이도 보존."
+        ],
+        "settings": [
+          "video fine-tuning의 일반 설정은 LR 1e−4와 batch 16이다. VideoMAEv2-B에는 LR 5e−5와 batch 8을 적용한다."
         ],
         "claim_evidence": [
           {
@@ -134,13 +130,14 @@
       "boundary_rule": "edge definition이나 temporal pooling과 다른 조작.",
       "annotation_basis": {
         "analysis": [
-          "GraphConv 76.3/56.5, GIN 77.8/57.0, GraphSAGE 75.9/56.9. EdgeConv 변동이 큼."
-        ],
-        "settings": [
-          "20-layer DeepGCN, residual/LayerNorm, max pooling, positional edges, 5 seeds."
+          "GIN의 balanced accuracy는 77.8%로 Table 4에서 가장 높다.",
+          "GIN의 macro F1은 57.0%이고 GraphSAGE는 56.9%로 근접하다."
         ],
         "claim_link": [
           "tracking graph encoder의 선택 근거; 모든 metric에 동일 순위는 아님."
+        ],
+        "settings": [
+          "graph layer를 바꾸는 동안 positional edge와 temporal MaxPool을 고정했다. 개별 graph layer의 결과를 edge 형태가 달라진 효과로 쓰지 않는다."
         ],
         "claim_evidence": [
           {
@@ -176,11 +173,12 @@
         "analysis": [
           "positional 77.8/57.0 vs fully connected 71.4/49.8."
         ],
-        "settings": [
-          "GIN + max temporal pooling, 5 seeds; edge radius와 K 값을 각 조건에 대응."
-        ],
         "claim_link": [
-          "선수 간 공간 구조의 명시적 선택을 지지하는 근거."
+          "positional edge가 동일 GIN·MaxPool의 fully connected 등보다 두 보고 지표에서 높은 결과를, 이 tracking 설계에서 전술 위치 관계를 명시하는 선택의 근거로 연결한다."
+        ],
+        "settings": [
+          "edge 정의를 바꿀 때 GIN과 temporal MaxPool을 고정했다.",
+          "일반 거리 규칙은 반경 15 m, 공 중심 거리는 20 m이며 두 kNN 대조 모두 k=8이다."
         ],
         "claim_evidence": [
           {
@@ -216,13 +214,14 @@
       "boundary_rule": "video backbone ablation과 별도 temporal intervention.",
       "annotation_basis": {
         "analysis": [
-          "max balanced accuracy 77.8, TCN macro F1 58.4로 지표별 최적 방식이 다름."
-        ],
-        "settings": [
-          "GIN positional graph, 20 layers, 5 seeds, 관측 window 4.5s."
+          "MaxPool이 balanced accuracy 77.8±0.7%로 최고",
+          "temporal aggregation에서 TCN의 보고 평균 macro F1은 58.4%, MaxPool은 57.0%다. 평균 순위를 통계적 우열이 검증된 것으로 바꾸지 않는다."
         ],
         "claim_link": [
-          "집계 방식 선택과 metric tradeoff를 검토."
+          "MaxPool은 balanced accuracy에서, TCN은 macro F1에서 보고 평균이 가장 높다. 효율·balanced accuracy를 중시한 MaxPool 선택과 F1의 예외를 연결한다."
+        ],
+        "settings": [
+          "GIN과 positional graph로 추출한 4.5초 관측의 feature에서 temporal aggregation 모듈을 바꾼다."
         ],
         "claim_evidence": [
           {
@@ -244,5 +243,6 @@
     "새 reference를 사용한 Agent 실행 및 독립 judge 평가 미수행."
   ],
   "source_binding_ready": true,
-  "coverage_audit": "coverage_audit.json"
+  "coverage_audit": "coverage_audit.json",
+  "rubric_revision": "2026-11-30-source-reviewed"
 }

@@ -1,0 +1,329 @@
+{
+  "experiment": {
+    "question": "GRF 11대11 hard 태스크에서 V-GEPF와 SOTA 베이스라인(MAPPO-xT, MAPPO, HAPPO, IPPO)의 평균 승률 곡선을 비교한다.",
+    "comparison": "V-GEPF vs MAPPO-xT / MAPPO / HAPPO / IPPO",
+    "evidence_ids": [
+      "p006_b067",
+      "p006_b089",
+      "p005_b010"
+    ],
+    "design": {
+      "anchor_id": "p006_b067",
+      "separate_comparison": "11_vs_11_hard",
+      "varied_conditions": [
+        "V-GEPF",
+        "MAPPO-xT",
+        "MAPPO",
+        "HAPPO",
+        "IPPO"
+      ],
+      "evaluation_units": [
+        "GRF academy 11_vs_11 hard (난이도 0.95)"
+      ],
+      "protocol": "32 워커, 워커당 에포크 3000 스텝, 300 에포크(약 2800만 스텝), V-GEPF는 50 에포크마다 기술 선택, VLM=CLIP-RN50, vLLM=MiniCPM-Llama3-V2.5, 보상 계수 ρ=0.5, 희소 골 보상(골당 +1), 에피소드 최대 3000 스텝. Appendix C.2 하이퍼파라미터와 동일 설정 사용."
+    },
+    "result_evidence": [
+      {
+        "label": "11대11 hard 평균 승률 곡선(학습 중)",
+        "role": "outcome",
+        "pages": [
+          6
+        ]
+      }
+    ],
+    "setup_pages": [
+      5,
+      6
+    ],
+    "visual_pages": [
+      6
+    ],
+    "source_questions": [
+      "GRF 11대11 hard 태스크에서 V-GEPF와 SOTA 베이스라인(MAPPO-xT, MAPPO, HAPPO, IPPO)의 평균 승률 곡선을 비교한다."
+    ],
+    "result_pages": [
+      6
+    ],
+    "experiment_id": "E002"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "11대11 hard 태스크에서 V-GEPF가 모든 베이스라인(MAPPO-xT, MAPPO, HAPPO, IPPO)보다 유의하게 높은 승률을 기록하며, MAPPO/MAPPO-xT/HAPPO는 약 1500만 스텝에서 곡선이 정체된다.",
+        "evidence_ids": [
+          "p006_b092",
+          "p006_b089"
+        ],
+        "interpretation": "본 실험 결과가 해당 주장을 직접 뒷받침한다. 단, 최종 승률의 정확한 수치는 텍스트에 명시되지 않고 Figure 3(b) 곡선에서만 확인할 수 있다.",
+        "result": "V-GEPF가 모든 베이스라인을 상회하며, MAPPO/MAPPO-xT/HAPPO는 약 1500만 스텝에서 정체된다."
+      }
+    ],
+    "conditions": "GRF academy 11_vs_11 hard (난이도 0.95), 홈팀 11명 모두 RL 정책, 상대팀 11명은 내장 스크립트, 희소 골 보상(골당 +1), 에피소드 최대 3000 스텝, 32 워커, 워커당 에포크 3000 스텝, 300 에포크(약 2800만 스텝), V-GEPF는 50 에포크마다 기술 선택, VLM=CLIP-RN50, vLLM=MiniCPM-Llama3-V2.5, 보상 계수 ρ=0.5, Appendix C.2 하이퍼파라미터 동일 적용.",
+    "evidence_ids": [
+      "p005_b010",
+      "p005_b008",
+      "p006_b067",
+      "p006_b092",
+      "p006_b089"
+    ],
+    "experiment_id": "E002",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p006_b092",
+          "p006_b089"
+        ],
+        "interpretation": "텍스트는 V-GEPF가 모든 베이스라인을 상회한다고만 서술하고, IPPO의 hard 태스크 곡선 행동이나 각 알고리즘의 최종 승률 수치를 구체적으로 제시하지 않는다.",
+        "observation": "11대11 hard 태스크의 정확한 최종 승률 값과 IPPO 곡선 세부 행동은 본문 텍스트에 명시되지 않음."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p006_b092",
+          "p006_b089"
+        ],
+        "interpretation": "결과는 단일 시드/런에 기반한 평균 곡선으로 보이며, 신뢰구간이나 통계적 유의성 검정 결과는 제공되지 않아 인과적 일반화에는 제한이 있다.",
+        "observation": "평균 승률 곡선 외에 분산, 신뢰구간, 유의성 검정 결과가 보고되지 않음."
+      },
+      {
+        "category": "unknown",
+        "evidence_ids": [
+          "p006_b092",
+          "p006_b089"
+        ],
+        "interpretation": "Figure 3(b)의 실제 곡선 수치(최종 승률, 수렴 지점 등)는 이미지에서만 확인 가능하며 텍스트에 명시된 수치가 없어 정확한 값을 추출할 수 없다.",
+        "observation": "11대11 hard 태스크의 알고리즘별 최종 승률 수치 및 곡선 상세 값이 텍스트에 누락됨."
+      }
+    ],
+    "key_results": "11대11 hard 태스크에서 V-GEPF는 모든 SOTA 베이스라인(MAPPO-xT, MAPPO, HAPPO, IPPO)보다 유의하게 높은 평균 승률을 기록한다. MAPPO, MAPPO-xT, HAPPO의 평균 승률 곡선은 약 1500만 스텝에서 정체되는 반면, V-GEPF는 vLLM/VLM 기반 적응적 기술 선택을 통해 지역 최적점을 피하고 최종적으로 더 높은 승률을 달성한다. IPPO에 대한 구체적 곡선 행동과 최종 승률 수치는 텍스트에 명시되지 않았다.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p006_b092",
+          "p006_b089",
+          "p006_b087"
+        ],
+        "metric": "평균 승률(%)",
+        "result": "V-GEPF가 모든 베이스라인(MAPPO-xT, MAPPO, HAPPO, IPPO)보다 유의하게 높음. MAPPO/MAPPO-xT/HAPPO 곡선은 약 1500만 스텝에서 정체. IPPO의 구체적 곡선 행동과 최종 수치는 텍스트에 미제공."
+      },
+      {
+        "evidence_ids": [
+          "p006_b092",
+          "p006_b089"
+        ],
+        "metric": "정체 지점(스텝)",
+        "result": "MAPPO, MAPPO-xT, HAPPO의 평균 승률 곡선이 약 1500만 스텝에서 정체."
+      }
+    ],
+    "metrics": [
+      "평균 승률(%)",
+      "학습 곡선(스텝 대비 승률)"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        6
+      ],
+      "query": "Figure 3(b) 11 vs 11 hard 승률 곡선의 알고리즘별 최종 값과 곡선 세부 형태를 정확히 읽기 위해 이미지 확대",
+      "reason": "텍스트에 11대11 hard 태스크의 정확한 승률 수치가 누락되어 있어, Figure 3(b) 이미지를 확대해 각 알고리즘의 최종 승률과 곡선 행동을 직접 확인해야 한다.",
+      "tool": "zoom"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b010"
+        ],
+        "name": "워커 수",
+        "unit": "개",
+        "value": "32"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b010"
+        ],
+        "name": "워커당 에포크 스텝",
+        "unit": "스텝",
+        "value": "3000"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b010"
+        ],
+        "name": "총 에포크",
+        "unit": "에포크",
+        "value": "300"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b010"
+        ],
+        "name": "총 학습 스텝(약)",
+        "unit": "스텝",
+        "value": "2800만"
+      },
+      {
+        "applies_to": "V-GEPF",
+        "evidence_ids": [
+          "p005_b010"
+        ],
+        "name": "기술 선택 주기",
+        "unit": "에포크",
+        "value": "50"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b010"
+        ],
+        "name": "VLM 모델",
+        "unit": "",
+        "value": "CLIP-RN50"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b010"
+        ],
+        "name": "vLLM 모델",
+        "unit": "",
+        "value": "MiniCPM-Llama3-V2.5"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b008"
+        ],
+        "name": "보상 조건",
+        "unit": "",
+        "value": "골 득점 시에만 보상(희소 보상)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b008"
+        ],
+        "name": "에피소드 최대 길이",
+        "unit": "스텝",
+        "value": "3000"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b067"
+        ],
+        "name": "하이퍼파라미터 출처",
+        "unit": "",
+        "value": "Appendix C.2와 동일"
+      },
+      {
+        "applies_to": "V-GEPF",
+        "evidence_ids": [
+          "p005_b010"
+        ],
+        "name": "보상 계수 ρ",
+        "unit": "",
+        "value": "0.5"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b008"
+        ],
+        "name": "태스크",
+        "unit": "",
+        "value": "GRF academy 11_vs_11 hard (난이도 0.95)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b008"
+        ],
+        "name": "제어 주체",
+        "unit": "",
+        "value": "홈팀 11명 RL 정책, 상대팀 11명 내장 스크립트"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b010"
+        ],
+        "name": "비교 알고리즘",
+        "unit": "",
+        "value": "V-GEPF, MAPPO-xT, MAPPO, HAPPO, IPPO"
+      },
+      {
+        "applies_to": "MAPPO-xT",
+        "evidence_ids": [
+          "p005_b010",
+          "p006_b042"
+        ],
+        "name": "잠재 함수",
+        "unit": "",
+        "value": "FIFA World Cup 2018 기반 xT(예상 위협) 위치 매핑"
+      },
+      {
+        "applies_to": "V-GEPF",
+        "evidence_ids": [
+          "p005_b010"
+        ],
+        "name": "기반 알고리즘",
+        "unit": "",
+        "value": "MAPPO"
+      }
+    ],
+    "summary": "GRF 11대11 hard 태스크에서 V-GEPF와 MAPPO-xT/MAPPO/HAPPO/IPPO의 평균 승률 곡선을 비교하는 실험이다. V-GEPF가 모든 베이스라인을 상회하며, MAPPO/MAPPO-xT/HAPPO는 약 1500만 스텝에서 정체된다. 정확한 최종 승률 수치는 텍스트에 누락되어 Figure 3(b) 이미지 확인이 필요하다.",
+    "unresolved": [
+      "11대11 hard 태스크의 알고리즘별 최종 승률 수치",
+      "IPPO의 hard 태스크 곡선 세부 행동",
+      "곡선의 신뢰구간/표준편차 및 통계적 유의성 수치"
+    ]
+  },
+  "text_coverage_pages": [
+    5,
+    6
+  ],
+  "image_ids": [
+    "image:page_006",
+    "image:E002_step_0_tool"
+  ],
+  "tool_history": [
+    {
+      "requested_action": {
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "pages": [
+          6
+        ],
+        "query": "Figure 3(b) 11 vs 11 hard 승률 곡선의 알고리즘별 최종 값과 곡선 세부 형태를 정확히 읽기 위해 이미지 확대",
+        "reason": "텍스트에 11대11 hard 태스크의 정확한 승률 수치가 누락되어 있어, Figure 3(b) 이미지를 확대해 각 알고리즘의 최종 승률과 곡선 행동을 직접 확인해야 한다.",
+        "tool": "zoom"
+      },
+      "result": {
+        "tool": "zoom",
+        "page": 6,
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "image_id": "image:E002_step_0_tool"
+      }
+    }
+  ]
+}

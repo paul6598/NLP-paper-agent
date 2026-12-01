@@ -1,0 +1,210 @@
+{
+  "experiment": {
+    "question": "Does CALM enable style-constrained locomotion (heading) via a single high-level controller across run/walk/crouch-walk?",
+    "comparison": "Single high-level controller heading control across styles",
+    "evidence_ids": [
+      "p006_b018",
+      "p007_b005",
+      "p007_b006",
+      "p007_b007"
+    ],
+    "design": {
+      "anchor_id": "p006_b018",
+      "separate_comparison": "heading vs zero-shot task",
+      "varied_conditions": [
+        "run",
+        "walk with shield up",
+        "crouch-walk"
+      ],
+      "evaluation_units": [
+        "heading episodes"
+      ],
+      "protocol": "Train one high-level policy jointly on run, walk with raised shield, and crouch-walk; condition on fixed style and vary direction at random timesteps; quantify style success (human raters) and direction (cosine distance)."
+    },
+    "result_evidence": [
+      {
+        "label": "Figure 4 heading examples and Table 2 heading column",
+        "role": "outcome",
+        "pages": [
+          7
+        ]
+      }
+    ],
+    "setup_pages": [
+      6,
+      7
+    ],
+    "visual_pages": [
+      7
+    ],
+    "source_questions": [
+      "Does CALM enable style-constrained locomotion (heading) via a single high-level controller across run/walk/crouch-walk?"
+    ],
+    "result_pages": [
+      7
+    ],
+    "experiment_id": "E010"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "A single high-level controller can learn to control the low-level policy for Heading, producing motions with similar characteristics in the requested direction across run, walk with raised shield, and crouch-walk.",
+        "evidence_ids": [
+          "p006_b018",
+          "p007_b007",
+          "p007_b008",
+          "p007_b009"
+        ],
+        "interpretation": "The authors state this method choice and show qualitative examples in Figure 4; Table 2 heading column is referenced for quantification but its numeric values are not legible in the supplied page image, so the strength of quantitative support cannot be verified from the supplied text alone.",
+        "result": "Figure 4 shows heading examples for all three styles; text states high-level policy was conditioned on jointly learning run, walking with raised shield, and walk crouching."
+      },
+      {
+        "claim": "Evaluation reports style success using human raters and direction using cosine distance between requested and actual movement direction.",
+        "evidence_ids": [
+          "p006_b019"
+        ],
+        "interpretation": "This is the stated evaluation protocol; no numeric human-rater success or cosine-distance values are visible in the supplied text/image, so outcomes remain unverified quantitatively.",
+        "result": "Protocol described; metrics named but values not supplied."
+      }
+    ],
+    "conditions": "run; walk with shield up; crouch-walk",
+    "evidence_ids": [
+      "p006_b018",
+      "p006_b019",
+      "p007_b007",
+      "p007_b008",
+      "p007_b009"
+    ],
+    "experiment_id": "E010",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p006_b018",
+          "p006_b019",
+          "image:page_007"
+        ],
+        "interpretation": "The paper references Table 2 Heading column for quantification and names human-rater style success and cosine-distance direction as metrics, but the supplied page 6 text does not include the Table 2 numeric values and the page 7 image does not make Table 2 legible. Whether heading succeeded quantitatively per style is therefore not confirmed by the supplied evidence.",
+        "observation": "No numeric heading outcomes (human-rater style success or cosine distance) are present in the supplied text or legible in the supplied page image."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p006_b018",
+          "p007_b007",
+          "p007_b008",
+          "p007_b009"
+        ],
+        "interpretation": "The design covers exactly three locomotion styles (run, walk with raised shield, crouch-walk) under one jointly trained high-level controller; results do not generalize to other styles or to zero-shot task solving, which is a separate comparison.",
+        "observation": "Only run, walk with shield up, and crouch-walk are varied conditions for this heading experiment."
+      }
+    ],
+    "key_results": "Figure 4 qualitatively shows a single high-level controller producing heading for run, walk with shield up, and crouch-walk; the text states the high-level policy was jointly conditioned on these three styles and that evaluation uses human-rater style success and cosine-distance direction, but no numeric per-style outcomes are verifiable from the supplied evidence.",
+    "metric_results": [],
+    "metrics": [
+      "style success (human raters)",
+      "direction (cosine distance between requested and actual movement direction)"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        6
+      ],
+      "query": "Table 2 Heading column numeric values for run, walk with shield up, and crouch-walk (human-rater style success and cosine distance)",
+      "reason": "The experiment's quantitative outcomes are referenced as Table 2 Heading column but are not legible in the supplied page 7 image and not included in the supplied page 6 text; reading page 6 at higher resolution may recover the table values needed to complete metric_results.",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b018"
+        ],
+        "name": "high-level policy training scope",
+        "unit": "",
+        "value": "jointly conditioned on run, walking with a raised shield, and walk crouching"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b019"
+        ],
+        "name": "evaluation style conditioning",
+        "unit": "",
+        "value": "fixed style per episode"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b019"
+        ],
+        "name": "direction variation",
+        "unit": "",
+        "value": "changed at random timesteps"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b019"
+        ],
+        "name": "style success metric",
+        "unit": "",
+        "value": "human raters"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b019"
+        ],
+        "name": "direction metric",
+        "unit": "",
+        "value": "cosine distance between requested and actual movement direction"
+      },
+      {
+        "applies_to": "run",
+        "evidence_ids": [
+          "p007_b007"
+        ],
+        "name": "heading style",
+        "unit": "",
+        "value": "run"
+      },
+      {
+        "applies_to": "walk with shield up",
+        "evidence_ids": [
+          "p007_b008"
+        ],
+        "name": "heading style",
+        "unit": "",
+        "value": "walk, shield up"
+      },
+      {
+        "applies_to": "crouch-walk",
+        "evidence_ids": [
+          "p007_b009"
+        ],
+        "name": "heading style",
+        "unit": "",
+        "value": "crouch-walk"
+      }
+    ],
+    "summary": "CALM is claimed to enable style-constrained locomotion (heading) via one high-level controller across run, walk with shield up, and crouch-walk. Figure 4 provides qualitative examples for all three styles, and the text names human-rater style success and cosine-distance direction as metrics, but the supplied evidence does not include verifiable numeric per-style outcomes from Table 2.",
+    "unresolved": [
+      "Table 2 Heading column numeric values (human-rater style success and cosine distance) for run, walk with shield up, and crouch-walk are not legible in the supplied page image and not included in the supplied text."
+    ]
+  },
+  "text_coverage_pages": [
+    6,
+    7
+  ],
+  "image_ids": [
+    "image:page_007"
+  ],
+  "tool_history": []
+}

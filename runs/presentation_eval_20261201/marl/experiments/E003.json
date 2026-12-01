@@ -1,0 +1,262 @@
+{
+  "experiment": {
+    "question": "MAPPO와 V-GEPF로 학습된 정책의 스타일을 레이더 차트(총 패스, 골, 패스 성공률, 총 슈팅, 총 점유, 슈팅 성공률)로 미세 비교한다.",
+    "comparison": "MAPPO vs V-GEPF",
+    "evidence_ids": [
+      "p006_b093",
+      "p006_b063",
+      "p006_b064"
+    ],
+    "design": {
+      "anchor_id": "p006_b093",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "MAPPO",
+        "V-GEPF"
+      ],
+      "evaluation_units": [
+        "GRF 11대11 (정책 스타일 지표)"
+      ],
+      "protocol": "동일 학습 설정 하에 학습된 정책을 6개 스타일 차원으로 평가. Figure 4(a) MAPPO, Figure 4(b) V-GEPF."
+    },
+    "result_evidence": [
+      {
+        "label": "정책 스타일 레이더 차트(6개 차원)",
+        "role": "outcome",
+        "pages": [
+          6
+        ]
+      }
+    ],
+    "setup_pages": [
+      5,
+      6
+    ],
+    "visual_pages": [
+      6
+    ],
+    "source_questions": [
+      "MAPPO와 V-GEPF로 학습된 정책의 스타일을 레이더 차트(총 패스, 골, 패스 성공률, 총 슈팅, 총 점유, 슈팅 성공률)로 미세 비교한다."
+    ],
+    "result_pages": [
+      6
+    ],
+    "experiment_id": "E003"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "V-GEPF is superior to MAPPO in all aspects, indicating that V-GEPF leads to a policy that is more aligned with human cognition.",
+        "evidence_ids": [
+          "p006_b063",
+          "p006_b064",
+          "p006_b065",
+          "p006_b066"
+        ],
+        "interpretation": "Figure 4(a) MAPPO and Figure 4(b) V-GEPF radar charts are presented side by side; the authors state V-GEPF is superior in all six style dimensions. The supplied page text does not provide per-dimension numeric values for each condition, so the magnitude of superiority per dimension cannot be verified from text alone.",
+        "result": "Authors claim V-GEPF outperforms MAPPO across all six radar-chart dimensions."
+      }
+    ],
+    "conditions": "MAPPO vs V-GEPF",
+    "evidence_ids": [
+      "p006_b063",
+      "p006_b064",
+      "p006_b065",
+      "p006_b066"
+    ],
+    "experiment_id": "E003",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p006_b063",
+          "p006_b064",
+          "p006_b065",
+          "p006_b066"
+        ],
+        "interpretation": "The radar chart image is supplied but per-axis values for MAPPO and V-GEPF are not legible from the extracted text; only axis tick labels appear, not condition-specific plotted values.",
+        "observation": "Figure 4 contains two radar charts (MAPPO, V-GEPF) with six dimensions, but exact per-condition values are not extractable from supplied text."
+      }
+    ],
+    "key_results": "Figure 4 compares MAPPO and V-GEPF policy styles on six dimensions (Total Passes, Goal, Pass Success Rate, Total Shots, Total Possession, Shot Success Rate). Authors claim V-GEPF is superior to MAPPO in all aspects, indicating greater alignment with human cognition. Exact per-dimension values for each condition are not verifiable from supplied text.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p006_b063",
+          "p006_b064",
+          "p006_b065",
+          "p006_b066"
+        ],
+        "metric": "정책 스타일 레이더 차트 6개 차원(총 패스, 골, 패스 성공률, 총 슈팅, 총 점유, 슈팅 성공률)",
+        "result": "V-GEPF가 모든 측면에서 MAPPO보다 우수하다고 저자가 주장함(인간 인지와의 정합성 높음). 조건별 수치값은 추출된 텍스트에서 확인 불가."
+      }
+    ],
+    "metrics": [
+      "총 패스",
+      "골",
+      "패스 성공률",
+      "총 슈팅",
+      "총 점유",
+      "슈팅 성공률"
+    ],
+    "next_action": {
+      "bbox": [
+        520,
+        60,
+        950,
+        230
+      ],
+      "pages": [
+        6
+      ],
+      "query": "Figure 4 radar charts per-axis values for MAPPO and V-GEPF",
+      "reason": "Figure 4의 두 레이더 차트에서 조건별(MAPPO, V-GEPF) 6개 차원 수치를 읽어내야 함. 이미지 전체가 공급되었으나 텍스트 추출만으로는 축 눈금 외 실제 데이터 값을 확인할 수 없으므로 해당 영역을 확대해 읽는다.",
+      "tool": "zoom"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b008",
+          "p005_b010"
+        ],
+        "name": "benchmark / task",
+        "unit": "",
+        "value": "Google Research Football (GRF) full-field 11 vs 11"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b008"
+        ],
+        "name": "episode max steps",
+        "unit": "steps",
+        "value": "3000"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b008"
+        ],
+        "name": "reward condition",
+        "unit": "",
+        "value": "goal only (sparse reward)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b010"
+        ],
+        "name": "workers",
+        "unit": "",
+        "value": "32"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b010"
+        ],
+        "name": "steps per worker per epoch",
+        "unit": "steps",
+        "value": "3000"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b010"
+        ],
+        "name": "training epochs",
+        "unit": "",
+        "value": "300"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b010"
+        ],
+        "name": "total training steps",
+        "unit": "steps",
+        "value": "approximately 28 million"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b010"
+        ],
+        "name": "skill selection interval",
+        "unit": "epochs",
+        "value": "50"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b010"
+        ],
+        "name": "VLM",
+        "unit": "",
+        "value": "CLIP-RN50"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b010"
+        ],
+        "name": "vLLM",
+        "unit": "",
+        "value": "MiniCPM-Llama3-V2.5"
+      },
+      {
+        "applies_to": "MAPPO",
+        "evidence_ids": [
+          "p005_b010",
+          "p006_b063"
+        ],
+        "name": "algorithm",
+        "unit": "",
+        "value": "MAPPO"
+      },
+      {
+        "applies_to": "V-GEPF",
+        "evidence_ids": [
+          "p005_b010",
+          "p006_b064"
+        ],
+        "name": "algorithm",
+        "unit": "",
+        "value": "MAPPO enhanced by V-GEPF"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b065"
+        ],
+        "name": "figure",
+        "unit": "",
+        "value": "Figure 4: Comparison of policy styles trained with MAPPO and MAPPO enhanced by V-GEPF"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b063",
+          "p006_b064"
+        ],
+        "name": "radar chart dimensions",
+        "unit": "",
+        "value": "Total Passes, Goal, Pass Success Rate, Total Shots, Total Possession, Shot Success Rate"
+      }
+    ],
+    "summary": "MAPPO와 V-GEPF 정책 스타일을 GRF 11대11에서 6개 레이더 차트 차원으로 비교. 저자는 V-GEPF가 모든 측면에서 MAPPO보다 우수하다고 주장하나, 조건별 정확한 수치는 공급된 텍스트에서 확인 불가.",
+    "unresolved": [
+      "Figure 4의 각 축(총 패스, 골, 패스 성공률, 총 슈팅, 총 점유, 슈팅 성공률)에 대한 MAPPO와 V-GEPF의 조건별 수치값이 텍스트에서 추출되지 않음. 이미지 확대 필요."
+    ]
+  },
+  "text_coverage_pages": [
+    5,
+    6
+  ],
+  "image_ids": [
+    "image:page_006"
+  ],
+  "tool_history": []
+}

@@ -1,0 +1,872 @@
+{
+  "experiment": {
+    "question": "구인 요건 및 고용주 특성이 인종 간 콜백 격차에 미치는 차별적 효과",
+    "comparison": "각 구인 요건/고용주 특성 더미 × 아프리카계 미국인 이름 더미 상호작용(행별 별도 probit 회귀)",
+    "evidence_ids": [
+      "p014_b001",
+      "p014_b015",
+      "p015_b004"
+    ],
+    "design": {
+      "anchor_id": "p014_b001",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "Any requirement",
+        "Experience",
+        "Computer skills",
+        "Communication skills",
+        "Organization skills",
+        "Education",
+        "Total number of requirements",
+        "Equal opportunity employer",
+        "Federal contractor",
+        "Log(employment)",
+        "Ownership status",
+        "Fraction African-Americans in employer's zip code"
+      ],
+      "evaluation_units": [
+        "발송 이력서(전체 4,870, 고용주 특성 하위 샘플은 N 다름)",
+        "각 행은 별도 회귀"
+      ],
+      "protocol": "각 행마다 콜백 더미를 아프리카계 미국인 더미, 해당 특성 더미, 두 항의 상호작용으로 회귀, 상호작용 항 계수(인종 간 격차에 대한 한계 효과) 보고, 광고 수준 클러스터링 표준 오차."
+    },
+    "result_evidence": [
+      {
+        "label": "구인 요건: 모든 행의 상호작용 계수가 경제적으로 일관된 패턴 없이 통계적으로 약음(예: 경험 0.011, 컴퓨터 기술 0.000, 교육 -0.031)",
+        "role": "outcome",
+        "pages": [
+          14
+        ]
+      },
+      {
+        "label": "고용주 특성: Equal Opportunity Employer(-0.013), 연방 계약자(-0.035, 경계적 유의), 규모(-0.001, 무의미), 소유권 형태(영리/비영리 등 무의미), 고용주 지역 아프리카계 미국인 비율(0.117, 경계적 유의하나 효과 극히 작음)",
+        "role": "outcome",
+        "pages": [
+          14
+        ]
+      },
+      {
+        "label": "요약: 어떤 요건이나 고용주 특성도 인종 간 콜백 격차를 체계적으로 설명하지 못함",
+        "role": "outcome",
+        "pages": [
+          14,
+          15
+        ]
+      }
+    ],
+    "setup_pages": [
+      14,
+      15
+    ],
+    "visual_pages": [
+      14
+    ],
+    "source_questions": [
+      "구인 요건 및 고용주 특성이 인종 간 콜백 격차에 미치는 차별적 효과"
+    ],
+    "result_pages": [
+      14,
+      15
+    ],
+    "experiment_id": "E006"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "각 행은 별도의 probit 회귀: 콜백 더미를 아프리카계 미국인 이름 더미, 해당 특성 더미, 두 항의 상호작용으로 회귀하고 상호작용 항의 한계 효과를 보고함",
+        "evidence_ids": [
+          "p014_b013",
+          "p014_b015"
+        ],
+        "interpretation": "설계 설명은 표 7 노트와 본문에서 직접 확인됨.",
+        "result": "표 7의 13개 행 각각에 대해 상호작용 항 한계 효과와 클러링 보정 표준 오차가 보고됨."
+      },
+      {
+        "claim": "구인 요건(경험, 컴퓨터 기술, 교육 등)과 인종 간 콜백 격차 사이에 체계적 경제적 패턴이 없으며 모든 추정치가 통계적으로 약함",
+        "evidence_ids": [
+          "p015_b004",
+          "p014_b004"
+        ],
+        "interpretation": "저자 요약과 표 7 수치가 일치함. 경험 0.011(SE 0.013), 컴퓨터 기술 0.000(SE 0.013), 교육 -0.031(SE 0.017) 등은 유의하지 않음.",
+        "result": "요건 행들의 상호작용 계수는 경제적으로 일관된 패턴 없이 통계적으로 약음."
+      },
+      {
+        "claim": "Equal Opportunity Employer와 연방 계약자가 아프리카계 미국인을 더 우대하지 않으며, 연방 계약자는 인종 격차가 더 크게 나타남(경계적 유의)",
+        "evidence_ids": [
+          "p015_b005",
+          "p014_b008"
+        ],
+        "interpretation": "저자 해석은 표 7의 부호 방향(-0.013, -0.035)과 일치하나, Equal Opportunity Employer는 유의하지 않음.",
+        "result": "Equal opportunity employer -0.013(SE 0.012), 연방 계약자 -0.035(SE 0.016, N=3,102)."
+      },
+      {
+        "claim": "고용주 규모(Log(employment))에 따른 차별적 처우 차이는 없음",
+        "evidence_ids": [
+          "p015_b005",
+          "p014_b009"
+        ],
+        "interpretation": "표 7의 -0.001(SE 0.005, N=1,690)은 무의미함.",
+        "result": "규모 -0.001(SE 0.005), 무의미."
+      },
+      {
+        "claim": "소유권 형태(영리/비영리 등)에 따른 인종 격차 차이는 시끄러움(추정 불확실)",
+        "evidence_ids": [
+          "p015_b005",
+          "p014_b010"
+        ],
+        "interpretation": "비영리 0.025(SE 0.042)는 매우 노이즈가 큼. 영리/비상장 0.011(SE 0.019), 상장 -0.025(SE 0.015)도 유의하지 않음.",
+        "result": "소유권 형태 행들 모두 통계적으로 유의하지 않음."
+      },
+      {
+        "claim": "고용주 지역 아프리카계 미국인 비율이 인종 격차에 미치는 효과는 경계적 유의하나 크기가 극히 작음",
+        "evidence_ids": [
+          "p014_b012"
+        ],
+        "interpretation": "표 7의 0.117(SE 0.062, N=1,918)은 경계적 유의이나, 저자 요약(결과 요약)에서는 '효과 극히 작음'으로 서술되어 해석에 유보가 필요함.",
+        "result": "지역 아프리카계 미국인 비율 0.117(SE 0.062)."
+      }
+    ],
+    "conditions": "전체 발송 이력서 샘플(N=4,870)을 기본으로 하되, 고용주 특성 행별로 이용 가능한 관측 수가 다름: 연방 계약자 N=3,102, Log(employment) N=1,690, 소유권 상태 N=2,878, 고용주 지역 아프리카계 미국인 비율 N=1,918. 각 행은 해당 더미(또는 연속 변수)와 아프리카계 미국인 이름 더미, 그리고 이들의 상호작용을 포함하는 별도 probit 회귀이며, 표준 오차는 고용 광고 수준에서 클러링 보정.",
+    "evidence_ids": [
+      "p014_b001",
+      "p014_b013",
+      "p014_b015",
+      "p015_b004"
+    ],
+    "experiment_id": "E006",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p014_b001",
+          "p014_b013"
+        ],
+        "interpretation": "표 7 노트는 표준 오차가 고용 광고 수준에서 클러링 보정됨을 명시하지만, 회귀에 사용된 고정 효과(도시 더미 포함 여부)나 표준 오차 외의 추정 옵션(예: 가중치, 반복 횟수, 수렴 기준)은 명시되지 않음. 본문 각주 38은 도시 더미 포함 또는 도시별 별도 추정, 모든 요건을 하나의 회귀에 포함하는 대안 추정도 유사한 비결과를 보였다고만 언급할 뿐 구체 수치는 제시하지 않음.",
+        "observation": "회귀 추정의 세부 설정(고정 효과 포함 여부, 반복 알고리즘 등)이 누락됨."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p015_b004",
+          "p015_b005",
+          "p014_b012"
+        ],
+        "interpretation": "저자들은 '통계적으로 약함', '체계적 관계 없음'이라고 결론내렸으나, 연방 계약자(-0.035, SE 0.016)와 지역 아프리카계 미국인 비율(0.117, SE 0.062)은 경계적 유의 수준(p<0.1 부근)으로, 무의미하다고 단정하기 어려운 여지가 있음. 특히 지역 비율 계수는 효과 크기 해석이 모호함(저자 본문에서는 '극히 작음'이라고 서술).",
+        "observation": "일부 행에서 경계적 유의 결과가 있어 '전체적으로 무의미'라는 요약과 부분적 긴장이 존재함."
+      },
+      {
+        "category": "unknown",
+        "evidence_ids": [
+          "p014_b001",
+          "p014_b013"
+        ],
+        "interpretation": "표 7에 보고된 N은 샘플 평균/표준편차 계산에 사용된 관측 수인지, 각 probit 회귀에 실제로 사용된 관측 수인지 명확히 구분되지 않음(예: 결측치로 인한 회귀 샘플 축소 여부).",
+        "observation": "각 행별 probit 회귀의 실제 분석 샘플 크기가 불분명함."
+      }
+    ],
+    "key_results": "구인 요건 행들(Any requirement 0.023, Experience 0.011, Computer skills 0.000, Communication skills -0.000, Organization skills 0.028, Education -0.031, Total number 0.002)은 모두 표준 오차 범위 내에 있으며 일관된 경제적 패턴을 보이지 않음. 고용주 특성 행들(Equal opportunity employer -0.013, Federal contractor -0.035, Log(employment) -0.001, 소유권 형태 세 범주 모두 유의하지 않음, Fraction African-Americans in zip code 0.117) 역시 체계적인 설명력을 보이지 않으며, 연방 계약자와 지역 아프리카계 미국인 비율만 경계적 유의성을 보임. 요약: 어떤 요건이나 고용주 특성도 인종 간 콜백 격차를 체계적으로 설명하지 못함.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "metric": "상호작용 항 한계 효과(인종 간 격차에 대한 한계 효과)",
+        "result": "0.023 (SE 0.015), 유의하지 않음"
+      },
+      {
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "metric": "상호작용 항 한계 효과(인종 간 격차에 대한 한계 효과)",
+        "result": "0.011 (SE 0.013), 유의하지 않음"
+      },
+      {
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "metric": "상호작용 항 한계 효과(인종 간 격차에 대한 한계 효과)",
+        "result": "0.000 (SE 0.013), 유의하지 않음"
+      },
+      {
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "metric": "상호작용 항 한계 효과(인종 간 격차에 대한 한계 효과)",
+        "result": "-0.000 (SE 0.015), 유의하지 않음"
+      },
+      {
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "metric": "상호작용 항 한계 효과(인종 간 격차에 대한 한계 효과)",
+        "result": "0.028 (SE 0.029), 유의하지 않음"
+      },
+      {
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "metric": "상호작용 항 한계 효과(인종 간 격차에 대한 한계 효과)",
+        "result": "-0.031 (SE 0.017), 유의하지 않음"
+      },
+      {
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "metric": "상호작용 항 한계 효과(인종 간 격차에 대한 한계 효과)",
+        "result": "0.002 (SE 0.006), 유의하지 않음"
+      },
+      {
+        "evidence_ids": [
+          "p014_b008"
+        ],
+        "metric": "상호작용 항 한계 효과(인종 간 격차에 대한 한계 효과)",
+        "result": "-0.013 (SE 0.012), 유의하지 않음"
+      },
+      {
+        "evidence_ids": [
+          "p014_b008"
+        ],
+        "metric": "상호작용 항 한계 효과(인종 간 격차에 대한 한계 효과)",
+        "result": "-0.035 (SE 0.016), 경계적 유의, N=3,102"
+      },
+      {
+        "evidence_ids": [
+          "p014_b009"
+        ],
+        "metric": "상호작용 항 한계 효과(인종 간 격차에 대한 한계 효과)",
+        "result": "-0.001 (SE 0.005), 유의하지 않음, N=1,690"
+      },
+      {
+        "evidence_ids": [
+          "p014_b010"
+        ],
+        "metric": "상호작용 항 한계 효과(인종 간 격차에 대한 한계 효과)",
+        "result": "0.011 (SE 0.019), 유의하지 않음, N=2,878"
+      },
+      {
+        "evidence_ids": [
+          "p014_b010"
+        ],
+        "metric": "상호작용 항 한계 효과(인종 간 격차에 대한 한계 효과)",
+        "result": "-0.025 (SE 0.015), 유의하지 않음, N=2,878"
+      },
+      {
+        "evidence_ids": [
+          "p014_b010"
+        ],
+        "metric": "상호작용 항 한계 효과(인종 간 격차에 대한 한계 효과)",
+        "result": "0.025 (SE 0.042), 유의하지 않음, N=2,878"
+      },
+      {
+        "evidence_ids": [
+          "p014_b012"
+        ],
+        "metric": "상호작용 항 한계 효과(인종 간 격차에 대한 한계 효과)",
+        "result": "0.117 (SE 0.062), 경계적 유의, N=1,918"
+      }
+    ],
+    "metrics": [
+      "상호작용 항 한계 효과(콜백 확률 변화, 포인트 단위)",
+      "표준 오차(고용 광고 수준 클러링 보정)",
+      "통계적 유의 여부"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        14
+      ],
+      "query": "표 7의 각 행별 probit 회귀에서 사용된 실제 관측 수와 표준 오차 계산 세부 사항(고정 효과 포함 여부 등)을 확인할 수 있는 영역",
+      "reason": "표 7의 N이 샘플 평균 계산용인지 회귀 분석용인지, 그리고 회귀에 도시 더미 등 고정 효과가 포함되었는지 여부가 불분명하여 재현 설정을 완성하기 위해 표 14 전체 이미지를 다시 검토해야 함.",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p014_b013"
+        ],
+        "name": "샘플 범위",
+        "unit": "이력서",
+        "value": "모든 발송 이력서(N=4,870), 단 고용주 특성 행은 이용 가능한 관측 수에 따라 다름"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p014_b013"
+        ],
+        "name": "회귀 모형",
+        "unit": "",
+        "value": "별도 probit 회귀(행별)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p014_b013"
+        ],
+        "name": "종속 변수",
+        "unit": "",
+        "value": "콜백 더미"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p014_b013"
+        ],
+        "name": "기본 설명 변수",
+        "unit": "",
+        "value": "아프리카계 미국인 이름 더미, 해당 구인 요건/고용주 특성 더미, 두 항의 상호작용"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p014_b013"
+        ],
+        "name": "보고 대상",
+        "unit": "",
+        "value": "상호작용 항의 한계 효과(콜백 확률 변화)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p014_b013"
+        ],
+        "name": "표준 오차 클러링 단위",
+        "unit": "",
+        "value": "고용 광고 수준"
+      },
+      {
+        "applies_to": "Any requirement? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "샘플 평균",
+        "unit": "",
+        "value": "0.79"
+      },
+      {
+        "applies_to": "Any requirement? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "표준 편차",
+        "unit": "",
+        "value": "0.41"
+      },
+      {
+        "applies_to": "Any requirement? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "상호작용 항 한계 효과",
+        "unit": "",
+        "value": "0.023"
+      },
+      {
+        "applies_to": "Any requirement? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "표준 오차",
+        "unit": "",
+        "value": "0.015"
+      },
+      {
+        "applies_to": "Experience? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "샘플 평균",
+        "unit": "",
+        "value": "0.44"
+      },
+      {
+        "applies_to": "Experience? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "표준 편차",
+        "unit": "",
+        "value": "0.49"
+      },
+      {
+        "applies_to": "Experience? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "상호작용 항 한계 효과",
+        "unit": "",
+        "value": "0.011"
+      },
+      {
+        "applies_to": "Experience? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "표준 오차",
+        "unit": "",
+        "value": "0.013"
+      },
+      {
+        "applies_to": "Computer skills? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "샘플 평균",
+        "unit": "",
+        "value": "0.44"
+      },
+      {
+        "applies_to": "Computer skills? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "표준 편차",
+        "unit": "",
+        "value": "0.50"
+      },
+      {
+        "applies_to": "Computer skills? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "상호작용 항 한계 효과",
+        "unit": "",
+        "value": "0.000"
+      },
+      {
+        "applies_to": "Computer skills? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "표준 오차",
+        "unit": "",
+        "value": "0.013"
+      },
+      {
+        "applies_to": "Communication skills? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "샘플 평균",
+        "unit": "",
+        "value": "0.12"
+      },
+      {
+        "applies_to": "Communication skills? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "표준 편차",
+        "unit": "",
+        "value": "0.33"
+      },
+      {
+        "applies_to": "Communication skills? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "상호작용 항 한계 효과",
+        "unit": "",
+        "value": "-0.000"
+      },
+      {
+        "applies_to": "Communication skills? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "표준 오차",
+        "unit": "",
+        "value": "0.015"
+      },
+      {
+        "applies_to": "Organization skills? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "샘플 평균",
+        "unit": "",
+        "value": "0.07"
+      },
+      {
+        "applies_to": "Organization skills? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "표준 편차",
+        "unit": "",
+        "value": "0.26"
+      },
+      {
+        "applies_to": "Organization skills? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "상호작용 항 한계 효과",
+        "unit": "",
+        "value": "0.028"
+      },
+      {
+        "applies_to": "Organization skills? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "표준 오차",
+        "unit": "",
+        "value": "0.029"
+      },
+      {
+        "applies_to": "Education? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "샘플 평균",
+        "unit": "",
+        "value": "0.11"
+      },
+      {
+        "applies_to": "Education? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "표준 편차",
+        "unit": "",
+        "value": "0.31"
+      },
+      {
+        "applies_to": "Education? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "상호작용 항 한계 효과",
+        "unit": "",
+        "value": "-0.031"
+      },
+      {
+        "applies_to": "Education? (Y=1)",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "표준 오차",
+        "unit": "",
+        "value": "0.017"
+      },
+      {
+        "applies_to": "Total number of requirements",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "샘플 평균",
+        "unit": "",
+        "value": "1.18"
+      },
+      {
+        "applies_to": "Total number of requirements",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "표준 편차",
+        "unit": "",
+        "value": "0.93"
+      },
+      {
+        "applies_to": "Total number of requirements",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "상호작용 항 한계 효과",
+        "unit": "",
+        "value": "0.002"
+      },
+      {
+        "applies_to": "Total number of requirements",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "표준 오차",
+        "unit": "",
+        "value": "0.006"
+      },
+      {
+        "applies_to": "Equal opportunity employer? (Y=1)",
+        "evidence_ids": [
+          "p014_b008"
+        ],
+        "name": "샘플 평균",
+        "unit": "",
+        "value": "0.29"
+      },
+      {
+        "applies_to": "Equal opportunity employer? (Y=1)",
+        "evidence_ids": [
+          "p014_b008"
+        ],
+        "name": "표준 편차",
+        "unit": "",
+        "value": "0.45"
+      },
+      {
+        "applies_to": "Equal opportunity employer? (Y=1)",
+        "evidence_ids": [
+          "p014_b008"
+        ],
+        "name": "상호작용 항 한계 효과",
+        "unit": "",
+        "value": "-0.013"
+      },
+      {
+        "applies_to": "Equal opportunity employer? (Y=1)",
+        "evidence_ids": [
+          "p014_b008"
+        ],
+        "name": "표준 오차",
+        "unit": "",
+        "value": "0.012"
+      },
+      {
+        "applies_to": "Federal contractor? (Y=1)",
+        "evidence_ids": [
+          "p014_b008"
+        ],
+        "name": "샘플 평균",
+        "unit": "",
+        "value": "0.11"
+      },
+      {
+        "applies_to": "Federal contractor? (Y=1)",
+        "evidence_ids": [
+          "p014_b008"
+        ],
+        "name": "표준 편차",
+        "unit": "",
+        "value": "0.32"
+      },
+      {
+        "applies_to": "Federal contractor? (Y=1)",
+        "evidence_ids": [
+          "p014_b008"
+        ],
+        "name": "관측 수",
+        "unit": "",
+        "value": "3,102"
+      },
+      {
+        "applies_to": "Federal contractor? (Y=1)",
+        "evidence_ids": [
+          "p014_b008"
+        ],
+        "name": "상호작용 항 한계 효과",
+        "unit": "",
+        "value": "-0.035"
+      },
+      {
+        "applies_to": "Federal contractor? (Y=1)",
+        "evidence_ids": [
+          "p014_b008"
+        ],
+        "name": "표준 오차",
+        "unit": "",
+        "value": "0.016"
+      },
+      {
+        "applies_to": "Log(employment)",
+        "evidence_ids": [
+          "p014_b009"
+        ],
+        "name": "샘플 평균",
+        "unit": "",
+        "value": "5.74"
+      },
+      {
+        "applies_to": "Log(employment)",
+        "evidence_ids": [
+          "p014_b009"
+        ],
+        "name": "표준 편차",
+        "unit": "",
+        "value": "1.74"
+      },
+      {
+        "applies_to": "Log(employment)",
+        "evidence_ids": [
+          "p014_b009"
+        ],
+        "name": "관측 수",
+        "unit": "",
+        "value": "1,690"
+      },
+      {
+        "applies_to": "Log(employment)",
+        "evidence_ids": [
+          "p014_b009"
+        ],
+        "name": "상호작용 항 한계 효과",
+        "unit": "",
+        "value": "-0.001"
+      },
+      {
+        "applies_to": "Log(employment)",
+        "evidence_ids": [
+          "p014_b009"
+        ],
+        "name": "표준 오차",
+        "unit": "",
+        "value": "0.005"
+      },
+      {
+        "applies_to": "Ownership status: Privately held",
+        "evidence_ids": [
+          "p014_b010"
+        ],
+        "name": "샘플 평균",
+        "unit": "",
+        "value": "0.74"
+      },
+      {
+        "applies_to": "Ownership status: Privately held",
+        "evidence_ids": [
+          "p014_b010"
+        ],
+        "name": "상호작용 항 한계 효과",
+        "unit": "",
+        "value": "0.011"
+      },
+      {
+        "applies_to": "Ownership status: Privately held",
+        "evidence_ids": [
+          "p014_b010"
+        ],
+        "name": "표준 오차",
+        "unit": "",
+        "value": "0.019"
+      },
+      {
+        "applies_to": "Ownership status: Publicly traded",
+        "evidence_ids": [
+          "p014_b010"
+        ],
+        "name": "샘플 평균",
+        "unit": "",
+        "value": "0.15"
+      },
+      {
+        "applies_to": "Ownership status: Publicly traded",
+        "evidence_ids": [
+          "p014_b010"
+        ],
+        "name": "상호작용 항 한계 효과",
+        "unit": "",
+        "value": "-0.025"
+      },
+      {
+        "applies_to": "Ownership status: Publicly traded",
+        "evidence_ids": [
+          "p014_b010"
+        ],
+        "name": "표준 오차",
+        "unit": "",
+        "value": "0.015"
+      },
+      {
+        "applies_to": "Ownership status: Not-for-profit",
+        "evidence_ids": [
+          "p014_b010"
+        ],
+        "name": "샘플 평균",
+        "unit": "",
+        "value": "0.11"
+      },
+      {
+        "applies_to": "Ownership status: Not-for-profit",
+        "evidence_ids": [
+          "p014_b010"
+        ],
+        "name": "상호작용 항 한계 효과",
+        "unit": "",
+        "value": "0.025"
+      },
+      {
+        "applies_to": "Ownership status: Not-for-profit",
+        "evidence_ids": [
+          "p014_b010"
+        ],
+        "name": "표준 오차",
+        "unit": "",
+        "value": "0.042"
+      },
+      {
+        "applies_to": "Ownership status",
+        "evidence_ids": [
+          "p014_b010"
+        ],
+        "name": "관측 수",
+        "unit": "",
+        "value": "2,878"
+      },
+      {
+        "applies_to": "Fraction African-Americans in employer's zip code",
+        "evidence_ids": [
+          "p014_b012"
+        ],
+        "name": "샘플 평균",
+        "unit": "",
+        "value": "0.08"
+      },
+      {
+        "applies_to": "Fraction African-Americans in employer's zip code",
+        "evidence_ids": [
+          "p014_b012"
+        ],
+        "name": "표준 편차",
+        "unit": "",
+        "value": "0.15"
+      },
+      {
+        "applies_to": "Fraction African-Americans in employer's zip code",
+        "evidence_ids": [
+          "p014_b012"
+        ],
+        "name": "관측 수",
+        "unit": "",
+        "value": "1,918"
+      },
+      {
+        "applies_to": "Fraction African-Americans in employer's zip code",
+        "evidence_ids": [
+          "p014_b012"
+        ],
+        "name": "상호작용 항 한계 효과",
+        "unit": "",
+        "value": "0.117"
+      },
+      {
+        "applies_to": "Fraction African-Americans in employer's zip code",
+        "evidence_ids": [
+          "p014_b012"
+        ],
+        "name": "표준 오차",
+        "unit": "",
+        "value": "0.062"
+      }
+    ],
+    "summary": "표 7의 13개 행 각각에 대해 구인 요건/고용주 특성 더미 × 아프리카계 미국인 이름 더미 상호작용 항의 한계 효과를 별도 probit 회귀로 추정함. 모든 요건 행의 계수는 유의하지 않으며 일관된 패턴이 없음. 고용주 특성 중 연방 계약자(-0.035, SE 0.016)와 지역 아프리카계 미국인 비율(0.117, SE 0.062)만 경계적 유의성을 보이나, 저자는 체계적 설명력이 없다고 결론내림.",
+    "unresolved": [
+      "각 행별 probit 회귀에 실제로 사용된 관측 수(결측치 제거 후)가 표 7의 N과 동일한지 불분명",
+      "회귀에 도시 더미 등 고정 효과가 포함되었는지 여부(각주 38에서만 대안 추정 언급)",
+      "지역 아프리카계 미국인 비율 계수 0.117의 실질적 효과 크기 해석이 모호함(저자는 '극히 작음'이라고 서술)"
+    ]
+  },
+  "text_coverage_pages": [
+    14,
+    15
+  ],
+  "image_ids": [
+    "image:page_014"
+  ],
+  "tool_history": []
+}

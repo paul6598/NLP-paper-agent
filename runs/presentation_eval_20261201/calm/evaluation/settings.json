@@ -1,0 +1,2009 @@
+{
+  "scope": "reported-settings-v1",
+  "annotation_status": "assistant_draft",
+  "end_to_end": {
+    "tp": 2,
+    "fp": 143,
+    "fn": 309,
+    "precision": 0.013793103448275862,
+    "recall": 0.006430868167202572,
+    "f1": 0.008771929824561403
+  },
+  "matched_experiments": {
+    "tp": 2,
+    "fp": 109,
+    "fn": 217,
+    "precision": 0.018018018018018018,
+    "recall": 0.0091324200913242,
+    "f1": 0.012121212121212121
+  },
+  "rows": [
+    {
+      "gold_id": "CALM-E01",
+      "prediction_id": "E003",
+      "status": "finished",
+      "matched": [
+        {
+          "setting_id": "CALM-S022",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b020"
+            ],
+            "name": "Reference motions per model",
+            "unit": "",
+            "value": "40"
+          }
+        },
+        {
+          "setting_id": "CALM-S023",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b020"
+            ],
+            "name": "Generations per reference",
+            "unit": "",
+            "value": "3"
+          }
+        }
+      ],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b020"
+          ],
+          "name": "Rater classification task",
+          "unit": "",
+          "value": "classify generated motion as similar or not to reference"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b020"
+          ],
+          "name": "Textual description source",
+          "unit": "",
+          "value": "Juravsky et al. [2022]"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b020",
+            "p006_b004"
+          ],
+          "name": "Metric",
+          "unit": "%",
+          "value": "percentage of accurate generations"
+        },
+        {
+          "applies_to": "CALM",
+          "evidence_ids": [
+            "p006_b004",
+            "p006_b020"
+          ],
+          "name": "Model",
+          "unit": "",
+          "value": "CALM"
+        },
+        {
+          "applies_to": "ASE",
+          "evidence_ids": [
+            "p006_b004",
+            "p006_b020"
+          ],
+          "name": "Model",
+          "unit": "",
+          "value": "ASE"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "CALM-S001",
+        "CALM-S002",
+        "CALM-S003",
+        "CALM-S004",
+        "CALM-S005",
+        "CALM-S006",
+        "CALM-S007",
+        "CALM-S008",
+        "CALM-S009",
+        "CALM-S010",
+        "CALM-S011",
+        "CALM-S012",
+        "CALM-S013",
+        "CALM-S014",
+        "CALM-S015",
+        "CALM-S016",
+        "CALM-S017",
+        "CALM-S018",
+        "CALM-S019",
+        "CALM-S020",
+        "CALM-S024",
+        "CALM-S025",
+        "CALM-S026",
+        "CALM-S027"
+      ]
+    },
+    {
+      "gold_id": "CALM-E02",
+      "prediction_id": "E010",
+      "status": "recheck_budget_exhausted",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b018"
+          ],
+          "name": "high-level policy training scope",
+          "unit": "",
+          "value": "jointly conditioned on run, walking with a raised shield, and walk crouching"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b019"
+          ],
+          "name": "evaluation style conditioning",
+          "unit": "",
+          "value": "fixed style per episode"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b019"
+          ],
+          "name": "direction variation",
+          "unit": "",
+          "value": "changed at random timesteps"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b019"
+          ],
+          "name": "style success metric",
+          "unit": "",
+          "value": "human raters"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b019"
+          ],
+          "name": "direction metric",
+          "unit": "",
+          "value": "cosine distance between requested and actual movement direction"
+        },
+        {
+          "applies_to": "run",
+          "evidence_ids": [
+            "p007_b007"
+          ],
+          "name": "heading style",
+          "unit": "",
+          "value": "run"
+        },
+        {
+          "applies_to": "walk with shield up",
+          "evidence_ids": [
+            "p007_b008"
+          ],
+          "name": "heading style",
+          "unit": "",
+          "value": "walk, shield up"
+        },
+        {
+          "applies_to": "crouch-walk",
+          "evidence_ids": [
+            "p007_b009"
+          ],
+          "name": "heading style",
+          "unit": "",
+          "value": "crouch-walk"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "CALM-S021",
+        "CALM-S028",
+        "CALM-S029",
+        "CALM-S030",
+        "CALM-S031",
+        "CALM-S032",
+        "CALM-S067",
+        "CALM-S068",
+        "CALM-S069",
+        "CALM-S070",
+        "CALM-S071",
+        "CALM-S072",
+        "CALM-S073",
+        "CALM-S074",
+        "CALM-S075",
+        "CALM-S076",
+        "CALM-S077",
+        "CALM-S078",
+        "CALM-S079",
+        "CALM-S080",
+        "CALM-S081",
+        "CALM-S082",
+        "CALM-S083",
+        "CALM-S084",
+        "CALM-S085",
+        "CALM-S086"
+      ]
+    },
+    {
+      "gold_id": "CALM-E03",
+      "prediction_id": "E009",
+      "status": "recheck_budget_exhausted",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b003"
+          ],
+          "name": "사전 학습된 저수준 컨트롤러 + 고수준 이동 정책 재사용",
+          "unit": "",
+          "value": "추가 학습 없이 재사용"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b003"
+          ],
+          "name": "작업 순서 결정 방식",
+          "unit": "",
+          "value": "FSM(유한 상태 기계) 시퀀싱"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b003"
+          ],
+          "name": "태스크별 보상 재설계",
+          "unit": "",
+          "value": "없음(off)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b003"
+          ],
+          "name": "추가 학습",
+          "unit": "",
+          "value": "없음(zero-shot)"
+        },
+        {
+          "applies_to": "location",
+          "evidence_ids": [
+            "p006_b002",
+            "p008_b003"
+          ],
+          "name": "목표 조건",
+          "unit": "",
+          "value": "목표 위치(깃발 주변 원)에 도달해 머무름"
+        },
+        {
+          "applies_to": "location",
+          "evidence_ids": [
+            "p006_b002"
+          ],
+          "name": "마무리 동작 후보",
+          "unit": "",
+          "value": "stand idle, celebrate(arms-up), crouch idle"
+        },
+        {
+          "applies_to": "strike",
+          "evidence_ids": [
+            "p006_b002",
+            "p008_b003"
+          ],
+          "name": "목표 조건",
+          "unit": "",
+          "value": "대상에 도달해 쓰러뜨림"
+        },
+        {
+          "applies_to": "strike",
+          "evidence_ids": [
+            "p006_b002"
+          ],
+          "name": "마무리 동작 후보",
+          "unit": "",
+          "value": "kick, shield charge, sword swipe"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b003"
+          ],
+          "name": "방향 입력 표현",
+          "unit": "",
+          "value": "캐릭터 로컬 좌표계의 목표 위치 방향 벡터"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b003"
+          ],
+          "name": "근접 시 저수준 정책 입력",
+          "unit": "",
+          "value": "요청 동작에 해당하는 latent 직접 제공"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b006"
+          ],
+          "name": "액션 차원",
+          "unit": "",
+          "value": "31"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b006"
+          ],
+          "name": "인코더/정책/판별자 구조",
+          "unit": "",
+          "value": "인코더 MLP E(M)↦z; 정책과 조건 판별자는 추가 입력 헤드 H(z) 뒤 MLP π(s,H(z))↦a"
+        },
+        {
+          "applies_to": "location",
+          "evidence_ids": [
+            "image:page_007"
+          ],
+          "name": "시연 변형",
+          "unit": "",
+          "value": "(a) Run, then Crouch-idle; (b) Crouch-walk, then Roar"
+        },
+        {
+          "applies_to": "strike",
+          "evidence_ids": [
+            "image:page_007"
+          ],
+          "name": "시연 변형",
+          "unit": "",
+          "value": "(c) Crouch-walk, then Sword-swing left; (d) Run, then Shield-charge; (e) Crouch-walk, then Shield-swipe; (f) Walk, then Kick"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "CALM-S021",
+        "CALM-S033",
+        "CALM-S034",
+        "CALM-S035",
+        "CALM-S036",
+        "CALM-S037",
+        "CALM-S067",
+        "CALM-S068",
+        "CALM-S069",
+        "CALM-S070",
+        "CALM-S071",
+        "CALM-S072",
+        "CALM-S073",
+        "CALM-S074",
+        "CALM-S075",
+        "CALM-S076",
+        "CALM-S077",
+        "CALM-S078",
+        "CALM-S079",
+        "CALM-S080",
+        "CALM-S081",
+        "CALM-S082",
+        "CALM-S083",
+        "CALM-S084",
+        "CALM-S085",
+        "CALM-S086"
+      ]
+    },
+    {
+      "gold_id": "CALM-E04",
+      "prediction_id": "E004",
+      "status": "recheck_budget_exhausted",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b027",
+            "p011_b028",
+            "p011_b029",
+            "p012_b001",
+            "image:page_012"
+          ],
+          "name": "ablation condition",
+          "unit": "",
+          "value": "full CALM"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b027",
+            "p011_b028",
+            "p011_b029",
+            "p012_b001",
+            "image:page_012"
+          ],
+          "name": "ablation condition",
+          "unit": "",
+          "value": "w/o negative samples"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b027",
+            "p011_b028",
+            "p011_b029",
+            "p012_b001",
+            "image:page_012"
+          ],
+          "name": "ablation condition",
+          "unit": "",
+          "value": "w/o negative samples, w/o regularization"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b028",
+            "p012_b001",
+            "image:page_012"
+          ],
+          "name": "removed component",
+          "unit": "",
+          "value": "negative samples from discriminator training"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b028",
+            "p012_b001",
+            "image:page_012"
+          ],
+          "name": "removed component",
+          "unit": "",
+          "value": "latent space regularization term"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b022",
+            "p011_b023",
+            "p012_b001",
+            "image:page_012"
+          ],
+          "name": "reference motions selected for generation evaluation",
+          "unit": "",
+          "value": "40 motions randomly selected from the dataset"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b022",
+            "p011_b023",
+            "p012_b001",
+            "image:page_012"
+          ],
+          "name": "generated motions per reference clip",
+          "unit": "",
+          "value": "3"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b022",
+            "p011_b023",
+            "p012_b001",
+            "image:page_012"
+          ],
+          "name": "initial state sampling",
+          "unit": "",
+          "value": "randomly sampled from the data"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b022",
+            "p011_b023",
+            "p012_b001",
+            "image:page_012"
+          ],
+          "name": "evaluation rater task",
+          "unit": "",
+          "value": "human raters classify each generated motion"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b009",
+            "p011_b010",
+            "p011_b011",
+            "p011_b012",
+            "p011_b013",
+            "p011_b014",
+            "p011_b015",
+            "p011_b016",
+            "p011_b017",
+            "p011_b018",
+            "p011_b019",
+            "p011_b020",
+            "p012_b001",
+            "image:page_012"
+          ],
+          "name": "concentration coefficient formula",
+          "unit": "",
+          "value": "coeff(M) = (sum over Mi,Mj in M of ||E(Mi)-E(Mj)||) / (|M|^2) divided by (sum over Mi in M, Mk in M' of ||E(Mi)-E(Mk)||) / (|M|·|M'|); reported as average over motion files"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p012_b001",
+            "image:page_012"
+          ],
+          "name": "metric direction",
+          "unit": "",
+          "value": "Concentration ↓, Generation ↑, Accuracy ↑"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b027",
+            "p011_b028",
+            "p011_b029",
+            "p012_b001",
+            "image:page_012"
+          ],
+          "name": "evaluation phase",
+          "unit": "",
+          "value": "pre-training phase ablation"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b027",
+            "p011_b028",
+            "p011_b029",
+            "p012_b001",
+            "image:page_012"
+          ],
+          "name": "dataset",
+          "unit": "",
+          "value": "same motion dataset used for pre-training (not further specified in supplied text)"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "CALM-S038",
+        "CALM-S039",
+        "CALM-S040",
+        "CALM-S041",
+        "CALM-S042",
+        "CALM-S043",
+        "CALM-S067",
+        "CALM-S068",
+        "CALM-S069",
+        "CALM-S070",
+        "CALM-S071",
+        "CALM-S072",
+        "CALM-S073",
+        "CALM-S074",
+        "CALM-S075",
+        "CALM-S076",
+        "CALM-S077",
+        "CALM-S078",
+        "CALM-S079",
+        "CALM-S080",
+        "CALM-S081",
+        "CALM-S082",
+        "CALM-S083",
+        "CALM-S084",
+        "CALM-S085",
+        "CALM-S086"
+      ]
+    },
+    {
+      "gold_id": "CALM-E05",
+      "prediction_id": "E005",
+      "status": "recheck_budget_exhausted",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b030",
+            "p012_b004",
+            "p013_b006"
+          ],
+          "name": "실행 모드",
+          "unit": "",
+          "value": "저수준 정책을 단일 장기 에피소드에서 실행"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b006"
+          ],
+          "name": "모션 클립 샘플링 간격",
+          "unit": "초",
+          "value": "3"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b030",
+            "p012_b004",
+            "p013_b006"
+          ],
+          "name": "조건화 대상",
+          "unit": "",
+          "value": "샘플된 모션 클립의 해당 잠재 표현"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b030",
+            "p012_b004"
+          ],
+          "name": "모션 클립 출처",
+          "unit": "",
+          "value": "참조 데이터셋"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b006"
+          ],
+          "name": "에피소드 구성",
+          "unit": "",
+          "value": "단일 장기 에피소드에서 모션을 순차적으로 수행"
+        },
+        {
+          "applies_to": "idle/battle ready",
+          "evidence_ids": [
+            "p013_b001",
+            "p013_b006"
+          ],
+          "name": "시연 기술",
+          "unit": "",
+          "value": "Idle, battle ready"
+        },
+        {
+          "applies_to": "sprint",
+          "evidence_ids": [
+            "p013_b002",
+            "p013_b006"
+          ],
+          "name": "시연 기술",
+          "unit": "",
+          "value": "Sprint"
+        },
+        {
+          "applies_to": "walk slow",
+          "evidence_ids": [
+            "p013_b003",
+            "p013_b006"
+          ],
+          "name": "시연 기술",
+          "unit": "",
+          "value": "Walk slow"
+        },
+        {
+          "applies_to": "bounce walking",
+          "evidence_ids": [
+            "p013_b004",
+            "p013_b006"
+          ],
+          "name": "시연 기술",
+          "unit": "",
+          "value": "Bounce walking"
+        },
+        {
+          "applies_to": "attack combo",
+          "evidence_ids": [
+            "p013_b004",
+            "p013_b006"
+          ],
+          "name": "시연 기술",
+          "unit": "",
+          "value": "Attack combo"
+        },
+        {
+          "applies_to": "shield charge",
+          "evidence_ids": [
+            "p013_b004",
+            "p013_b006"
+          ],
+          "name": "시연 기술",
+          "unit": "",
+          "value": "Shield charge"
+        },
+        {
+          "applies_to": "sword swipe left",
+          "evidence_ids": [
+            "p013_b005",
+            "p013_b006"
+          ],
+          "name": "시연 기술",
+          "unit": "",
+          "value": "Sword swipe left"
+        },
+        {
+          "applies_to": "attack combo",
+          "evidence_ids": [
+            "p013_b005",
+            "p013_b006"
+          ],
+          "name": "시연 기술",
+          "unit": "",
+          "value": "Attack combo"
+        },
+        {
+          "applies_to": "walk backward",
+          "evidence_ids": [
+            "p013_b005",
+            "p013_b006"
+          ],
+          "name": "시연 기술",
+          "unit": "",
+          "value": "Walk backward"
+        },
+        {
+          "applies_to": "kick",
+          "evidence_ids": [
+            "p013_b005",
+            "p013_b006"
+          ],
+          "name": "시연 기술",
+          "unit": "",
+          "value": "Kick"
+        },
+        {
+          "applies_to": "run forward shield raised",
+          "evidence_ids": [
+            "p013_b005",
+            "p013_b006"
+          ],
+          "name": "시연 기술",
+          "unit": "",
+          "value": "Run forward, shield raised"
+        },
+        {
+          "applies_to": "turn left",
+          "evidence_ids": [
+            "p013_b005",
+            "p013_b006"
+          ],
+          "name": "시연 기술",
+          "unit": "",
+          "value": "Turn left"
+        },
+        {
+          "applies_to": "roar hands up",
+          "evidence_ids": [
+            "p013_b005",
+            "p013_b006"
+          ],
+          "name": "시연 기술",
+          "unit": "",
+          "value": "Roar, hands up"
+        },
+        {
+          "applies_to": "crouch idle",
+          "evidence_ids": [
+            "p013_b005",
+            "p013_b006"
+          ],
+          "name": "시연 기술",
+          "unit": "",
+          "value": "Crouch, idle"
+        },
+        {
+          "applies_to": "crouch walk",
+          "evidence_ids": [
+            "p013_b005",
+            "p013_b006"
+          ],
+          "name": "시연 기술",
+          "unit": "",
+          "value": "Crouch, walk"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "CALM-S044",
+        "CALM-S045",
+        "CALM-S046",
+        "CALM-S067",
+        "CALM-S068",
+        "CALM-S069",
+        "CALM-S070",
+        "CALM-S071",
+        "CALM-S072",
+        "CALM-S073",
+        "CALM-S074",
+        "CALM-S075",
+        "CALM-S076",
+        "CALM-S077",
+        "CALM-S078",
+        "CALM-S079",
+        "CALM-S080",
+        "CALM-S081",
+        "CALM-S082",
+        "CALM-S083",
+        "CALM-S084",
+        "CALM-S085",
+        "CALM-S086"
+      ]
+    },
+    {
+      "gold_id": "CALM-E06",
+      "prediction_id": "E008",
+      "status": "recheck_budget_exhausted",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b006"
+          ],
+          "name": "encoder architecture",
+          "unit": "",
+          "value": "standard MLP mapping E(M) ↦ z"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b006"
+          ],
+          "name": "policy input head",
+          "unit": "",
+          "value": "additional input head H(z) for latent parsing, followed by MLP π(s, H(z)) ↦ a"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b006"
+          ],
+          "name": "action dimension",
+          "unit": "",
+          "value": "a∈R31"
+        },
+        {
+          "applies_to": "sprint encoding",
+          "evidence_ids": [
+            "p006_b013"
+          ],
+          "name": "source motion",
+          "unit": "",
+          "value": "sprint"
+        },
+        {
+          "applies_to": "crouching idle encoding",
+          "evidence_ids": [
+            "p006_b013"
+          ],
+          "name": "source motion",
+          "unit": "",
+          "value": "crouching idle"
+        },
+        {
+          "applies_to": "interpolated encodings over time",
+          "evidence_ids": [
+            "p006_b013",
+            "p007_b004"
+          ],
+          "name": "interpolation parameter range",
+          "unit": "",
+          "value": "0.0 to 1.0"
+        },
+        {
+          "applies_to": "interpolated encodings over time",
+          "evidence_ids": [
+            "p006_b013"
+          ],
+          "name": "interpolation method",
+          "unit": "",
+          "value": "linear interpolation between encodings over time"
+        },
+        {
+          "applies_to": "interpolated encodings over time",
+          "evidence_ids": [
+            "p006_b013"
+          ],
+          "name": "conditioning target",
+          "unit": "",
+          "value": "low-level policy conditioned on interpolated latents"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "CALM-S047",
+        "CALM-S048",
+        "CALM-S067",
+        "CALM-S068",
+        "CALM-S069",
+        "CALM-S070",
+        "CALM-S071",
+        "CALM-S072",
+        "CALM-S073",
+        "CALM-S074",
+        "CALM-S075",
+        "CALM-S076",
+        "CALM-S077",
+        "CALM-S078",
+        "CALM-S079",
+        "CALM-S080",
+        "CALM-S081",
+        "CALM-S082",
+        "CALM-S083",
+        "CALM-S084",
+        "CALM-S085",
+        "CALM-S086"
+      ]
+    },
+    {
+      "gold_id": "CALM-E08",
+      "prediction_id": "E007",
+      "status": "recheck_budget_exhausted",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p014_b003"
+          ],
+          "name": "Reference motion dataset categories",
+          "unit": "",
+          "value": "Walking motions, Sword attacks, Shield attacks, Turning motions, Idle motions (roughly 5 categories)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p014_b002",
+            "p014_b003"
+          ],
+          "name": "Number of motions in reference dataset",
+          "unit": "",
+          "value": "approximately 180"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p014_b003"
+          ],
+          "name": "Encoding procedure",
+          "unit": "",
+          "value": "Encode each motion in the reference dataset using each method's respective encoder"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p014_b003"
+          ],
+          "name": "Distance metric",
+          "unit": "",
+          "value": "Average pairwise distance between motion groups"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p014_b003",
+            "image:page_015"
+          ],
+          "name": "Figure 9 color scale meaning",
+          "unit": "",
+          "value": "Darker colors represent higher pairwise-latent-space proximity (lower distance) between the two motion classes"
+        },
+        {
+          "applies_to": "CALM",
+          "evidence_ids": [
+            "image:page_015"
+          ],
+          "name": "CALM colorbar range",
+          "unit": "",
+          "value": "1.00 to 1.25"
+        },
+        {
+          "applies_to": "ASE",
+          "evidence_ids": [
+            "image:page_015"
+          ],
+          "name": "ASE colorbar range",
+          "unit": "",
+          "value": "1.15 to 1.40"
+        },
+        {
+          "applies_to": "CALM",
+          "evidence_ids": [
+            "p014_b004",
+            "image:page_015"
+          ],
+          "name": "t-SNE method",
+          "unit": "",
+          "value": "t-SNE [Van der Maaten and Hinton 2008]"
+        },
+        {
+          "applies_to": "CALM",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "t-SNE labeling scope",
+          "unit": "",
+          "value": "Only a subset of motions labeled for clarity"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p014_b003"
+          ],
+          "name": "Comparison basis",
+          "unit": "",
+          "value": "Diagonal (within-class) distances in Figure 9"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p014_b003"
+          ],
+          "name": "Interpretation of lower diagonal distance",
+          "unit": "",
+          "value": "Stronger semantic meaning – similar motions clustered closely within latent space"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "CALM-S001",
+        "CALM-S002",
+        "CALM-S003",
+        "CALM-S004",
+        "CALM-S005",
+        "CALM-S006",
+        "CALM-S007",
+        "CALM-S008",
+        "CALM-S009",
+        "CALM-S010",
+        "CALM-S011",
+        "CALM-S012",
+        "CALM-S013",
+        "CALM-S014",
+        "CALM-S015",
+        "CALM-S016",
+        "CALM-S017",
+        "CALM-S018",
+        "CALM-S019",
+        "CALM-S020",
+        "CALM-S049",
+        "CALM-S050",
+        "CALM-S051"
+      ]
+    },
+    {
+      "gold_id": "CALM-E09",
+      "prediction_id": "E001",
+      "status": "no_new_evidence",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b006"
+          ],
+          "name": "Encoder architecture",
+          "unit": "",
+          "value": "Standard MLP mapping E(M) ↦ z"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b006"
+          ],
+          "name": "Policy architecture",
+          "unit": "",
+          "value": "MLP π(s, H(z)) ↦ a, a∈R31"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b006"
+          ],
+          "name": "Conditional discriminator architecture",
+          "unit": "",
+          "value": "Additional input head H(z) for latent parsing, followed by MLP"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b017"
+          ],
+          "name": "Diversity latent sampling",
+          "unit": "",
+          "value": "Randomly sampled latents z ~ Z"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b020"
+          ],
+          "name": "Controllability user study references",
+          "unit": "",
+          "value": "40 reference motions"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b020"
+          ],
+          "name": "Controllability generations per reference",
+          "unit": "",
+          "value": "3 generations per reference"
+        },
+        {
+          "applies_to": "CALM",
+          "evidence_ids": [
+            "p006_b004"
+          ],
+          "name": "Encoder quality",
+          "unit": "",
+          "value": "0.23"
+        },
+        {
+          "applies_to": "ASE",
+          "evidence_ids": [
+            "p006_b004"
+          ],
+          "name": "Encoder quality",
+          "unit": "",
+          "value": "0.68"
+        },
+        {
+          "applies_to": "CALM",
+          "evidence_ids": [
+            "p006_b004"
+          ],
+          "name": "Diversity",
+          "unit": "",
+          "value": "19.8±0.1"
+        },
+        {
+          "applies_to": "ASE",
+          "evidence_ids": [
+            "p006_b004"
+          ],
+          "name": "Diversity",
+          "unit": "",
+          "value": "18.6±0.4"
+        },
+        {
+          "applies_to": "CALM",
+          "evidence_ids": [
+            "p006_b004"
+          ],
+          "name": "Controllability",
+          "unit": "%",
+          "value": "78"
+        },
+        {
+          "applies_to": "ASE",
+          "evidence_ids": [
+            "p006_b004"
+          ],
+          "name": "Controllability",
+          "unit": "%",
+          "value": "35"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "CALM-S001",
+        "CALM-S002",
+        "CALM-S003",
+        "CALM-S004",
+        "CALM-S005",
+        "CALM-S006",
+        "CALM-S007",
+        "CALM-S008",
+        "CALM-S009",
+        "CALM-S010",
+        "CALM-S011",
+        "CALM-S012",
+        "CALM-S013",
+        "CALM-S014",
+        "CALM-S015",
+        "CALM-S016",
+        "CALM-S017",
+        "CALM-S018",
+        "CALM-S019",
+        "CALM-S020",
+        "CALM-S052",
+        "CALM-S053",
+        "CALM-S054"
+      ]
+    },
+    {
+      "gold_id": "CALM-E10",
+      "prediction_id": null,
+      "status": "missing_analysis",
+      "matched": [],
+      "false_positive_settings": [],
+      "false_negative_setting_ids": [
+        "CALM-S001",
+        "CALM-S002",
+        "CALM-S003",
+        "CALM-S004",
+        "CALM-S005",
+        "CALM-S006",
+        "CALM-S007",
+        "CALM-S008",
+        "CALM-S009",
+        "CALM-S010",
+        "CALM-S011",
+        "CALM-S012",
+        "CALM-S013",
+        "CALM-S014",
+        "CALM-S015",
+        "CALM-S016",
+        "CALM-S017",
+        "CALM-S018",
+        "CALM-S019",
+        "CALM-S020",
+        "CALM-S055",
+        "CALM-S056",
+        "CALM-S057",
+        "CALM-S058"
+      ]
+    },
+    {
+      "gold_id": "CALM-E11",
+      "prediction_id": "E006",
+      "status": "recheck_budget_exhausted",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "block",
+          "evidence_ids": [
+            "p012_b014",
+            "p012_b015",
+            "p012_b016",
+            "p012_b017"
+          ],
+          "name": "보상 함수",
+          "unit": "",
+          "value": "r_block^t = 1(projectile blocked by shield)"
+        },
+        {
+          "applies_to": "block",
+          "evidence_ids": [
+            "p012_b011",
+            "p012_b012"
+          ],
+          "name": "종료 조건",
+          "unit": "",
+          "value": "투사체가 방패에 맞으면 성공 종료"
+        },
+        {
+          "applies_to": "reach",
+          "evidence_ids": [
+            "p012_b018",
+            "p012_b019",
+            "p012_b020",
+            "p012_b021",
+            "p012_b022",
+            "p012_b023",
+            "p012_b024",
+            "p012_b025",
+            "p012_b026",
+            "p012_b027",
+            "p012_b028",
+            "p012_b029"
+          ],
+          "name": "보상 함수",
+          "unit": "",
+          "value": "r_reach^t = -4||x_sword^t - x*||^2"
+        },
+        {
+          "applies_to": "reach",
+          "evidence_ids": [
+            "p012_b018"
+          ],
+          "name": "종료 조건",
+          "unit": "",
+          "value": "검 끝이 목표 위치 x*에 도달"
+        },
+        {
+          "applies_to": "location",
+          "evidence_ids": [
+            "p012_b029",
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p012_b033",
+            "p012_b034",
+            "p012_b035",
+            "p012_b036",
+            "p012_b037",
+            "p012_b038",
+            "p012_b039",
+            "p012_b040",
+            "p012_b041"
+          ],
+          "name": "보상 함수",
+          "unit": "",
+          "value": "r_location^t = exp(-0.5||x* - x_root^t||^2)"
+        },
+        {
+          "applies_to": "location",
+          "evidence_ids": [
+            "p012_b029"
+          ],
+          "name": "종료 조건",
+          "unit": "",
+          "value": "루트가 목표 위치 x*에 도달"
+        },
+        {
+          "applies_to": "strike",
+          "evidence_ids": [
+            "p012_b003",
+            "p012_b004",
+            "p012_b005",
+            "p012_b006",
+            "p012_b007",
+            "p012_b008",
+            "p012_b009",
+            "p012_b010",
+            "p012_b011",
+            "p012_b012",
+            "p012_b013"
+          ],
+          "name": "보상 함수",
+          "unit": "",
+          "value": "r_strike^t = 1 - u_up · u*"
+        },
+        {
+          "applies_to": "strike",
+          "evidence_ids": [
+            "p012_b011"
+          ],
+          "name": "종료 조건",
+          "unit": "",
+          "value": "검 이외의 요소로 대상을 터치하면 환경 종료"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p012_b012",
+            "p012_b013"
+          ],
+          "name": "스타일 컨디셔닝",
+          "unit": "",
+          "value": "사용 안 함"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p012_b012",
+            "p012_b013"
+          ],
+          "name": "고수준 정책 학습 방식",
+          "unit": "",
+          "value": "저수준 정책을 직접 제어하며 태스크별 목적 함수 최적화"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b007",
+            "p013_b008",
+            "p013_b009"
+          ],
+          "name": "평가 단위",
+          "unit": "task episodes",
+          "value": "태스크 에피소드"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b007",
+            "p013_b008",
+            "p013_b009"
+          ],
+          "name": "결과 제시 방식",
+          "unit": "",
+          "value": "Figure 8 정성적 시연 이미지 (a) Block, (b) Reach, (c) Location, (d) Strike"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p012_b012"
+          ],
+          "name": "참조 그림",
+          "unit": "",
+          "value": "Figure 8"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p012_b010"
+          ],
+          "name": "부록 섹션",
+          "unit": "",
+          "value": "E.3 Downstream tasks"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p012_b014",
+            "p012_b015",
+            "p012_b016",
+            "p012_b017"
+          ],
+          "name": "태스크 설명",
+          "unit": "",
+          "value": "투사체가 에이전트에게 던져지고 방패로 차단해야 함"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p012_b018",
+            "p012_b019"
+          ],
+          "name": "태스크 설명",
+          "unit": "",
+          "value": "검 끝을 지정된 x* 위치로 가져가야 함"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p012_b029",
+            "p012_b030"
+          ],
+          "name": "태스크 설명",
+          "unit": "",
+          "value": "캐릭터가 목표 위치 x*에 도달해야 함"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p012_b042",
+            "p012_b013"
+          ],
+          "name": "태스크 설명",
+          "unit": "",
+          "value": "대상을 검으로 타격해야 함"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "CALM-S021",
+        "CALM-S059",
+        "CALM-S060",
+        "CALM-S061",
+        "CALM-S067",
+        "CALM-S068",
+        "CALM-S069",
+        "CALM-S070",
+        "CALM-S071",
+        "CALM-S072",
+        "CALM-S073",
+        "CALM-S074",
+        "CALM-S075",
+        "CALM-S076",
+        "CALM-S077",
+        "CALM-S078",
+        "CALM-S079",
+        "CALM-S080",
+        "CALM-S081",
+        "CALM-S082",
+        "CALM-S083",
+        "CALM-S084",
+        "CALM-S085",
+        "CALM-S086"
+      ]
+    },
+    {
+      "gold_id": "CALM-E12",
+      "prediction_id": null,
+      "status": "missing_analysis",
+      "matched": [],
+      "false_positive_settings": [],
+      "false_negative_setting_ids": [
+        "CALM-S021",
+        "CALM-S062",
+        "CALM-S063",
+        "CALM-S067",
+        "CALM-S068",
+        "CALM-S069",
+        "CALM-S070",
+        "CALM-S071",
+        "CALM-S072",
+        "CALM-S073",
+        "CALM-S074",
+        "CALM-S075",
+        "CALM-S076",
+        "CALM-S077",
+        "CALM-S078",
+        "CALM-S079",
+        "CALM-S080",
+        "CALM-S081",
+        "CALM-S082",
+        "CALM-S083",
+        "CALM-S084",
+        "CALM-S085",
+        "CALM-S086"
+      ]
+    },
+    {
+      "gold_id": "CALM-E13",
+      "prediction_id": null,
+      "status": "missing_analysis",
+      "matched": [],
+      "false_positive_settings": [],
+      "false_negative_setting_ids": [
+        "CALM-S021",
+        "CALM-S064",
+        "CALM-S067",
+        "CALM-S068",
+        "CALM-S069",
+        "CALM-S070",
+        "CALM-S071",
+        "CALM-S072",
+        "CALM-S073",
+        "CALM-S074",
+        "CALM-S075",
+        "CALM-S076",
+        "CALM-S077",
+        "CALM-S078",
+        "CALM-S079",
+        "CALM-S080",
+        "CALM-S081",
+        "CALM-S082",
+        "CALM-S083",
+        "CALM-S084",
+        "CALM-S085",
+        "CALM-S086"
+      ]
+    },
+    {
+      "gold_id": "CALM-E14",
+      "prediction_id": null,
+      "status": "missing_analysis",
+      "matched": [],
+      "false_positive_settings": [],
+      "false_negative_setting_ids": [
+        "CALM-S021",
+        "CALM-S065",
+        "CALM-S066",
+        "CALM-S067",
+        "CALM-S068",
+        "CALM-S069",
+        "CALM-S070",
+        "CALM-S071",
+        "CALM-S072",
+        "CALM-S073",
+        "CALM-S074",
+        "CALM-S075",
+        "CALM-S076",
+        "CALM-S077",
+        "CALM-S078",
+        "CALM-S079",
+        "CALM-S080",
+        "CALM-S081",
+        "CALM-S082",
+        "CALM-S083",
+        "CALM-S084",
+        "CALM-S085",
+        "CALM-S086"
+      ]
+    },
+    {
+      "gold_id": null,
+      "prediction_id": "E002",
+      "status": "recheck_budget_exhausted",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b006",
+            "p007_b000"
+          ],
+          "name": "Encoder architecture",
+          "unit": "",
+          "value": "standard MLP mapping E(M) ↦ z"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b006",
+            "p007_b000"
+          ],
+          "name": "Policy and conditional discriminator input head",
+          "unit": "",
+          "value": "additional input head H(z) for latent parsing, followed by MLP π(s, H(z)) ↦ a"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b006",
+            "p007_b000"
+          ],
+          "name": "Action dimension",
+          "unit": "",
+          "value": "a ∈ R^31"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b018",
+            "p006_b019",
+            "p007_b000"
+          ],
+          "name": "Heading styles",
+          "unit": "",
+          "value": "run, walking with raised shield, walk crouching (jointly learned)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b018",
+            "p006_b019",
+            "p007_b000"
+          ],
+          "name": "Heading evaluation protocol",
+          "unit": "",
+          "value": "high-level policy conditioned on fixed style; direction changed at random timesteps"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b018",
+            "p006_b019",
+            "p007_b000"
+          ],
+          "name": "Heading style metric",
+          "unit": "",
+          "value": "success in generating requested style, measured using human raters"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b018",
+            "p006_b019",
+            "p007_b000"
+          ],
+          "name": "Heading direction metric",
+          "unit": "",
+          "value": "cosine distance between requested and actual movement direction"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b008",
+            "p007_b000"
+          ],
+          "name": "Zero-shot task composition",
+          "unit": "",
+          "value": "FSM without further training"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b008",
+            "p007_b000"
+          ],
+          "name": "Location finishing motions",
+          "unit": "",
+          "value": "stand idle (♂), celebrate arms-up (·), crouch idle (l)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b008",
+            "p007_b000"
+          ],
+          "name": "Strike finishing motions",
+          "unit": "",
+          "value": "kick (ê), shield charge (æ), sword swipe (s)"
+        },
+        {
+          "applies_to": "run",
+          "evidence_ids": [
+            "p006_b003",
+            "p007_b000"
+          ],
+          "name": "Heading style success",
+          "unit": "",
+          "value": "1"
+        },
+        {
+          "applies_to": "run",
+          "evidence_ids": [
+            "p006_b003",
+            "p007_b000"
+          ],
+          "name": "Heading direction score",
+          "unit": "",
+          "value": "0.92"
+        },
+        {
+          "applies_to": "run",
+          "evidence_ids": [
+            "p006_b003",
+            "p007_b000"
+          ],
+          "name": "Location score — stand idle",
+          "unit": "",
+          "value": "0.98"
+        },
+        {
+          "applies_to": "run",
+          "evidence_ids": [
+            "p006_b003",
+            "p007_b000"
+          ],
+          "name": "Location score — celebrate arms-up",
+          "unit": "",
+          "value": "0.99"
+        },
+        {
+          "applies_to": "run",
+          "evidence_ids": [
+            "p006_b003",
+            "p007_b000"
+          ],
+          "name": "Location score — crouch idle",
+          "unit": "",
+          "value": "0.96"
+        },
+        {
+          "applies_to": "run",
+          "evidence_ids": [
+            "p006_b003",
+            "p007_b000"
+          ],
+          "name": "Strike score — kick",
+          "unit": "",
+          "value": "0.96"
+        },
+        {
+          "applies_to": "run",
+          "evidence_ids": [
+            "p006_b003",
+            "p007_b000"
+          ],
+          "name": "Strike score — shield charge",
+          "unit": "",
+          "value": "1"
+        },
+        {
+          "applies_to": "run",
+          "evidence_ids": [
+            "p006_b003",
+            "p007_b000"
+          ],
+          "name": "Strike score — sword swipe",
+          "unit": "",
+          "value": "0.99"
+        },
+        {
+          "applies_to": "walk",
+          "evidence_ids": [
+            "p006_b005",
+            "p007_b000"
+          ],
+          "name": "Heading style success",
+          "unit": "",
+          "value": "0.81"
+        },
+        {
+          "applies_to": "walk",
+          "evidence_ids": [
+            "p006_b005",
+            "p007_b000"
+          ],
+          "name": "Heading direction score",
+          "unit": "",
+          "value": "0.92"
+        },
+        {
+          "applies_to": "walk",
+          "evidence_ids": [
+            "p006_b005",
+            "p007_b000"
+          ],
+          "name": "Location score — stand idle",
+          "unit": "",
+          "value": "0.99"
+        },
+        {
+          "applies_to": "walk",
+          "evidence_ids": [
+            "p006_b005",
+            "p007_b000"
+          ],
+          "name": "Location score — celebrate arms-up",
+          "unit": "",
+          "value": "1"
+        },
+        {
+          "applies_to": "walk",
+          "evidence_ids": [
+            "p006_b005",
+            "p007_b000"
+          ],
+          "name": "Location score — crouch idle",
+          "unit": "",
+          "value": "0.97"
+        },
+        {
+          "applies_to": "walk",
+          "evidence_ids": [
+            "p006_b005",
+            "p007_b000"
+          ],
+          "name": "Strike score — kick",
+          "unit": "",
+          "value": "0.98"
+        },
+        {
+          "applies_to": "walk",
+          "evidence_ids": [
+            "p006_b005",
+            "p007_b000"
+          ],
+          "name": "Strike score — shield charge",
+          "unit": "",
+          "value": "1"
+        },
+        {
+          "applies_to": "walk",
+          "evidence_ids": [
+            "p006_b005",
+            "p007_b000"
+          ],
+          "name": "Strike score — sword swipe",
+          "unit": "",
+          "value": "0.96"
+        },
+        {
+          "applies_to": "crouch-walk",
+          "evidence_ids": [
+            "p006_b008",
+            "p007_b000"
+          ],
+          "name": "Heading style success",
+          "unit": "",
+          "value": "0.94"
+        },
+        {
+          "applies_to": "crouch-walk",
+          "evidence_ids": [
+            "p006_b008",
+            "p007_b000"
+          ],
+          "name": "Heading direction score",
+          "unit": "",
+          "value": "0.91"
+        },
+        {
+          "applies_to": "crouch-walk",
+          "evidence_ids": [
+            "p006_b008",
+            "p007_b000"
+          ],
+          "name": "Location score — stand idle",
+          "unit": "",
+          "value": "0.98"
+        },
+        {
+          "applies_to": "crouch-walk",
+          "evidence_ids": [
+            "p006_b008",
+            "p007_b000"
+          ],
+          "name": "Location score — celebrate arms-up",
+          "unit": "",
+          "value": "0.99"
+        },
+        {
+          "applies_to": "crouch-walk",
+          "evidence_ids": [
+            "p006_b008",
+            "p007_b000"
+          ],
+          "name": "Location score — crouch idle",
+          "unit": "",
+          "value": "0.97"
+        },
+        {
+          "applies_to": "crouch-walk",
+          "evidence_ids": [
+            "p006_b008",
+            "p007_b000"
+          ],
+          "name": "Strike score — kick",
+          "unit": "",
+          "value": "0.99"
+        },
+        {
+          "applies_to": "crouch-walk",
+          "evidence_ids": [
+            "p006_b008",
+            "p007_b000"
+          ],
+          "name": "Strike score — shield charge",
+          "unit": "",
+          "value": "1"
+        },
+        {
+          "applies_to": "crouch-walk",
+          "evidence_ids": [
+            "p006_b008",
+            "p007_b000"
+          ],
+          "name": "Strike score — sword swipe",
+          "unit": "",
+          "value": "0.99"
+        }
+      ],
+      "false_negative_setting_ids": []
+    }
+  ],
+  "paper_id": "calm",
+  "scorecard_sha256": "1eaa37f64a8121278bbfe5928fa21f6cafe3a3eb974010edbc395391348bb5bb",
+  "discovery": {
+    "paper_id": "calm",
+    "status": "development_draft",
+    "metric_scope": "experiment_discovery_one_to_one",
+    "tp": 9,
+    "fp": 1,
+    "fn": 4,
+    "precision": 0.9,
+    "recall": 0.6923076923076923,
+    "f1": 0.782608695652174,
+    "matches": [
+      {
+        "prediction_id": "E001",
+        "gold_id": "CALM-E09"
+      },
+      {
+        "prediction_id": "E003",
+        "gold_id": "CALM-E01"
+      },
+      {
+        "prediction_id": "E004",
+        "gold_id": "CALM-E04"
+      },
+      {
+        "prediction_id": "E005",
+        "gold_id": "CALM-E05"
+      },
+      {
+        "prediction_id": "E006",
+        "gold_id": "CALM-E11"
+      },
+      {
+        "prediction_id": "E007",
+        "gold_id": "CALM-E08"
+      },
+      {
+        "prediction_id": "E008",
+        "gold_id": "CALM-E06"
+      },
+      {
+        "prediction_id": "E009",
+        "gold_id": "CALM-E03"
+      },
+      {
+        "prediction_id": "E010",
+        "gold_id": "CALM-E02"
+      }
+    ],
+    "false_positive_ids": [
+      "E002"
+    ],
+    "false_negative_ids": [
+      "CALM-E10",
+      "CALM-E12",
+      "CALM-E13",
+      "CALM-E14"
+    ],
+    "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+    "reference_sha256": "cfccb7f18e0c5abea11d89dc86742611c8ff73175093c36dc3c8feb3694f45e5",
+    "prediction_sha256": "33dde56f832b423e62b5d4b698ff54c1db6405488a0c6382f13518bdda72a8d7",
+    "pdf_sha256": "913d4ccaceda14a2ca39f7e080e679d948225894f5721aed8d3115551d78d285",
+    "alignment_sha256": "cd8072346c2647198941f2cd2e9cc44d12d7e163e445659810eb30c50af169cc"
+  }
+}

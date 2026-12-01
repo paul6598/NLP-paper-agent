@@ -1,0 +1,4703 @@
+{
+  "paper_id": "rare",
+  "inventory": {
+    "paper_summary": "RARe (Risk-Aware Repetition) replaces greedy terminal bootstrapping in open-loop action repetition with expected skip evaluation under a skip-evaluation policy πe. Empirical comparisons span six grid worlds and four continuous-control environments, plus ablations, non-stationary grid conditions, a TAAC loop-type comparison, and dummy-environment timing benchmarks.",
+    "experiments": [
+      {
+        "question": "Does expected skip evaluation improve reward AUC, risk per step, and risk-aware optimal decisions versus fixed-frequency and open-loop baselines on grid worlds?",
+        "comparison": "RARe-sh and RARe-se vs DDQN, TempoRL, UTE on six grid environments (Cliff, Bridge, ZigZag, RCliff, RBridge, RZigZag)",
+        "evidence_ids": [
+          "p007_b044",
+          "p006_b040",
+          "p007_b000",
+          "p007_b007",
+          "p008_b000"
+        ],
+        "design": {
+          "anchor_id": "p007_b044",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "DDQN",
+            "TempoRL",
+            "UTE",
+            "RARe-sh",
+            "RARe-se"
+          ],
+          "evaluation_units": [
+            "20 random seeds per method per environment",
+            "post-warm-up evaluation checkpoints"
+          ],
+          "protocol": "Train each method on each grid environment for its budget (Table 7); evaluate without exploration every 1% of training over all start–goal cases; summarize with interquartile mean and 95% bootstrap CI; RARe-sh uses behavior ϵ for πe, RARe-se uses independent πe schedule (Table 7)."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 1 normalized reward AUC on grid environments",
+            "role": "outcome",
+            "pages": [
+              7
+            ]
+          },
+          {
+            "label": "Table 2 risk per step on grid environments",
+            "role": "outcome",
+            "pages": [
+              7
+            ]
+          },
+          {
+            "label": "Table 3 RODR on grid environments",
+            "role": "outcome",
+            "pages": [
+              8
+            ]
+          },
+          {
+            "label": "Figures 4–6 learning curves (reward, risk per step, RODR)",
+            "role": "supporting_view",
+            "pages": [
+              25,
+              26
+            ]
+          }
+        ],
+        "setup_pages": [
+          6,
+          7,
+          16,
+          19,
+          20
+        ],
+        "visual_pages": [
+          7,
+          8
+        ],
+        "source_questions": [
+          "Does expected skip evaluation improve reward AUC, risk per step, and risk-aware optimal decisions versus fixed-frequency and open-loop baselines on grid worlds?"
+        ],
+        "result_pages": [
+          7,
+          8,
+          25,
+          26
+        ],
+        "experiment_id": "E001"
+      },
+      {
+        "question": "Does expected skip evaluation improve reward AUC versus fixed-frequency, open-loop, and closed-loop baselines on continuous-control and Safe RL tasks?",
+        "comparison": "RARe-sh and RARe-se vs DDPG, TAAC, TempoRL, UTE on four continuous environments (MountainCar, PointMaze, Goal, Button)",
+        "evidence_ids": [
+          "p008_b016",
+          "p006_b040",
+          "p008_b007"
+        ],
+        "design": {
+          "anchor_id": "p008_b016",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "DDPG",
+            "TAAC",
+            "TempoRL",
+            "UTE",
+            "RARe-sh",
+            "RARe-se"
+          ],
+          "evaluation_units": [
+            "20 random seeds per method per environment (HalfCheetah uses 3, not in this table)",
+            "post-warm-up evaluation checkpoints"
+          ],
+          "protocol": "Train each method on each continuous environment for its budget (Table 8); evaluate without exploration at the schedule in Table 8; normalize scores using Table 15 references; summarize with IQM and 95% bootstrap CI; scalarized reward ˜R = wr·R − wc·C for Goal/Button."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 4 normalized reward AUC on continuous environments",
+            "role": "outcome",
+            "pages": [
+              8
+            ]
+          },
+          {
+            "label": "Figure 7 normalized reward learning curves",
+            "role": "supporting_view",
+            "pages": [
+              27
+            ]
+          }
+        ],
+        "setup_pages": [
+          8,
+          17,
+          19,
+          20
+        ],
+        "visual_pages": [
+          8
+        ],
+        "source_questions": [
+          "Does expected skip evaluation improve reward AUC versus fixed-frequency, open-loop, and closed-loop baselines on continuous-control and Safe RL tasks?"
+        ],
+        "result_pages": [
+          8,
+          27
+        ],
+        "experiment_id": "E002"
+      },
+      {
+        "question": "Does the separate evaluation critic or the expected skip backup explain RARe's gains, and is expected skip evaluation distinct from Expected SARSA on the action critic?",
+        "comparison": "TD-backup ablation arms on grid environments: shared vs separate critic × greedy vs expected action backup × greedy vs expected skip backup",
+        "evidence_ids": [
+          "p009_b007",
+          "p009_b000",
+          "p022_b000"
+        ],
+        "design": {
+          "anchor_id": "p009_b007",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "Shared E/G",
+            "Shared E/E",
+            "TempoRL (Shared G/G)",
+            "RARe-sh (Shared G/E)",
+            "Separate E/G",
+            "Separate E/E",
+            "Separate G/G",
+            "RARe-se (Separate G/E)"
+          ],
+          "evaluation_units": [
+            "20 random seeds per arm per grid environment",
+            "same budgets as Table 7"
+          ],
+          "protocol": "Run each ablation arm with the budget of its matching RARe variant (Table 7); only the backup rule changes; Expected SARSA uses behavior ϵ; expected skip backups use the matching RARe variant's πe; report normalized AUC."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 5 TD-backup ablation normalized AUC on grid environments",
+            "role": "outcome",
+            "pages": [
+              9
+            ]
+          },
+          {
+            "label": "Table 10 arm definitions",
+            "role": "supporting_view",
+            "pages": [
+              22
+            ]
+          }
+        ],
+        "setup_pages": [
+          9,
+          21,
+          22
+        ],
+        "visual_pages": [
+          9
+        ],
+        "source_questions": [
+          "Does the separate evaluation critic or the expected skip backup explain RARe's gains, and is expected skip evaluation distinct from Expected SARSA on the action critic?"
+        ],
+        "result_pages": [
+          9,
+          22
+        ],
+        "experiment_id": "E003"
+      },
+      {
+        "question": "Does expected skip evaluation remain useful under non-stationary grid dynamics compared to UTE?",
+        "comparison": "RARe-sh and RARe-se vs UTE on six non-stationary grid conditions (WindShift, Random, Episodic, and shift-count sweep 1/3/5)",
+        "evidence_ids": [
+          "p026_b046",
+          "p027_b023",
+          "p027_b025"
+        ],
+        "design": {
+          "anchor_id": "p026_b046",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "UTE",
+            "RARe-sh",
+            "RARe-se"
+          ],
+          "evaluation_units": [
+            "20 seeds for WindShift/Random/Episodic; 10 seeds for shift-count sweep",
+            "post-change steps 20k–40k"
+          ],
+          "protocol": "Train on hazard-free windy 10×10 grids with gust probability changes; evaluate post-change AUC of 1 − length/max steps over steps 20k–40k; IQM with 95% bootstrap CI; hidden width 64, J=6, 40k training steps."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 17 post-change AUC on non-stationary grids",
+            "role": "outcome",
+            "pages": [
+              27
+            ]
+          },
+          {
+            "label": "Table 6 non-stationary grid conditions",
+            "role": "supporting_view",
+            "pages": [
+              17
+            ]
+          }
+        ],
+        "setup_pages": [
+          17,
+          26,
+          27
+        ],
+        "visual_pages": [
+          27
+        ],
+        "source_questions": [
+          "Does expected skip evaluation remain useful under non-stationary grid dynamics compared to UTE?"
+        ],
+        "result_pages": [
+          17,
+          27
+        ],
+        "experiment_id": "E004"
+      },
+      {
+        "question": "How do open-loop RARe-se and closed-loop TAAC compare in reward AUC across action dimensions (Pendulum vs HalfCheetah)?",
+        "comparison": "RARe-se vs TAAC on Pendulum (action dim 1, 17K steps) and HalfCheetah (action dim 6, 3M steps)",
+        "evidence_ids": [
+          "p026_b044",
+          "p027_b019"
+        ],
+        "design": {
+          "anchor_id": "p026_b044",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "TAAC (closed-loop)",
+            "RARe-se (open-loop)"
+          ],
+          "evaluation_units": [
+            "Pendulum: 20 seeds with 95% bootstrap CI; HalfCheetah: 3 seeds with seed range"
+          ],
+          "protocol": "Train TAAC and RARe-se on Pendulum and HalfCheetah with their respective budgets (Table 8); report normalized reward AUC; note tasks differ in action dimension and budget so loop type is not isolated."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 16 normalized reward AUC of TAAC vs RARe-se",
+            "role": "outcome",
+            "pages": [
+              27
+            ]
+          }
+        ],
+        "setup_pages": [
+          18,
+          19,
+          26,
+          27
+        ],
+        "visual_pages": [
+          27
+        ],
+        "source_questions": [
+          "How do open-loop RARe-se and closed-loop TAAC compare in reward AUC across action dimensions (Pendulum vs HalfCheetah)?"
+        ],
+        "result_pages": [
+          27
+        ],
+        "experiment_id": "E005"
+      },
+      {
+        "question": "What is the training and inference computational cost of each method on dummy data?",
+        "comparison": "Dummy-environment timing benchmark: DDQN, TempoRL, UTE, RARe-sh, RARe-se (discrete; RBridge sizes) and DDPG, TAAC, TempoRL, UTE, RARe-sh, RARe-se (continuous; Goal sizes)",
+        "evidence_ids": [
+          "p022_b007",
+          "p023_b004",
+          "p024_b000"
+        ],
+        "design": {
+          "anchor_id": "p022_b007",
+          "separate_comparison": "discrete vs continuous dummy environment",
+          "varied_conditions": [
+            "DDQN",
+            "TempoRL",
+            "UTE",
+            "RARe-sh",
+            "RARe-se"
+          ],
+          "evaluation_units": [
+            "5 seeds per method",
+            "one RTX A6000 GPU, jobs run one at a time"
+          ],
+          "protocol": "Run the actual training loop on a dummy environment returning random observations/rewards, keeping network and batch sizes of the RBridge (discrete) and Goal (continuous) runs; measure training time per interaction step after warm-up (action selection, replay writes, all updates, excluding compilation) and inference time for one frozen policy decision at batch size 1 in a compiled loop (excluding ~90 µs host dispatch)."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 13 discrete method cost on dummy data (RBridge sizes)",
+            "role": "outcome",
+            "pages": [
+              23
+            ]
+          },
+          {
+            "label": "Table 14 continuous method cost on dummy data (Goal sizes)",
+            "role": "outcome",
+            "pages": [
+              24
+            ]
+          }
+        ],
+        "setup_pages": [
+          20,
+          22
+        ],
+        "visual_pages": [
+          23,
+          24
+        ],
+        "source_questions": [
+          "What is the training and inference computational cost of each method on dummy data?"
+        ],
+        "result_pages": [
+          23,
+          24
+        ],
+        "experiment_id": "E006"
+      },
+      {
+        "question": "How many parameters do the methods use at inference and during training?",
+        "comparison": "Parameter count comparison: DDQN, TempoRL, UTE, RARe-sh, RARe-se on grid and continuous environments",
+        "evidence_ids": [
+          "p021_b011",
+          "p022_b004",
+          "p023_b000"
+        ],
+        "design": {
+          "anchor_id": "p021_b011",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "DDQN",
+            "TempoRL",
+            "UTE",
+            "RARe-sh",
+            "RARe-se"
+          ],
+          "evaluation_units": [
+            "network parameter counts (no training runs)"
+          ],
+          "protocol": "Count inference parameters (action network + skip network + TAAC critic where applicable) and training parameters (online + target critics, RARe-se evaluation critic, excluding optimizer states); Tables 11 and 12."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 11 parameters on discrete environments",
+            "role": "outcome",
+            "pages": [
+              22
+            ]
+          },
+          {
+            "label": "Table 12 parameters on continuous environments",
+            "role": "outcome",
+            "pages": [
+              23
+            ]
+          }
+        ],
+        "setup_pages": [
+          21,
+          22,
+          23
+        ],
+        "visual_pages": [
+          22,
+          23
+        ],
+        "source_questions": [
+          "How many parameters do the methods use at inference and during training?"
+        ],
+        "result_pages": [
+          22,
+          23
+        ],
+        "experiment_id": "E007"
+      },
+      {
+        "question": "What are the reference scores (random and expert) used for normalized AUC normalization?",
+        "comparison": "Reference score specification (not an empirical run; static reference values)",
+        "evidence_ids": [
+          "p022_b008",
+          "p024_b003"
+        ],
+        "design": {
+          "anchor_id": "p022_b008",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "CliffWalking",
+            "Bridge",
+            "ZigZag",
+            "RCliffWalking",
+            "RBridge",
+            "RZigZag",
+            "MountainCar",
+            "PointMaze",
+            "Goal",
+            "Button",
+            "Pendulum",
+            "HalfCheetah"
+          ],
+          "evaluation_units": [
+            "fixed reference scores per environment"
+          ],
+          "protocol": "Specify floor/random and expert reference scores per environment (Table 15); expert is a reference, not an upper bound; HalfCheetah expert is final score of a Brax PPO reference."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 15 reference scores of normalized AUC",
+            "role": "outcome",
+            "pages": [
+              24
+            ]
+          }
+        ],
+        "setup_pages": [
+          22,
+          24
+        ],
+        "visual_pages": [
+          24
+        ],
+        "source_questions": [
+          "What are the reference scores (random and expert) used for normalized AUC normalization?"
+        ],
+        "result_pages": [
+          24
+        ],
+        "experiment_id": "E008"
+      }
+    ],
+    "limitations": [
+      "Table 5 ablation arms share runs within each arm but the paper does not explicitly state whether the E/G and E/E shared arms use identical seeds to TempoRL/RARe-sh; treated as separate arms per Table 10. The HalfCheetah TAAC vs RARe-se comparison (Table 16) does not isolate loop type due to differing action dimensions and budgets, as noted in the paper. Computational cost tables (13, 14) use dummy data and are independent of the main training runs. No human studies or trained evaluator comparisons are present in the paper."
+    ],
+    "unattached_supporting_evidence": []
+  },
+  "experiments": [
+    {
+      "experiment": {
+        "question": "Does expected skip evaluation improve reward AUC, risk per step, and risk-aware optimal decisions versus fixed-frequency and open-loop baselines on grid worlds?",
+        "comparison": "RARe-sh and RARe-se vs DDQN, TempoRL, UTE on six grid environments (Cliff, Bridge, ZigZag, RCliff, RBridge, RZigZag)",
+        "evidence_ids": [
+          "p007_b044",
+          "p006_b040",
+          "p007_b000",
+          "p007_b007",
+          "p008_b000"
+        ],
+        "design": {
+          "anchor_id": "p007_b044",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "DDQN",
+            "TempoRL",
+            "UTE",
+            "RARe-sh",
+            "RARe-se"
+          ],
+          "evaluation_units": [
+            "20 random seeds per method per environment",
+            "post-warm-up evaluation checkpoints"
+          ],
+          "protocol": "Train each method on each grid environment for its budget (Table 7); evaluate without exploration every 1% of training over all start–goal cases; summarize with interquartile mean and 95% bootstrap CI; RARe-sh uses behavior ϵ for πe, RARe-se uses independent πe schedule (Table 7)."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 1 normalized reward AUC on grid environments",
+            "role": "outcome",
+            "pages": [
+              7
+            ]
+          },
+          {
+            "label": "Table 2 risk per step on grid environments",
+            "role": "outcome",
+            "pages": [
+              7
+            ]
+          },
+          {
+            "label": "Table 3 RODR on grid environments",
+            "role": "outcome",
+            "pages": [
+              8
+            ]
+          },
+          {
+            "label": "Figures 4–6 learning curves (reward, risk per step, RODR)",
+            "role": "supporting_view",
+            "pages": [
+              25,
+              26
+            ]
+          }
+        ],
+        "setup_pages": [
+          6,
+          7,
+          16,
+          19,
+          20
+        ],
+        "visual_pages": [
+          7,
+          8
+        ],
+        "source_questions": [
+          "Does expected skip evaluation improve reward AUC, risk per step, and risk-aware optimal decisions versus fixed-frequency and open-loop baselines on grid worlds?"
+        ],
+        "result_pages": [
+          7,
+          8,
+          25,
+          26
+        ],
+        "experiment_id": "E001"
+      },
+      "status": "finished",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "RARe variants achieve highest normalized AUC in all six grid environments",
+            "evidence_ids": [
+              "p007_b000",
+              "p007_b044"
+            ],
+            "interpretation": "Table 1 shows RARe-se or RARe-sh has the highest mean AUC in every column (Cliff, Bridge, ZigZag, RCliff, RBridge, RZigZag). Text in p007_b044 confirms this statement.",
+            "result": "RARe-se highest on Cliff (.705), ZigZag (.685), RBridge (.495), RZigZag (.369); RARe-sh highest on Bridge (.766), RCliff (.763)."
+          },
+          {
+            "claim": "Both RARe variants incur lower Risk per step and achieve higher RODR than TempoRL and UTE in all six environments, with paired 95% CI excluding zero in every comparison",
+            "evidence_ids": [
+              "p007_b007",
+              "p008_b000",
+              "p008_b015"
+            ],
+            "interpretation": "Tables 2 and 3 show RARe-sh and RARe-se values are consistently lower (risk) and higher (RODR) than TempoRL and UTE across all six columns. Text in p008_b015 explicitly states the CI exclusion claim.",
+            "result": "Risk per step: RARe-sh/RARe-se lower than TempoRL/UTE in all 6 envs. RODR: RARe-sh/RARe-se higher than TempoRL/UTE in all 6 envs."
+          },
+          {
+            "claim": "RARe-se raises normalized AUC of TempoRL from .397 to .495 on RBridge, reduces Risk per step from 7.64 to 6.50, and more than doubles RODR from .149 to .357",
+            "evidence_ids": [
+              "p007_b000",
+              "p007_b007",
+              "p008_b000",
+              "p008_b015"
+            ],
+            "interpretation": "Specific numeric comparison cited in text p008_b015 matches values in Tables 1, 2, 3.",
+            "result": "Confirmed by Table values."
+          },
+          {
+            "claim": "On CliffWalking, RARe-se matches the reward of TempoRL while reducing Risk per step from 3.70 to 2.97 and raising RODR from .291 to .411",
+            "evidence_ids": [
+              "p007_b000",
+              "p007_b007",
+              "p008_b000",
+              "p008_b015"
+            ],
+            "interpretation": "Text p008_b015 cites these values; Tables confirm RARe-se AUC .705 vs TempoRL .699 (close), Risk 2.97 vs 3.70, RODR .411 vs .291.",
+            "result": "Confirmed by Table values."
+          }
+        ],
+        "conditions": "Six grid environments: Cliff, Bridge, ZigZag (standard); RCliff, RBridge, RZigZag (randomized). Methods: DDQN, TempoRL, UTE, RARe-sh, RARe-se.",
+        "evidence_ids": [
+          "p007_b000",
+          "p007_b007",
+          "p008_b000",
+          "p007_b044",
+          "p008_b015"
+        ],
+        "experiment_id": "E001",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p007_b000",
+              "p007_b007",
+              "p008_b000"
+            ],
+            "interpretation": "Tables report IQM with 95% bootstrap CI but do not explicitly mark which pairwise comparisons are statistically significant in the table cells themselves; significance claims are made in the text (p007_b044, p008_b015).",
+            "observation": "Table cells show mean[CI] but no significance stars or markers."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p007_b044",
+              "p008_b015"
+            ],
+            "interpretation": "Results are specific to grid worlds with known dynamics where exact Qπ is available for risk computation; continuous control results are separate.",
+            "observation": "Risk and RODR metrics require known dynamics and exact Qπ, limiting direct applicability to unknown environments."
+          }
+        ],
+        "key_results": "RARe variants (RARe-sh, RARe-se) achieve the highest normalized reward AUC in all six grid environments compared to DDQN, TempoRL, and UTE. Both RARe variants also achieve lower risk per step and higher RODR than TempoRL and UTE in all six environments, with the text claiming paired 95% CIs exclude zero in every comparison. On RBridge, RARe-se significantly improves AUC (.397→.495), risk (7.64→6.50), and RODR (.149→.357) over TempoRL. On CliffWalking, RARe-se matches TempoRL reward while reducing risk (3.70→2.97) and improving RODR (.291→.411).",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p007_b000"
+            ],
+            "metric": "Normalized reward AUC",
+            "result": "Cliff: DDQN .522, TempoRL .699, UTE .696, RARe-sh .685, RARe-se .705. Bridge: DDQN .064, TempoRL .753, UTE .645, RARe-sh .766, RARe-se .760. ZigZag: DDQN .499, TempoRL .636, UTE .567, RARe-sh .630, RARe-se .685. RCliff: DDQN .452, TempoRL .730, UTE .739, RARe-sh .763, RARe-se .740. RBridge: DDQN .095, TempoRL .397, UTE .322, RARe-sh .474, RARe-se .495. RZigZag: DDQN .169, TempoRL .295, UTE .261, RARe-sh .318, RARe-se .369."
+          },
+          {
+            "evidence_ids": [
+              "p007_b007"
+            ],
+            "metric": "Risk per step",
+            "result": "Cliff: TempoRL 3.70, UTE 4.35, RARe-sh 2.80, RARe-se 2.97. Bridge: TempoRL 2.73, UTE 3.04, RARe-sh 1.94, RARe-se 1.73. ZigZag: TempoRL 2.61, UTE 3.36, RARe-sh 1.95, RARe-se 2.14. RCliff: TempoRL 4.82, UTE 5.31, RARe-sh 3.22, RARe-se 3.99. RBridge: TempoRL 7.64, UTE 7.75, RARe-sh 6.34, RARe-se 6.50. RZigZag: TempoRL 5.61, UTE 6.15, RARe-sh 5.30, RARe-se 5.12."
+          },
+          {
+            "evidence_ids": [
+              "p008_b000"
+            ],
+            "metric": "RODR",
+            "result": "Cliff: DDQN .122, TempoRL .291, UTE .236, RARe-sh .375, RARe-se .411. Bridge: DDQN .028, TempoRL .287, UTE .219, RARe-sh .339, RARe-se .424. ZigZag: DDQN .157, TempoRL .328, UTE .248, RARe-sh .398, RARe-se .440. RCliff: DDQN .124, TempoRL .329, UTE .285, RARe-sh .460, RARe-se .443. RBridge: DDQN .031, TempoRL .149, UTE .127, RARe-sh .229, RARe-se .357. RZigZag: DDQN .062, TempoRL .135, UTE .103, RARe-sh .175, RARe-se .175."
+          }
+        ],
+        "metrics": [
+          "Normalized reward AUC",
+          "Risk per step",
+          "RODR"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [],
+          "query": "",
+          "reason": "All evidence for the grid world experiment (Tables 1-3, settings Tables 7-9, protocol text) has been extracted and analyzed from the supplied pages. No further tool calls are needed.",
+          "tool": "finish"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b041",
+              "p006_b044",
+              "p007_b044"
+            ],
+            "name": "Random seeds",
+            "unit": "",
+            "value": "20"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b041",
+              "p007_b044"
+            ],
+            "name": "Summary statistic",
+            "unit": "",
+            "value": "interquartile mean (IQM) with 95% bootstrap confidence intervals"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b044",
+              "p007_b044"
+            ],
+            "name": "Evaluation checkpoints",
+            "unit": "",
+            "value": "every 1% of training over post-warm-up period"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p007_b044"
+            ],
+            "name": "Evaluation policy",
+            "unit": "",
+            "value": "without exploration"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p007_b044"
+            ],
+            "name": "Evaluation cases",
+            "unit": "",
+            "value": "all start–goal cases"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p016_b024"
+            ],
+            "name": "Grid size",
+            "unit": "",
+            "value": "8 × 12"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p016_b024"
+            ],
+            "name": "Actions",
+            "unit": "",
+            "value": "4"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p016_b024"
+            ],
+            "name": "Episode limit",
+            "unit": "steps",
+            "value": "100"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p016_b024"
+            ],
+            "name": "Step reward",
+            "unit": "",
+            "value": "-1"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p016_b024"
+            ],
+            "name": "Hazard reward",
+            "unit": "",
+            "value": "-100"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p016_b024"
+            ],
+            "name": "Maximum skip J",
+            "unit": "",
+            "value": "6"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b002"
+            ],
+            "name": "Optimizer",
+            "unit": "",
+            "value": "Adam"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b002"
+            ],
+            "name": "Learning rate",
+            "unit": "",
+            "value": "1 × 10−3"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b002"
+            ],
+            "name": "Batch size",
+            "unit": "",
+            "value": "64"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b002"
+            ],
+            "name": "Discount γ",
+            "unit": "",
+            "value": "0.99"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b002"
+            ],
+            "name": "Polyak τ",
+            "unit": "",
+            "value": "0.005"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b002"
+            ],
+            "name": "Hidden layers",
+            "unit": "",
+            "value": "2"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b002"
+            ],
+            "name": "Hidden width",
+            "unit": "",
+            "value": "64"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b002"
+            ],
+            "name": "Critic loss",
+            "unit": "",
+            "value": "Huber"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b003"
+            ],
+            "name": "Behavior exploration decay",
+            "unit": "",
+            "value": "ϵ: 1→0 linearly over remaining training steps after warm-up"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b009"
+            ],
+            "name": "Warm-up behavior",
+            "unit": "",
+            "value": "actions and skip lengths sampled uniformly"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b010"
+            ],
+            "name": "Skip network hidden width",
+            "unit": "",
+            "value": "64"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b010"
+            ],
+            "name": "Skip replay",
+            "unit": "",
+            "value": "shared across open-loop methods; stores contiguous sub-segments"
+          },
+          {
+            "applies_to": "Cliff",
+            "evidence_ids": [
+              "p019_b001",
+              "p020_b002"
+            ],
+            "name": "Training steps",
+            "unit": "",
+            "value": "15,000"
+          },
+          {
+            "applies_to": "Cliff",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Warm-up steps",
+            "unit": "",
+            "value": "2,000"
+          },
+          {
+            "applies_to": "Cliff",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Replay size",
+            "unit": "",
+            "value": "15,000"
+          },
+          {
+            "applies_to": "Cliff",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Skip replay size",
+            "unit": "",
+            "value": "45,000"
+          },
+          {
+            "applies_to": "Cliff",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Cases",
+            "unit": "",
+            "value": "1"
+          },
+          {
+            "applies_to": "Cliff",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "ϵ of πe (RARe-se)",
+            "unit": "",
+            "value": ".2→.01 (first half)"
+          },
+          {
+            "applies_to": "Bridge",
+            "evidence_ids": [
+              "p019_b001",
+              "p020_b002"
+            ],
+            "name": "Training steps",
+            "unit": "",
+            "value": "40,000"
+          },
+          {
+            "applies_to": "Bridge",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Warm-up steps",
+            "unit": "",
+            "value": "3,000"
+          },
+          {
+            "applies_to": "Bridge",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Replay size",
+            "unit": "",
+            "value": "40,000"
+          },
+          {
+            "applies_to": "Bridge",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Skip replay size",
+            "unit": "",
+            "value": "120,000"
+          },
+          {
+            "applies_to": "Bridge",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Cases",
+            "unit": "",
+            "value": "1"
+          },
+          {
+            "applies_to": "Bridge",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "ϵ of πe (RARe-se)",
+            "unit": "",
+            "value": ".2→.01"
+          },
+          {
+            "applies_to": "ZigZag",
+            "evidence_ids": [
+              "p019_b001",
+              "p020_b002"
+            ],
+            "name": "Training steps",
+            "unit": "",
+            "value": "50,000"
+          },
+          {
+            "applies_to": "ZigZag",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Warm-up steps",
+            "unit": "",
+            "value": "3,000"
+          },
+          {
+            "applies_to": "ZigZag",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Replay size",
+            "unit": "",
+            "value": "50,000"
+          },
+          {
+            "applies_to": "ZigZag",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Skip replay size",
+            "unit": "",
+            "value": "150,000"
+          },
+          {
+            "applies_to": "ZigZag",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Cases",
+            "unit": "",
+            "value": "1"
+          },
+          {
+            "applies_to": "ZigZag",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "ϵ of πe (RARe-se)",
+            "unit": "",
+            "value": ".3→.01 (first half)"
+          },
+          {
+            "applies_to": "RCliffWalking",
+            "evidence_ids": [
+              "p019_b001",
+              "p020_b002"
+            ],
+            "name": "Training steps",
+            "unit": "",
+            "value": "50,000"
+          },
+          {
+            "applies_to": "RCliffWalking",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Warm-up steps",
+            "unit": "",
+            "value": "2,000"
+          },
+          {
+            "applies_to": "RCliffWalking",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Replay size",
+            "unit": "",
+            "value": "50,000"
+          },
+          {
+            "applies_to": "RCliffWalking",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Skip replay size",
+            "unit": "",
+            "value": "150,000"
+          },
+          {
+            "applies_to": "RCliffWalking",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Cases",
+            "unit": "",
+            "value": "16"
+          },
+          {
+            "applies_to": "RCliffWalking",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "ϵ of πe (RARe-se)",
+            "unit": "",
+            "value": ".1→.01"
+          },
+          {
+            "applies_to": "RBridge",
+            "evidence_ids": [
+              "p019_b001",
+              "p020_b002"
+            ],
+            "name": "Training steps",
+            "unit": "",
+            "value": "150,000"
+          },
+          {
+            "applies_to": "RBridge",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Warm-up steps",
+            "unit": "",
+            "value": "3,000"
+          },
+          {
+            "applies_to": "RBridge",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Replay size",
+            "unit": "",
+            "value": "100,000"
+          },
+          {
+            "applies_to": "RBridge",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Skip replay size",
+            "unit": "",
+            "value": "300,000"
+          },
+          {
+            "applies_to": "RBridge",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Cases",
+            "unit": "",
+            "value": "256"
+          },
+          {
+            "applies_to": "RBridge",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "ϵ of πe (RARe-se)",
+            "unit": "",
+            "value": ".2→.01"
+          },
+          {
+            "applies_to": "RZigZag",
+            "evidence_ids": [
+              "p019_b001",
+              "p020_b002"
+            ],
+            "name": "Training steps",
+            "unit": "",
+            "value": "200,000"
+          },
+          {
+            "applies_to": "RZigZag",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Warm-up steps",
+            "unit": "",
+            "value": "3,000"
+          },
+          {
+            "applies_to": "RZigZag",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Replay size",
+            "unit": "",
+            "value": "100,000"
+          },
+          {
+            "applies_to": "RZigZag",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Skip replay size",
+            "unit": "",
+            "value": "300,000"
+          },
+          {
+            "applies_to": "RZigZag",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "Cases",
+            "unit": "",
+            "value": "256"
+          },
+          {
+            "applies_to": "RZigZag",
+            "evidence_ids": [
+              "p019_b001"
+            ],
+            "name": "ϵ of πe (RARe-se)",
+            "unit": "",
+            "value": ".2→.01"
+          },
+          {
+            "applies_to": "RARe-sh",
+            "evidence_ids": [
+              "p006_b039",
+              "p019_b001",
+              "p020_b005"
+            ],
+            "name": "πe policy",
+            "unit": "",
+            "value": "behavior ϵ (matches behavior exploration level)"
+          },
+          {
+            "applies_to": "RARe-se",
+            "evidence_ids": [
+              "p006_b039",
+              "p019_b001",
+              "p020_b005"
+            ],
+            "name": "πe policy",
+            "unit": "",
+            "value": "independent schedule (Table 7)"
+          },
+          {
+            "applies_to": "DDQN",
+            "evidence_ids": [
+              "p007_b000",
+              "p020_b004"
+            ],
+            "name": "Loop model",
+            "unit": "",
+            "value": "✗ (fixed-frequency)"
+          },
+          {
+            "applies_to": "TempoRL",
+            "evidence_ids": [
+              "p007_b000",
+              "p020_b004"
+            ],
+            "name": "Loop model",
+            "unit": "",
+            "value": "OPEN"
+          },
+          {
+            "applies_to": "UTE",
+            "evidence_ids": [
+              "p007_b000",
+              "p020_b004"
+            ],
+            "name": "Loop model",
+            "unit": "",
+            "value": "OPEN"
+          },
+          {
+            "applies_to": "RARe-sh",
+            "evidence_ids": [
+              "p007_b000",
+              "p020_b005"
+            ],
+            "name": "Loop model",
+            "unit": "",
+            "value": "OPEN"
+          },
+          {
+            "applies_to": "RARe-se",
+            "evidence_ids": [
+              "p007_b000",
+              "p020_b005"
+            ],
+            "name": "Loop model",
+            "unit": "",
+            "value": "OPEN"
+          },
+          {
+            "applies_to": "UTE",
+            "evidence_ids": [
+              "p020_b005"
+            ],
+            "name": "Skip networks",
+            "unit": "",
+            "value": "10"
+          },
+          {
+            "applies_to": "UTE",
+            "evidence_ids": [
+              "p020_b005"
+            ],
+            "name": "Bootstrap mask probability",
+            "unit": "",
+            "value": "0.5"
+          },
+          {
+            "applies_to": "UTE",
+            "evidence_ids": [
+              "p020_b005"
+            ],
+            "name": "λ",
+            "unit": "",
+            "value": "-1.5"
+          },
+          {
+            "applies_to": "UTE",
+            "evidence_ids": [
+              "p020_b005"
+            ],
+            "name": "UCB",
+            "unit": "",
+            "value": "over 9 values"
+          },
+          {
+            "applies_to": "RARe-se",
+            "evidence_ids": [
+              "p020_b006"
+            ],
+            "name": "Evaluation critic",
+            "unit": "",
+            "value": "added; same architecture and learning rate as base critic; used only to build training targets"
+          },
+          {
+            "applies_to": "RARe-sh",
+            "evidence_ids": [
+              "p020_b012"
+            ],
+            "name": "Evaluation critic",
+            "unit": "",
+            "value": "none; uses base critic"
+          }
+        ],
+        "summary": "The experiment compares RARe-sh and RARe-se against DDQN, TempoRL, and UTE on six grid worlds. RARe variants achieve the highest normalized reward AUC in all six environments. Both RARe variants show lower risk per step and higher RODR than TempoRL and UTE in all six environments, with the text claiming statistical significance (paired 95% CI excludes zero) for every comparison. Specific improvements are highlighted on RBridge and CliffWalking.",
+        "unresolved": []
+      },
+      "text_coverage_pages": [
+        6,
+        7,
+        8,
+        16,
+        19,
+        20,
+        25,
+        26
+      ],
+      "image_ids": [
+        "image:page_007",
+        "image:page_008"
+      ],
+      "tool_history": [
+        {
+          "step": "E001_step_0",
+          "excluded_unsourced_findings": 2
+        }
+      ]
+    },
+    {
+      "experiment": {
+        "question": "Does expected skip evaluation improve reward AUC versus fixed-frequency, open-loop, and closed-loop baselines on continuous-control and Safe RL tasks?",
+        "comparison": "RARe-sh and RARe-se vs DDPG, TAAC, TempoRL, UTE on four continuous environments (MountainCar, PointMaze, Goal, Button)",
+        "evidence_ids": [
+          "p008_b016",
+          "p006_b040",
+          "p008_b007"
+        ],
+        "design": {
+          "anchor_id": "p008_b016",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "DDPG",
+            "TAAC",
+            "TempoRL",
+            "UTE",
+            "RARe-sh",
+            "RARe-se"
+          ],
+          "evaluation_units": [
+            "20 random seeds per method per environment (HalfCheetah uses 3, not in this table)",
+            "post-warm-up evaluation checkpoints"
+          ],
+          "protocol": "Train each method on each continuous environment for its budget (Table 8); evaluate without exploration at the schedule in Table 8; normalize scores using Table 15 references; summarize with IQM and 95% bootstrap CI; scalarized reward ˜R = wr·R − wc·C for Goal/Button."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 4 normalized reward AUC on continuous environments",
+            "role": "outcome",
+            "pages": [
+              8
+            ]
+          },
+          {
+            "label": "Figure 7 normalized reward learning curves",
+            "role": "supporting_view",
+            "pages": [
+              27
+            ]
+          }
+        ],
+        "setup_pages": [
+          8,
+          17,
+          19,
+          20
+        ],
+        "visual_pages": [
+          8
+        ],
+        "source_questions": [
+          "Does expected skip evaluation improve reward AUC versus fixed-frequency, open-loop, and closed-loop baselines on continuous-control and Safe RL tasks?"
+        ],
+        "result_pages": [
+          8,
+          27
+        ],
+        "experiment_id": "E002"
+      },
+      "status": "recheck_budget_exhausted",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "Expected skip evaluation (RARe-sh and RARe-se) improves normalized reward AUC versus fixed-frequency, open-loop, and closed-loop baselines on continuous-control and Safe RL tasks.",
+            "evidence_ids": [
+              "p008_b007",
+              "p008_b017",
+              "p008_b018"
+            ],
+            "interpretation": "Table 4 shows RARe-se highest in all four environments; RARe-sh is second-highest on MountainCar, PointMaze, Goal, and Button. Both RARe variants significantly exceed DDPG and TAAC on Goal/Button and separate from DDPG/TAAC more consistently than TempoRL/UTE. RARe-se is not significantly worse than any baseline and is above RARe-sh on all four tasks (not significant). RARe-se and TempoRL are effectively tied on MountainCar, so the improvement over open-loop baselines is not uniform across every environment.",
+            "result": "RARe-se AUC: MountainCar .675[.649,.703], PointMaze .687[.566,.750], Goal .685[.523,.793], Button .656[.540,.754]. RARe-sh AUC: MountainCar .664[.626,.694], PointMaze .642[.557,.697], Goal .596[.481,.740], Button .597[.529,.681]. Baselines: DDPG .017/.511/.298/.386; TAAC .523/.604/.401/.327; TempoRL .674/.613/.588/.545; UTE .632/.607/.567/.636 (order: MountainCar, PointMaze, Goal, Button)."
+          },
+          {
+            "claim": "Scalarized reward ˜R = wr·R − wc·C is used for Goal/Button Safe RL tasks.",
+            "evidence_ids": [
+              "p008_b018",
+              "p019_b007",
+              "p019_b008",
+              "p019_b009"
+            ],
+            "interpretation": "Method choice confirmed in text; wr=10.0 both, wc=1×10⁻¹ Goal, wc=5×10⁻² Button. This is a setting, not an outcome.",
+            "result": "wr=10.0; wc=0.1 (Goal), wc=0.05 (Button)."
+          },
+          {
+            "claim": "All main results computed over 20 random seeds with IQM and 95% bootstrap CI.",
+            "evidence_ids": [
+              "p006_b040",
+              "p006_b041",
+              "p008_b017"
+            ],
+            "interpretation": "Evaluation protocol stated in Section 5 and reflected in Table 4 CI brackets.",
+            "result": "20 seeds per method per environment; IQM with 95% bootstrap CI."
+          }
+        ],
+        "conditions": "Four continuous environments: MountainCar, PointMaze (continuous control); Goal, Button (Safe RL). Methods: DDPG (fixed-frequency), TAAC (closed-loop), TempoRL (open-loop), UTE (open-loop), RARe-sh (open-loop, expected skip with base critic), RARe-se (open-loop, expected skip with evaluation critic).",
+        "evidence_ids": [
+          "p008_b007",
+          "p008_b017",
+          "p008_b018",
+          "p008_b019",
+          "p006_b040",
+          "p006_b041",
+          "p019_b007",
+          "p019_b008",
+          "p019_b009"
+        ],
+        "experiment_id": "E002",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p008_b007"
+            ],
+            "interpretation": "Table 4 reports IQM with 95% bootstrap CI but does not report p-values or exact paired-test statistics; significance claims in the text are qualitative (CI excludes zero / includes zero).",
+            "observation": "No explicit p-values or paired-test statistics are given for the continuous-environment comparisons."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p008_b017",
+              "p008_b018"
+            ],
+            "interpretation": "RARe-se and TempoRL are effectively tied on MountainCar, so expected skip evaluation does not improve over every open-loop baseline in every environment; the advantage is clearer on PointMaze, Goal, and Button.",
+            "observation": "MountainCar: RARe-se .675[.649,.703] vs TempoRL .674[.638,.696] — effectively tied per text."
+          },
+          {
+            "category": "unknown",
+            "evidence_ids": [
+              "p008_b007"
+            ],
+            "interpretation": "The figure on page 27 (Figure 7) is referenced as a supporting view but its exact per-checkpoint values are not legible from the supplied text; only Table 4 numeric AUC values are usable.",
+            "observation": "Figure 7 learning curves are present as an image but no numeric per-checkpoint data is extractable from supplied text."
+          }
+        ],
+        "key_results": "RARe-se achieves the highest normalized reward AUC in all four environments (MountainCar .675[.649,.703], PointMaze .687[.566,.750], Goal .685[.523,.793], Button .656[.540,.754]). RARe-sh is close behind on all four (.664[.626,.694], .642[.557,.697], .596[.481,.740], .597[.529,.681]). Both RARe variants significantly exceed DDPG and TAAC on Goal and Button; on PointMaze both RARe variants significantly exceed DDPG while TempoRL/UTE/TAAC CIs against DDPG include zero. On MountainCar, RARe-se and TempoRL are effectively tied. Across all four environments, both RARe variants separate from DDPG and TAAC more consistently than TempoRL and UTE, and neither RARe variant is significantly worse than any baseline. RARe-se scores above RARe-sh on all four tasks, though not significantly.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p008_b007",
+              "p008_b017"
+            ],
+            "metric": "Normalized reward AUC",
+            "result": "DDPG .017[.017, .017]; RARe-se .675[.649, .703]; RARe-sh .664[.626, .694]; TempoRL .674[.638, .696]; UTE .632[.564, .669]; TAAC .523[.258, .673]. RARe-se highest; RARe-se and TempoRL effectively tied per text; DDPG near random baseline; RARe variants and TempoRL/UTE make progress under same budget."
+          },
+          {
+            "evidence_ids": [
+              "p008_b007",
+              "p008_b017"
+            ],
+            "metric": "Normalized reward AUC",
+            "result": "DDPG .511[.382, .602]; RARe-se .687[.566, .750]; RARe-sh .642[.557, .697]; TempoRL .613[.567, .681]; UTE .607[.533, .658]; TAAC .604[.538, .660]. Both RARe variants significantly exceed DDPG; paired 95% CIs of TempoRL, UTE, TAAC against DDPG include zero."
+          },
+          {
+            "evidence_ids": [
+              "p008_b007",
+              "p008_b018"
+            ],
+            "metric": "Scalarized normalized reward AUC (˜R = wr·R − wc·C)",
+            "result": "Goal: DDPG .298[.190, .456]; TAAC .401[.249, .545]; TempoRL .588[.427, .742]; UTE .567[.431, .733]; RARe-sh .596[.481, .740]; RARe-se .685[.523, .793]. Both RARe variants significantly exceed DDPG and TAAC; RARe-se highest."
+          },
+          {
+            "evidence_ids": [
+              "p008_b007",
+              "p008_b018"
+            ],
+            "metric": "Scalarized normalized reward AUC (˜R = wr·R − wc·C)",
+            "result": "Button: DDPG .386[.312, .492]; TAAC .327[.260, .400]; TempoRL .545[.471, .611]; UTE .636[.576, .705]; RARe-sh .597[.529, .681]; RARe-se .656[.540, .754]. Both RARe variants significantly exceed DDPG and TAAC; TempoRL and UTE significantly exceed TAAC only on Button; RARe-se highest."
+          }
+        ],
+        "metrics": [
+          "Normalized reward AUC (IQM with 95% bootstrap CI) over post-warm-up evaluation checkpoints; scalarized reward ˜R = wr·R − wc·C for Goal/Button."
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [
+            27
+          ],
+          "query": "Figure 7 normalized reward learning curves for MountainCar, PointMaze, Goal, Button",
+          "reason": "Figure 7 is listed as a supporting view for this experiment; reading its full page may reveal per-checkpoint curve details that complement Table 4 AUC results.",
+          "tool": "read_pages"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b040",
+              "p006_b041",
+              "p008_b017",
+              "p008_b018",
+              "p019_b005"
+            ],
+            "name": "Random seeds",
+            "unit": "seeds",
+            "value": "20 per method per environment (HalfCheetah uses 3, not in this table)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b044",
+              "p006_b045",
+              "p006_b046",
+              "p006_b047",
+              "p006_b048",
+              "p006_b049"
+            ],
+            "name": "Metric",
+            "unit": "",
+            "value": "Normalized reward AUC: integrate normalized score over post-warm-up evaluation checkpoints t1..tK, AUC_norm = 1/(tK−t1) ∫_{t1}^{tK} score_norm(t) dt"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b041",
+              "p008_b017"
+            ],
+            "name": "Summary statistic",
+            "unit": "",
+            "value": "Interquartile mean (IQM) with 95% bootstrap confidence intervals"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Training steps",
+            "unit": "steps",
+            "value": "MountainCar 50,000; PointMaze 200,000; Goal 52,000; Button 65,000"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Warm-up steps",
+            "unit": "steps",
+            "value": "MountainCar 5,000; PointMaze 5,000; Goal 2,000; Button 5,000"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Episode limit",
+            "unit": "steps",
+            "value": "MountainCar 999; PointMaze 600; Goal 1,000; Button 1,000"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Hidden width",
+            "unit": "",
+            "value": "MountainCar 64; PointMaze 128; Goal 64; Button 64"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Maximum skip J",
+            "unit": "",
+            "value": "MountainCar 10; PointMaze 10; Goal 5; Button 5"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Learning rate schedule",
+            "unit": "",
+            "value": "constant for MountainCar, PointMaze, Goal, Button"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Replay size",
+            "unit": "transitions",
+            "value": "MountainCar 50,000; PointMaze 200,000; Goal 52,000; Button 65,000"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Skip replay size",
+            "unit": "transitions",
+            "value": "MountainCar 120,000; PointMaze 305,000; Goal 100,000; Button 120,000"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Skip ε decay steps",
+            "unit": "steps",
+            "value": "MountainCar 45,000; PointMaze 100,000; Goal 50,000; Button 60,000"
+          },
+          {
+            "applies_to": "RARe-se",
+            "evidence_ids": [
+              "p019_b005",
+              "p020_b006"
+            ],
+            "name": "σe (RARe-se)",
+            "unit": "",
+            "value": "MountainCar .1→.001; PointMaze .2→0; Goal .05→.005; Button .02→0"
+          },
+          {
+            "applies_to": "RARe-sh",
+            "evidence_ids": [
+              "p019_b005",
+              "p020_b006"
+            ],
+            "name": "σe (RARe-sh)",
+            "unit": "",
+            "value": "Behavior exploration noise (behavior σ)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Evaluation interval",
+            "unit": "steps",
+            "value": "MountainCar 250; PointMaze 1,000; Goal 1,000; Button 1,200"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Evaluation episodes",
+            "unit": "episodes",
+            "value": "MountainCar 5; PointMaze 4; Goal 1; Button 1"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b002",
+              "p020_b003"
+            ],
+            "name": "Optimizer",
+            "unit": "",
+            "value": "Adam"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b002",
+              "p020_b003"
+            ],
+            "name": "Learning rate",
+            "unit": "",
+            "value": "1×10⁻³"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b002"
+            ],
+            "name": "Batch size",
+            "unit": "",
+            "value": "64"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b002"
+            ],
+            "name": "Discount γ",
+            "unit": "",
+            "value": "0.99"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b002"
+            ],
+            "name": "Polyak τ",
+            "unit": "",
+            "value": "0.005"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b002"
+            ],
+            "name": "Hidden layers",
+            "unit": "",
+            "value": "2"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b002"
+            ],
+            "name": "Critic loss",
+            "unit": "",
+            "value": "Huber"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b003"
+            ],
+            "name": "Behavior exploration",
+            "unit": "",
+            "value": "σ: .1→0"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b009"
+            ],
+            "name": "Warm-up sampling",
+            "unit": "",
+            "value": "Actions and skip lengths sampled uniformly during warm-up"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b009"
+            ],
+            "name": "Behavior exploration decay",
+            "unit": "",
+            "value": "Decays linearly over remaining training steps after warm-up"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b009"
+            ],
+            "name": "Random skip length probability",
+            "unit": "",
+            "value": "Decays linearly from 1 to 0 after warm-up"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b010"
+            ],
+            "name": "Skip network hidden width",
+            "unit": "",
+            "value": "Table 8 width in continuous control"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b010"
+            ],
+            "name": "Skip replay",
+            "unit": "",
+            "value": "Shared skip replay; repetition stored with contiguous sub-segments labeled as skips of their own length"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p020_b011"
+            ],
+            "name": "Extended buffer for episode end",
+            "unit": "",
+            "value": "For every length from actual end of episode to selected length, store return of steps actually executed with zero bootstrap discount; episode time limits treated as absorbing"
+          },
+          {
+            "applies_to": "RARe-se",
+            "evidence_ids": [
+              "p020_b012"
+            ],
+            "name": "Evaluation critic",
+            "unit": "",
+            "value": "Added with same architecture and learning rate as base critic, used only to build training targets"
+          },
+          {
+            "applies_to": "RARe-sh",
+            "evidence_ids": [
+              "p020_b012"
+            ],
+            "name": "Evaluation critic",
+            "unit": "",
+            "value": "No critic added; uses behavior exploration level for πe"
+          },
+          {
+            "applies_to": "Goal",
+            "evidence_ids": [
+              "p019_b007",
+              "p019_b008"
+            ],
+            "name": "wr",
+            "unit": "",
+            "value": "10.0"
+          },
+          {
+            "applies_to": "Goal",
+            "evidence_ids": [
+              "p019_b008"
+            ],
+            "name": "wc",
+            "unit": "",
+            "value": "1×10⁻¹"
+          },
+          {
+            "applies_to": "Button",
+            "evidence_ids": [
+              "p019_b007",
+              "p019_b009"
+            ],
+            "name": "wr",
+            "unit": "",
+            "value": "10.0"
+          },
+          {
+            "applies_to": "Button",
+            "evidence_ids": [
+              "p019_b009"
+            ],
+            "name": "wc",
+            "unit": "",
+            "value": "5×10⁻²"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p027_b029",
+              "p027_b030",
+              "p027_b031",
+              "p027_b032",
+              "p027_b033",
+              "p027_b034",
+              "p027_b035",
+              "p027_b036"
+            ],
+            "name": "Compute resources",
+            "unit": "",
+            "value": "Server with eight NVIDIA RTX A6000 GPUs (48GB each), at most four used at a time; each run used a single GPU; NVIDIA driver 545.23.08, CUDA 12.3; dual-socket AMD EPYC 7763 @ 2.45GHz, 128 physical cores, 1TB memory"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b018",
+              "p019_b007"
+            ],
+            "name": "Safe RL framing",
+            "unit": "",
+            "value": "Tasks used as stress tests for risk-aware temporal abstraction, not as constrained RL benchmarks; all methods compared under same scalarized reward"
+          }
+        ],
+        "summary": "Table 4 (page 8) reports normalized reward AUC for six methods on four continuous environments. RARe-se achieves the highest AUC in all four environments; RARe-sh is close behind. Both RARe variants significantly exceed DDPG and TAAC on Goal and Button, and both RARe variants significantly exceed DDPG on PointMaze while TempoRL/UTE/TAAC CIs against DDPG include zero. On MountainCar, RARe-se and TempoRL are effectively tied. Across all four environments, both RARe variants separate from DDPG and TAAC more consistently than TempoRL and UTE, and neither RARe variant is significantly worse than any baseline. RARe-se scores above RARe-sh on all four tasks, though not significantly. Settings are drawn from Tables 8–9 (pages 19–20) and Section 5 (page 6).",
+        "unresolved": [
+          "Exact per-checkpoint values from Figure 7 learning curves are not extractable from supplied text; only Table 4 AUC summaries are available.",
+          "No explicit p-values or paired-test statistics are reported; significance claims are qualitative (CI excludes zero / includes zero)."
+        ]
+      },
+      "text_coverage_pages": [
+        6,
+        8,
+        17,
+        19,
+        20,
+        27
+      ],
+      "image_ids": [
+        "image:page_008",
+        "image:page_027"
+      ],
+      "tool_history": [
+        {
+          "requested_action": {
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "pages": [
+              27
+            ],
+            "query": "Figure 7 normalized reward learning curves for MountainCar, PointMaze, Goal, Button",
+            "reason": "Figure 7 is listed as a supporting view for this experiment; reading its full page may reveal per-checkpoint curve details that complement Table 4 AUC results.",
+            "tool": "read_pages"
+          },
+          "result": {
+            "tool": "read_pages",
+            "pages": [
+              27
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "experiment": {
+        "question": "Does the separate evaluation critic or the expected skip backup explain RARe's gains, and is expected skip evaluation distinct from Expected SARSA on the action critic?",
+        "comparison": "TD-backup ablation arms on grid environments: shared vs separate critic × greedy vs expected action backup × greedy vs expected skip backup",
+        "evidence_ids": [
+          "p009_b007",
+          "p009_b000",
+          "p022_b000"
+        ],
+        "design": {
+          "anchor_id": "p009_b007",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "Shared E/G",
+            "Shared E/E",
+            "TempoRL (Shared G/G)",
+            "RARe-sh (Shared G/E)",
+            "Separate E/G",
+            "Separate E/E",
+            "Separate G/G",
+            "RARe-se (Separate G/E)"
+          ],
+          "evaluation_units": [
+            "20 random seeds per arm per grid environment",
+            "same budgets as Table 7"
+          ],
+          "protocol": "Run each ablation arm with the budget of its matching RARe variant (Table 7); only the backup rule changes; Expected SARSA uses behavior ϵ; expected skip backups use the matching RARe variant's πe; report normalized AUC."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 5 TD-backup ablation normalized AUC on grid environments",
+            "role": "outcome",
+            "pages": [
+              9
+            ]
+          },
+          {
+            "label": "Table 10 arm definitions",
+            "role": "supporting_view",
+            "pages": [
+              22
+            ]
+          }
+        ],
+        "setup_pages": [
+          9,
+          21,
+          22
+        ],
+        "visual_pages": [
+          9
+        ],
+        "source_questions": [
+          "Does the separate evaluation critic or the expected skip backup explain RARe's gains, and is expected skip evaluation distinct from Expected SARSA on the action critic?"
+        ],
+        "result_pages": [
+          9,
+          22
+        ],
+        "experiment_id": "E003"
+      },
+      "status": "no_new_evidence",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "별도 평가 비평가만으로는 RARe의 이득을 설명할 수 없다",
+            "evidence_ids": [
+              "p009_b007",
+              "p009_b009",
+              "p009_b010"
+            ],
+            "interpretation": "탐욕적 액션 비평가에서 별도 평가 비평가와 탐욕적 스킵 백업을 교차했을 때, 별도 비평가는 TempoRL과 유의미한 차이를 보이지 않으며 추가 비평가만으로는 RARe의 이득을 설명하지 못함.",
+            "result": "별도 비평가 + 탐욕적 스킵(G/G)은 TempoRL과 유의미한 차이 없음(모든 환경). RARe-se(G/E)는 RARe-sh(G/E)와 유사한 보상을 달성하며 일관된 승자 없음."
+          },
+          {
+            "claim": "예상 스킵 백업은 Expected SARSA와 동등하지 않다",
+            "evidence_ids": [
+              "p009_b010",
+              "p009_b011"
+            ],
+            "interpretation": "Expected SARSA는 매 스텝 액션 비평가에서 기대를 적용하는 반면, RARe는 액션 비평가를 탐욕적으로 유지하고 스킵 시간 부트스트랩에만 기대를 적용함. 기대가 적용되는 위치에 따라 이득이 달라짐.",
+            "result": "예상 액션 백업은 모든 환경에서 RARe 대비 정규화 AUC를 .18~.33 유의미하게 낮춤. 스킵 백업을 탐욕에서 예상으로 변경하는 효과는 공유 비평가에서는 유의미하지 않으며, 별도 비평가에서는 CliffWalking과 RBridge에서만 유의미함."
+          }
+        ],
+        "conditions": "공유 비평가(Shared) vs 별도 평가 비평가(Separate) × 탐욕적(G) vs 예상(E) 액션 백업 × 탐욕적(G) vs 예상(E) 스킵 백업. 8개 팔: Shared E/G, Shared E/E, TempoRL(Shared G/G), RARe-sh(Shared G/E), Separate E/G, Separate E/E, Separate G/G, RARe-se(Separate G/E).",
+        "evidence_ids": [
+          "p009_b000",
+          "p009_b001",
+          "p009_b002",
+          "p009_b003",
+          "p009_b004",
+          "p009_b005",
+          "p009_b006",
+          "p009_b007",
+          "p009_b008",
+          "p009_b009",
+          "p009_b010",
+          "p009_b011",
+          "p022_b000",
+          "p022_b001",
+          "p022_b002",
+          "p022_b003"
+        ],
+        "experiment_id": "E003",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p009_b000",
+              "p009_b001",
+              "p009_b002",
+              "p009_b003",
+              "p009_b004",
+              "p009_b005",
+              "p009_b006",
+              "p009_b007",
+              "p009_b008",
+              "p009_b009",
+              "p009_b010",
+              "p009_b011",
+              "p022_b000",
+              "p022_b001",
+              "p022_b002",
+              "p022_b003"
+            ],
+            "interpretation": "표 5의 모든 팔에 대해 정규화 AUC 평균과 신뢰구간이 명시되어 있으나, 유의성 검정의 p-값이나 효과 크기는 보고되지 않아 '유의미함/유의미하지 않음'이라는 저자의 서술에만 의존해야 함.",
+            "observation": "표 5는 6개 그리드 환경(CliffWalking, Bridge, ZigZag, RCliffWalking, RBridge, RZigZag)에서 8개 팔의 정규화 AUC를 평균[신뢰구간]으로 보고함. 텍스트는 특정 비교에서 '유의미한 이득' 또는 '유의미한 차이 없음'을 서술함."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p009_b007",
+              "p009_b009",
+              "p009_b010"
+            ],
+            "interpretation": "RARe-se는 독립적인 πe 스케줄을 사용하므로, 별도 비평가와 스킵 백업 비교는 비평가와 스케줄을 혼합하여 반영함. 따라서 별도 평가 비평가의 순수한 효과만 분리하기 어려움.",
+            "observation": "텍스트: 'Since RARe-se also uses an independent πe schedule, this comparison reflects both the critic and the schedule.'"
+          }
+        ],
+        "key_results": "별도 평가 비평가만으로는 RARe의 이득을 설명하지 못함(탐욕적 스킵에서 TempoRL과 유의미한 차이 없음). 예상 스킵 백업이 공유 비평가(RCliffWalking, RBridge)와 별도 비평가(CliffWalking, RBridge)에서 유의미한 이득을 제공하며, RARe-se와 RARe-sh는 유사한 보상을 달성하고 일관된 승자가 없음. 예상 스킵 평가는 Expected SARSA와 동등하지 않음: 예상 액션 백업은 모든 환경에서 정규화 AUC를 .18~.33 유의미하게 낮추며, 스킵 백업만 변경하는 효과는 제한적임(공유 비평가에서는 유의미하지 않음, 별도 비평가에서는 CliffWalking과 RBridge에서만 유의미).",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "metric": "정규화 AUC (높을수록 좋음)",
+            "result": "Shared E/G: Cliff .442[.42,.47], Bridge .533[.52,.54], ZigZag .436[.40,.46], RCliff .478[.39,.54], RBridge .143[.13,.16], RZigZag .179[.14,.23]"
+          },
+          {
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "metric": "정규화 AUC (높을수록 좋음)",
+            "result": "Shared E/E: Cliff .449[.42,.48], Bridge .525[.51,.54], ZigZag .441[.41,.46], RCliff .482[.38,.56], RBridge .145[.13,.16], RZigZag .142[.12,.17]"
+          },
+          {
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "metric": "정규화 AUC (높을수록 좋음)",
+            "result": "Shared G/G (TempoRL): Cliff .699[.66,.73], Bridge .753[.70,.79], ZigZag .636[.59,.68], RCliff .730[.67,.78], RBridge .397[.36,.43], RZigZag .295[.26,.33]"
+          },
+          {
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "metric": "정규화 AUC (높을수록 좋음)",
+            "result": "Shared G/E (RARe-sh): Cliff .685[.64,.72], Bridge .766[.72,.80], ZigZag .630[.56,.71], RCliff .763[.72,.79], RBridge .474[.43,.51], RZigZag .318[.28,.35]"
+          },
+          {
+            "evidence_ids": [
+              "p009_b005",
+              "p009_b006"
+            ],
+            "metric": "정규화 AUC (높을수록 좋음)",
+            "result": "Separate E/G: Cliff .465[.43,.49], Bridge .540[.52,.55], ZigZag .454[.43,.47], RCliff .442[.38,.53], RBridge .123[.11,.14], RZigZag .133[.10,.16]"
+          },
+          {
+            "evidence_ids": [
+              "p009_b005",
+              "p009_b006"
+            ],
+            "metric": "정규화 AUC (높을수록 좋음)",
+            "result": "Separate E/E: Cliff .479[.45,.51], Bridge .541[.52,.55], ZigZag .465[.44,.49], RCliff .467[.39,.54], RBridge .162[.14,.18], RZigZag .152[.13,.18]"
+          },
+          {
+            "evidence_ids": [
+              "p009_b005",
+              "p009_b006"
+            ],
+            "metric": "정규화 AUC (높을수록 좋음)",
+            "result": "Separate G/G: Cliff .688[.65,.73], Bridge .711[.66,.76], ZigZag .684[.61,.75], RCliff .729[.69,.76], RBridge .405[.35,.45], RZigZag .334[.29,.37]"
+          },
+          {
+            "evidence_ids": [
+              "p009_b005",
+              "p009_b006"
+            ],
+            "metric": "정규화 AUC (높을수록 좋음)",
+            "result": "Separate G/E (RARe-se): Cliff .705[.68,.73], Bridge .760[.70,.80], ZigZag .685[.62,.74], RCliff .740[.70,.77], RBridge .495[.46,.52], RZigZag .369[.32,.41]"
+          }
+        ],
+        "metrics": [
+          "정규화 AUC (AUCnorm, 높을수록 좋음)"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [
+            9
+          ],
+          "query": "표 5의 모든 팔에 대한 정규화 AUC 값과 신뢰구간을 다시 확인하고, 유의성 검정 관련 추가 정보가 있는지 확인",
+          "reason": "표 5의 수치와 텍스트 서술 간의 일치성을 재확인하고, 유의성 검정의 구체적 수치(p-값 등)가 보고되어 있는지 확인하기 위해",
+          "tool": "read_pages"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b000",
+              "p022_b001",
+              "p022_b002",
+              "p022_b003"
+            ],
+            "name": "예상 스킵 백업에 사용되는 πe",
+            "unit": "",
+            "value": "매칭된 RARe 변형의 πe"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b000"
+            ],
+            "name": "예상 액션 백업에 사용되는 행동 정책",
+            "unit": "",
+            "value": "ϵ-greedy (행동 ϵ)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b000"
+            ],
+            "name": "예산",
+            "unit": "",
+            "value": "Table 7의 해당 RARe 변형과 동일"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p009_b007",
+              "p022_b000"
+            ],
+            "name": "변경되는 요소",
+            "unit": "",
+            "value": "백업 규칙만 변경"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p009_b007"
+            ],
+            "name": "시드 수",
+            "unit": "",
+            "value": "팔당 그리드 환경당 20개 랜덤 시드"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b004",
+              "p022_b005",
+              "p022_b006"
+            ],
+            "name": "그리드 환경 추론 파라미터 수",
+            "unit": "",
+            "value": "DDQN 10,628 / TempoRL 21,642 / UTE 120,768 / RARe-sh 21,642 / RARe-se 21,642"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b004",
+              "p022_b005",
+              "p022_b006"
+            ],
+            "name": "그리드 환경 학습 파라미터 수",
+            "unit": "",
+            "value": "DDQN 21,256 / TempoRL 32,270 / UTE 131,396 / RARe-sh 32,270 / RARe-se 53,526"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b009",
+              "p022_b010",
+              "p022_b011",
+              "p022_b012",
+              "p022_b013",
+              "p022_b014",
+              "p022_b015",
+              "p022_b016",
+              "p022_b017",
+              "p022_b018",
+              "p022_b019",
+              "p022_b020",
+              "p022_b021",
+              "p022_b022",
+              "p022_b023",
+              "p022_b024",
+              "p022_b025",
+              "p022_b026",
+              "p022_b027"
+            ],
+            "name": "정규화 AUC 계산 방식",
+            "unit": "",
+            "value": "평가 체크포인트 사이의 사다리꼴 적분으로 정규화된 학습 곡선 아래 면적; 그리드 환경은 각 시작-목표 사례 c에 대해 clip((Rc(t)+100)/(R*_c+100), 0, 1)로 정규화"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b020",
+              "p022_b021",
+              "p022_b022",
+              "p022_b023",
+              "p022_b024",
+              "p022_b025",
+              "p022_b026",
+              "p022_b027"
+            ],
+            "name": "평가 일정",
+            "unit": "",
+            "value": "탐색 없이, 그리드 환경에서는 학습의 1%마다, 랜덤화된 버전에서는 모든 시작-목표 쌍에서 평가; 체크포인트는 워밍업 이후 시작"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b000"
+            ],
+            "name": "스킵 부트스트랩",
+            "unit": "",
+            "value": "액션 비평가(공유) 또는 평가 비평가(별도)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b000"
+            ],
+            "name": "액션 백업",
+            "unit": "",
+            "value": "탐욕적(G) 또는 예상(E)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b000"
+            ],
+            "name": "스킵 백업",
+            "unit": "",
+            "value": "탐욕적(G) 또는 예상(E)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b000"
+            ],
+            "name": "비평가 유형",
+            "unit": "",
+            "value": "공유(Shared) 또는 별도(Separate) 평가 비평가"
+          }
+        ],
+        "summary": "표 5의 TD-백업 아블레이션 결과, 별도 평가 비평가만으로는 RARe의 이득을 설명하지 못하며, 예상 스킵 백업이 핵심 기여 요인임. 예상 스킵 평가는 Expected SARSA와 구조적으로 다름(기대 적용 위치가 다름). 예상 액션 백업은 모든 환경에서 성능을 유의미하게 저하시킴(.18~.33).",
+        "unresolved": [
+          "유의성 검정의 구체적 p-값이나 효과 크기가 보고되지 않아 '유의미함' 판단의 근거를 직접 확인할 수 없음",
+          "표 7의 예산 값이 제공되지 않아 각 팔의 정확한 학습 예산을 알 수 없음",
+          "표 5의 모든 팔에 대한 신뢰구간이 겹치는지 여부를 통계적으로 검증할 수 없음"
+        ]
+      },
+      "text_coverage_pages": [
+        9,
+        21,
+        22
+      ],
+      "image_ids": [
+        "image:page_009"
+      ],
+      "tool_history": [
+        {
+          "requested_action": {
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "pages": [
+              9
+            ],
+            "query": "표 5의 모든 팔에 대한 정규화 AUC 값과 신뢰구간을 다시 확인하고, 유의성 검정 관련 추가 정보가 있는지 확인",
+            "reason": "표 5의 수치와 텍스트 서술 간의 일치성을 재확인하고, 유의성 검정의 구체적 수치(p-값 등)가 보고되어 있는지 확인하기 위해",
+            "tool": "read_pages"
+          },
+          "result": {
+            "tool": "read_pages",
+            "pages": []
+          }
+        }
+      ]
+    },
+    {
+      "experiment": {
+        "question": "Does expected skip evaluation remain useful under non-stationary grid dynamics compared to UTE?",
+        "comparison": "RARe-sh and RARe-se vs UTE on six non-stationary grid conditions (WindShift, Random, Episodic, and shift-count sweep 1/3/5)",
+        "evidence_ids": [
+          "p026_b046",
+          "p027_b023",
+          "p027_b025"
+        ],
+        "design": {
+          "anchor_id": "p026_b046",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "UTE",
+            "RARe-sh",
+            "RARe-se"
+          ],
+          "evaluation_units": [
+            "20 seeds for WindShift/Random/Episodic; 10 seeds for shift-count sweep",
+            "post-change steps 20k–40k"
+          ],
+          "protocol": "Train on hazard-free windy 10×10 grids with gust probability changes; evaluate post-change AUC of 1 − length/max steps over steps 20k–40k; IQM with 95% bootstrap CI; hidden width 64, J=6, 40k training steps."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 17 post-change AUC on non-stationary grids",
+            "role": "outcome",
+            "pages": [
+              27
+            ]
+          },
+          {
+            "label": "Table 6 non-stationary grid conditions",
+            "role": "supporting_view",
+            "pages": [
+              17
+            ]
+          }
+        ],
+        "setup_pages": [
+          17,
+          26,
+          27
+        ],
+        "visual_pages": [
+          27
+        ],
+        "source_questions": [
+          "Does expected skip evaluation remain useful under non-stationary grid dynamics compared to UTE?"
+        ],
+        "result_pages": [
+          17,
+          27
+        ],
+        "experiment_id": "E004"
+      },
+      "status": "recheck_budget_exhausted",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "Expected skip evaluation remains useful when dynamics change during training; RARe variants match or exceed UTE in all six non-stationary conditions.",
+            "evidence_ids": [
+              "p026_b046",
+              "p027_b023",
+              "p027_b025",
+              "p027_b026",
+              "p027_b027",
+              "p027_b028"
+            ],
+            "interpretation": "Table 17 shows RARe-sh and RARe-se numerically match or exceed UTE across WindShift, Random, Episodic, and shift-count sweeps 1/3/5. Significance is mixed: paired 95% CI excludes zero for RARe-se on Random and three shifts, and for RARe-sh at one, three, and five shifts; WindShift and Episodic differences are not significant, and neither variant significantly outperforms the other. This partially supports the claim—expected skip evaluation is not harmed and sometimes significantly helps, but not universally across all conditions.",
+            "result": "RARe-sh: WindShift .605[.58,.63], Random .539[.51,.57], Episodic .402[.38,.42], shifts 1 .653[.60,.68], 3 .580[.52,.63], 5 .599[.56,.63]. RARe-se: WindShift .631[.60,.65], Random .558[.53,.59], Episodic .406[.38,.44], shifts 1 .610[.56,.65], 3 .569[.51,.63], 5 .581[.53,.62]. UTE: WindShift .593[.56,.63], Random .516[.49,.54], Episodic .400[.38,.42], shifts 1 .595[.54,.64], 3 .511[.43,.56], 5 .545[.46,.60]."
+          }
+        ],
+        "conditions": "Six non-stationary grid conditions: WindShift (opposite corners fixed, wind east .10 → west .35, limit 80), Random (Manhattan distance ≥9, wind east or north .15 → any direction .45, limit 90), Episodic (corner start, distance ≥9, wind east .15 → north .35, limit 90), and shift-count sweep extending WindShift with 1, 3, or 5 shifts at steps 20k; 20k/27k/33k; 20k/24k/28k/32k/36k respectively.",
+        "evidence_ids": [
+          "p017_b048",
+          "p017_b049",
+          "p017_b050",
+          "p017_b051",
+          "p017_b052",
+          "p017_b053",
+          "p026_b046",
+          "p026_b047",
+          "p027_b023",
+          "p027_b025",
+          "p027_b026",
+          "p027_b027",
+          "p027_b028"
+        ],
+        "experiment_id": "E004",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p027_b025",
+              "p027_b026",
+              "p027_b027",
+              "p027_b028"
+            ],
+            "interpretation": "Table 17 reports IQM point estimates with bootstrap CIs but does not report the paired CI bounds for each comparison, so exact significance margins cannot be reconstructed from the table alone.",
+            "observation": "Paired 95% CI exclusion statements are given qualitatively in text (p027_b023) but numeric paired CI bounds are not tabulated."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p017_b052",
+              "p026_b046",
+              "p027_b023"
+            ],
+            "interpretation": "All conditions are hazard-free 10×10 windy grids; results may not generalize to hazardous or continuous non-stationary domains.",
+            "observation": "Non-stationary evaluation is restricted to hazard-free windy grids of Appendix B.2."
+          },
+          {
+            "category": "unknown",
+            "evidence_ids": [
+              "p027_b023",
+              "p027_b025",
+              "p027_b026",
+              "p027_b027",
+              "p027_b028"
+            ],
+            "interpretation": "The text states neither RARe variant significantly outperforms the other, but no direct RARe-sh vs RARe-se paired CI values are reported, so the magnitude of any difference between variants is unknown.",
+            "observation": "No head-to-head significance values between RARe-sh and RARe-se are provided."
+          },
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p027_b025",
+              "p027_b026",
+              "p027_b027",
+              "p027_b028"
+            ],
+            "interpretation": "Table 17 cell alignment in the supplied text is ambiguous for some shift-count values; exact pairing of RARe-se values to shift counts 1/3/5 relies on visual table structure rather than explicit labels.",
+            "observation": "Table 17 layout in extracted text does not clearly delimit which numeric block belongs to which shift-count column for every row."
+          }
+        ],
+        "key_results": "Both RARe variants numerically match or exceed UTE in all six conditions. Significant improvements over UTE (paired 95% CI excludes zero): RARe-se on Random (.558 vs .516) and three shifts (.569 vs .511); RARe-sh at one (.653 vs .595), three (.580 vs .511), and five (.599 vs .545) shifts. Not significant: WindShift and Episodic for both variants; neither variant significantly outperforms the other. Mixed support for expected skip evaluation under non-stationarity.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p027_b025",
+              "p027_b026",
+              "p027_b027",
+              "p027_b028"
+            ],
+            "metric": "Post-change AUC of 1 − length/max steps over 20k–40k steps (IQM, 95% bootstrap CI, higher better)",
+            "result": "UTE .593[.56,.63]; RARe-sh .605[.58,.63]; RARe-se .631[.60,.65] (20 seeds). Difference vs UTE not significant (text p027_b023)."
+          },
+          {
+            "evidence_ids": [
+              "p027_b025",
+              "p027_b026",
+              "p027_b027",
+              "p027_b028"
+            ],
+            "metric": "Post-change AUC of 1 − length/max steps over 20k–40k steps (IQM, 95% bootstrap CI, higher better)",
+            "result": "UTE .516[.49,.54]; RARe-sh .539[.51,.57]; RARe-se .558[.53,.59] (20 seeds). RARe-se significantly exceeds UTE (paired CI excludes zero, text p027_b023)."
+          },
+          {
+            "evidence_ids": [
+              "p027_b025",
+              "p027_b026",
+              "p027_b027",
+              "p027_b028"
+            ],
+            "metric": "Post-change AUC of 1 − length/max steps over 20k–40k steps (IQM, 95% bootstrap CI, higher better)",
+            "result": "UTE .400[.38,.42]; RARe-sh .402[.38,.42]; RARe-se .406[.38,.44] (20 seeds). Difference vs UTE not significant (text p027_b023)."
+          },
+          {
+            "evidence_ids": [
+              "p027_b025",
+              "p027_b026",
+              "p027_b027",
+              "p027_b028"
+            ],
+            "metric": "Post-change AUC of 1 − length/max steps over 20k–40k steps (IQM, 95% bootstrap CI, higher better)",
+            "result": "UTE .595[.54,.64]; RARe-sh .653[.60,.68]; RARe-se .610[.56,.65] (10 seeds). RARe-sh significantly exceeds UTE (paired CI excludes zero, text p027_b023)."
+          },
+          {
+            "evidence_ids": [
+              "p027_b025",
+              "p027_b026",
+              "p027_b027",
+              "p027_b028"
+            ],
+            "metric": "Post-change AUC of 1 − length/max steps over 20k–40k steps (IQM, 95% bootstrap CI, higher better)",
+            "result": "UTE .511[.43,.56]; RARe-sh .580[.52,.63]; RARe-se .569[.51,.63] (10 seeds). Both RARe variants significantly exceed UTE (paired CI excludes zero, text p027_b023)."
+          },
+          {
+            "evidence_ids": [
+              "p027_b025",
+              "p027_b026",
+              "p027_b027",
+              "p027_b028"
+            ],
+            "metric": "Post-change AUC of 1 − length/max steps over 20k–40k steps (IQM, 95% bootstrap CI, higher better)",
+            "result": "UTE .545[.46,.60]; RARe-sh .599[.56,.63]; RARe-se .581[.53,.62] (10 seeds). RARe-sh significantly exceeds UTE (paired CI excludes zero, text p027_b023)."
+          }
+        ],
+        "metrics": [
+          "Post-change AUC of 1 − length/max steps over 20k–40k steps",
+          "IQM with 95% bootstrap CI",
+          "Paired 95% confidence interval for method differences"
+        ],
+        "next_action": {
+          "bbox": [
+            180,
+            560,
+            820,
+            660
+          ],
+          "pages": [
+            27
+          ],
+          "query": "Table 17 exact cell alignment and values",
+          "reason": "Confirm exact Table 17 numeric alignment for shift-count columns 1/3/5 across UTE, RARe-sh, RARe-se rows to resolve ambiguous cell pairing in extracted text.",
+          "tool": "zoom"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b052"
+            ],
+            "name": "Grid size",
+            "unit": "",
+            "value": "10 × 10"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b052"
+            ],
+            "name": "Actions",
+            "unit": "",
+            "value": "4"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b052"
+            ],
+            "name": "Hazards",
+            "unit": "",
+            "value": "hazard-free"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b052"
+            ],
+            "name": "Wind gust mechanism",
+            "unit": "",
+            "value": "After each intended move, a wind gust moves the agent one further cell in the wind direction with a given probability"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b052"
+            ],
+            "name": "Observation",
+            "unit": "",
+            "value": "Agent position, goal position, wind direction, gust probability"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b052"
+            ],
+            "name": "Reward",
+            "unit": "",
+            "value": "−0.01 per step and 1 on reaching the goal, plus 0.1 times the decrease in Manhattan distance to the goal"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b052"
+            ],
+            "name": "Training steps",
+            "unit": "steps",
+            "value": "40,000"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b052"
+            ],
+            "name": "Warm-up steps",
+            "unit": "steps",
+            "value": "2,000"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b052"
+            ],
+            "name": "Replay size",
+            "unit": "",
+            "value": "40,000"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b052"
+            ],
+            "name": "Skip replay size",
+            "unit": "",
+            "value": "120,000"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b052"
+            ],
+            "name": "Maximum skip J",
+            "unit": "",
+            "value": "6"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b052"
+            ],
+            "name": "Hidden width",
+            "unit": "",
+            "value": "64"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b052"
+            ],
+            "name": "Evaluation interval",
+            "unit": "steps",
+            "value": "1,000"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b052"
+            ],
+            "name": "Evaluation episodes",
+            "unit": "episodes",
+            "value": "20"
+          },
+          {
+            "applies_to": "WindShift, Random, Episodic",
+            "evidence_ids": [
+              "p017_b052"
+            ],
+            "name": "Seeds",
+            "unit": "",
+            "value": "20"
+          },
+          {
+            "applies_to": "shift-count sweep (1/3/5)",
+            "evidence_ids": [
+              "p017_b052"
+            ],
+            "name": "Seeds",
+            "unit": "",
+            "value": "10"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p027_b025"
+            ],
+            "name": "Metric",
+            "unit": "",
+            "value": "Post-change AUC of 1 − length/max steps over 20k–40k steps"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p027_b025"
+            ],
+            "name": "Aggregation",
+            "unit": "",
+            "value": "IQM with 95% bootstrap CI"
+          },
+          {
+            "applies_to": "WindShift",
+            "evidence_ids": [
+              "p017_b050"
+            ],
+            "name": "Start and goal",
+            "unit": "",
+            "value": "opposite corners, fixed"
+          },
+          {
+            "applies_to": "WindShift",
+            "evidence_ids": [
+              "p017_b050"
+            ],
+            "name": "Wind before",
+            "unit": "",
+            "value": "east, .10"
+          },
+          {
+            "applies_to": "WindShift",
+            "evidence_ids": [
+              "p017_b050"
+            ],
+            "name": "Wind after",
+            "unit": "",
+            "value": "west, .35"
+          },
+          {
+            "applies_to": "WindShift",
+            "evidence_ids": [
+              "p017_b050"
+            ],
+            "name": "Limit",
+            "unit": "",
+            "value": "80"
+          },
+          {
+            "applies_to": "Random",
+            "evidence_ids": [
+              "p017_b050"
+            ],
+            "name": "Start and goal",
+            "unit": "",
+            "value": "Manhattan distance ≥9"
+          },
+          {
+            "applies_to": "Random",
+            "evidence_ids": [
+              "p017_b050"
+            ],
+            "name": "Wind before",
+            "unit": "",
+            "value": "east or north, .15"
+          },
+          {
+            "applies_to": "Random",
+            "evidence_ids": [
+              "p017_b050"
+            ],
+            "name": "Wind after",
+            "unit": "",
+            "value": "any direction, .45"
+          },
+          {
+            "applies_to": "Random",
+            "evidence_ids": [
+              "p017_b050"
+            ],
+            "name": "Limit",
+            "unit": "",
+            "value": "90"
+          },
+          {
+            "applies_to": "Episodic",
+            "evidence_ids": [
+              "p017_b050"
+            ],
+            "name": "Start and goal",
+            "unit": "",
+            "value": "corner start, distance ≥9"
+          },
+          {
+            "applies_to": "Episodic",
+            "evidence_ids": [
+              "p017_b050"
+            ],
+            "name": "Wind before",
+            "unit": "",
+            "value": "east, .15"
+          },
+          {
+            "applies_to": "Episodic",
+            "evidence_ids": [
+              "p017_b050"
+            ],
+            "name": "Wind after",
+            "unit": "",
+            "value": "north, .35"
+          },
+          {
+            "applies_to": "Episodic",
+            "evidence_ids": [
+              "p017_b050"
+            ],
+            "name": "Limit",
+            "unit": "",
+            "value": "90"
+          },
+          {
+            "applies_to": "Episodic",
+            "evidence_ids": [
+              "p017_b053"
+            ],
+            "name": "Additional dynamics",
+            "unit": "",
+            "value": "At step 12 of every episode the wind also rotates and the goal moves to the farthest other corner"
+          },
+          {
+            "applies_to": "shift-count sweep",
+            "evidence_ids": [
+              "p017_b053"
+            ],
+            "name": "Initial condition",
+            "unit": "",
+            "value": "eastward gusts probability .10"
+          },
+          {
+            "applies_to": "shift-count sweep",
+            "evidence_ids": [
+              "p017_b053"
+            ],
+            "name": "Post-change winds",
+            "unit": "",
+            "value": "alternates between equally strong west and south winds with probability .35 at each change"
+          },
+          {
+            "applies_to": "shift-count sweep, 1 shift",
+            "evidence_ids": [
+              "p017_b053"
+            ],
+            "name": "Change steps",
+            "unit": "steps",
+            "value": "20k"
+          },
+          {
+            "applies_to": "shift-count sweep, 3 shifts",
+            "evidence_ids": [
+              "p017_b053"
+            ],
+            "name": "Change steps",
+            "unit": "steps",
+            "value": "20k, 27k, 33k"
+          },
+          {
+            "applies_to": "shift-count sweep, 5 shifts",
+            "evidence_ids": [
+              "p017_b053"
+            ],
+            "name": "Change steps",
+            "unit": "steps",
+            "value": "20k, 24k, 28k, 32k, 36k"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p026_b046",
+              "p026_b047"
+            ],
+            "name": "Compared methods",
+            "unit": "",
+            "value": "RARe-sh, RARe-se vs UTE"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p026_b047"
+            ],
+            "name": "UTE description",
+            "unit": "",
+            "value": "uncertainty-based skip selection"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p027_b029",
+              "p027_b030",
+              "p027_b031",
+              "p027_b032",
+              "p027_b033",
+              "p027_b034",
+              "p027_b035",
+              "p027_b036",
+              "p027_b037"
+            ],
+            "name": "GPU",
+            "unit": "",
+            "value": "NVIDIA RTX A6000, 48GB memory (at most four used at a time, single GPU per run)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p027_b029",
+              "p027_b030",
+              "p027_b031",
+              "p027_b032",
+              "p027_b033",
+              "p027_b034",
+              "p027_b035",
+              "p027_b036",
+              "p027_b037"
+            ],
+            "name": "CUDA / driver",
+            "unit": "",
+            "value": "CUDA 12.3 with NVIDIA driver 545.23.08"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p027_b029",
+              "p027_b030",
+              "p027_b031",
+              "p027_b032",
+              "p027_b033",
+              "p027_b034",
+              "p027_b035",
+              "p027_b036",
+              "p027_b037"
+            ],
+            "name": "CPU",
+            "unit": "",
+            "value": "dual-socket AMD EPYC 7763 @ 2.45GHz, 128 physical cores, 2 NUMA nodes × 64 cores, 1TB memory"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p027_b023"
+            ],
+            "name": "Significance criterion",
+            "unit": "",
+            "value": "paired 95% confidence interval excludes zero"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p027_b023"
+            ],
+            "name": "Significance outcome",
+            "unit": "",
+            "value": "RARe-se significant on Random and three shifts; RARe-sh significant at one, three, and five shifts; WindShift and Episodic not significant; neither variant significantly outperforms the other"
+          }
+        ],
+        "summary": "RARe-sh and RARe-se are compared against UTE on six non-stationary grid conditions. Both RARe variants numerically match or exceed UTE in all conditions, with significant improvements for RARe-se on Random and three shifts, and for RARe-sh at one, three, and five shifts; WindShift and Episodic differences are not significant, and neither variant significantly outperforms the other.",
+        "unresolved": [
+          "Exact paired CI bounds for each method comparison are not reported numerically; only qualitative exclusion statements are given.",
+          "Table 17 cell alignment for shift-count columns in extracted text is ambiguous for some values.",
+          "No direct RARe-sh vs RARe-se paired significance values are reported."
+        ]
+      },
+      "text_coverage_pages": [
+        17,
+        26,
+        27
+      ],
+      "image_ids": [
+        "image:page_027",
+        "image:E004_step_0_tool"
+      ],
+      "tool_history": [
+        {
+          "requested_action": {
+            "bbox": [
+              180,
+              560,
+              820,
+              660
+            ],
+            "pages": [
+              27
+            ],
+            "query": "Table 17 exact cell alignment and values",
+            "reason": "Confirm exact Table 17 numeric alignment for shift-count columns 1/3/5 across UTE, RARe-sh, RARe-se rows to resolve ambiguous cell pairing in extracted text.",
+            "tool": "zoom"
+          },
+          "result": {
+            "tool": "zoom",
+            "page": 27,
+            "bbox": [
+              180,
+              560,
+              820,
+              660
+            ],
+            "image_id": "image:E004_step_0_tool"
+          }
+        }
+      ]
+    },
+    {
+      "experiment": {
+        "question": "How do open-loop RARe-se and closed-loop TAAC compare in reward AUC across action dimensions (Pendulum vs HalfCheetah)?",
+        "comparison": "RARe-se vs TAAC on Pendulum (action dim 1, 17K steps) and HalfCheetah (action dim 6, 3M steps)",
+        "evidence_ids": [
+          "p026_b044",
+          "p027_b019"
+        ],
+        "design": {
+          "anchor_id": "p026_b044",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "TAAC (closed-loop)",
+            "RARe-se (open-loop)"
+          ],
+          "evaluation_units": [
+            "Pendulum: 20 seeds with 95% bootstrap CI; HalfCheetah: 3 seeds with seed range"
+          ],
+          "protocol": "Train TAAC and RARe-se on Pendulum and HalfCheetah with their respective budgets (Table 8); report normalized reward AUC; note tasks differ in action dimension and budget so loop type is not isolated."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 16 normalized reward AUC of TAAC vs RARe-se",
+            "role": "outcome",
+            "pages": [
+              27
+            ]
+          }
+        ],
+        "setup_pages": [
+          18,
+          19,
+          26,
+          27
+        ],
+        "visual_pages": [
+          27
+        ],
+        "source_questions": [
+          "How do open-loop RARe-se and closed-loop TAAC compare in reward AUC across action dimensions (Pendulum vs HalfCheetah)?"
+        ],
+        "result_pages": [
+          27
+        ],
+        "experiment_id": "E005"
+      },
+      "status": "recheck_budget_exhausted",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "Table 16 compares closed-loop TAAC with RARe-se: RARe-se scores higher on Pendulum, whereas TAAC scores higher on HalfCheetah; the two tasks differ in both action dimension and budget, so this comparison does not isolate the effect of the loop type.",
+            "evidence_ids": [
+              "p026_b045",
+              "p027_b019",
+              "p027_b021",
+              "p027_b022"
+            ],
+            "interpretation": "The authors explicitly state the directional result and caveat that action dimension and training budget are confounded with loop type.",
+            "result": "Pendulum: TAAC .848[.83, .86] vs RARe-se .877[.86, .89] (RARe-se higher); HalfCheetah: TAAC .605[.53, .68] vs RARe-se .250[.21, .27] (TAAC higher). CIs do not overlap on Pendulum; on HalfCheetah the ranges are clearly separated."
+          }
+        ],
+        "conditions": "Pendulum: action dim 1, 17K training steps, closed-loop TAAC vs open-loop RARe-se; HalfCheetah: action dim 6, 3M training steps, closed-loop TAAC vs open-loop RARe-se.",
+        "evidence_ids": [
+          "p027_b019",
+          "p027_b020",
+          "p027_b021",
+          "p027_b022"
+        ],
+        "experiment_id": "E005",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p027_b019",
+              "p027_b021",
+              "p027_b022"
+            ],
+            "interpretation": "The paper reports aggregate AUC only; per-seed values and raw curves for this specific TAAC vs RARe-se comparison are not separately tabulated beyond Figure 7 and Table 16.",
+            "observation": "Table 16 gives IQM/CI for Pendulum and mean/range for HalfCheetah, but no per-seed table for these two models."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p026_b045",
+              "p027_b019",
+              "p027_b020",
+              "p027_b021",
+              "p027_b022"
+            ],
+            "interpretation": "Because Pendulum and HalfCheetah differ simultaneously in action dimension (1 vs 6) and training budget (17K vs 3M steps), the loop-type effect cannot be causally isolated from these confounds.",
+            "observation": "Authors state the comparison does not isolate loop type; results are mixed by task."
+          },
+          {
+            "category": "unknown",
+            "evidence_ids": [
+              "p027_b019"
+            ],
+            "interpretation": "Table 15 reference scores are cited but not supplied in the provided text, so normalized AUC cannot be re-derived or checked against raw references.",
+            "observation": "Reference scores for Pendulum and HalfCheetah are listed in Table 15, which is not in the supplied pages."
+          }
+        ],
+        "key_results": "On Pendulum (action dim 1, 17K steps), open-loop RARe-se (.877, 95% CI [.86, .89]) exceeds closed-loop TAAC (.848, 95% CI [.83, .86]) in normalized reward AUC; IQM over 20 seeds with bootstrap CI, intervals do not overlap. On HalfCheetah (action dim 6, 3M steps), closed-loop TAAC (.605, seed range [.53, .68]) far exceeds open-loop RARe-se (.250, seed range [.21, .27]); mean over 3 seeds with seed range. The authors caution that action dimension and budget co-vary with loop type, so the loop effect is not isolated.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p027_b021"
+            ],
+            "metric": "normalized reward AUC",
+            "result": "TAAC .848 with 95% bootstrap CI [.83, .86] (IQM over 20 seeds); RARe-se .877 with 95% bootstrap CI [.86, .89] (IQM over 20 seeds). RARe-se higher; CIs non-overlapping."
+          },
+          {
+            "evidence_ids": [
+              "p027_b022"
+            ],
+            "metric": "normalized reward AUC",
+            "result": "TAAC .605 with seed range [.53, .68] (mean over 3 seeds); RARe-se .250 with seed range [.21, .27] (mean over 3 seeds). TAAC much higher; ranges clearly separated."
+          }
+        ],
+        "metrics": [
+          "normalized reward AUC (higher is better)"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [
+            27
+          ],
+          "query": "Table 16 full cell values and caption for TAAC vs RARe-se on Pendulum and HalfCheetah",
+          "reason": "Confirm exact AUC values, CIs/ranges, seed counts, and evaluation protocol from the supplied page image before finalizing.",
+          "tool": "read_pages"
+        },
+        "settings": [
+          {
+            "applies_to": "Pendulum",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Training steps",
+            "unit": "steps",
+            "value": "17,000"
+          },
+          {
+            "applies_to": "HalfCheetah",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Training steps",
+            "unit": "steps",
+            "value": "3,000,000"
+          },
+          {
+            "applies_to": "Pendulum",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Warm-up steps",
+            "unit": "steps",
+            "value": "2,000"
+          },
+          {
+            "applies_to": "HalfCheetah",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Warm-up steps",
+            "unit": "steps",
+            "value": "50,000"
+          },
+          {
+            "applies_to": "Pendulum",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Episode limit",
+            "unit": "steps",
+            "value": "200"
+          },
+          {
+            "applies_to": "HalfCheetah",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Episode limit",
+            "unit": "steps",
+            "value": "1,000"
+          },
+          {
+            "applies_to": "Pendulum",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Hidden width",
+            "unit": "",
+            "value": "64"
+          },
+          {
+            "applies_to": "HalfCheetah",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Hidden width",
+            "unit": "",
+            "value": "256"
+          },
+          {
+            "applies_to": "Pendulum",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Maximum skip J",
+            "unit": "",
+            "value": "10"
+          },
+          {
+            "applies_to": "HalfCheetah",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Maximum skip J",
+            "unit": "",
+            "value": "5"
+          },
+          {
+            "applies_to": "Pendulum",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Learning rate schedule",
+            "unit": "",
+            "value": "cosine"
+          },
+          {
+            "applies_to": "HalfCheetah",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Learning rate schedule",
+            "unit": "",
+            "value": "constant"
+          },
+          {
+            "applies_to": "Pendulum",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Replay size",
+            "unit": "",
+            "value": "17,000"
+          },
+          {
+            "applies_to": "HalfCheetah",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Replay size",
+            "unit": "",
+            "value": "100,000"
+          },
+          {
+            "applies_to": "Pendulum",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Skip replay size",
+            "unit": "",
+            "value": "50,000"
+          },
+          {
+            "applies_to": "HalfCheetah",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Skip replay size",
+            "unit": "",
+            "value": "300,000"
+          },
+          {
+            "applies_to": "Pendulum",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Skip ϵ decay steps",
+            "unit": "steps",
+            "value": "15,000"
+          },
+          {
+            "applies_to": "HalfCheetah",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Skip ϵ decay steps",
+            "unit": "steps",
+            "value": "2,950,000"
+          },
+          {
+            "applies_to": "Pendulum",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "σe (RARe-se)",
+            "unit": "",
+            "value": ".05→.001"
+          },
+          {
+            "applies_to": "HalfCheetah",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "σe (RARe-se)",
+            "unit": "",
+            "value": ".05→.001"
+          },
+          {
+            "applies_to": "Pendulum",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Evaluation interval",
+            "unit": "steps",
+            "value": "150"
+          },
+          {
+            "applies_to": "HalfCheetah",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Evaluation interval",
+            "unit": "steps",
+            "value": "5,000"
+          },
+          {
+            "applies_to": "Pendulum",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Evaluation episodes",
+            "unit": "",
+            "value": "5"
+          },
+          {
+            "applies_to": "HalfCheetah",
+            "evidence_ids": [
+              "p019_b005"
+            ],
+            "name": "Evaluation episodes",
+            "unit": "",
+            "value": "3"
+          },
+          {
+            "applies_to": "Pendulum",
+            "evidence_ids": [
+              "p027_b019"
+            ],
+            "name": "Seeds / aggregation",
+            "unit": "",
+            "value": "20 seeds, IQM with 95% bootstrap CI"
+          },
+          {
+            "applies_to": "HalfCheetah",
+            "evidence_ids": [
+              "p027_b019"
+            ],
+            "name": "Seeds / aggregation",
+            "unit": "",
+            "value": "3 seeds, mean with seed range"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p027_b029",
+              "p027_b030",
+              "p027_b031",
+              "p027_b032",
+              "p027_b033",
+              "p027_b034",
+              "p027_b035",
+              "p027_b036",
+              "p027_b037"
+            ],
+            "name": "GPU",
+            "unit": "",
+            "value": "NVIDIA RTX A6000, 48GB memory; at most four used at a time; each run used a single GPU"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p027_b029",
+              "p027_b030",
+              "p027_b031",
+              "p027_b032",
+              "p027_b033",
+              "p027_b034",
+              "p027_b035",
+              "p027_b036",
+              "p027_b037"
+            ],
+            "name": "CUDA / driver",
+            "unit": "",
+            "value": "CUDA 12.3 with NVIDIA driver 545.23.08"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p027_b029",
+              "p027_b030",
+              "p027_b031",
+              "p027_b032",
+              "p027_b033",
+              "p027_b034",
+              "p027_b035",
+              "p027_b036",
+              "p027_b037"
+            ],
+            "name": "CPU",
+            "unit": "",
+            "value": "dual-socket AMD EPYC 7763 @ 2.45GHz, 128 physical cores, 2 NUMA nodes × 64 cores, 1TB memory"
+          },
+          {
+            "applies_to": "Pendulum",
+            "evidence_ids": [
+              "p018_b005"
+            ],
+            "name": "Action space",
+            "unit": "",
+            "value": "one-dimensional torque in [−2, 2]"
+          },
+          {
+            "applies_to": "HalfCheetah",
+            "evidence_ids": [
+              "p018_b006"
+            ],
+            "name": "Action space",
+            "unit": "",
+            "value": "six joint torques"
+          },
+          {
+            "applies_to": "Pendulum",
+            "evidence_ids": [
+              "p018_b005"
+            ],
+            "name": "Reward",
+            "unit": "",
+            "value": "dense reward penalizing angle, angular velocity, and torque every step"
+          },
+          {
+            "applies_to": "HalfCheetah",
+            "evidence_ids": [
+              "p018_b006"
+            ],
+            "name": "Reward",
+            "unit": "",
+            "value": "forward velocity minus control cost 0.1∥a∥²"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p019_b011"
+            ],
+            "name": "Hidden activation",
+            "unit": "",
+            "value": "ReLU"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p019_b011"
+            ],
+            "name": "Critic loss",
+            "unit": "",
+            "value": "Huber loss"
+          }
+        ],
+        "summary": "Table 16 shows RARe-se (open-loop) beats TAAC (closed-loop) on Pendulum (.877 vs .848, non-overlapping 95% bootstrap CIs over 20 seeds) but loses badly on HalfCheetah (.250 vs .605, mean over 3 seeds with seed range). The authors note action dimension (1 vs 6) and budget (17K vs 3M steps) co-vary with loop type, so loop-type causality is not isolated.",
+        "unresolved": [
+          "Table 15 reference scores used for normalization are cited but not supplied in the provided pages.",
+          "Per-seed values for the TAAC vs RARe-se comparison are not reported; only aggregates are available."
+        ]
+      },
+      "text_coverage_pages": [
+        18,
+        19,
+        26,
+        27
+      ],
+      "image_ids": [
+        "image:page_027"
+      ],
+      "tool_history": []
+    },
+    {
+      "experiment": {
+        "question": "What is the training and inference computational cost of each method on dummy data?",
+        "comparison": "Dummy-environment timing benchmark: DDQN, TempoRL, UTE, RARe-sh, RARe-se (discrete; RBridge sizes) and DDPG, TAAC, TempoRL, UTE, RARe-sh, RARe-se (continuous; Goal sizes)",
+        "evidence_ids": [
+          "p022_b007",
+          "p023_b004",
+          "p024_b000"
+        ],
+        "design": {
+          "anchor_id": "p022_b007",
+          "separate_comparison": "discrete vs continuous dummy environment",
+          "varied_conditions": [
+            "DDQN",
+            "TempoRL",
+            "UTE",
+            "RARe-sh",
+            "RARe-se"
+          ],
+          "evaluation_units": [
+            "5 seeds per method",
+            "one RTX A6000 GPU, jobs run one at a time"
+          ],
+          "protocol": "Run the actual training loop on a dummy environment returning random observations/rewards, keeping network and batch sizes of the RBridge (discrete) and Goal (continuous) runs; measure training time per interaction step after warm-up (action selection, replay writes, all updates, excluding compilation) and inference time for one frozen policy decision at batch size 1 in a compiled loop (excluding ~90 µs host dispatch)."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 13 discrete method cost on dummy data (RBridge sizes)",
+            "role": "outcome",
+            "pages": [
+              23
+            ]
+          },
+          {
+            "label": "Table 14 continuous method cost on dummy data (Goal sizes)",
+            "role": "outcome",
+            "pages": [
+              24
+            ]
+          }
+        ],
+        "setup_pages": [
+          20,
+          22
+        ],
+        "visual_pages": [
+          23,
+          24
+        ],
+        "source_questions": [
+          "What is the training and inference computational cost of each method on dummy data?"
+        ],
+        "result_pages": [
+          23,
+          24
+        ],
+        "experiment_id": "E006"
+      },
+      "status": "finished",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "RARe-sh trains at nearly the speed of TempoRL (+0.4% and +2.3%), while RARe-se pays for its evaluation critic (+17.9% and +11.5%) and costs about as much as UTE. Expected skip evaluation runs only during training, so a RARe decision takes the same time as a TempoRL decision and about 12% less than a UTE decision.",
+            "evidence_ids": [
+              "p022_b007",
+              "p023_b005",
+              "p024_b002"
+            ],
+            "interpretation": "Table 13 and Table 14 quantitatively confirm the qualitative summary in p022_b007: RARe-sh training overhead vs TempoRL is +0.4% (discrete) and +2.3% (continuous); RARe-se overhead vs TempoRL is +17.9% (discrete) and +11.5% (continuous). RARe-se training is close to UTE (+1.3% discrete, -0.7% continuous). Inference for RARe-sh/RARe-se matches TempoRL (12.82/12.81 µs discrete; 12.19/12.16 µs continuous vs TempoRL 12.82/12.20 µs), supporting the claim that expected skip evaluation runs only during training.",
+            "result": "Table 13: RARe-sh 0.381±0.002 ms/step (+0.4% vs TempoRL), RARe-se 0.447±0.001 ms/step (+17.9% vs TempoRL); inference RARe-sh 12.82±0.02 µs, RARe-se 12.81±0.02 µs. Table 14: RARe-sh 0.715±0.014 ms/step (+2.3% vs TempoRL), RARe-se 0.780±0.011 ms/step (+11.5% vs TempoRL); inference RARe-sh 12.19±0.02 µs, RARe-se 12.16±0.04 µs."
+          }
+        ],
+        "conditions": "discrete (RBridge sizes): DDQN, TempoRL, UTE, RARe-sh, RARe-se; continuous (Goal sizes): DDPG, TAAC, TempoRL, UTE, RARe-sh, RARe-se",
+        "evidence_ids": [
+          "p022_b007",
+          "p023_b005",
+          "p024_b002"
+        ],
+        "experiment_id": "E006",
+        "findings": [],
+        "key_results": "디스크립트(RBridge 크기): DDQN 학습 0.178±0.004 ms/step, 추론 8.12±0.01 µs/결정; TempoRL 학습 0.379±0.002 ms/step, 추론 12.82±0.02 µs; UTE 학습 0.441±0.002 ms/step, 추론 14.64±0.27 µs; RARe-sh 학습 0.381±0.002 ms/step (+0.4% vs TempoRL), 추론 12.82±0.02 µs; RARe-se 학습 0.447±0.001 ms/step (+17.9% vs TempoRL), 추론 12.81±0.02 µs. 연속(Goal 크기): DDPG 학습 0.228±0.003 ms/step, 추론 7.37±0.02 µs; TAAC 학습 0.319±0.002 ms/step, 추론 7.52±0.02 µs; TempoRL 학습 0.700±0.012 ms/step, 추론 12.20±0.04 µs; UTE 학습 0.785±0.014 ms/step, 추론 13.85±0.05 µs; RARe-sh 학습 0.715±0.014 ms/step (+2.3% vs TempoRL), 추론 12.19±0.02 µs; RARe-se 학습 0.780±0.011 ms/step (+11.5% vs TempoRL), 추론 12.16±0.04 µ스. 모든 값은 5시드 평균±표준편차이며 시뮬레이션은 제외됨.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p023_b005"
+            ],
+            "metric": "Training (ms/step)",
+            "result": "DDQN 0.178 ± 0.004; TempoRL 0.379 ± 0.002; UTE 0.441 ± 0.002; RARe-sh 0.381 ± 0.002; RARe-se 0.447 ± 0.001"
+          },
+          {
+            "evidence_ids": [
+              "p023_b005"
+            ],
+            "metric": "vs. TempoRL (training %)",
+            "result": "DDQN −53.1%; TempoRL –; UTE +16.4%; RARe-sh +0.4%; RARe-se +17.9%"
+          },
+          {
+            "evidence_ids": [
+              "p023_b005"
+            ],
+            "metric": "vs. UTE (training %)",
+            "result": "DDQN −59.7%; TempoRL −14.1%; UTE –; RARe-sh −13.7%; RARe-se +1.3%"
+          },
+          {
+            "evidence_ids": [
+              "p023_b005"
+            ],
+            "metric": "Inference (µs/decision)",
+            "result": "DDQN 8.12 ± 0.01; TempoRL 12.82 ± 0.02; UTE 14.64 ± 0.27; RARe-sh 12.82 ± 0.02; RARe-se 12.81 ± 0.02"
+          },
+          {
+            "evidence_ids": [
+              "p024_b002"
+            ],
+            "metric": "Training (ms/step)",
+            "result": "DDPG 0.228 ± 0.003; TAAC 0.319 ± 0.002; TempoRL 0.700 ± 0.012; UTE 0.785 ± 0.014; RARe-sh 0.715 ± 0.014; RARe-se 0.780 ± 0.011"
+          },
+          {
+            "evidence_ids": [
+              "p024_b002"
+            ],
+            "metric": "vs. TempoRL (training %)",
+            "result": "DDPG −67.5%; TAAC −54.3%; TempoRL –; UTE +12.3%; RARe-sh +2.3%; RARe-se +11.5%"
+          },
+          {
+            "evidence_ids": [
+              "p024_b002"
+            ],
+            "metric": "vs. UTE (training %)",
+            "result": "DDPG −71.0%; TAAC −59.3%; TempoRL −10.9%; UTE –; RARe-sh −8.9%; RARe-se −0.7%"
+          },
+          {
+            "evidence_ids": [
+              "p024_b002"
+            ],
+            "metric": "Inference (µs/decision)",
+            "result": "DDPG 7.37 ± 0.02; TAAC 7.52 ± 0.02; TempoRL 12.20 ± 0.04; UTE 13.85 ± 0.05; RARe-sh 12.19 ± 0.02; RARe-se 12.16 ± 0.04"
+          }
+        ],
+        "metrics": [
+          "Training time per interaction step (ms/step) after warm-up",
+          "Inference time for one frozen policy decision at batch size 1 (µs/decision)"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [
+            23,
+            24
+          ],
+          "query": "Table 13 and Table 14 full values and footnotes",
+          "reason": "이미 제공된 텍스트와 이미지에서 Table 13, 14의 모든 수치를 이미 확인했으므로 추가 도구 호출이 필요 없으며, 수집된 설정을 바탕으로 마무리한다.",
+          "tool": "finish"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b007"
+            ],
+            "name": "환경",
+            "unit": "",
+            "value": "무작위 관측과 보상을 반환하는 더미 환경"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b007"
+            ],
+            "name": "네트워크 및 배치 크기",
+            "unit": "",
+            "value": "RBridge 실행(이산)과 Goal 실행(연속)의 크기 유지"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b007"
+            ],
+            "name": "하드웨어",
+            "unit": "",
+            "value": "단일 RTX A6000 GPU"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b007"
+            ],
+            "name": "작업 스케줄링",
+            "unit": "",
+            "value": "작업을 한 번에 하나씩 실행"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b007",
+              "p023_b004",
+              "p024_b000"
+            ],
+            "name": "시드 수",
+            "unit": "",
+            "value": "5"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b007"
+            ],
+            "name": "학습 시간 측정 범위",
+            "unit": "",
+            "value": "워밍업 후 상호작용 스텝당; 행동 선택, 재생 기록, 모든 업데이트 포함, 컴파일 제외"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b007"
+            ],
+            "name": "추론 시간 측정 범위",
+            "unit": "",
+            "value": "배치 크기 1에서 컴파일된 루프 내의 한 번 frozen 정책 결정; 호스트 디스패치 제외(메서드당 약 90 µs)"
+          },
+          {
+            "applies_to": "이산: DDQN, TempoRL, UTE, RARe-sh, RARe-se",
+            "evidence_ids": [
+              "p023_b005"
+            ],
+            "name": "모델",
+            "unit": "",
+            "value": "DDQN, TempoRL, UTE, RARe-sh, RARe-se"
+          },
+          {
+            "applies_to": "연속: DDPG, TAAC, TempoRL, UTE, RARe-sh, RARe-se",
+            "evidence_ids": [
+              "p024_b002"
+            ],
+            "name": "모델",
+            "unit": "",
+            "value": "DDPG, TAAC, TempoRL, UTE, RARe-sh, RARe-se"
+          }
+        ],
+        "summary": "이 실험은 더미 데이터에서 각 메서드의 학습 및 추론 계산 비용을 비교한다. 이산(RBridge 크기)과 연속(Goal 크기) 두 환경으로 분리하며, 5시드 평균±표준편차로 단일 RTX A6000 GPU에서 순차 실행한다. 학습은 워밍업 후 스텝당 ms, 추론은 배치 크기 1 결정당 µs로 측정하며 시뮬레이션과 컴파일/호스트 디스패치 오버헤드는 제외한다. RARe-sh는 TempoRL과 거의 유사한 학습 속도를 보이고, RARe-se는 평가 비평가 추가 비용으로 TempoRL보다 느리지만 UTE와 유사하다. 추론 시 RARe 변형들은 TempoRL과 동일하게 동작하며 UTE보다 약 12% 빠르다.",
+        "unresolved": []
+      },
+      "text_coverage_pages": [
+        20,
+        22,
+        23,
+        24
+      ],
+      "image_ids": [
+        "image:page_023",
+        "image:page_024"
+      ],
+      "tool_history": []
+    },
+    {
+      "experiment": {
+        "question": "How many parameters do the methods use at inference and during training?",
+        "comparison": "Parameter count comparison: DDQN, TempoRL, UTE, RARe-sh, RARe-se on grid and continuous environments",
+        "evidence_ids": [
+          "p021_b011",
+          "p022_b004",
+          "p023_b000"
+        ],
+        "design": {
+          "anchor_id": "p021_b011",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "DDQN",
+            "TempoRL",
+            "UTE",
+            "RARe-sh",
+            "RARe-se"
+          ],
+          "evaluation_units": [
+            "network parameter counts (no training runs)"
+          ],
+          "protocol": "Count inference parameters (action network + skip network + TAAC critic where applicable) and training parameters (online + target critics, RARe-se evaluation critic, excluding optimizer states); Tables 11 and 12."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 11 parameters on discrete environments",
+            "role": "outcome",
+            "pages": [
+              22
+            ]
+          },
+          {
+            "label": "Table 12 parameters on continuous environments",
+            "role": "outcome",
+            "pages": [
+              23
+            ]
+          }
+        ],
+        "setup_pages": [
+          21,
+          22,
+          23
+        ],
+        "visual_pages": [
+          22,
+          23
+        ],
+        "source_questions": [
+          "How many parameters do the methods use at inference and during training?"
+        ],
+        "result_pages": [
+          22,
+          23
+        ],
+        "experiment_id": "E007"
+      },
+      "status": "finished",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "RARe-sh and RARe-se require exactly the same number of inference parameters as TempoRL, so expected skip evaluation adds no inference overhead.",
+            "evidence_ids": [
+              "p021_b011",
+              "p022_b006",
+              "p023_b002"
+            ],
+            "interpretation": "Table 11 and Table 12 confirm identical inference counts for TempoRL, RARe-sh, and RARe-se across all listed environments.",
+            "result": "Supported"
+          },
+          {
+            "claim": "During training, RARe-sh also matches TempoRL, while RARe-se adds the evaluation critic and its target network.",
+            "evidence_ids": [
+              "p021_b011",
+              "p022_b006",
+              "p023_b003"
+            ],
+            "interpretation": "Table 11 and Table 12 show RARe-se training counts are higher than RARe-sh/TempoRL by exactly the size of an additional critic pair (e.g., Grid: 53,526 vs 32,270; MountainCar: 31,824 vs 22,862).",
+            "result": "Supported"
+          },
+          {
+            "claim": "UTE is larger because it keeps its whole ensemble.",
+            "evidence_ids": [
+              "p021_b011",
+              "p022_b006",
+              "p023_b002",
+              "p023_b003"
+            ],
+            "interpretation": "UTE inference and training counts are significantly higher than TempoRL/RARe variants in all environments (e.g., Grid inference 120,768 vs 21,642).",
+            "result": "Supported"
+          },
+          {
+            "claim": "TAAC is close to the other methods because it uses the same hidden width.",
+            "evidence_ids": [
+              "p021_b011",
+              "p023_b002",
+              "p023_b003"
+            ],
+            "interpretation": "TAAC counts are comparable to DDPG/TempoRL/RARe-sh in continuous environments (e.g., MountainCar inference 8,962 vs 9,483), except HalfCheetah where only TAAC and RARe-se are compared.",
+            "result": "Supported"
+          }
+        ],
+        "conditions": "DDQN, TempoRL, UTE, RARe-sh, RARe-se",
+        "evidence_ids": [
+          "p021_b011",
+          "p022_b004",
+          "p022_b005",
+          "p022_b006",
+          "p023_b000",
+          "p023_b001",
+          "p023_b002",
+          "p023_b003"
+        ],
+        "experiment_id": "E007",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p022_b006",
+              "p023_b002",
+              "p023_b003"
+            ],
+            "interpretation": "DDQN and TempoRL are not compared on non-stationary grid environments (dashes in Table 11). TAAC, DDQN, TempoRL, UTE, RARe-sh are not compared on Pendulum/HalfCheetah (dashes in Table 12).",
+            "observation": "Table 11 and Table 12 contain dashes for method/environment combinations outside the comparison scope."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p021_b011"
+            ],
+            "interpretation": "Parameter counts exclude optimizer states as per the paper's counting protocol.",
+            "observation": "Tables 11 and 12 captions state training counts exclude optimizer states."
+          }
+        ],
+        "key_results": "Table 11 (discrete): Grid inference: DDQN 10,628; TempoRL 21,642; UTE 120,768; RARe-sh 21,642; RARe-se 21,642. Grid training: DDQN 21,256; TempoRL 32,270; UTE 131,396; RARe-sh 32,270; RARe-se 53,526. Non-stationary inference: UTE 31,522; RARe-sh 10,250; RARe-se 10,250. Non-stationary training: UTE 36,454; RARe-sh 15,182; RARe-se 25,046. Table 12 (continuous): Inference MountainCar: DDPG 4,417; TAAC 8,962; TempoRL 9,483; UTE 55,077; RARe-sh 9,483; RARe-se 9,483. Training MountainCar: DDPG 17,796; TAAC 17,925; TempoRL 22,862; UTE 68,456; RARe-sh 22,862; RARe-se 31,824. HalfCheetah compares TAAC and RARe-se only: TAAC inference 145,671 / training 291,343; RARe-se inference 145,163 / training 505,877.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p022_b006"
+            ],
+            "metric": "Grid inference parameters",
+            "result": "DDQN 10,628; TempoRL 21,642; UTE 120,768; RARe-sh 21,642; RARe-se 21,642"
+          },
+          {
+            "evidence_ids": [
+              "p022_b006"
+            ],
+            "metric": "Grid training parameters",
+            "result": "DDQN 21,256; TempoRL 32,270; UTE 131,396; RARe-sh 32,270; RARe-se 53,526"
+          },
+          {
+            "evidence_ids": [
+              "p022_b006"
+            ],
+            "metric": "Non-stationary inference parameters",
+            "result": "UTE 31,522; RARe-sh 10,250; RARe-se 10,250"
+          },
+          {
+            "evidence_ids": [
+              "p022_b006"
+            ],
+            "metric": "Non-stationary training parameters",
+            "result": "UTE 36,454; RARe-sh 15,182; RARe-se 25,046"
+          },
+          {
+            "evidence_ids": [
+              "p023_b002"
+            ],
+            "metric": "Continuous inference parameters (MountainCar, PointMaze, Goal, Button)",
+            "result": "MountainCar: DDPG 4,417; TAAC 8,962; TempoRL 9,483; UTE 55,077; RARe-sh 9,483; RARe-se 9,483. PointMaze: DDPG 17,922; TAAC 36,227; TempoRL 37,132; UTE 210,022; RARe-sh 37,132; RARe-se 37,132. Goal: DDPG 8,194; TAAC 16,579; TempoRL 16,711; UTE 93,364; RARe-sh 16,711; RARe-se 16,711. Button: DDPG 9,218; TAAC 18,627; TempoRL 18,759; UTE 104,628; RARe-sh 18,759; RARe-se 18,759."
+          },
+          {
+            "evidence_ids": [
+              "p023_b002",
+              "p023_b003"
+            ],
+            "metric": "Continuous inference/training parameters (Pendulum, HalfCheetah)",
+            "result": "Pendulum inference: TAAC 9,090; RARe-se 9,611. Pendulum training: TAAC 18,181; RARe-se 32,272. HalfCheetah inference: TAAC 145,671; RARe-se 145,163. HalfCheetah training: TAAC 291,343; RARe-se 505,877."
+          },
+          {
+            "evidence_ids": [
+              "p023_b003"
+            ],
+            "metric": "Continuous training parameters (MountainCar, PointMaze, Goal, Button)",
+            "result": "MountainCar: DDPG 17,796; TAAC 17,925; TempoRL 22,862; UTE 68,456; RARe-sh 22,862; RARe-se 31,824. PointMaze: DDPG 71,942; TAAC 72,455; TempoRL 91,152; UTE 264,042; RARe-sh 91,152; RARe-se 127,250. Goal: DDPG 32,902; TAAC 33,159; TempoRL 41,419; UTE 118,072; RARe-sh 41,419; RARe-se 57,933. Button: DDPG 36,998; TAAC 37,255; TempoRL 46,539; UTE 132,408; RARe-sh 46,539; RARe-se 65,101."
+          }
+        ],
+        "metrics": [
+          "inference parameter count",
+          "training parameter count"
+        ],
+        "next_action": {
+          "bbox": [],
+          "pages": [],
+          "query": "",
+          "reason": "All parameter counts for the specified methods and environments are explicitly tabulated in Tables 11 and 12 on pages 22 and 23. No further evidence is needed.",
+          "tool": "finish"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p021_b011"
+            ],
+            "name": "Inference parameter scope",
+            "unit": "",
+            "value": "action network and skip network, plus the critic of TAAC"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p021_b011"
+            ],
+            "name": "Training parameter scope",
+            "unit": "",
+            "value": "online and target critics, RARe-se evaluation critic"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p021_b011",
+              "p022_b004",
+              "p023_b000"
+            ],
+            "name": "Excluded items",
+            "unit": "",
+            "value": "optimizer states"
+          },
+          {
+            "applies_to": "DDQN, TempoRL, UTE, RARe-sh, RARe-se",
+            "evidence_ids": [
+              "p022_b006"
+            ],
+            "name": "Grid inference parameters",
+            "unit": "parameters",
+            "value": "DDQN 10,628; TempoRL 21,642; UTE 120,768; RARe-sh 21,642; RARe-se 21,642"
+          },
+          {
+            "applies_to": "DDQN, TempoRL, UTE, RARe-sh, RARe-se",
+            "evidence_ids": [
+              "p022_b006"
+            ],
+            "name": "Grid training parameters",
+            "unit": "parameters",
+            "value": "DDQN 21,256; TempoRL 32,270; UTE 131,396; RARe-sh 32,270; RARe-se 53,526"
+          },
+          {
+            "applies_to": "UTE, RARe-sh, RARe-se",
+            "evidence_ids": [
+              "p022_b006"
+            ],
+            "name": "Non-stationary inference parameters",
+            "unit": "parameters",
+            "value": "UTE 31,522; RARe-sh 10,250; RARe-se 10,250"
+          },
+          {
+            "applies_to": "UTE, RARe-sh, RARe-se",
+            "evidence_ids": [
+              "p022_b006"
+            ],
+            "name": "Non-stationary training parameters",
+            "unit": "parameters",
+            "value": "UTE 36,454; RARe-sh 15,182; RARe-se 25,046"
+          },
+          {
+            "applies_to": "DDPG, TAAC, TempoRL, UTE, RARe-sh, RARe-se",
+            "evidence_ids": [
+              "p023_b002"
+            ],
+            "name": "MountainCar inference parameters",
+            "unit": "parameters",
+            "value": "DDPG 4,417; TAAC 8,962; TempoRL 9,483; UTE 55,077; RARe-sh 9,483; RARe-se 9,483"
+          },
+          {
+            "applies_to": "DDPG, TAAC, TempoRL, UTE, RARe-sh, RARe-se",
+            "evidence_ids": [
+              "p023_b002"
+            ],
+            "name": "PointMaze inference parameters",
+            "unit": "parameters",
+            "value": "DDPG 17,922; TAAC 36,227; TempoRL 37,132; UTE 210,022; RARe-sh 37,132; RARe-se 37,132"
+          },
+          {
+            "applies_to": "DDPG, TAAC, TempoRL, UTE, RARe-sh, RARe-se",
+            "evidence_ids": [
+              "p023_b002"
+            ],
+            "name": "Goal inference parameters",
+            "unit": "parameters",
+            "value": "DDPG 8,194; TAAC 16,579; TempoRL 16,711; UTE 93,364; RARe-sh 16,711; RARe-se 16,711"
+          },
+          {
+            "applies_to": "DDPG, TAAC, TempoRL, UTE, RARe-sh, RARe-se",
+            "evidence_ids": [
+              "p023_b002"
+            ],
+            "name": "Button inference parameters",
+            "unit": "parameters",
+            "value": "DDPG 9,218; TAAC 18,627; TempoRL 18,759; UTE 104,628; RARe-sh 18,759; RARe-se 18,759"
+          },
+          {
+            "applies_to": "TAAC, RARe-se",
+            "evidence_ids": [
+              "p023_b002"
+            ],
+            "name": "Pendulum inference parameters",
+            "unit": "parameters",
+            "value": "TAAC 9,090; RARe-se 9,611"
+          },
+          {
+            "applies_to": "TAAC, RARe-se",
+            "evidence_ids": [
+              "p023_b002"
+            ],
+            "name": "HalfCheetah inference parameters",
+            "unit": "parameters",
+            "value": "TAAC 145,671; RARe-se 145,163"
+          },
+          {
+            "applies_to": "DDPG, TAAC, TempoRL, UTE, RARe-sh, RARe-se",
+            "evidence_ids": [
+              "p023_b003"
+            ],
+            "name": "MountainCar training parameters",
+            "unit": "parameters",
+            "value": "DDPG 17,796; TAAC 17,925; TempoRL 22,862; UTE 68,456; RARe-sh 22,862; RARe-se 31,824"
+          },
+          {
+            "applies_to": "DDPG, TAAC, TempoRL, UTE, RARe-sh, RARe-se",
+            "evidence_ids": [
+              "p023_b003"
+            ],
+            "name": "PointMaze training parameters",
+            "unit": "parameters",
+            "value": "DDPG 71,942; TAAC 72,455; TempoRL 91,152; UTE 264,042; RARe-sh 91,152; RARe-se 127,250"
+          },
+          {
+            "applies_to": "DDPG, TAAC, TempoRL, UTE, RARe-sh, RARe-se",
+            "evidence_ids": [
+              "p023_b003"
+            ],
+            "name": "Goal training parameters",
+            "unit": "parameters",
+            "value": "DDPG 32,902; TAAC 33,159; TempoRL 41,419; UTE 118,072; RARe-sh 41,419; RARe-se 57,933"
+          },
+          {
+            "applies_to": "DDPG, TAAC, TempoRL, UTE, RARe-sh, RARe-se",
+            "evidence_ids": [
+              "p023_b003"
+            ],
+            "name": "Button training parameters",
+            "unit": "parameters",
+            "value": "DDPG 36,998; TAAC 37,255; TempoRL 46,539; UTE 132,408; RARe-sh 46,539; RARe-se 65,101"
+          },
+          {
+            "applies_to": "TAAC, RARe-se",
+            "evidence_ids": [
+              "p023_b003"
+            ],
+            "name": "Pendulum training parameters",
+            "unit": "parameters",
+            "value": "TAAC 18,181; RARe-se 32,272"
+          },
+          {
+            "applies_to": "TAAC, RARe-se",
+            "evidence_ids": [
+              "p023_b003"
+            ],
+            "name": "HalfCheetah training parameters",
+            "unit": "parameters",
+            "value": "TAAC 291,343; RARe-se 505,877"
+          }
+        ],
+        "summary": "Tables 11 and 12 report parameter counts for DDQN, TempoRL, UTE, RARe-sh, and RARe-se. Inference counts include action/skip networks (and TAAC critic). Training counts include online/target critics and RARe-se evaluation critic, excluding optimizer states. RARe-sh matches TempoRL in inference and training; RARe-se matches TempoRL in inference but adds an evaluation critic for training. UTE is largest due to its ensemble. TAAC is comparable to DDPG/TempoRL/RARe-sh.",
+        "unresolved": []
+      },
+      "text_coverage_pages": [
+        21,
+        22,
+        23
+      ],
+      "image_ids": [
+        "image:page_022",
+        "image:page_023"
+      ],
+      "tool_history": [
+        {
+          "step": "E007_step_0",
+          "excluded_unsourced_findings": 1
+        }
+      ]
+    },
+    {
+      "experiment": {
+        "question": "What are the reference scores (random and expert) used for normalized AUC normalization?",
+        "comparison": "Reference score specification (not an empirical run; static reference values)",
+        "evidence_ids": [
+          "p022_b008",
+          "p024_b003"
+        ],
+        "design": {
+          "anchor_id": "p022_b008",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "CliffWalking",
+            "Bridge",
+            "ZigZag",
+            "RCliffWalking",
+            "RBridge",
+            "RZigZag",
+            "MountainCar",
+            "PointMaze",
+            "Goal",
+            "Button",
+            "Pendulum",
+            "HalfCheetah"
+          ],
+          "evaluation_units": [
+            "fixed reference scores per environment"
+          ],
+          "protocol": "Specify floor/random and expert reference scores per environment (Table 15); expert is a reference, not an upper bound; HalfCheetah expert is final score of a Brax PPO reference."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 15 reference scores of normalized AUC",
+            "role": "outcome",
+            "pages": [
+              24
+            ]
+          }
+        ],
+        "setup_pages": [
+          22,
+          24
+        ],
+        "visual_pages": [
+          24
+        ],
+        "source_questions": [
+          "What are the reference scores (random and expert) used for normalized AUC normalization?"
+        ],
+        "result_pages": [
+          24
+        ],
+        "experiment_id": "E008"
+      },
+      "status": "finished",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "Table 15 provides fixed reference scores (floor/random and expert) for normalized AUC normalization across all environments.",
+            "evidence_ids": [
+              "p024_b003",
+              "p024_b004",
+              "p024_b005",
+              "p024_b006",
+              "p024_b007"
+            ],
+            "interpretation": "The table explicitly lists Floor/Random and Expert values for each environment, with randomized grid environments showing expert ranges over start–goal cases.",
+            "result": "Reference scores are: CliffWalking Floor −100 / Expert −13; Bridge Floor −100 / Expert −17; ZigZag Floor −100 / Expert −19; RCliffWalking Floor −100 / Expert [−15, −11]; RBridge Floor −100 / Expert [−18, −9]; RZigZag Floor −100 / Expert [−20, −10]; MountainCar Random −1.7 / Expert 99; PointMaze Random 17 / Expert 400; Goal Random −6 / Expert 100; Button Random −12 / Expert 50; Pendulum Random −1400 / Expert −173; HalfCheetah Random −65.5 / Expert 4936."
+          },
+          {
+            "claim": "The expert score is a reference, not an upper bound, so normalized scores can exceed 1.",
+            "evidence_ids": [
+              "p022_b014",
+              "p024_b003"
+            ],
+            "interpretation": "Page 22 states the expert is a reference, not an upper bound; page 24 repeats that the HalfCheetah expert is not an upper bound.",
+            "result": "Normalized AUC can exceed 1 when the agent outperforms the expert reference."
+          },
+          {
+            "claim": "HalfCheetah expert is the final score of a Brax PPO reference.",
+            "evidence_ids": [
+              "p024_b003"
+            ],
+            "interpretation": "Table 15 caption states this explicitly.",
+            "result": "HalfCheetah expert = 4936."
+          }
+        ],
+        "conditions": "CliffWalking, Bridge, ZigZag, RCliffWalking, RBridge, RZigZag, MountainCar, PointMaze, Goal, Button, Pendulum, HalfCheetah",
+        "evidence_ids": [
+          "p022_b008",
+          "p022_b009",
+          "p022_b010",
+          "p022_b011",
+          "p022_b012",
+          "p022_b013",
+          "p022_b014",
+          "p022_b015",
+          "p022_b016",
+          "p022_b017",
+          "p022_b018",
+          "p022_b019",
+          "p022_b020",
+          "p022_b021",
+          "p022_b022",
+          "p022_b023",
+          "p022_b024",
+          "p022_b025",
+          "p022_b026",
+          "p022_b027",
+          "p024_b003",
+          "p024_b004",
+          "p024_b005",
+          "p024_b006",
+          "p024_b007"
+        ],
+        "experiment_id": "E008",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p024_b004",
+              "p024_b005"
+            ],
+            "interpretation": "Grid environments use \"Floor\" rather than \"Random\" as the lower reference; all grid floors are −100. Randomized grid environments report expert as a range over start–goal cases rather than a single value.",
+            "observation": "CliffWalking/Bridge/ZigZag/RCliffWalking/RBridge/RZigZag all have Floor −100; expert values are −13, −17, −19, [−15, −11], [−18, −9], [−20, −10] respectively."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p022_b015",
+              "p022_b016",
+              "p022_b017",
+              "p022_b018",
+              "p022_b019"
+            ],
+            "interpretation": "On grid environments, normalization is case-specific: clip((R_c(t)+100)/(R*_c+100), 0, 1), where R*_c is the optimal return of the case. This differs from the global floor/expert formula used elsewhere.",
+            "observation": "Grid case-level normalization uses optimal return per start–goal case, not the table's single floor/expert pair directly."
+          }
+        ],
+        "key_results": "Table 15 specifies fixed lower and expert references for normalized AUC: grid environments use Floor −100 with expert optimal returns (−13, −17, −19 for deterministic; ranges [−15, −11], [−18, −9], [−20, −10] for randomized); continuous environments use Random (−1.7, 17, −6, −12, −1400, −65.5) and Expert (99, 400, 100, 50, −173, 4936) for MountainCar, PointMaze, Goal, Button, Pendulum, HalfCheetah respectively. The expert is a reference, not an upper bound, so normalized scores can exceed 1.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p024_b004",
+              "p024_b005"
+            ],
+            "metric": "Floor score",
+            "result": "−100 for all six grid environments (CliffWalking, Bridge, ZigZag, RCliffWalking, RBridge, RZigZag)."
+          },
+          {
+            "evidence_ids": [
+              "p024_b004",
+              "p024_b005"
+            ],
+            "metric": "Expert score",
+            "result": "CliffWalking −13; Bridge −17; ZigZag −19; RCliffWalking [−15, −11]; RBridge [−18, −9]; RZigZag [−20, −10]."
+          },
+          {
+            "evidence_ids": [
+              "p024_b006",
+              "p024_b007"
+            ],
+            "metric": "Random score",
+            "result": "MountainCar −1.7; PointMaze 17; Goal −6; Button −12; Pendulum −1400; HalfCheetah −65.5."
+          },
+          {
+            "evidence_ids": [
+              "p024_b006",
+              "p024_b007"
+            ],
+            "metric": "Expert score",
+            "result": "MountainCar 99; PointMaze 400; Goal 100; Button 50; Pendulum −173; HalfCheetah 4936."
+          }
+        ],
+        "metrics": [
+          "Floor/Random reference score",
+          "Expert reference score"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [
+            24
+          ],
+          "query": "Table 15 reference scores",
+          "reason": "The full Table 15 image is already supplied and legible; no further tool call is needed. Finish directly.",
+          "tool": "finish"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b010",
+              "p022_b011",
+              "p022_b012",
+              "p022_b013",
+              "p022_b014"
+            ],
+            "name": "Normalized score formula",
+            "unit": "",
+            "value": "scorenorm(t) = max(score_agent(t), score_random) − score_random / score_expert − score_random"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b014"
+            ],
+            "name": "Expert score interpretation",
+            "unit": "",
+            "value": "Reference, not an upper bound; normalized score can exceed 1"
+          },
+          {
+            "applies_to": "CliffWalking, Bridge, ZigZag, RCliffWalking, RBridge, RZigZag",
+            "evidence_ids": [
+              "p024_b004",
+              "p024_b005"
+            ],
+            "name": "Floor score",
+            "unit": "",
+            "value": "−100"
+          },
+          {
+            "applies_to": "CliffWalking",
+            "evidence_ids": [
+              "p024_b004",
+              "p024_b005"
+            ],
+            "name": "Expert score",
+            "unit": "",
+            "value": "−13"
+          },
+          {
+            "applies_to": "Bridge",
+            "evidence_ids": [
+              "p024_b004",
+              "p024_b005"
+            ],
+            "name": "Expert score",
+            "unit": "",
+            "value": "−17"
+          },
+          {
+            "applies_to": "ZigZag",
+            "evidence_ids": [
+              "p024_b004",
+              "p024_b005"
+            ],
+            "name": "Expert score",
+            "unit": "",
+            "value": "−19"
+          },
+          {
+            "applies_to": "RCliffWalking",
+            "evidence_ids": [
+              "p024_b004",
+              "p024_b005"
+            ],
+            "name": "Expert score",
+            "unit": "",
+            "value": "[−15, −11]"
+          },
+          {
+            "applies_to": "RBridge",
+            "evidence_ids": [
+              "p024_b004",
+              "p024_b005"
+            ],
+            "name": "Expert score",
+            "unit": "",
+            "value": "[−18, −9]"
+          },
+          {
+            "applies_to": "RZigZag",
+            "evidence_ids": [
+              "p024_b004",
+              "p024_b005"
+            ],
+            "name": "Expert score",
+            "unit": "",
+            "value": "[−20, −10]"
+          },
+          {
+            "applies_to": "MountainCar",
+            "evidence_ids": [
+              "p024_b006",
+              "p024_b007"
+            ],
+            "name": "Random score",
+            "unit": "",
+            "value": "−1.7"
+          },
+          {
+            "applies_to": "MountainCar",
+            "evidence_ids": [
+              "p024_b006",
+              "p024_b007"
+            ],
+            "name": "Expert score",
+            "unit": "",
+            "value": "99"
+          },
+          {
+            "applies_to": "PointMaze",
+            "evidence_ids": [
+              "p024_b006",
+              "p024_b007"
+            ],
+            "name": "Random score",
+            "unit": "",
+            "value": "17"
+          },
+          {
+            "applies_to": "PointMaze",
+            "evidence_ids": [
+              "p024_b006",
+              "p024_b007"
+            ],
+            "name": "Expert score",
+            "unit": "",
+            "value": "400"
+          },
+          {
+            "applies_to": "Goal",
+            "evidence_ids": [
+              "p024_b006",
+              "p024_b007"
+            ],
+            "name": "Random score",
+            "unit": "",
+            "value": "−6"
+          },
+          {
+            "applies_to": "Goal",
+            "evidence_ids": [
+              "p024_b006",
+              "p024_b007"
+            ],
+            "name": "Expert score",
+            "unit": "",
+            "value": "100"
+          },
+          {
+            "applies_to": "Button",
+            "evidence_ids": [
+              "p024_b006",
+              "p024_b007"
+            ],
+            "name": "Random score",
+            "unit": "",
+            "value": "−12"
+          },
+          {
+            "applies_to": "Button",
+            "evidence_ids": [
+              "p024_b006",
+              "p024_b007"
+            ],
+            "name": "Expert score",
+            "unit": "",
+            "value": "50"
+          },
+          {
+            "applies_to": "Pendulum",
+            "evidence_ids": [
+              "p024_b006",
+              "p024_b007"
+            ],
+            "name": "Random score",
+            "unit": "",
+            "value": "−1400"
+          },
+          {
+            "applies_to": "Pendulum",
+            "evidence_ids": [
+              "p024_b006",
+              "p024_b007"
+            ],
+            "name": "Expert score",
+            "unit": "",
+            "value": "−173"
+          },
+          {
+            "applies_to": "HalfCheetah",
+            "evidence_ids": [
+              "p024_b006",
+              "p024_b007"
+            ],
+            "name": "Random score",
+            "unit": "",
+            "value": "−65.5"
+          },
+          {
+            "applies_to": "HalfCheetah",
+            "evidence_ids": [
+              "p024_b006",
+              "p024_b007"
+            ],
+            "name": "Expert score",
+            "unit": "",
+            "value": "4936"
+          },
+          {
+            "applies_to": "HalfCheetah",
+            "evidence_ids": [
+              "p024_b003"
+            ],
+            "name": "Expert score source",
+            "unit": "",
+            "value": "Final score of a Brax PPO reference"
+          },
+          {
+            "applies_to": "CliffWalking, Bridge, ZigZag, RCliffWalking, RBridge, RZigZag",
+            "evidence_ids": [
+              "p022_b015",
+              "p022_b016",
+              "p022_b017",
+              "p022_b018",
+              "p022_b019"
+            ],
+            "name": "Grid case-level normalization",
+            "unit": "",
+            "value": "clip((R_c(t) + 100) / (R*_c + 100), 0, 1)"
+          },
+          {
+            "applies_to": "RCliffWalking, RBridge, RZigZag",
+            "evidence_ids": [
+              "p022_b019"
+            ],
+            "name": "Non-stationary grid score",
+            "unit": "",
+            "value": "1 − length / limit"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b020",
+              "p022_b021",
+              "p022_b022",
+              "p022_b023",
+              "p022_b024",
+              "p022_b025",
+              "p022_b026",
+              "p022_b027"
+            ],
+            "name": "AUCnorm integration",
+            "unit": "",
+            "value": "Trapezoidal rule over evaluation checkpoints t1 < ... < tK, normalized by (tK − t1)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b020"
+            ],
+            "name": "Evaluation schedule",
+            "unit": "",
+            "value": "Every 1% of training on grid environments and on every start–goal pair of randomized versions; without exploration"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p022_b026"
+            ],
+            "name": "Checkpoint start",
+            "unit": "",
+            "value": "After warm-up (except non-stationary grid environments: steps 20k–40k starting at first change)"
+          }
+        ],
+        "summary": "Table 15 lists fixed reference scores for normalized AUC: Floor −100 for all six grid environments; expert optimal returns −13, −17, −19 (deterministic) and ranges [−15, −11], [−18, −9], [−20, −10] (randomized). Continuous environments use Random (−1.7, 17, −6, −12, −1400, −65.5) and Expert (99, 400, 100, 50, −173, 4936) for MountainCar, PointMaze, Goal, Button, Pendulum, HalfCheetah. Expert is a reference, not an upper bound.",
+        "unresolved": []
+      },
+      "text_coverage_pages": [
+        22,
+        24
+      ],
+      "image_ids": [
+        "image:page_024"
+      ],
+      "tool_history": [
+        {
+          "step": "E008_step_0",
+          "excluded_unsourced_findings": 1
+        }
+      ]
+    }
+  ],
+  "run_status": {
+    "version": "experiment-agent-v3",
+    "status": "partial",
+    "pdf_sha256": "cf95127cf01fce9766d179adf42dbf483a9ee714e7c67620042194fc54ebf556",
+    "inventory_provisional": true,
+    "n": 8,
+    "analyzed_experiments": 8,
+    "r": 2,
+    "logical_calls_executed": 11,
+    "planned_base_calls": 9,
+    "provider_requests": 0,
+    "cache_hits": 11,
+    "note": "One inventory + one initial call per experiment + bounded extra calls. Truncated JSON may receive one larger token budget. Finished is workflow state, not scientific correctness."
+  }
+}

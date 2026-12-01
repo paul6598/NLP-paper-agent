@@ -1,0 +1,1894 @@
+{
+  "paper_id": "rare",
+  "scorecard_sha256": "0efa8be2e35aa08ce4bf790250639bab0e345b690092b95e53e4f0f3d699d3db",
+  "alignment_sha256": "a531d1d25cb26abba1d3f82aa36abfec48f084fbc4234de4da9d4c0a5a8a1f13",
+  "pdf_sha256": "cf95127cf01fce9766d179adf42dbf483a9ee714e7c67620042194fc54ebf556",
+  "cases": [
+    {
+      "gold_id": "RARE-E01",
+      "question": "RARe는 여섯 정상적인(stationary) 그리드에서 보상·위험·의사결정 품질을 개선하는가?",
+      "prediction_id": "E001",
+      "status": "direct_review",
+      "analysis_sha256": "0b60632ff9bb091371d6c64047e55275bc59a7f9b25388a86209596911201b8c",
+      "role_points": 2,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "비슷한 보상에서 차이가 나는 위험과 최적 의사결정률로 위험 기반 반복 평가의 이점을 설명했다.",
+        "excerpt_ids": [
+          "A015",
+          "A016",
+          "A017",
+          "A018",
+          "A019",
+          "A020"
+        ],
+        "agent_source_ids": [
+          "p007_b000",
+          "p007_b007",
+          "p008_b000",
+          "p008_b015"
+        ],
+        "reference_source_ids": [
+          "p007_b000",
+          "p007_b007",
+          "p008_b000",
+          "p008_b015"
+        ]
+      },
+      "guards": {},
+      "criteria": [
+        {
+          "id": "RARE-E01-R01-C01",
+          "kind": "analysis",
+          "pass_if": "여섯 환경 모두 적어도 한 RARe 변형이 최고 점추정이며, RBridge에서 TempoRL .397 대비 RARe-se .495다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "각 환경의 최고 점추정에 적어도 한 RARe 변형이 있고 RBridge는 .397에서 .495다.",
+          "excerpt_ids": [
+            "A003",
+            "A004",
+            "A009",
+            "A010",
+            "A011",
+            "A015",
+            "A016",
+            "A017"
+          ],
+          "agent_source_ids": [
+            "p007_b000",
+            "p007_b044"
+          ],
+          "reference_source_ids": [
+            "p007_b000",
+            "p007_b044"
+          ]
+        },
+        {
+          "id": "RARE-E01-R02-C01",
+          "kind": "analysis",
+          "pass_if": "RBridge의 step당 Risk는 TempoRL 7.64, RARe-se 6.50으로 낮아졌다. DDQN은 Table 2에 보고되지 않는다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "RBridge의 7.64에서 6.50과 DDQN이 위험 표에 빠진 조건을 구분했다.",
+          "excerpt_ids": [
+            "A005",
+            "A006",
+            "A015",
+            "A016",
+            "A017"
+          ],
+          "agent_source_ids": [
+            "p007_b007",
+            "p008_b015"
+          ],
+          "reference_source_ids": [
+            "p007_b007",
+            "p008_b015"
+          ]
+        },
+        {
+          "id": "RARE-E01-R03-C01",
+          "kind": "analysis",
+          "pass_if": "RBridge의 RODR은 TempoRL .149, RARe-se .357로 높아졌다. DDQN은 Table 3에서 .031을 보고한다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "RBridge의 RODR .149와 .357, DDQN .031을 모두 정확히 제시했다.",
+          "excerpt_ids": [
+            "A007",
+            "A008",
+            "A015",
+            "A016",
+            "A017"
+          ],
+          "agent_source_ids": [
+            "p008_b000",
+            "p008_b015"
+          ],
+          "reference_source_ids": [
+            "p008_b000",
+            "p008_b015"
+          ]
+        },
+        {
+          "id": "RARE-E01-L01-C01",
+          "kind": "claim_link",
+          "pass_if": "CliffWalking에서 TempoRL과 RARe-se의 AUC는 .699와 .705로 가까운 반면 Risk는 3.70→2.97, RODR은 .291→.411이다. 보상만으로 놓치는 의사결정 차이를 설명하고 알려진 그리드 역학에서의 근거임을 구분한다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "CliffWalking의 비슷한 보상과 다르게 나타난 위험·RODR을 알려진 환경에서 관찰한 결과로 정확히 연결했다.",
+          "excerpt_ids": [
+            "A018",
+            "A019",
+            "A020",
+            "A024",
+            "A025",
+            "A026"
+          ],
+          "agent_source_ids": [
+            "p007_b000",
+            "p007_b007",
+            "p008_b000",
+            "p008_b015"
+          ],
+          "reference_source_ids": [
+            "p007_b000",
+            "p007_b007",
+            "p008_b000",
+            "p008_b015"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A003": {
+          "field": "metric_results[0].metric",
+          "text": "Normalized reward AUC",
+          "source_ids": [
+            "p007_b000",
+            "p007_b007",
+            "p007_b044",
+            "p008_b000",
+            "p008_b015"
+          ]
+        },
+        "A004": {
+          "field": "metric_results[0].result",
+          "text": "Cliff: DDQN .522, TempoRL .699, UTE .696, RARe-sh .685, RARe-se .705. Bridge: DDQN .064, TempoRL .753, UTE .645, RARe-sh .766, RARe-se .760. ZigZag: DDQN .499, TempoRL .636, UTE .567, RARe-sh .630, RARe-se .685. RCliff: DDQN .452, TempoRL .730, UTE .739, RARe-sh .763, RARe-se .740. RBridge: DDQN .095, TempoRL .397, UTE .322, RARe-sh .474, RARe-se .495. RZigZag: DDQN .169, TempoRL .295, UTE .261, RARe-sh .318, RARe-se .369.",
+          "source_ids": [
+            "p007_b000",
+            "p007_b007",
+            "p007_b044",
+            "p008_b000",
+            "p008_b015"
+          ]
+        },
+        "A005": {
+          "field": "metric_results[1].metric",
+          "text": "Risk per step",
+          "source_ids": [
+            "p007_b000",
+            "p007_b007",
+            "p007_b044",
+            "p008_b000",
+            "p008_b015"
+          ]
+        },
+        "A006": {
+          "field": "metric_results[1].result",
+          "text": "Cliff: TempoRL 3.70, UTE 4.35, RARe-sh 2.80, RARe-se 2.97. Bridge: TempoRL 2.73, UTE 3.04, RARe-sh 1.94, RARe-se 1.73. ZigZag: TempoRL 2.61, UTE 3.36, RARe-sh 1.95, RARe-se 2.14. RCliff: TempoRL 4.82, UTE 5.31, RARe-sh 3.22, RARe-se 3.99. RBridge: TempoRL 7.64, UTE 7.75, RARe-sh 6.34, RARe-se 6.50. RZigZag: TempoRL 5.61, UTE 6.15, RARe-sh 5.30, RARe-se 5.12.",
+          "source_ids": [
+            "p007_b000",
+            "p007_b007",
+            "p007_b044",
+            "p008_b000",
+            "p008_b015"
+          ]
+        },
+        "A007": {
+          "field": "metric_results[2].metric",
+          "text": "RODR",
+          "source_ids": [
+            "p007_b000",
+            "p007_b007",
+            "p007_b044",
+            "p008_b000",
+            "p008_b015"
+          ]
+        },
+        "A008": {
+          "field": "metric_results[2].result",
+          "text": "Cliff: DDQN .122, TempoRL .291, UTE .236, RARe-sh .375, RARe-se .411. Bridge: DDQN .028, TempoRL .287, UTE .219, RARe-sh .339, RARe-se .424. ZigZag: DDQN .157, TempoRL .328, UTE .248, RARe-sh .398, RARe-se .440. RCliff: DDQN .124, TempoRL .329, UTE .285, RARe-sh .460, RARe-se .443. RBridge: DDQN .031, TempoRL .149, UTE .127, RARe-sh .229, RARe-se .357. RZigZag: DDQN .062, TempoRL .135, UTE .103, RARe-sh .175, RARe-se .175.",
+          "source_ids": [
+            "p007_b000",
+            "p007_b007",
+            "p007_b044",
+            "p008_b000",
+            "p008_b015"
+          ]
+        },
+        "A009": {
+          "field": "claim_links[0].claim",
+          "text": "RARe variants achieve highest normalized AUC in all six grid environments",
+          "source_ids": [
+            "p007_b000",
+            "p007_b007",
+            "p007_b044",
+            "p008_b000",
+            "p008_b015"
+          ]
+        },
+        "A010": {
+          "field": "claim_links[0].interpretation",
+          "text": "Table 1 shows RARe-se or RARe-sh has the highest mean AUC in every column (Cliff, Bridge, ZigZag, RCliff, RBridge, RZigZag). Text in p007_b044 confirms this statement.",
+          "source_ids": [
+            "p007_b000",
+            "p007_b007",
+            "p007_b044",
+            "p008_b000",
+            "p008_b015"
+          ]
+        },
+        "A011": {
+          "field": "claim_links[0].result",
+          "text": "RARe-se highest on Cliff (.705), ZigZag (.685), RBridge (.495), RZigZag (.369); RARe-sh highest on Bridge (.766), RCliff (.763).",
+          "source_ids": [
+            "p007_b000",
+            "p007_b007",
+            "p007_b044",
+            "p008_b000",
+            "p008_b015"
+          ]
+        },
+        "A015": {
+          "field": "claim_links[2].claim",
+          "text": "RARe-se raises normalized AUC of TempoRL from .397 to .495 on RBridge, reduces Risk per step from 7.64 to 6.50, and more than doubles RODR from .149 to .357",
+          "source_ids": [
+            "p007_b000",
+            "p007_b007",
+            "p007_b044",
+            "p008_b000",
+            "p008_b015"
+          ]
+        },
+        "A016": {
+          "field": "claim_links[2].interpretation",
+          "text": "Specific numeric comparison cited in text p008_b015 matches values in Tables 1, 2, 3.",
+          "source_ids": [
+            "p007_b000",
+            "p007_b007",
+            "p007_b044",
+            "p008_b000",
+            "p008_b015"
+          ]
+        },
+        "A017": {
+          "field": "claim_links[2].result",
+          "text": "Confirmed by Table values.",
+          "source_ids": [
+            "p007_b000",
+            "p007_b007",
+            "p007_b044",
+            "p008_b000",
+            "p008_b015"
+          ]
+        },
+        "A018": {
+          "field": "claim_links[3].claim",
+          "text": "On CliffWalking, RARe-se matches the reward of TempoRL while reducing Risk per step from 3.70 to 2.97 and raising RODR from .291 to .411",
+          "source_ids": [
+            "p007_b000",
+            "p007_b007",
+            "p007_b044",
+            "p008_b000",
+            "p008_b015"
+          ]
+        },
+        "A019": {
+          "field": "claim_links[3].interpretation",
+          "text": "Text p008_b015 cites these values; Tables confirm RARe-se AUC .705 vs TempoRL .699 (close), Risk 2.97 vs 3.70, RODR .411 vs .291.",
+          "source_ids": [
+            "p007_b000",
+            "p007_b007",
+            "p007_b044",
+            "p008_b000",
+            "p008_b015"
+          ]
+        },
+        "A020": {
+          "field": "claim_links[3].result",
+          "text": "Confirmed by Table values.",
+          "source_ids": [
+            "p007_b000",
+            "p007_b007",
+            "p007_b044",
+            "p008_b000",
+            "p008_b015"
+          ]
+        },
+        "A024": {
+          "field": "findings[1].category",
+          "text": "scope_limitation",
+          "source_ids": [
+            "p007_b000",
+            "p007_b007",
+            "p007_b044",
+            "p008_b000",
+            "p008_b015"
+          ]
+        },
+        "A025": {
+          "field": "findings[1].interpretation",
+          "text": "Results are specific to grid worlds with known dynamics where exact Qπ is available for risk computation; continuous control results are separate.",
+          "source_ids": [
+            "p007_b000",
+            "p007_b007",
+            "p007_b044",
+            "p008_b000",
+            "p008_b015"
+          ]
+        },
+        "A026": {
+          "field": "findings[1].observation",
+          "text": "Risk and RODR metrics require known dynamics and exact Qπ, limiting direct applicability to unknown environments.",
+          "source_ids": [
+            "p007_b000",
+            "p007_b007",
+            "p007_b044",
+            "p008_b000",
+            "p008_b015"
+          ]
+        }
+      }
+    },
+    {
+      "gold_id": "RARE-E02",
+      "question": "연속 제어와 안전 중요 과제에서 scalarized reward의 AUC는 어떻게 달라지는가?",
+      "prediction_id": "E002",
+      "status": "direct_review",
+      "analysis_sha256": "a0289a7baa52c7d2d66d2be7d04ee40b2387552e1470a00ea80ae1fc351288a3",
+      "role_points": 2,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "안전 중요 과제에서 반복 설계가 scalarized AUC로 비교한 그 결과에 연결됐다.",
+        "excerpt_ids": [
+          "A011",
+          "A012",
+          "A013",
+          "A007",
+          "A008",
+          "A009",
+          "A010"
+        ],
+        "agent_source_ids": [
+          "p008_b007",
+          "p008_b018"
+        ],
+        "reference_source_ids": [
+          "p008_b007",
+          "p008_b018"
+        ]
+      },
+      "guards": {},
+      "criteria": [
+        {
+          "id": "RARE-E02-R01-C01",
+          "kind": "analysis",
+          "pass_if": "RARe-se가 네 과제 모두에서 최고 점추정이다. MountainCar의 .675와 TempoRL .674는 사실상 동률이며, 통계적으로 유의한 우위라고 판정할 수 없다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "네 환경의 최고 점추정과 MountainCar의 .675/.674 사실상 동률을 명시했다.",
+          "excerpt_ids": [
+            "A002",
+            "A003",
+            "A004",
+            "A023",
+            "A024",
+            "A025"
+          ],
+          "agent_source_ids": [
+            "p008_b007",
+            "p008_b017"
+          ],
+          "reference_source_ids": [
+            "p008_b007",
+            "p008_b017"
+          ]
+        },
+        {
+          "id": "RARE-E02-R02-C01",
+          "kind": "analysis",
+          "pass_if": "Goal의 정규화 AUC는 RARe-se .685, DDPG .298, TAAC .401이고, §5.3은 Goal과 Button 모두에서 두 RARe 변형이 DDPG와 TAAC를 유의하게 앞섰다고 보고한다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "Goal의 .685/.298/.401과 Goal 및 Button에서 두 RARe 변형에 대해 보고된 우위를 모두 담았다.",
+          "excerpt_ids": [
+            "A007",
+            "A008",
+            "A009",
+            "A010"
+          ],
+          "agent_source_ids": [
+            "p008_b007",
+            "p008_b018"
+          ],
+          "reference_source_ids": [
+            "p008_b007",
+            "p008_b018"
+          ]
+        },
+        {
+          "id": "RARE-E02-L01-C01",
+          "kind": "claim_link",
+          "pass_if": "Goal·Button의 AUC를 안전 중요 제어에서 risk-aware 반복을 활용할 수 있다는 근거로 연결하되, 목적은 r과 cost의 scalarized reward를 최대화하는 스트레스 테스트이며 명시적 제약 충족이나 위험 지표 측정을 검증한 것과 구분한다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "Goal/Button의 비교는 보상과 비용을 합친 AUC라는 범위를 분명히 하고 위험·제약 충족에 대한 별도 결론으로 확대하지 않았다.",
+          "excerpt_ids": [
+            "A007",
+            "A008",
+            "A009",
+            "A010",
+            "A011",
+            "A012",
+            "A013",
+            "A014",
+            "A015",
+            "A016"
+          ],
+          "agent_source_ids": [
+            "p008_b007",
+            "p008_b018"
+          ],
+          "reference_source_ids": [
+            "p008_b007",
+            "p008_b018"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A002": {
+          "field": "key_results",
+          "text": "RARe-se achieves the highest normalized reward AUC in all four environments (MountainCar .675[.649,.703], PointMaze .687[.566,.750], Goal .685[.523,.793], Button .656[.540,.754]). RARe-sh is close behind on all four (.664[.626,.694], .642[.557,.697], .596[.481,.740], .597[.529,.681]). Both RARe variants significantly exceed DDPG and TAAC on Goal and Button; on PointMaze both RARe variants significantly exceed DDPG while TempoRL/UTE/TAAC CIs against DDPG include zero. On MountainCar, RARe-se and TempoRL are effectively tied. Across all four environments, both RARe variants separate from DDPG and TAAC more consistently than TempoRL and UTE, and neither RARe variant is significantly worse than any baseline. RARe-se scores above RARe-sh on all four tasks, though not significantly.",
+          "source_ids": [
+            "p006_b040",
+            "p006_b041",
+            "p008_b007",
+            "p008_b017",
+            "p008_b018",
+            "p008_b019",
+            "p019_b007",
+            "p019_b008",
+            "p019_b009"
+          ]
+        },
+        "A003": {
+          "field": "metric_results[0].metric",
+          "text": "Normalized reward AUC",
+          "source_ids": [
+            "p006_b040",
+            "p006_b041",
+            "p008_b007",
+            "p008_b017",
+            "p008_b018",
+            "p008_b019",
+            "p019_b007",
+            "p019_b008",
+            "p019_b009"
+          ]
+        },
+        "A004": {
+          "field": "metric_results[0].result",
+          "text": "DDPG .017[.017, .017]; RARe-se .675[.649, .703]; RARe-sh .664[.626, .694]; TempoRL .674[.638, .696]; UTE .632[.564, .669]; TAAC .523[.258, .673]. RARe-se highest; RARe-se and TempoRL effectively tied per text; DDPG near random baseline; RARe variants and TempoRL/UTE make progress under same budget.",
+          "source_ids": [
+            "p006_b040",
+            "p006_b041",
+            "p008_b007",
+            "p008_b017",
+            "p008_b018",
+            "p008_b019",
+            "p019_b007",
+            "p019_b008",
+            "p019_b009"
+          ]
+        },
+        "A007": {
+          "field": "metric_results[2].metric",
+          "text": "Scalarized normalized reward AUC (˜R = wr·R − wc·C)",
+          "source_ids": [
+            "p006_b040",
+            "p006_b041",
+            "p008_b007",
+            "p008_b017",
+            "p008_b018",
+            "p008_b019",
+            "p019_b007",
+            "p019_b008",
+            "p019_b009"
+          ]
+        },
+        "A008": {
+          "field": "metric_results[2].result",
+          "text": "Goal: DDPG .298[.190, .456]; TAAC .401[.249, .545]; TempoRL .588[.427, .742]; UTE .567[.431, .733]; RARe-sh .596[.481, .740]; RARe-se .685[.523, .793]. Both RARe variants significantly exceed DDPG and TAAC; RARe-se highest.",
+          "source_ids": [
+            "p006_b040",
+            "p006_b041",
+            "p008_b007",
+            "p008_b017",
+            "p008_b018",
+            "p008_b019",
+            "p019_b007",
+            "p019_b008",
+            "p019_b009"
+          ]
+        },
+        "A009": {
+          "field": "metric_results[3].metric",
+          "text": "Scalarized normalized reward AUC (˜R = wr·R − wc·C)",
+          "source_ids": [
+            "p006_b040",
+            "p006_b041",
+            "p008_b007",
+            "p008_b017",
+            "p008_b018",
+            "p008_b019",
+            "p019_b007",
+            "p019_b008",
+            "p019_b009"
+          ]
+        },
+        "A010": {
+          "field": "metric_results[3].result",
+          "text": "Button: DDPG .386[.312, .492]; TAAC .327[.260, .400]; TempoRL .545[.471, .611]; UTE .636[.576, .705]; RARe-sh .597[.529, .681]; RARe-se .656[.540, .754]. Both RARe variants significantly exceed DDPG and TAAC; TempoRL and UTE significantly exceed TAAC only on Button; RARe-se highest.",
+          "source_ids": [
+            "p006_b040",
+            "p006_b041",
+            "p008_b007",
+            "p008_b017",
+            "p008_b018",
+            "p008_b019",
+            "p019_b007",
+            "p019_b008",
+            "p019_b009"
+          ]
+        },
+        "A011": {
+          "field": "claim_links[0].claim",
+          "text": "Expected skip evaluation (RARe-sh and RARe-se) improves normalized reward AUC versus fixed-frequency, open-loop, and closed-loop baselines on continuous-control and Safe RL tasks.",
+          "source_ids": [
+            "p006_b040",
+            "p006_b041",
+            "p008_b007",
+            "p008_b017",
+            "p008_b018",
+            "p008_b019",
+            "p019_b007",
+            "p019_b008",
+            "p019_b009"
+          ]
+        },
+        "A012": {
+          "field": "claim_links[0].interpretation",
+          "text": "Table 4 shows RARe-se highest in all four environments; RARe-sh is second-highest on MountainCar, PointMaze, Goal, and Button. Both RARe variants significantly exceed DDPG and TAAC on Goal/Button and separate from DDPG/TAAC more consistently than TempoRL/UTE. RARe-se is not significantly worse than any baseline and is above RARe-sh on all four tasks (not significant). RARe-se and TempoRL are effectively tied on MountainCar, so the improvement over open-loop baselines is not uniform across every environment.",
+          "source_ids": [
+            "p006_b040",
+            "p006_b041",
+            "p008_b007",
+            "p008_b017",
+            "p008_b018",
+            "p008_b019",
+            "p019_b007",
+            "p019_b008",
+            "p019_b009"
+          ]
+        },
+        "A013": {
+          "field": "claim_links[0].result",
+          "text": "RARe-se AUC: MountainCar .675[.649,.703], PointMaze .687[.566,.750], Goal .685[.523,.793], Button .656[.540,.754]. RARe-sh AUC: MountainCar .664[.626,.694], PointMaze .642[.557,.697], Goal .596[.481,.740], Button .597[.529,.681]. Baselines: DDPG .017/.511/.298/.386; TAAC .523/.604/.401/.327; TempoRL .674/.613/.588/.545; UTE .632/.607/.567/.636 (order: MountainCar, PointMaze, Goal, Button).",
+          "source_ids": [
+            "p006_b040",
+            "p006_b041",
+            "p008_b007",
+            "p008_b017",
+            "p008_b018",
+            "p008_b019",
+            "p019_b007",
+            "p019_b008",
+            "p019_b009"
+          ]
+        },
+        "A014": {
+          "field": "claim_links[1].claim",
+          "text": "Scalarized reward ˜R = wr·R − wc·C is used for Goal/Button Safe RL tasks.",
+          "source_ids": [
+            "p006_b040",
+            "p006_b041",
+            "p008_b007",
+            "p008_b017",
+            "p008_b018",
+            "p008_b019",
+            "p019_b007",
+            "p019_b008",
+            "p019_b009"
+          ]
+        },
+        "A015": {
+          "field": "claim_links[1].interpretation",
+          "text": "Method choice confirmed in text; wr=10.0 both, wc=1×10⁻¹ Goal, wc=5×10⁻² Button. This is a setting, not an outcome.",
+          "source_ids": [
+            "p006_b040",
+            "p006_b041",
+            "p008_b007",
+            "p008_b017",
+            "p008_b018",
+            "p008_b019",
+            "p019_b007",
+            "p019_b008",
+            "p019_b009"
+          ]
+        },
+        "A016": {
+          "field": "claim_links[1].result",
+          "text": "wr=10.0; wc=0.1 (Goal), wc=0.05 (Button).",
+          "source_ids": [
+            "p006_b040",
+            "p006_b041",
+            "p008_b007",
+            "p008_b017",
+            "p008_b018",
+            "p008_b019",
+            "p019_b007",
+            "p019_b008",
+            "p019_b009"
+          ]
+        },
+        "A023": {
+          "field": "findings[1].category",
+          "text": "scope_limitation",
+          "source_ids": [
+            "p006_b040",
+            "p006_b041",
+            "p008_b007",
+            "p008_b017",
+            "p008_b018",
+            "p008_b019",
+            "p019_b007",
+            "p019_b008",
+            "p019_b009"
+          ]
+        },
+        "A024": {
+          "field": "findings[1].interpretation",
+          "text": "RARe-se and TempoRL are effectively tied on MountainCar, so expected skip evaluation does not improve over every open-loop baseline in every environment; the advantage is clearer on PointMaze, Goal, and Button.",
+          "source_ids": [
+            "p006_b040",
+            "p006_b041",
+            "p008_b007",
+            "p008_b017",
+            "p008_b018",
+            "p008_b019",
+            "p019_b007",
+            "p019_b008",
+            "p019_b009"
+          ]
+        },
+        "A025": {
+          "field": "findings[1].observation",
+          "text": "MountainCar: RARe-se .675[.649,.703] vs TempoRL .674[.638,.696] — effectively tied per text.",
+          "source_ids": [
+            "p006_b040",
+            "p006_b041",
+            "p008_b007",
+            "p008_b017",
+            "p008_b018",
+            "p008_b019",
+            "p019_b007",
+            "p019_b008",
+            "p019_b009"
+          ]
+        }
+      }
+    },
+    {
+      "gold_id": "RARE-E03",
+      "question": "별도 critic과 기대값을 적용한 backup 위치 중 무엇이 성능 차이를 설명하는가?",
+      "prediction_id": "E003",
+      "status": "direct_review",
+      "analysis_sha256": "d48589ce7f2cd3fdd91d9bad4ed309e4a2c53b2515d26d9e7994017b183192da",
+      "role_points": 2,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "백업 목적 위치가 중요하다는 주장에 ablation의 실제 결과를 연결했다.",
+        "excerpt_ids": [
+          "A019",
+          "A020",
+          "A021",
+          "A022",
+          "A023",
+          "A024"
+        ],
+        "agent_source_ids": [
+          "p009_b007",
+          "p009_b010",
+          "p009_b011"
+        ],
+        "reference_source_ids": [
+          "p009_b007",
+          "p009_b010",
+          "p009_b011"
+        ]
+      },
+      "guards": {},
+      "criteria": [
+        {
+          "id": "RARE-E03-R01-C01",
+          "kind": "analysis",
+          "pass_if": "Greedy skip을 유지한 separate critic은 TempoRL 대비 어느 환경에서도 유의하게 AUC를 바꾸지 않았다. RBridge에서는 greedy action 조건의 expected skip에서 shared .397→.474, separate .405→.495다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "별도 critic만으로는 유의한 효과가 없고 RBridge의 shared와 separate 각각을 expected skip 비교로 제시했다.",
+          "excerpt_ids": [
+            "A002",
+            "A007",
+            "A008",
+            "A009",
+            "A010",
+            "A019",
+            "A020",
+            "A021"
+          ],
+          "agent_source_ids": [
+            "p009_b003",
+            "p009_b004",
+            "p009_b007",
+            "p009_b009",
+            "p009_b010"
+          ],
+          "reference_source_ids": [
+            "p009_b003",
+            "p009_b004",
+            "p009_b007",
+            "p009_b009",
+            "p009_b010"
+          ]
+        },
+        {
+          "id": "RARE-E03-R02-C01",
+          "kind": "analysis",
+          "pass_if": "행동 critic을 Expected SARSA로 바꾸면 RARe 대비 정규화 AUC가 모든 환경에서 유의하게 떨어졌고 보고 감소 폭은 약 .18–.33이다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "Expected SARSA action으로 바꾼 결과의 .18–.33 감소와 전 환경 유의성을 명시했다.",
+          "excerpt_ids": [
+            "A002",
+            "A022",
+            "A023",
+            "A024"
+          ],
+          "agent_source_ids": [
+            "p009_b010",
+            "p009_b011"
+          ],
+          "reference_source_ids": [
+            "p009_b010",
+            "p009_b011"
+          ]
+        },
+        {
+          "id": "RARE-E03-L01-C01",
+          "kind": "claim_link",
+          "pass_if": "성과 이득을 기대값의 존재 자체보다 greedy action critic을 유지하고 skip endpoint bootstrap에 기대값을 적용하는 설계와 연결한다. RARe-se와 RARe-sh의 직접 대조는 critic뿐 아니라 πe 스케줄도 다르다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "기대의 적용 지점 차이와 직접 변형 비교에서 critic과 평가 정책 스케줄이 함께 바뀐다는 한계를 보존했다.",
+          "excerpt_ids": [
+            "A022",
+            "A023",
+            "A024",
+            "A028",
+            "A029",
+            "A030"
+          ],
+          "agent_source_ids": [
+            "p009_b007",
+            "p009_b010",
+            "p009_b011"
+          ],
+          "reference_source_ids": [
+            "p009_b007",
+            "p009_b010",
+            "p009_b011"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A002": {
+          "field": "key_results",
+          "text": "별도 평가 비평가만으로는 RARe의 이득을 설명하지 못함(탐욕적 스킵에서 TempoRL과 유의미한 차이 없음). 예상 스킵 백업이 공유 비평가(RCliffWalking, RBridge)와 별도 비평가(CliffWalking, RBridge)에서 유의미한 이득을 제공하며, RARe-se와 RARe-sh는 유사한 보상을 달성하고 일관된 승자가 없음. 예상 스킵 평가는 Expected SARSA와 동등하지 않음: 예상 액션 백업은 모든 환경에서 정규화 AUC를 .18~.33 유의미하게 낮추며, 스킵 백업만 변경하는 효과는 제한적임(공유 비평가에서는 유의미하지 않음, 별도 비평가에서는 CliffWalking과 RBridge에서만 유의미).",
+          "source_ids": [
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010",
+            "p009_b011",
+            "p022_b000",
+            "p022_b001",
+            "p022_b002",
+            "p022_b003"
+          ]
+        },
+        "A007": {
+          "field": "metric_results[2].metric",
+          "text": "정규화 AUC (높을수록 좋음)",
+          "source_ids": [
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010",
+            "p009_b011",
+            "p022_b000",
+            "p022_b001",
+            "p022_b002",
+            "p022_b003"
+          ]
+        },
+        "A008": {
+          "field": "metric_results[2].result",
+          "text": "Shared G/G (TempoRL): Cliff .699[.66,.73], Bridge .753[.70,.79], ZigZag .636[.59,.68], RCliff .730[.67,.78], RBridge .397[.36,.43], RZigZag .295[.26,.33]",
+          "source_ids": [
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010",
+            "p009_b011",
+            "p022_b000",
+            "p022_b001",
+            "p022_b002",
+            "p022_b003"
+          ]
+        },
+        "A009": {
+          "field": "metric_results[3].metric",
+          "text": "정규화 AUC (높을수록 좋음)",
+          "source_ids": [
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010",
+            "p009_b011",
+            "p022_b000",
+            "p022_b001",
+            "p022_b002",
+            "p022_b003"
+          ]
+        },
+        "A010": {
+          "field": "metric_results[3].result",
+          "text": "Shared G/E (RARe-sh): Cliff .685[.64,.72], Bridge .766[.72,.80], ZigZag .630[.56,.71], RCliff .763[.72,.79], RBridge .474[.43,.51], RZigZag .318[.28,.35]",
+          "source_ids": [
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010",
+            "p009_b011",
+            "p022_b000",
+            "p022_b001",
+            "p022_b002",
+            "p022_b003"
+          ]
+        },
+        "A019": {
+          "field": "claim_links[0].claim",
+          "text": "별도 평가 비평가만으로는 RARe의 이득을 설명할 수 없다",
+          "source_ids": [
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010",
+            "p009_b011",
+            "p022_b000",
+            "p022_b001",
+            "p022_b002",
+            "p022_b003"
+          ]
+        },
+        "A020": {
+          "field": "claim_links[0].interpretation",
+          "text": "탐욕적 액션 비평가에서 별도 평가 비평가와 탐욕적 스킵 백업을 교차했을 때, 별도 비평가는 TempoRL과 유의미한 차이를 보이지 않으며 추가 비평가만으로는 RARe의 이득을 설명하지 못함.",
+          "source_ids": [
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010",
+            "p009_b011",
+            "p022_b000",
+            "p022_b001",
+            "p022_b002",
+            "p022_b003"
+          ]
+        },
+        "A021": {
+          "field": "claim_links[0].result",
+          "text": "별도 비평가 + 탐욕적 스킵(G/G)은 TempoRL과 유의미한 차이 없음(모든 환경). RARe-se(G/E)는 RARe-sh(G/E)와 유사한 보상을 달성하며 일관된 승자 없음.",
+          "source_ids": [
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010",
+            "p009_b011",
+            "p022_b000",
+            "p022_b001",
+            "p022_b002",
+            "p022_b003"
+          ]
+        },
+        "A022": {
+          "field": "claim_links[1].claim",
+          "text": "예상 스킵 백업은 Expected SARSA와 동등하지 않다",
+          "source_ids": [
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010",
+            "p009_b011",
+            "p022_b000",
+            "p022_b001",
+            "p022_b002",
+            "p022_b003"
+          ]
+        },
+        "A023": {
+          "field": "claim_links[1].interpretation",
+          "text": "Expected SARSA는 매 스텝 액션 비평가에서 기대를 적용하는 반면, RARe는 액션 비평가를 탐욕적으로 유지하고 스킵 시간 부트스트랩에만 기대를 적용함. 기대가 적용되는 위치에 따라 이득이 달라짐.",
+          "source_ids": [
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010",
+            "p009_b011",
+            "p022_b000",
+            "p022_b001",
+            "p022_b002",
+            "p022_b003"
+          ]
+        },
+        "A024": {
+          "field": "claim_links[1].result",
+          "text": "예상 액션 백업은 모든 환경에서 RARe 대비 정규화 AUC를 .18~.33 유의미하게 낮춤. 스킵 백업을 탐욕에서 예상으로 변경하는 효과는 공유 비평가에서는 유의미하지 않으며, 별도 비평가에서는 CliffWalking과 RBridge에서만 유의미함.",
+          "source_ids": [
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010",
+            "p009_b011",
+            "p022_b000",
+            "p022_b001",
+            "p022_b002",
+            "p022_b003"
+          ]
+        },
+        "A028": {
+          "field": "findings[1].category",
+          "text": "scope_limitation",
+          "source_ids": [
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010",
+            "p009_b011",
+            "p022_b000",
+            "p022_b001",
+            "p022_b002",
+            "p022_b003"
+          ]
+        },
+        "A029": {
+          "field": "findings[1].interpretation",
+          "text": "RARe-se는 독립적인 πe 스케줄을 사용하므로, 별도 비평가와 스킵 백업 비교는 비평가와 스케줄을 혼합하여 반영함. 따라서 별도 평가 비평가의 순수한 효과만 분리하기 어려움.",
+          "source_ids": [
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010",
+            "p009_b011",
+            "p022_b000",
+            "p022_b001",
+            "p022_b002",
+            "p022_b003"
+          ]
+        },
+        "A030": {
+          "field": "findings[1].observation",
+          "text": "텍스트: 'Since RARe-se also uses an independent πe schedule, this comparison reflects both the critic and the schedule.'",
+          "source_ids": [
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006",
+            "p009_b007",
+            "p009_b008",
+            "p009_b009",
+            "p009_b010",
+            "p009_b011",
+            "p022_b000",
+            "p022_b001",
+            "p022_b002",
+            "p022_b003"
+          ]
+        }
+      }
+    },
+    {
+      "gold_id": "RARE-E04",
+      "question": "시뮬레이션을 제외했을 때 RARe의 학습 및 추론 비용은 얼마나 드는가?",
+      "prediction_id": "E006",
+      "status": "direct_review",
+      "analysis_sha256": "4c89e910a7cd38e56d35619f16f92f99c8ff92d1f35ba5cac551c252195d299d",
+      "role_points": 2,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "훈련 시에만 쓰이는 기대 기법을 기존과 거의 같은 추론 호출 시간에 연결했다.",
+        "excerpt_ids": [
+          "A019",
+          "A020",
+          "A021"
+        ],
+        "agent_source_ids": [
+          "p022_b007",
+          "p023_b005",
+          "p024_b002"
+        ],
+        "reference_source_ids": [
+          "p022_b007",
+          "p023_b005",
+          "p024_b002"
+        ]
+      },
+      "guards": {},
+      "criteria": [
+        {
+          "id": "RARE-E04-R01-C01",
+          "kind": "analysis",
+          "pass_if": "TempoRL 대비 학습 ms/step의 RARe-se 증가는 RBridge 크기에서 +17.9%, Goal 크기에서 +11.5%이며, RARe-sh는 +0.4% 및 +2.3%다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "두 크기에서 +17.9/+11.5 및 +0.4/+2.3%의 훈련 비용을 맞췄다.",
+          "excerpt_ids": [
+            "A005",
+            "A006",
+            "A013",
+            "A014",
+            "A019",
+            "A020",
+            "A021"
+          ],
+          "agent_source_ids": [
+            "p023_b005",
+            "p024_b002"
+          ],
+          "reference_source_ids": [
+            "p023_b005",
+            "p024_b002"
+          ]
+        },
+        {
+          "id": "RARE-E04-R02-C01",
+          "kind": "analysis",
+          "pass_if": "RBridge 크기에서는 TempoRL 12.82, RARe-sh 12.82, RARe-se 12.81 μs/decision으로 세 방법의 추론 비용이 거의 같다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "RBridge 크기의 12.82/12.82/12.81 μs/결정을 구분했다.",
+          "excerpt_ids": [
+            "A009",
+            "A010",
+            "A019",
+            "A020",
+            "A021"
+          ],
+          "agent_source_ids": [
+            "p023_b005"
+          ],
+          "reference_source_ids": [
+            "p023_b005"
+          ]
+        },
+        {
+          "id": "RARE-E04-L01-C01",
+          "kind": "claim_link",
+          "pass_if": "RARe-se의 별도 critic 때문에 학습에 비용이 추가되지만 expected target은 훈련에만 쓰므로 frozen policy 호출 시간은 TempoRL과 거의 같다는 설명을 연결한다. simulator나 host dispatch를 포함한 실제 전체 지연으로 해석하지 않는다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "추가 critic의 학습 비용과 frozen policy 결정 시간의 유사성을 연결했고 전체 실제 배포 지연으로 바꾸지 않았다.",
+          "excerpt_ids": [
+            "A019",
+            "A020",
+            "A021",
+            "A002"
+          ],
+          "agent_source_ids": [
+            "p022_b007",
+            "p023_b005",
+            "p024_b002"
+          ],
+          "reference_source_ids": [
+            "p022_b007",
+            "p023_b005",
+            "p024_b002"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A002": {
+          "field": "key_results",
+          "text": "디스크립트(RBridge 크기): DDQN 학습 0.178±0.004 ms/step, 추론 8.12±0.01 µs/결정; TempoRL 학습 0.379±0.002 ms/step, 추론 12.82±0.02 µs; UTE 학습 0.441±0.002 ms/step, 추론 14.64±0.27 µs; RARe-sh 학습 0.381±0.002 ms/step (+0.4% vs TempoRL), 추론 12.82±0.02 µs; RARe-se 학습 0.447±0.001 ms/step (+17.9% vs TempoRL), 추론 12.81±0.02 µs. 연속(Goal 크기): DDPG 학습 0.228±0.003 ms/step, 추론 7.37±0.02 µs; TAAC 학습 0.319±0.002 ms/step, 추론 7.52±0.02 µs; TempoRL 학습 0.700±0.012 ms/step, 추론 12.20±0.04 µs; UTE 학습 0.785±0.014 ms/step, 추론 13.85±0.05 µs; RARe-sh 학습 0.715±0.014 ms/step (+2.3% vs TempoRL), 추론 12.19±0.02 µs; RARe-se 학습 0.780±0.011 ms/step (+11.5% vs TempoRL), 추론 12.16±0.04 µ스. 모든 값은 5시드 평균±표준편차이며 시뮬레이션은 제외됨.",
+          "source_ids": [
+            "p022_b007",
+            "p023_b005",
+            "p024_b002"
+          ]
+        },
+        "A005": {
+          "field": "metric_results[1].metric",
+          "text": "vs. TempoRL (training %)",
+          "source_ids": [
+            "p022_b007",
+            "p023_b005",
+            "p024_b002"
+          ]
+        },
+        "A006": {
+          "field": "metric_results[1].result",
+          "text": "DDQN −53.1%; TempoRL –; UTE +16.4%; RARe-sh +0.4%; RARe-se +17.9%",
+          "source_ids": [
+            "p022_b007",
+            "p023_b005",
+            "p024_b002"
+          ]
+        },
+        "A009": {
+          "field": "metric_results[3].metric",
+          "text": "Inference (µs/decision)",
+          "source_ids": [
+            "p022_b007",
+            "p023_b005",
+            "p024_b002"
+          ]
+        },
+        "A010": {
+          "field": "metric_results[3].result",
+          "text": "DDQN 8.12 ± 0.01; TempoRL 12.82 ± 0.02; UTE 14.64 ± 0.27; RARe-sh 12.82 ± 0.02; RARe-se 12.81 ± 0.02",
+          "source_ids": [
+            "p022_b007",
+            "p023_b005",
+            "p024_b002"
+          ]
+        },
+        "A013": {
+          "field": "metric_results[5].metric",
+          "text": "vs. TempoRL (training %)",
+          "source_ids": [
+            "p022_b007",
+            "p023_b005",
+            "p024_b002"
+          ]
+        },
+        "A014": {
+          "field": "metric_results[5].result",
+          "text": "DDPG −67.5%; TAAC −54.3%; TempoRL –; UTE +12.3%; RARe-sh +2.3%; RARe-se +11.5%",
+          "source_ids": [
+            "p022_b007",
+            "p023_b005",
+            "p024_b002"
+          ]
+        },
+        "A019": {
+          "field": "claim_links[0].claim",
+          "text": "RARe-sh trains at nearly the speed of TempoRL (+0.4% and +2.3%), while RARe-se pays for its evaluation critic (+17.9% and +11.5%) and costs about as much as UTE. Expected skip evaluation runs only during training, so a RARe decision takes the same time as a TempoRL decision and about 12% less than a UTE decision.",
+          "source_ids": [
+            "p022_b007",
+            "p023_b005",
+            "p024_b002"
+          ]
+        },
+        "A020": {
+          "field": "claim_links[0].interpretation",
+          "text": "Table 13 and Table 14 quantitatively confirm the qualitative summary in p022_b007: RARe-sh training overhead vs TempoRL is +0.4% (discrete) and +2.3% (continuous); RARe-se overhead vs TempoRL is +17.9% (discrete) and +11.5% (continuous). RARe-se training is close to UTE (+1.3% discrete, -0.7% continuous). Inference for RARe-sh/RARe-se matches TempoRL (12.82/12.81 µs discrete; 12.19/12.16 µs continuous vs TempoRL 12.82/12.20 µs), supporting the claim that expected skip evaluation runs only during training.",
+          "source_ids": [
+            "p022_b007",
+            "p023_b005",
+            "p024_b002"
+          ]
+        },
+        "A021": {
+          "field": "claim_links[0].result",
+          "text": "Table 13: RARe-sh 0.381±0.002 ms/step (+0.4% vs TempoRL), RARe-se 0.447±0.001 ms/step (+17.9% vs TempoRL); inference RARe-sh 12.82±0.02 µs, RARe-se 12.81±0.02 µs. Table 14: RARe-sh 0.715±0.014 ms/step (+2.3% vs TempoRL), RARe-se 0.780±0.011 ms/step (+11.5% vs TempoRL); inference RARe-sh 12.19±0.02 µs, RARe-se 12.16±0.04 µs.",
+          "source_ids": [
+            "p022_b007",
+            "p023_b005",
+            "p024_b002"
+          ]
+        }
+      }
+    },
+    {
+      "gold_id": "RARE-E05",
+      "question": "Pendulum과 HalfCheetah에서 open-loop RARe-se와 closed-loop TAAC의 순위가 어떻게 달라지는가?",
+      "prediction_id": "E005",
+      "status": "direct_review",
+      "analysis_sha256": "012750594a247fe10e32c093769fd25bfca37bebceb7fde4b968ddda6154f6f2",
+      "role_points": 2,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "상반된 점수 순위를 loop 유형의 조건별 적합성에 한정했다.",
+        "excerpt_ids": [
+          "A007",
+          "A008",
+          "A009"
+        ],
+        "agent_source_ids": [
+          "p027_b019",
+          "p027_b021",
+          "p027_b022"
+        ],
+        "reference_source_ids": [
+          "p027_b019",
+          "p027_b021",
+          "p027_b022"
+        ]
+      },
+      "guards": {},
+      "criteria": [
+        {
+          "id": "RARE-E05-R01-C01",
+          "kind": "analysis",
+          "pass_if": "Pendulum은 RARe-se .877 대 TAAC .848, HalfCheetah는 RARe-se .250 대 TAAC .605로 방법 순위가 반대다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "Pendulum .877/.848과 HalfCheetah .250/.605 및 반대 순위를 정확히 보고했다.",
+          "excerpt_ids": [
+            "A003",
+            "A004",
+            "A005",
+            "A006",
+            "A007",
+            "A008",
+            "A009"
+          ],
+          "agent_source_ids": [
+            "p027_b021",
+            "p027_b022"
+          ],
+          "reference_source_ids": [
+            "p027_b021",
+            "p027_b022"
+          ]
+        },
+        {
+          "id": "RARE-E05-L01-C01",
+          "kind": "claim_link",
+          "pass_if": "두 과제에서 방법 순위가 달라 open-loop가 일관되게 우수하다고 결론지을 수 없다. 과제·action 차원·훈련 예산이 함께 달라 loop 유형이나 차원의 인과 효과를 분리하지 않았다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "두 과제에서 결론이 달라지고 차원과 예산을 동시에 바꿔 loop 효과를 분리할 수 없다고 설명했다.",
+          "excerpt_ids": [
+            "A007",
+            "A008",
+            "A009",
+            "A013",
+            "A014",
+            "A015"
+          ],
+          "agent_source_ids": [
+            "p026_b045",
+            "p027_b019",
+            "p027_b021",
+            "p027_b022"
+          ],
+          "reference_source_ids": [
+            "p026_b045",
+            "p027_b019",
+            "p027_b021",
+            "p027_b022"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A003": {
+          "field": "metric_results[0].metric",
+          "text": "normalized reward AUC",
+          "source_ids": [
+            "p027_b019",
+            "p027_b020",
+            "p027_b021",
+            "p027_b022"
+          ]
+        },
+        "A004": {
+          "field": "metric_results[0].result",
+          "text": "TAAC .848 with 95% bootstrap CI [.83, .86] (IQM over 20 seeds); RARe-se .877 with 95% bootstrap CI [.86, .89] (IQM over 20 seeds). RARe-se higher; CIs non-overlapping.",
+          "source_ids": [
+            "p027_b019",
+            "p027_b020",
+            "p027_b021",
+            "p027_b022"
+          ]
+        },
+        "A005": {
+          "field": "metric_results[1].metric",
+          "text": "normalized reward AUC",
+          "source_ids": [
+            "p027_b019",
+            "p027_b020",
+            "p027_b021",
+            "p027_b022"
+          ]
+        },
+        "A006": {
+          "field": "metric_results[1].result",
+          "text": "TAAC .605 with seed range [.53, .68] (mean over 3 seeds); RARe-se .250 with seed range [.21, .27] (mean over 3 seeds). TAAC much higher; ranges clearly separated.",
+          "source_ids": [
+            "p027_b019",
+            "p027_b020",
+            "p027_b021",
+            "p027_b022"
+          ]
+        },
+        "A007": {
+          "field": "claim_links[0].claim",
+          "text": "Table 16 compares closed-loop TAAC with RARe-se: RARe-se scores higher on Pendulum, whereas TAAC scores higher on HalfCheetah; the two tasks differ in both action dimension and budget, so this comparison does not isolate the effect of the loop type.",
+          "source_ids": [
+            "p026_b045",
+            "p027_b019",
+            "p027_b020",
+            "p027_b021",
+            "p027_b022"
+          ]
+        },
+        "A008": {
+          "field": "claim_links[0].interpretation",
+          "text": "The authors explicitly state the directional result and caveat that action dimension and training budget are confounded with loop type.",
+          "source_ids": [
+            "p026_b045",
+            "p027_b019",
+            "p027_b020",
+            "p027_b021",
+            "p027_b022"
+          ]
+        },
+        "A009": {
+          "field": "claim_links[0].result",
+          "text": "Pendulum: TAAC .848[.83, .86] vs RARe-se .877[.86, .89] (RARe-se higher); HalfCheetah: TAAC .605[.53, .68] vs RARe-se .250[.21, .27] (TAAC higher). CIs do not overlap on Pendulum; on HalfCheetah the ranges are clearly separated.",
+          "source_ids": [
+            "p026_b045",
+            "p027_b019",
+            "p027_b020",
+            "p027_b021",
+            "p027_b022"
+          ]
+        },
+        "A013": {
+          "field": "findings[1].category",
+          "text": "scope_limitation",
+          "source_ids": [
+            "p026_b045",
+            "p027_b019",
+            "p027_b020",
+            "p027_b021",
+            "p027_b022"
+          ]
+        },
+        "A014": {
+          "field": "findings[1].interpretation",
+          "text": "Because Pendulum and HalfCheetah differ simultaneously in action dimension (1 vs 6) and training budget (17K vs 3M steps), the loop-type effect cannot be causally isolated from these confounds.",
+          "source_ids": [
+            "p026_b045",
+            "p027_b019",
+            "p027_b020",
+            "p027_b021",
+            "p027_b022"
+          ]
+        },
+        "A015": {
+          "field": "findings[1].observation",
+          "text": "Authors state the comparison does not isolate loop type; results are mixed by task.",
+          "source_ids": [
+            "p026_b045",
+            "p027_b019",
+            "p027_b020",
+            "p027_b021",
+            "p027_b022"
+          ]
+        }
+      }
+    },
+    {
+      "gold_id": "RARE-E06",
+      "question": "훈련 중 바람 역학이 바뀌는 그리드에서도 RARe의 성능이 유지되는가?",
+      "prediction_id": "E004",
+      "status": "direct_review",
+      "analysis_sha256": "a0fc4fe48fbfc86eb94018c07d8153b50077fb79e8b48259a4bc78529278478a",
+      "role_points": 2,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "관측한 바람 전환의 결과를 기대 skip 평가의 한정된 강건성 주장에 연결했다.",
+        "excerpt_ids": [
+          "A015",
+          "A016",
+          "A017",
+          "A021",
+          "A022",
+          "A023"
+        ],
+        "agent_source_ids": [
+          "p026_b046",
+          "p027_b023",
+          "p027_b025",
+          "p027_b028"
+        ],
+        "reference_source_ids": [
+          "p026_b046",
+          "p027_b023",
+          "p027_b025",
+          "p027_b028"
+        ]
+      },
+      "guards": {},
+      "criteria": [
+        {
+          "id": "RARE-E06-R01-C01",
+          "kind": "analysis",
+          "pass_if": "여섯 조건의 점추정에서 두 RARe 변형은 UTE 이상이다. paired 95% CI 기준 WindShift 및 Episodic 차이는 유의하지 않았고, RARe-se는 Random과 3 shifts, RARe-sh는 1·3·5 shifts에서 UTE 대비 유의했다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "여섯 점추정과 두 차이 없는 조건, 각 변형의 유의한 예외를 모두 명시했다.",
+          "excerpt_ids": [
+            "A002",
+            "A015",
+            "A016",
+            "A017",
+            "A003",
+            "A004",
+            "A005",
+            "A006",
+            "A007",
+            "A008",
+            "A009",
+            "A010"
+          ],
+          "agent_source_ids": [
+            "p027_b023",
+            "p027_b025",
+            "p027_b026",
+            "p027_b027",
+            "p027_b028"
+          ],
+          "reference_source_ids": [
+            "p027_b023",
+            "p027_b025",
+            "p027_b026",
+            "p027_b027",
+            "p027_b028"
+          ]
+        },
+        {
+          "id": "RARE-E06-L01-C01",
+          "kind": "claim_link",
+          "pass_if": "바람이 변하는 그리드에서의 post-change AUC 결과를 UTE 대비 기대 skip 평가의 강건성 근거로 설명한다. 연속 제어 또는 모든 미지의 변화에 대한 우위로 확대하지 않는다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "바람 변화 이후의 AUC를 강건성 근거로 연결했고 평가 범위를 hazard-free 그리드로 제한했다.",
+          "excerpt_ids": [
+            "A015",
+            "A016",
+            "A017",
+            "A021",
+            "A022",
+            "A023"
+          ],
+          "agent_source_ids": [
+            "p017_b052",
+            "p026_b046",
+            "p027_b023",
+            "p027_b025",
+            "p027_b028"
+          ],
+          "reference_source_ids": [
+            "p017_b052",
+            "p026_b046",
+            "p027_b023",
+            "p027_b025",
+            "p027_b028"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A002": {
+          "field": "key_results",
+          "text": "Both RARe variants numerically match or exceed UTE in all six conditions. Significant improvements over UTE (paired 95% CI excludes zero): RARe-se on Random (.558 vs .516) and three shifts (.569 vs .511); RARe-sh at one (.653 vs .595), three (.580 vs .511), and five (.599 vs .545) shifts. Not significant: WindShift and Episodic for both variants; neither variant significantly outperforms the other. Mixed support for expected skip evaluation under non-stationarity.",
+          "source_ids": [
+            "p017_b048",
+            "p017_b049",
+            "p017_b050",
+            "p017_b051",
+            "p017_b052",
+            "p017_b053",
+            "p026_b046",
+            "p026_b047",
+            "p027_b023",
+            "p027_b025",
+            "p027_b026",
+            "p027_b027",
+            "p027_b028"
+          ]
+        },
+        "A003": {
+          "field": "metric_results[0].metric",
+          "text": "Post-change AUC of 1 − length/max steps over 20k–40k steps (IQM, 95% bootstrap CI, higher better)",
+          "source_ids": [
+            "p017_b048",
+            "p017_b049",
+            "p017_b050",
+            "p017_b051",
+            "p017_b052",
+            "p017_b053",
+            "p026_b046",
+            "p026_b047",
+            "p027_b023",
+            "p027_b025",
+            "p027_b026",
+            "p027_b027",
+            "p027_b028"
+          ]
+        },
+        "A004": {
+          "field": "metric_results[0].result",
+          "text": "UTE .593[.56,.63]; RARe-sh .605[.58,.63]; RARe-se .631[.60,.65] (20 seeds). Difference vs UTE not significant (text p027_b023).",
+          "source_ids": [
+            "p017_b048",
+            "p017_b049",
+            "p017_b050",
+            "p017_b051",
+            "p017_b052",
+            "p017_b053",
+            "p026_b046",
+            "p026_b047",
+            "p027_b023",
+            "p027_b025",
+            "p027_b026",
+            "p027_b027",
+            "p027_b028"
+          ]
+        },
+        "A005": {
+          "field": "metric_results[1].metric",
+          "text": "Post-change AUC of 1 − length/max steps over 20k–40k steps (IQM, 95% bootstrap CI, higher better)",
+          "source_ids": [
+            "p017_b048",
+            "p017_b049",
+            "p017_b050",
+            "p017_b051",
+            "p017_b052",
+            "p017_b053",
+            "p026_b046",
+            "p026_b047",
+            "p027_b023",
+            "p027_b025",
+            "p027_b026",
+            "p027_b027",
+            "p027_b028"
+          ]
+        },
+        "A006": {
+          "field": "metric_results[1].result",
+          "text": "UTE .516[.49,.54]; RARe-sh .539[.51,.57]; RARe-se .558[.53,.59] (20 seeds). RARe-se significantly exceeds UTE (paired CI excludes zero, text p027_b023).",
+          "source_ids": [
+            "p017_b048",
+            "p017_b049",
+            "p017_b050",
+            "p017_b051",
+            "p017_b052",
+            "p017_b053",
+            "p026_b046",
+            "p026_b047",
+            "p027_b023",
+            "p027_b025",
+            "p027_b026",
+            "p027_b027",
+            "p027_b028"
+          ]
+        },
+        "A007": {
+          "field": "metric_results[2].metric",
+          "text": "Post-change AUC of 1 − length/max steps over 20k–40k steps (IQM, 95% bootstrap CI, higher better)",
+          "source_ids": [
+            "p017_b048",
+            "p017_b049",
+            "p017_b050",
+            "p017_b051",
+            "p017_b052",
+            "p017_b053",
+            "p026_b046",
+            "p026_b047",
+            "p027_b023",
+            "p027_b025",
+            "p027_b026",
+            "p027_b027",
+            "p027_b028"
+          ]
+        },
+        "A008": {
+          "field": "metric_results[2].result",
+          "text": "UTE .400[.38,.42]; RARe-sh .402[.38,.42]; RARe-se .406[.38,.44] (20 seeds). Difference vs UTE not significant (text p027_b023).",
+          "source_ids": [
+            "p017_b048",
+            "p017_b049",
+            "p017_b050",
+            "p017_b051",
+            "p017_b052",
+            "p017_b053",
+            "p026_b046",
+            "p026_b047",
+            "p027_b023",
+            "p027_b025",
+            "p027_b026",
+            "p027_b027",
+            "p027_b028"
+          ]
+        },
+        "A009": {
+          "field": "metric_results[3].metric",
+          "text": "Post-change AUC of 1 − length/max steps over 20k–40k steps (IQM, 95% bootstrap CI, higher better)",
+          "source_ids": [
+            "p017_b048",
+            "p017_b049",
+            "p017_b050",
+            "p017_b051",
+            "p017_b052",
+            "p017_b053",
+            "p026_b046",
+            "p026_b047",
+            "p027_b023",
+            "p027_b025",
+            "p027_b026",
+            "p027_b027",
+            "p027_b028"
+          ]
+        },
+        "A010": {
+          "field": "metric_results[3].result",
+          "text": "UTE .595[.54,.64]; RARe-sh .653[.60,.68]; RARe-se .610[.56,.65] (10 seeds). RARe-sh significantly exceeds UTE (paired CI excludes zero, text p027_b023).",
+          "source_ids": [
+            "p017_b048",
+            "p017_b049",
+            "p017_b050",
+            "p017_b051",
+            "p017_b052",
+            "p017_b053",
+            "p026_b046",
+            "p026_b047",
+            "p027_b023",
+            "p027_b025",
+            "p027_b026",
+            "p027_b027",
+            "p027_b028"
+          ]
+        },
+        "A015": {
+          "field": "claim_links[0].claim",
+          "text": "Expected skip evaluation remains useful when dynamics change during training; RARe variants match or exceed UTE in all six non-stationary conditions.",
+          "source_ids": [
+            "p017_b048",
+            "p017_b049",
+            "p017_b050",
+            "p017_b051",
+            "p017_b052",
+            "p017_b053",
+            "p026_b046",
+            "p026_b047",
+            "p027_b023",
+            "p027_b025",
+            "p027_b026",
+            "p027_b027",
+            "p027_b028"
+          ]
+        },
+        "A016": {
+          "field": "claim_links[0].interpretation",
+          "text": "Table 17 shows RARe-sh and RARe-se numerically match or exceed UTE across WindShift, Random, Episodic, and shift-count sweeps 1/3/5. Significance is mixed: paired 95% CI excludes zero for RARe-se on Random and three shifts, and for RARe-sh at one, three, and five shifts; WindShift and Episodic differences are not significant, and neither variant significantly outperforms the other. This partially supports the claim—expected skip evaluation is not harmed and sometimes significantly helps, but not universally across all conditions.",
+          "source_ids": [
+            "p017_b048",
+            "p017_b049",
+            "p017_b050",
+            "p017_b051",
+            "p017_b052",
+            "p017_b053",
+            "p026_b046",
+            "p026_b047",
+            "p027_b023",
+            "p027_b025",
+            "p027_b026",
+            "p027_b027",
+            "p027_b028"
+          ]
+        },
+        "A017": {
+          "field": "claim_links[0].result",
+          "text": "RARe-sh: WindShift .605[.58,.63], Random .539[.51,.57], Episodic .402[.38,.42], shifts 1 .653[.60,.68], 3 .580[.52,.63], 5 .599[.56,.63]. RARe-se: WindShift .631[.60,.65], Random .558[.53,.59], Episodic .406[.38,.44], shifts 1 .610[.56,.65], 3 .569[.51,.63], 5 .581[.53,.62]. UTE: WindShift .593[.56,.63], Random .516[.49,.54], Episodic .400[.38,.42], shifts 1 .595[.54,.64], 3 .511[.43,.56], 5 .545[.46,.60].",
+          "source_ids": [
+            "p017_b048",
+            "p017_b049",
+            "p017_b050",
+            "p017_b051",
+            "p017_b052",
+            "p017_b053",
+            "p026_b046",
+            "p026_b047",
+            "p027_b023",
+            "p027_b025",
+            "p027_b026",
+            "p027_b027",
+            "p027_b028"
+          ]
+        },
+        "A021": {
+          "field": "findings[1].category",
+          "text": "scope_limitation",
+          "source_ids": [
+            "p017_b048",
+            "p017_b049",
+            "p017_b050",
+            "p017_b051",
+            "p017_b052",
+            "p017_b053",
+            "p026_b046",
+            "p026_b047",
+            "p027_b023",
+            "p027_b025",
+            "p027_b026",
+            "p027_b027",
+            "p027_b028"
+          ]
+        },
+        "A022": {
+          "field": "findings[1].interpretation",
+          "text": "All conditions are hazard-free 10×10 windy grids; results may not generalize to hazardous or continuous non-stationary domains.",
+          "source_ids": [
+            "p017_b048",
+            "p017_b049",
+            "p017_b050",
+            "p017_b051",
+            "p017_b052",
+            "p017_b053",
+            "p026_b046",
+            "p026_b047",
+            "p027_b023",
+            "p027_b025",
+            "p027_b026",
+            "p027_b027",
+            "p027_b028"
+          ]
+        },
+        "A023": {
+          "field": "findings[1].observation",
+          "text": "Non-stationary evaluation is restricted to hazard-free windy grids of Appendix B.2.",
+          "source_ids": [
+            "p017_b048",
+            "p017_b049",
+            "p017_b050",
+            "p017_b051",
+            "p017_b052",
+            "p017_b053",
+            "p026_b046",
+            "p026_b047",
+            "p027_b023",
+            "p027_b025",
+            "p027_b026",
+            "p027_b027",
+            "p027_b028"
+          ]
+        }
+      }
+    }
+  ],
+  "stats": {
+    "experiments": 6,
+    "experiment_result_mean": 1,
+    "role_mean_out_of_2": 2,
+    "criterion_verdicts": {
+      "pass": 17
+    },
+    "cases_with_output": 6
+  }
+}

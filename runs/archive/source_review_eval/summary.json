@@ -1,0 +1,692 @@
+{
+  "rubric_scope": "source_review_applied",
+  "metric_scope": "experiment_discovery_only",
+  "ai_ml": {
+    "papers": 11,
+    "experiments": 90,
+    "tp": 68,
+    "fp": 16,
+    "fn": 22,
+    "precision": 0.8095238095238095,
+    "recall": 0.7555555555555555,
+    "f1": 0.7816091954022989
+  },
+  "cross_domain_pilot": {
+    "papers": 2,
+    "experiments": 9,
+    "tp": 8,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.8,
+    "recall": 0.8888888888888888,
+    "f1": 0.8421052631578947
+  },
+  "by_paper": {
+    "adapt": {
+      "paper_id": "adapt",
+      "status": "development_draft",
+      "metric_scope": "experiment_discovery_one_to_one",
+      "tp": 6,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "matches": [
+        {
+          "prediction_id": "E001",
+          "gold_id": "ADAPT-E01"
+        },
+        {
+          "prediction_id": "E002",
+          "gold_id": "ADAPT-E04"
+        },
+        {
+          "prediction_id": "E003",
+          "gold_id": "ADAPT-E05"
+        },
+        {
+          "prediction_id": "E004",
+          "gold_id": "ADAPT-E06"
+        },
+        {
+          "prediction_id": "E005",
+          "gold_id": "ADAPT-E07"
+        },
+        {
+          "prediction_id": "E006",
+          "gold_id": "ADAPT-E08"
+        }
+      ],
+      "false_positive_ids": [],
+      "false_negative_ids": [
+        "ADAPT-E02",
+        "ADAPT-E03",
+        "ADAPT-E09"
+      ],
+      "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+      "reference_sha256": "024165c2888343363eccd2b3e3967d989e6a0ea5efef9e29be47b8f33a572da2",
+      "prediction_sha256": "20d776d389d3abf0c90aa67af750fc3795bd3562ae680f584e458dd6509d983c",
+      "pdf_sha256": "8157f1128a16a4a48c64dd43f2a097cd67ed6a71be0c2c7d3798f9d8d0c2db2a",
+      "alignment_sha256": "645f97f95e3e918bc063198637730e75e33a8219c3b204897e1e75c5de9aeb7c"
+    },
+    "audio": {
+      "paper_id": "audio",
+      "status": "development_draft",
+      "metric_scope": "experiment_discovery_one_to_one",
+      "tp": 3,
+      "fp": 8,
+      "fn": 0,
+      "precision": 0.2727272727272727,
+      "recall": 1.0,
+      "f1": 0.42857142857142855,
+      "matches": [
+        {
+          "prediction_id": "E001",
+          "gold_id": "AUDIO-E01"
+        },
+        {
+          "prediction_id": "E004",
+          "gold_id": "AUDIO-E03"
+        },
+        {
+          "prediction_id": "E008",
+          "gold_id": "AUDIO-E02"
+        }
+      ],
+      "false_positive_ids": [
+        "E002",
+        "E003",
+        "E005",
+        "E006",
+        "E007",
+        "E009",
+        "E010",
+        "E011"
+      ],
+      "false_negative_ids": [],
+      "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+      "reference_sha256": "23c8a3d27bd3758f69aba1c157956500f1506da24599ad90a97f3010272b13ae",
+      "prediction_sha256": "72f9e0d3e7ec5848b091352681b3ff3b20b989f68131803a283d98cfbc1561cf",
+      "pdf_sha256": "3884323c4cdd8736f9651a07c0cca3cb6cd262ba2e92c9ed509982ac5a78efaf",
+      "alignment_sha256": "426e1363fb2a932029612486f4480c399d0268850b7f824e8ce59df731e9864d"
+    },
+    "callback_audit": {
+      "paper_id": "callback_audit",
+      "status": "development_draft",
+      "metric_scope": "experiment_discovery_one_to_one",
+      "tp": 5,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.7142857142857143,
+      "recall": 0.8333333333333334,
+      "f1": 0.7692307692307693,
+      "matches": [
+        {
+          "prediction_id": "E001",
+          "gold_id": "ECON-E01"
+        },
+        {
+          "prediction_id": "E003",
+          "gold_id": "ECON-E06"
+        },
+        {
+          "prediction_id": "E005",
+          "gold_id": "ECON-E02"
+        },
+        {
+          "prediction_id": "E006",
+          "gold_id": "ECON-E03"
+        },
+        {
+          "prediction_id": "E007",
+          "gold_id": "ECON-E04"
+        }
+      ],
+      "false_positive_ids": [
+        "E002",
+        "E004"
+      ],
+      "false_negative_ids": [
+        "ECON-E05"
+      ],
+      "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+      "reference_sha256": "93c1776308559109d2c922e1002d8d319bcfd5a67bd30b2d348aefe8e3b7dc05",
+      "prediction_sha256": "b2d8121da876c296cc34b2ebfe20b01b7ca751851f3ed71184adabfe068dd7e2",
+      "pdf_sha256": "68959e235f277222d2f3101ac2465c1aecc3ecaa9baaa209228afdcb1ecee834",
+      "alignment_sha256": "86784c0252473584a2e73c2b9da393979a69ff15e4fcc4c5a9a3871c2d0c5f7e"
+    },
+    "calm": {
+      "paper_id": "calm",
+      "status": "development_draft",
+      "metric_scope": "experiment_discovery_one_to_one",
+      "tp": 5,
+      "fp": 0,
+      "fn": 8,
+      "precision": 1.0,
+      "recall": 0.38461538461538464,
+      "f1": 0.5555555555555556,
+      "matches": [
+        {
+          "prediction_id": "E001",
+          "gold_id": "CALM-E01"
+        },
+        {
+          "prediction_id": "E002",
+          "gold_id": "CALM-E02"
+        },
+        {
+          "prediction_id": "E003",
+          "gold_id": "CALM-E04"
+        },
+        {
+          "prediction_id": "E004",
+          "gold_id": "CALM-E11"
+        },
+        {
+          "prediction_id": "E005",
+          "gold_id": "CALM-E08"
+        }
+      ],
+      "false_positive_ids": [],
+      "false_negative_ids": [
+        "CALM-E03",
+        "CALM-E05",
+        "CALM-E06",
+        "CALM-E09",
+        "CALM-E10",
+        "CALM-E12",
+        "CALM-E13",
+        "CALM-E14"
+      ],
+      "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+      "reference_sha256": "cfccb7f18e0c5abea11d89dc86742611c8ff73175093c36dc3c8feb3694f45e5",
+      "prediction_sha256": "95994a9a1ca78c7df754768d901a345af5dc9fb2de254407ec5e54f8a11eaff5",
+      "pdf_sha256": "913d4ccaceda14a2ca39f7e080e679d948225894f5721aed8d3115551d78d285",
+      "alignment_sha256": "0b2aecdedb247655eb9684ec85553e17c68c47319a570129731e33cc051e2b98"
+    },
+    "epv": {
+      "paper_id": "epv",
+      "status": "development_draft",
+      "metric_scope": "experiment_discovery_one_to_one",
+      "tp": 7,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.6363636363636364,
+      "f1": 0.7777777777777778,
+      "matches": [
+        {
+          "prediction_id": "E001",
+          "gold_id": "EPV-E01"
+        },
+        {
+          "prediction_id": "E002",
+          "gold_id": "EPV-E10"
+        },
+        {
+          "prediction_id": "E003",
+          "gold_id": "EPV-E09"
+        },
+        {
+          "prediction_id": "E004",
+          "gold_id": "EPV-E03"
+        },
+        {
+          "prediction_id": "E005",
+          "gold_id": "EPV-E04"
+        },
+        {
+          "prediction_id": "E006",
+          "gold_id": "EPV-E06"
+        },
+        {
+          "prediction_id": "E007",
+          "gold_id": "EPV-E11"
+        }
+      ],
+      "false_positive_ids": [],
+      "false_negative_ids": [
+        "EPV-E02",
+        "EPV-E07",
+        "EPV-E08",
+        "EPV-E12"
+      ],
+      "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+      "reference_sha256": "eba353d01fba99679550c699803357816d8d1bc246609bdf2d15c3311006b987",
+      "prediction_sha256": "ddca419adcfa6f34d94a0e7879dc58622b6a41816ba35e2e33baa233c85f9005",
+      "pdf_sha256": "b6c340b60e532a44825becbfa49b605571b2e7f31df571d02ffeb69c39643668",
+      "alignment_sha256": "06ecd09cc2d0c1f6723cd2f20efeea36a9c7558b3c5d15dcfe11086950b1d697"
+    },
+    "hlas": {
+      "paper_id": "hlas",
+      "status": "development_draft",
+      "metric_scope": "experiment_discovery_one_to_one",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "matches": [
+        {
+          "prediction_id": "E001",
+          "gold_id": "HLAS-E01"
+        },
+        {
+          "prediction_id": "E002",
+          "gold_id": "HLAS-E02"
+        },
+        {
+          "prediction_id": "E003",
+          "gold_id": "HLAS-E03"
+        }
+      ],
+      "false_positive_ids": [],
+      "false_negative_ids": [],
+      "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+      "reference_sha256": "efabf6e43dc6882a64d4f6fba77dfa8cab8c302182795c0fd4b5132e8e78439d",
+      "prediction_sha256": "b975af3fa1a6715da641b46352d26af7e23ff60b88643e3ebb0ababe094686d9",
+      "pdf_sha256": "1d5a16ce4befc8cb6d8463dd43f167aff47765d1850638e4727e9fc1754e07ae",
+      "alignment_sha256": "ecf154b55f556bfb0c0e3ec8460254a8a22d198f5205b9b348dbe08baa074437"
+    },
+    "intern": {
+      "paper_id": "intern",
+      "status": "development_draft",
+      "metric_scope": "experiment_discovery_one_to_one",
+      "tp": 17,
+      "fp": 2,
+      "fn": 5,
+      "precision": 0.8947368421052632,
+      "recall": 0.7727272727272727,
+      "f1": 0.8292682926829268,
+      "matches": [
+        {
+          "prediction_id": "E001",
+          "gold_id": "INTERN-E01"
+        },
+        {
+          "prediction_id": "E002",
+          "gold_id": "INTERN-E02"
+        },
+        {
+          "prediction_id": "E003",
+          "gold_id": "INTERN-E03"
+        },
+        {
+          "prediction_id": "E004",
+          "gold_id": "INTERN-E04"
+        },
+        {
+          "prediction_id": "E005",
+          "gold_id": "INTERN-E05"
+        },
+        {
+          "prediction_id": "E006",
+          "gold_id": "INTERN-E06"
+        },
+        {
+          "prediction_id": "E007",
+          "gold_id": "INTERN-E07"
+        },
+        {
+          "prediction_id": "E008",
+          "gold_id": "INTERN-E08"
+        },
+        {
+          "prediction_id": "E009",
+          "gold_id": "INTERN-E09"
+        },
+        {
+          "prediction_id": "E010",
+          "gold_id": "INTERN-E10"
+        },
+        {
+          "prediction_id": "E011",
+          "gold_id": "INTERN-E14"
+        },
+        {
+          "prediction_id": "E013",
+          "gold_id": "INTERN-E16"
+        },
+        {
+          "prediction_id": "E014",
+          "gold_id": "INTERN-E17"
+        },
+        {
+          "prediction_id": "E015",
+          "gold_id": "INTERN-E19"
+        },
+        {
+          "prediction_id": "E016",
+          "gold_id": "INTERN-E20"
+        },
+        {
+          "prediction_id": "E018",
+          "gold_id": "INTERN-E21"
+        },
+        {
+          "prediction_id": "E019",
+          "gold_id": "INTERN-E22"
+        }
+      ],
+      "false_positive_ids": [
+        "E012",
+        "E017"
+      ],
+      "false_negative_ids": [
+        "INTERN-E11",
+        "INTERN-E12",
+        "INTERN-E13",
+        "INTERN-E15",
+        "INTERN-E18"
+      ],
+      "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+      "reference_sha256": "0e3c1b2fabca0e0f61b921b27baad3afa4e23f0f083f7cf3e9f4929074e5c149",
+      "prediction_sha256": "b789efa5fb9d8433e6cbaa0ebbfba80c56aed4c24d24e9f80e44f72fc952a0cb",
+      "pdf_sha256": "add122ae7ce9d53876348ed04656c6e23d9164cbfe3b73f884790b4999ad9863",
+      "alignment_sha256": "be80b4936a6e1785ef4437cd2c862c73de8876591c020e537c4a1a1de6537afc"
+    },
+    "marl": {
+      "paper_id": "marl",
+      "status": "development_draft",
+      "metric_scope": "experiment_discovery_one_to_one",
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "matches": [
+        {
+          "prediction_id": "E001",
+          "gold_id": "MARL-E01"
+        },
+        {
+          "prediction_id": "E002",
+          "gold_id": "MARL-E02"
+        },
+        {
+          "prediction_id": "E003",
+          "gold_id": "MARL-E05"
+        },
+        {
+          "prediction_id": "E004",
+          "gold_id": "MARL-E03"
+        },
+        {
+          "prediction_id": "E005",
+          "gold_id": "MARL-E04"
+        }
+      ],
+      "false_positive_ids": [],
+      "false_negative_ids": [],
+      "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+      "reference_sha256": "5f82ced9ef268ed8f9366e61608ed04a22b7e9e1b52b7dd58d1d30bed28f62c4",
+      "prediction_sha256": "33138cf8fe997a15b37008f3268d767625d3874ebd2b5438b81e35b548424254",
+      "pdf_sha256": "1c7d54af463f6a877a7acd95435f357dd9e7945a3d19f950e6fd44da3d542096",
+      "alignment_sha256": "d45bd36714cbd0748594546232121419b7ef48a069fa11221a696d1d3b7a16d3"
+    },
+    "novel_inner_life": {
+      "paper_id": "novel_inner_life",
+      "status": "development_draft",
+      "metric_scope": "experiment_discovery_one_to_one",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "matches": [
+        {
+          "prediction_id": "E001",
+          "gold_id": "LIT-E01"
+        },
+        {
+          "prediction_id": "E002",
+          "gold_id": "LIT-E03"
+        },
+        {
+          "prediction_id": "E003",
+          "gold_id": "LIT-E02"
+        }
+      ],
+      "false_positive_ids": [],
+      "false_negative_ids": [],
+      "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+      "reference_sha256": "d76346bf002531f2d4c9ef4187f220d661c6f6aea268de8e0e190b5e3d3d6946",
+      "prediction_sha256": "86c50623ccca214791d0c95a26addabf0b70cf465422bb33dea6aaad7e779ba1",
+      "pdf_sha256": "949f8e9901c1230da2fe39adbf7db735447ce4eddbe83efd7bc103b64eefe3f6",
+      "alignment_sha256": "2806243860aa393bf3d536bc83c5ddf0ca8aa7498d1600dd67cb11c6b7adff19"
+    },
+    "pixels": {
+      "paper_id": "pixels",
+      "status": "development_draft",
+      "metric_scope": "experiment_discovery_one_to_one",
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "matches": [
+        {
+          "prediction_id": "E001",
+          "gold_id": "PIXELS-E01"
+        },
+        {
+          "prediction_id": "E002",
+          "gold_id": "PIXELS-E02"
+        },
+        {
+          "prediction_id": "E003",
+          "gold_id": "PIXELS-E03"
+        },
+        {
+          "prediction_id": "E004",
+          "gold_id": "PIXELS-E04"
+        },
+        {
+          "prediction_id": "E005",
+          "gold_id": "PIXELS-E05"
+        }
+      ],
+      "false_positive_ids": [],
+      "false_negative_ids": [],
+      "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+      "reference_sha256": "e510662fe34fb9fa7c556d8f569997035446fdbe586b868368337bbb372ea6fb",
+      "prediction_sha256": "964ec458ba1fe6d4debec6e8f9501d3593afc79052452fb539ed6f17ba0d7876",
+      "pdf_sha256": "1acc1663742b364fa782a4bca8326c13af9ce8696085443c01a27c6a46457d58",
+      "alignment_sha256": "b12ba0bdc0876ef72a1c1a6867ab28fb0566399d613da4b3548b8411db054447"
+    },
+    "unisoccer": {
+      "paper_id": "unisoccer",
+      "status": "development_draft",
+      "metric_scope": "experiment_discovery_one_to_one",
+      "tp": 5,
+      "fp": 2,
+      "fn": 2,
+      "precision": 0.7142857142857143,
+      "recall": 0.7142857142857143,
+      "f1": 0.7142857142857143,
+      "matches": [
+        {
+          "prediction_id": "E001",
+          "gold_id": "UNI-E01"
+        },
+        {
+          "prediction_id": "E002",
+          "gold_id": "UNI-E03"
+        },
+        {
+          "prediction_id": "E003",
+          "gold_id": "UNI-E04"
+        },
+        {
+          "prediction_id": "E004",
+          "gold_id": "UNI-E05"
+        },
+        {
+          "prediction_id": "E006",
+          "gold_id": "UNI-E07"
+        }
+      ],
+      "false_positive_ids": [
+        "E005",
+        "E007"
+      ],
+      "false_negative_ids": [
+        "UNI-E02",
+        "UNI-E06"
+      ],
+      "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+      "reference_sha256": "54afd9cb35ecf50b7c1791997a4f9f1f3ccd051eadcb169dcc96e35de5978016",
+      "prediction_sha256": "d9f3e827c4bccea7fc21fd4b2bd867b021fcdb3ac126f8365d7fcbed32189a16",
+      "pdf_sha256": "dde279ff4e2ec561c74ef1f4d38c498e6c957c7cb5da0cc5e7293d27e95be8eb",
+      "alignment_sha256": "d168383b12c9c79925f264db1f5645d91b435352abfe7593b7c735034ddfe798"
+    },
+    "attention": {
+      "paper_id": "attention",
+      "status": "development_draft",
+      "metric_scope": "experiment_discovery_one_to_one",
+      "tp": 6,
+      "fp": 4,
+      "fn": 0,
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1": 0.75,
+      "matches": [
+        {
+          "prediction_id": "E001",
+          "gold_id": "ATTN-E01"
+        },
+        {
+          "prediction_id": "E002",
+          "gold_id": "ATTN-E02"
+        },
+        {
+          "prediction_id": "E003",
+          "gold_id": "ATTN-E03"
+        },
+        {
+          "prediction_id": "E004",
+          "gold_id": "ATTN-E04"
+        },
+        {
+          "prediction_id": "E005",
+          "gold_id": "ATTN-E05"
+        },
+        {
+          "prediction_id": "E006",
+          "gold_id": "ATTN-E06"
+        }
+      ],
+      "false_positive_ids": [
+        "E007",
+        "E008",
+        "E009",
+        "E010"
+      ],
+      "false_negative_ids": [],
+      "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+      "reference_sha256": "ccef30b726a17831107f965d17a81037083c8a7e1da5d57dd00256b9c76f55bd",
+      "prediction_sha256": "26e8d2f67382bf6da03ea82adc187a2e34552fc31bba2209a796cfad450fc687",
+      "pdf_sha256": "d87d482d5ae7960e2e43d7dd6d21377e60e73e8fce1bf2a01aff7aca8a08c537",
+      "alignment_sha256": "ea9015a60acbe907675c459bf06f203cb7ceaa869043354810bafdbda9b982ad"
+    },
+    "rare": {
+      "paper_id": "rare",
+      "status": "development_draft",
+      "metric_scope": "experiment_discovery_one_to_one",
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "matches": [
+        {
+          "prediction_id": "E001",
+          "gold_id": "RARE-E01"
+        },
+        {
+          "prediction_id": "E002",
+          "gold_id": "RARE-E02"
+        },
+        {
+          "prediction_id": "E003",
+          "gold_id": "RARE-E03"
+        },
+        {
+          "prediction_id": "E004",
+          "gold_id": "RARE-E06"
+        },
+        {
+          "prediction_id": "E005",
+          "gold_id": "RARE-E04"
+        },
+        {
+          "prediction_id": "E006",
+          "gold_id": "RARE-E05"
+        }
+      ],
+      "false_positive_ids": [],
+      "false_negative_ids": [],
+      "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+      "reference_sha256": "88bbb7a76396721ff698f506529e0f0fec3b96859d4d6d226235733ef44148c4",
+      "prediction_sha256": "e4095c87188d1e0e805082f8b1026c78ce8786329ceed70e5188829e7c8ab0b2",
+      "pdf_sha256": "cf95127cf01fce9766d179adf42dbf483a9ee714e7c67620042194fc54ebf556",
+      "alignment_sha256": "86cdb84aceb7adf2a4183a079c61b6afd396c4b32832f6a52e3462b58b154add"
+    }
+  },
+  "epv_attached": {
+    "paper_id": "epv",
+    "status": "development_draft",
+    "metric_scope": "experiment_discovery_one_to_one",
+    "tp": 6,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.5454545454545454,
+    "f1": 0.7058823529411765,
+    "matches": [
+      {
+        "prediction_id": "E001",
+        "gold_id": "EPV-E01"
+      },
+      {
+        "prediction_id": "E002",
+        "gold_id": "EPV-E09"
+      },
+      {
+        "prediction_id": "E003",
+        "gold_id": "EPV-E03"
+      },
+      {
+        "prediction_id": "E004",
+        "gold_id": "EPV-E04"
+      },
+      {
+        "prediction_id": "E005",
+        "gold_id": "EPV-E06"
+      },
+      {
+        "prediction_id": "E006",
+        "gold_id": "EPV-E11"
+      }
+    ],
+    "false_positive_ids": [],
+    "false_negative_ids": [
+      "EPV-E02",
+      "EPV-E07",
+      "EPV-E08",
+      "EPV-E10",
+      "EPV-E12"
+    ],
+    "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+    "reference_sha256": "eba353d01fba99679550c699803357816d8d1bc246609bdf2d15c3311006b987",
+    "prediction_sha256": "10c36b665c30d8de132116073d2cceeca4992283be1a31c56a7fa78cd0cfd237",
+    "pdf_sha256": "b6c340b60e532a44825becbfa49b605571b2e7f31df571d02ffeb69c39643668",
+    "alignment_sha256": "63d16ecd3875de751d4acd1f84d027530242883f89515fe8e7eaa9da07e7acab"
+  }
+}

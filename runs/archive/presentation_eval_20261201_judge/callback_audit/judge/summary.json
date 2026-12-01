@@ -1,0 +1,216 @@
+{
+  "version": "scorecard-judge-v1.1",
+  "judge_model": "particle-ai/particle-1:free",
+  "generator": "nvidia/nemotron-3.5-super-vl:free",
+  "paper_id": "callback_audit",
+  "run": "/gpfs/home1/paul6598/NLP/team_project/runs/presentation_eval_20261201/callback_audit",
+  "scorecard_sha256": "303cea8bb1b5a589d38f7d2a330680e042490dba51499dcdf705b55781ab58b3",
+  "discovery": {
+    "paper_id": "callback_audit",
+    "status": "development_draft",
+    "metric_scope": "experiment_discovery_one_to_one",
+    "tp": 6,
+    "fp": 5,
+    "fn": 0,
+    "precision": 0.5454545454545454,
+    "recall": 1.0,
+    "f1": 0.7058823529411765,
+    "matches": [
+      {
+        "prediction_id": "E001",
+        "gold_id": "ECON-E01"
+      },
+      {
+        "prediction_id": "E002",
+        "gold_id": "ECON-E06"
+      },
+      {
+        "prediction_id": "E005",
+        "gold_id": "ECON-E02"
+      },
+      {
+        "prediction_id": "E006",
+        "gold_id": "ECON-E03"
+      },
+      {
+        "prediction_id": "E007",
+        "gold_id": "ECON-E04"
+      },
+      {
+        "prediction_id": "E008",
+        "gold_id": "ECON-E05"
+      }
+    ],
+    "false_positive_ids": [
+      "E003",
+      "E004",
+      "E009",
+      "E010",
+      "E011"
+    ],
+    "false_negative_ids": [],
+    "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+    "reference_sha256": "93c1776308559109d2c922e1002d8d319bcfd5a67bd30b2d348aefe8e3b7dc05",
+    "prediction_sha256": "e44bffd950c99d1f2e85ec71d616a4f48eac879b902dee18220eb03e680e0ba7",
+    "pdf_sha256": "68959e235f277222d2f3101ac2465c1aecc3ecaa9baaa209228afdcb1ecee834",
+    "alignment_sha256": "878cdb9c8878ceb71eac57a51ff21cbae3bea1a7f020cefde7faa1af88e7b497"
+  },
+  "rubric_revision": "2026-11-30-source-reviewed",
+  "not_scored": {},
+  "scope": "whole_paper",
+  "case_status_counts": {
+    "scored": 4,
+    "review": 2
+  },
+  "end_to_end": {
+    "analysis": {
+      "earned": 7,
+      "resolved_max": 7,
+      "eligible_max": 8,
+      "unresolved": 1
+    },
+    "settings": {
+      "earned": 0,
+      "resolved_max": 0,
+      "eligible_max": 0,
+      "unresolved": 0
+    },
+    "claim_link": {
+      "earned": 5,
+      "resolved_max": 5,
+      "eligible_max": 6,
+      "unresolved": 1
+    },
+    "role_0_to_2": {
+      "earned": 10,
+      "resolved_max": 10,
+      "eligible_max": 12,
+      "unresolved": 1
+    }
+  },
+  "experiment_macro": {
+    "analysis": {
+      "score": null,
+      "lower": 0.9166666666666666,
+      "upper": 1.0,
+      "experiments": 6,
+      "unresolved_experiments": 1
+    },
+    "settings": {
+      "score": null,
+      "lower": null,
+      "upper": null,
+      "experiments": 0,
+      "unresolved_experiments": 0
+    },
+    "role_0_to_2": {
+      "score": null,
+      "lower": 1.6666666666666667,
+      "upper": 2,
+      "experiments": 6,
+      "unresolved_experiments": 1
+    }
+  },
+  "available_agent_reports": {
+    "analysis": {
+      "earned": 7,
+      "resolved_max": 7,
+      "eligible_max": 8,
+      "unresolved": 1
+    },
+    "settings": {
+      "earned": 0,
+      "resolved_max": 0,
+      "eligible_max": 0,
+      "unresolved": 0
+    },
+    "claim_link": {
+      "earned": 5,
+      "resolved_max": 5,
+      "eligible_max": 6,
+      "unresolved": 1
+    },
+    "role_0_to_2": {
+      "earned": 10,
+      "resolved_max": 10,
+      "eligible_max": 12,
+      "unresolved": 1
+    }
+  },
+  "rows": [
+    {
+      "gold_id": "ECON-E01",
+      "prediction_id": "E001",
+      "criterion_points": {
+        "ECON-E01-R01-C01": 1,
+        "ECON-E01-L01-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "ECON-E01.json",
+      "analysis_sha256": "d5b556ba497d6b5728f43f1349bed26ae3077d9f4bff717634f0b19bbb8bebbe"
+    },
+    {
+      "gold_id": "ECON-E02",
+      "prediction_id": "E005",
+      "criterion_points": {
+        "ECON-E02-R01-C01": null,
+        "ECON-E02-R01-C02": 1,
+        "ECON-E02-L01-C01": 1
+      },
+      "role_points": 2,
+      "status": "review",
+      "judgment": "ECON-E02.json",
+      "analysis_sha256": "2af25b799ae2d4783d275b735d168d860a515ae927686d7c36da3bc0215443fa"
+    },
+    {
+      "gold_id": "ECON-E03",
+      "prediction_id": "E006",
+      "criterion_points": {
+        "ECON-E03-R01-C01": 1,
+        "ECON-E03-R01-C01-P02": 1,
+        "ECON-E03-L01-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "ECON-E03.json",
+      "analysis_sha256": "158f08b8f699b10926fa574ad53c97026944182ff7d8bba4bbbecc1e1bcf1ac1"
+    },
+    {
+      "gold_id": "ECON-E04",
+      "prediction_id": "E007",
+      "criterion_points": {
+        "ECON-E04-R01-C01": 1,
+        "ECON-E04-L01-C01": null
+      },
+      "role_points": null,
+      "status": "review",
+      "judgment": "ECON-E04.json",
+      "analysis_sha256": "08abce6e342af3a250b9464dc9e11999a83b565968e1b80bfebd819e112a97d6"
+    },
+    {
+      "gold_id": "ECON-E05",
+      "prediction_id": "E008",
+      "criterion_points": {
+        "ECON-E05-SRC-03": 1,
+        "ECON-E05-SRC-04": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "ECON-E05.json",
+      "analysis_sha256": "7ca8dfe9073cb7aab0c07bbf10e6340509b4a6c6a95565eec2bd7a70dce2591b"
+    },
+    {
+      "gold_id": "ECON-E06",
+      "prediction_id": "E002",
+      "criterion_points": {
+        "ECON-E01-R02-C01": 1,
+        "ECON-E01-L02-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "ECON-E06.json",
+      "analysis_sha256": "466c0411ad09b93fbfbb843dbff3e986c2cbe29ab0485a55c8894a36e04cb6b1"
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "paper_summary": "이 논문은 ELTeC 컬렉션의 10개 유럽 언어 코퍼스(1840–1920)에서 내면 생활 동사의 사용 빈도를 추적하여 문학적 모더니즘의 '내면 전환(inward turn)' 가설을 검증한다. 산점도, 상자그림, 밀도도표, Mann-Whitney U-test를 사용하며, 확장된 프랑스·독일·포르투갈 코퍼스와 정전성(canonicity)·성별 하위집단 분석을 추가로 수행한다.",
+  "experiments": [
+    {
+      "question": "1840–1869와 1890–1919 기간의 내면 생활 동사 유병률 분포가 동일한 기저 분포에서 나온 것인가?",
+      "comparison": "초기 단계(1840–1869) vs 후기 단계(1890–1919)",
+      "evidence_ids": [
+        "p005_b013",
+        "p005_b019",
+        "p006_b001"
+      ],
+      "design": {
+        "anchor_id": "p005_b013",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "1840–1869",
+          "1890–1919"
+        ],
+        "evaluation_units": [
+          "10개 ELTeC 언어 코퍼스(영어, 프랑스어, 독일어, 헝가리어, 노르웨이어, 포르투갈어, 루마니아어, 세르비아어, 슬로베니아어, 스페인어)"
+        ],
+        "protocol": "각 소설의 내면 생활 동사 유병률(동사 대비 비율)을 계산하고, 산점도(2차 다항 회귀선), 10년 단위 상자그림, 그리고 두 기간의 밀도도표를 시각화한 후 SciPy의 Mann-Whitney U-test로 두 분포를 비교함. p<0.05 미만일 때만 진정한 기저 차이로 간주함."
+      },
+      "result_evidence": [
+        {
+          "label": "모든 내면 생활 동사에 대한 Mann-Whitney U-test 결과",
+          "role": "outcome",
+          "pages": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "label": "언어별 추세 방향(상승: 영어, 헝가리어; 하강: 프랑스어, 노르웨이어, 포르투갈어, 슬로베니아어; 평탄: 독일어, 루마니아어, 스페인어)",
+          "role": "outcome",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "label": "통계적 유의미한 차이 미검출(밀도도표 및 유의성 검정)",
+          "role": "outcome",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "label": "Figure 1: 언어별 모든 내면 생활 동사의 상대 빈도 시계열(2차 다항 회귀선)",
+          "role": "supporting_view",
+          "pages": [
+            6
+          ]
+        }
+      ],
+      "setup_pages": [
+        4,
+        5
+      ],
+      "visual_pages": [
+        6
+      ],
+      "source_questions": [
+        "1840–1869와 1890–1919 기간의 내면 생활 동사 유병률 분포가 동일한 기저 분포에서 나온 것인가?"
+      ],
+      "result_pages": [
+        5,
+        6,
+        7
+      ],
+      "experiment_id": "E001"
+    },
+    {
+      "question": "6개 내면 생활 동사 범주(지각, 생리, 정동, 의지·능력, 인지, 도덕 판단·의무)별로 시간에 따른 추세가 다른가?",
+      "comparison": "6개 동사 범주별 개별 분석 vs 모든 동사를 합친 전체 분석",
+      "evidence_ids": [
+        "p005_b003",
+        "p006_b002"
+      ],
+      "design": {
+        "anchor_id": "p005_b003",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "지각",
+          "생리",
+          "정동",
+          "의지와 능력",
+          "인지",
+          "도덕 판단과 의무"
+        ],
+        "evaluation_units": [
+          "10개 ELTeC 언어 코퍼스"
+        ],
+        "protocol": "각 언어 코퍼스에서 6개 범주를 개별적으로 분석하고, 모든 범주를 합친 결과와 비교함. 산점도, 상자그림, 밀도도표를 사용함."
+      },
+      "result_evidence": [
+        {
+          "label": "개별 범주 분석 결과: 모든 코퍼스에서 마찬가지로 비결정적(inconclusive) 결과",
+          "role": "outcome",
+          "pages": [
+            6
+          ]
+        }
+      ],
+      "setup_pages": [
+        5
+      ],
+      "visual_pages": [],
+      "source_questions": [
+        "6개 내면 생활 동사 범주(지각, 생리, 정동, 의지·능력, 인지, 도덕 판단·의무)별로 시간에 따른 추세가 다른가?"
+      ],
+      "result_pages": [
+        6
+      ],
+      "experiment_id": "E002"
+    },
+    {
+      "question": "ELTeC 메타데이터의 정전성(canonicity)과 성별 기준에 따라 추세에 차이가 있는가?",
+      "comparison": "정전성 하위집단 vs 비정전성 하위집단; 성별 하위집단 간 비교",
+      "evidence_ids": [
+        "p006_b002",
+        "p006_b006",
+        "p007_b002"
+      ],
+      "design": {
+        "anchor_id": "p006_b002",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "정전성(이진 재인쇄 횟수 기준)",
+          "성별(3클래스)"
+        ],
+        "evaluation_units": [
+          "10개 ELTeC 언어 코퍼스"
+        ],
+        "protocol": "ELTeC 메타데이터 변수를 사용해 정전성(이진)과 성별(3클래스)으로 데이터를 분할하고, 각 하위집단의 추세를 비교함. 신뢰구간 겹침 정도를 확인함."
+      },
+      "result_evidence": [
+        {
+          "label": "정전성 및 성별 하위집단 간 미미한 차이, 신뢰구간 강하게 겹침, 통계적으로 유의미한 차이 없음",
+          "role": "outcome",
+          "pages": [
+            6
+          ]
+        },
+        {
+          "label": "정전 소설만 분석 시: 프랑스어·포르투갈어 하강 추세, 독일어 추세 없음, 스페인어 소규모 추세, 영어 예상대로 상승 추세",
+          "role": "outcome",
+          "pages": [
+            7
+          ]
+        }
+      ],
+      "setup_pages": [
+        6
+      ],
+      "visual_pages": [],
+      "source_questions": [
+        "ELTeC 메타데이터의 정전성(canonicity)과 성별 기준에 따라 추세에 차이가 있는가?"
+      ],
+      "result_pages": [
+        6,
+        7
+      ],
+      "experiment_id": "E003"
+    },
+    {
+      "question": "확장된 프랑스 코퍼스(1750–2000)에서 내면 생활 동사(특히 정동 범주)에 통계적으로 유의미한 추세가 있는가?",
+      "comparison": "확장 프랑스 코퍼스 초기(1750–1799) vs 후기(1950–1999)",
+      "evidence_ids": [
+        "p006_b004",
+        "p006_b009",
+        "p007_b001"
+      ],
+      "design": {
+        "anchor_id": "p006_b004",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "1750–1799",
+          "1950–1999"
+        ],
+        "evaluation_units": [
+          "프랑스 확장 코퍼스(1,086편, 1750–2000)"
+        ],
+        "protocol": "프랑스 확장 코퍼스에 대해 동일한 분석(밀도도표, Mann-Whitney U-test)을 수행함. 전체 동사와 정동 범주만 따로 분석함."
+      },
+      "result_evidence": [
+        {
+          "label": "프랑스어 전체 및 정동 범주에서 통계적으로 유의미한 하강 추세(Figure 2)",
+          "role": "outcome",
+          "pages": [
+            6
+          ]
+        },
+        {
+          "label": "Figure 2: 확장된 프랑스 데이터(1750–2000)의 정동 범주 내면 생활 동사 상대 빈도(2차 다항 회귀선)",
+          "role": "supporting_view",
+          "pages": [
+            7
+          ]
+        }
+      ],
+      "setup_pages": [
+        6
+      ],
+      "visual_pages": [
+        7
+      ],
+      "source_questions": [
+        "확장된 프랑스 코퍼스(1750–2000)에서 내면 생활 동사(특히 정동 범주)에 통계적으로 유의미한 추세가 있는가?"
+      ],
+      "result_pages": [
+        6,
+        7
+      ],
+      "experiment_id": "E004"
+    },
+    {
+      "question": "확장된 독일 코퍼스(1760–1920)에서 내면 생활 동사에 장기 추세가 있는가?",
+      "comparison": "독일 확장 코퍼스(1760–1920) 내 시간 경과에 따른 추세",
+      "evidence_ids": [
+        "p006_b005"
+      ],
+      "design": {
+        "anchor_id": "p006_b005",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "독일 확장 코퍼스(1760–1920)"
+        ],
+        "evaluation_units": [
+          "독일 확장 코퍼스(1,147편)"
+        ],
+        "protocol": "독일 확장 코퍼스에 대해 동일한 분석을 수행하고, 추세 유무를 확인함."
+      },
+      "result_evidence": [
+        {
+          "label": "독일 확장 코퍼스에서 내면 생활 동사의 장기 추세 없음",
+          "role": "outcome",
+          "pages": [
+            6
+          ]
+        }
+      ],
+      "setup_pages": [
+        4,
+        6
+      ],
+      "visual_pages": [],
+      "source_questions": [
+        "확장된 독일 코퍼스(1760–1920)에서 내면 생활 동사에 장기 추세가 있는가?"
+      ],
+      "result_pages": [
+        6
+      ],
+      "experiment_id": "E005"
+    },
+    {
+      "question": "확장된 포르투갈 코퍼스(1840–1949)에서 내면 생활 동사에 장기 추세가 있는가?",
+      "comparison": "포르투갈 확장 코퍼스(1840–1949) 내 시간 경과에 따른 추세",
+      "evidence_ids": [
+        "p006_b005"
+      ],
+      "design": {
+        "anchor_id": "p006_b005",
+        "separate_comparison": "포르투갈 확장 코퍼스(독일 확장 코퍼스와는 별도 코퍼스)",
+        "varied_conditions": [
+          "포르투갈 확장 코퍼스(1840–1949)"
+        ],
+        "evaluation_units": [
+          "포르투갈 확장 코퍼스(233편)"
+        ],
+        "protocol": "포르투갈 확장 코퍼스에 대해 동일한 분석을 수행하고, 추세 유무를 확인함."
+      },
+      "result_evidence": [
+        {
+          "label": "포르투갈 확장 코퍼스에서 내면 생활 동사의 추세 없음",
+          "role": "outcome",
+          "pages": [
+            6
+          ]
+        }
+      ],
+      "setup_pages": [
+        4,
+        6
+      ],
+      "visual_pages": [],
+      "source_questions": [
+        "확장된 포르투갈 코퍼스(1840–1949)에서 내면 생활 동사에 장기 추세가 있는가?"
+      ],
+      "result_pages": [
+        6
+      ],
+      "experiment_id": "E006"
+    }
+  ],
+  "limitations": [
+    "정전성 분석(페이지 7)의 구체적인 수치나 신뢰구간 값이 본문 텍스트에 명시되지 않아, 해당 비교의 정량적 세부사항은 불확실함. GitHub 저장소 링크만 제시됨."
+  ],
+  "unattached_supporting_evidence": []
+}

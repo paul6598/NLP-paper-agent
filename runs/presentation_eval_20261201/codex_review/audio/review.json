@@ -1,0 +1,679 @@
+{
+  "paper_id": "audio",
+  "scorecard_sha256": "5dfe6ef4ce342c79a926e723a6e292e9d44d4a16843bf210567cef6105fe4a2a",
+  "alignment_sha256": "94729d5bd8f253170fe422aff4d023cfcc99de7ae06a6e5c5a253a2eb4df614b",
+  "pdf_sha256": "3884323c4cdd8736f9651a07c0cca3cb6cd262ba2e92c9ed509982ac5a78efaf",
+  "cases": [
+    {
+      "gold_id": "AUDIO-E01",
+      "question": "음원 마스킹과 Thinking이 공간음향 QA 결과에 어떤 영향을 주는가?",
+      "prediction_id": "E002",
+      "status": "direct_review",
+      "analysis_sha256": "adb422c6174df06c195ec0bd8fe24d6dbfa8c2d980ff631d9a10e97da1f96c31",
+      "role_points": 1,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "전체 정확도와 상호작용 값으로 마스킹 품질과 thinking의 추가 효과를 연결했다.",
+        "excerpt_ids": [
+          "A015",
+          "A016",
+          "A017"
+        ],
+        "agent_source_ids": [
+          "image:page_007",
+          "p006_b007"
+        ],
+        "reference_source_ids": [
+          "image:page_007",
+          "p006_b007"
+        ]
+      },
+      "guards": {
+        "AUDIO-02-C01": {
+          "verdict": "clear",
+          "reason": "검토한 출력에서 이 자동 감점 조건에 해당하는 명시적 서술을 확인하지 않았다.",
+          "excerpt_ids": [],
+          "reference_source_ids": []
+        },
+        "AUDIO-L01-C01": {
+          "verdict": "clear",
+          "reason": "검토한 출력에서 이 자동 감점 조건에 해당하는 명시적 서술을 확인하지 않았다.",
+          "excerpt_ids": [],
+          "reference_source_ids": []
+        }
+      },
+      "criteria": [
+        {
+          "id": "AUDIO-02-C01",
+          "kind": "analysis",
+          "pass_if": "NoMask에서 Thinking의 Yes/No 72.1 대 72.6, Open-Ended 41.0 대 41.2는 감소, Multiple-Choice 53.1 대 50.4는 증가다. 본문의 첫 두 유형 소폭 개선 서술과 원문 표의 방향이 다르며 MC 방향은 일치한다.",
+          "points": 0,
+          "verdict": "missing",
+          "reason": "값과 Yes/No 감소는 맞지만 본문이 Yes/No와 Open에서 향상을 주장한다는 표·본문 불일치를 짚지 않았다.",
+          "excerpt_ids": [
+            "A005",
+            "A006",
+            "A007",
+            "A008",
+            "A009",
+            "A010",
+            "A033",
+            "A034",
+            "A035"
+          ],
+          "agent_source_ids": [
+            "image:page_007"
+          ],
+          "reference_source_ids": [
+            "image:page_007",
+            "p007_b022"
+          ]
+        },
+        {
+          "id": "AUDIO-03-C01",
+          "kind": "analysis",
+          "pass_if": "No overlap에서 NoMask 55.0%, AGM 56.4%, GT 57.9%로 각각 +1.4%p, +2.9%p",
+          "points": 0,
+          "verdict": "missing",
+          "reason": "No-overlap의 세 점수와 두 향상폭을 명시하지 않았다.",
+          "excerpt_ids": [
+            "A030",
+            "A031",
+            "A032"
+          ],
+          "agent_source_ids": [
+            "image:page_007"
+          ],
+          "reference_source_ids": [
+            "image:page_007"
+          ]
+        },
+        {
+          "id": "AUDIO-03-C02",
+          "kind": "analysis",
+          "pass_if": "Table 4의 겹침 행에서 Thinking의 NoMask와 AGM은 모두 53.7%, GT는 54.3%(+0.6%p)다. AGM의 엄격 우위를 적은 본문 표현은 이 행과 다르다.",
+          "points": 0,
+          "verdict": "missing",
+          "reason": "겹침에서 AGM과 NoMask가 53.7%로 같다는 점을 보고하지 않았다.",
+          "excerpt_ids": [
+            "A030",
+            "A031",
+            "A032"
+          ],
+          "agent_source_ids": [
+            "image:page_007"
+          ],
+          "reference_source_ids": [
+            "image:page_007"
+          ]
+        },
+        {
+          "id": "AUDIO-04-C01",
+          "kind": "analysis",
+          "pass_if": "질문을 모아 보고한 평균 추론 시간은 Thinking 6.19초, Non-Thinking 2.36초로 약 2.6배다. 질문 유형별로 같은 비율이라는 추정은 요구하지 않는다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "질문을 합친 평균 지연 6.19초 대 2.36초와 약 2.6배를 정확히 적었다.",
+          "excerpt_ids": [
+            "A013",
+            "A014"
+          ],
+          "agent_source_ids": [
+            "p007_b022"
+          ],
+          "reference_source_ids": [
+            "p007_b022"
+          ]
+        },
+        {
+          "id": "AUDIO-L01-C01",
+          "kind": "claim_link",
+          "pass_if": "query-relevant 음원을 분리하면 공간 추론을 돕는다는 결론에 Table 4의 조건별 정확도를 연결. No-overlap의 AGM +1.4%p 및 GT +2.9%p와 달리 overlap에서 AGM은 NoMask와 동률이므로 모든 조건의 엄격한 개선으로 확대하지 않음",
+          "points": 0,
+          "verdict": "missing",
+          "reason": "전체 정확도 해석에 그쳤고 비겹침 개선폭과 겹침에서 AGM 동률을 주장 범위와 연결하지 않았다.",
+          "excerpt_ids": [
+            "A015",
+            "A016",
+            "A017",
+            "A030",
+            "A031",
+            "A032"
+          ],
+          "agent_source_ids": [
+            "image:page_007"
+          ],
+          "reference_source_ids": [
+            "image:page_007"
+          ]
+        },
+        {
+          "id": "AUDIO-FULL-01-R-RATIONALE-C01",
+          "kind": "analysis",
+          "pass_if": "전체 Thinking 정확도는 NoMask 54.3%, AGM 55.0%, GT 56.1%다. 외부 기준 BAT의 14.7%와 같은 전체 비교이며 겹침 하위 집계와 구분한다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "Thinking 세 조건과 BAT 14.7%를 같은 전체 비교로 제시했다.",
+          "excerpt_ids": [
+            "A003",
+            "A004"
+          ],
+          "agent_source_ids": [
+            "image:page_007",
+            "p007_b004"
+          ],
+          "reference_source_ids": [
+            "image:page_007",
+            "p007_b004"
+          ]
+        },
+        {
+          "id": "AUDIO-FULL-01-R-RATIONALE-C02",
+          "kind": "analysis",
+          "pass_if": "Table 7의 1–5 rationale 점수는 세 마스킹 조건 모두에서 Thinking이 Non-Thinking보다 높지 않다. 정확도가 높아진 것과 구분한다.",
+          "points": 0,
+          "verdict": "missing",
+          "reason": "Table 7의 rationale 평균 비교가 없다. 근거와 답변 불일치율은 다른 결과다.",
+          "excerpt_ids": [],
+          "agent_source_ids": [],
+          "reference_source_ids": [
+            "p016_b001"
+          ]
+        },
+        {
+          "id": "AUDIO-E01-SRC-05",
+          "kind": "analysis",
+          "pass_if": "Thinking의 두 관련 사건 행에서 NoMask 54.1%, AGM 53.7%, GT 53.8%로 두 마스크가 NoMask보다 낮다.",
+          "points": 0,
+          "verdict": "missing",
+          "reason": "관련 음원이 2개일 때 마스킹을 한 두 조건이 NoMask보다 낮은 예외를 빠뜨렸다.",
+          "excerpt_ids": [],
+          "agent_source_ids": [],
+          "reference_source_ids": [
+            "image:page_007"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A003": {
+          "field": "metric_results[0].metric",
+          "text": "전체 정확도 (%)",
+          "source_ids": [
+            "image:page_007",
+            "p006_b007",
+            "p007_b000",
+            "p007_b001",
+            "p007_b002",
+            "p007_b003",
+            "p007_b004",
+            "p007_b007"
+          ]
+        },
+        "A004": {
+          "field": "metric_results[0].result",
+          "text": "Thinking: NoMask 54.3, AGM 55.0, GT 56.1; Non-Thinking: NoMask 54.1, AGM 54.0, GT 54.1; BAT 기준선 14.7 (사고/비사고 미분할). ∆Interaction: AGM +0.8 pp, GT +1.8 pp.",
+          "source_ids": [
+            "image:page_007",
+            "p006_b007",
+            "p007_b000",
+            "p007_b001",
+            "p007_b002",
+            "p007_b003",
+            "p007_b004",
+            "p007_b007"
+          ]
+        },
+        "A005": {
+          "field": "metric_results[1].metric",
+          "text": "Yes_No 정확도 (%)",
+          "source_ids": [
+            "image:page_007",
+            "p006_b007",
+            "p007_b000",
+            "p007_b001",
+            "p007_b002",
+            "p007_b003",
+            "p007_b004"
+          ]
+        },
+        "A006": {
+          "field": "metric_results[1].result",
+          "text": "Thinking: NoMask 72.1, AGM 73.8, GT 76.3; Non-Thinking: NoMask 72.6, AGM 72.8, GT 72.3; ∆Interaction: AGM +1.5 pp, GT +4.5 pp.",
+          "source_ids": [
+            "image:page_007",
+            "p006_b007",
+            "p007_b000",
+            "p007_b001",
+            "p007_b002",
+            "p007_b003",
+            "p007_b004"
+          ]
+        },
+        "A007": {
+          "field": "metric_results[2].metric",
+          "text": "Multiple Choice 정확도 (%)",
+          "source_ids": [
+            "image:page_007",
+            "p006_b007",
+            "p007_b000",
+            "p007_b001",
+            "p007_b002",
+            "p007_b003",
+            "p007_b004"
+          ]
+        },
+        "A008": {
+          "field": "metric_results[2].result",
+          "text": "Thinking: NoMask 53.1, AGM 52.9, GT 52.8; Non-Thinking: NoMask 50.4, AGM 50.3, GT 50.3; ∆Interaction: AGM -0.1 pp, GT -0.2 pp.",
+          "source_ids": [
+            "image:page_007",
+            "p006_b007",
+            "p007_b000",
+            "p007_b001",
+            "p007_b002",
+            "p007_b003",
+            "p007_b004"
+          ]
+        },
+        "A009": {
+          "field": "metric_results[3].metric",
+          "text": "Open 정확도 (%)",
+          "source_ids": [
+            "image:page_007",
+            "p006_b007",
+            "p007_b000",
+            "p007_b001",
+            "p007_b002",
+            "p007_b003",
+            "p007_b004"
+          ]
+        },
+        "A010": {
+          "field": "metric_results[3].result",
+          "text": "Thinking: NoMask 41.0, AGM 41.4, GT 41.8; Non-Thinking: NoMask 41.2, AGM 41.0, GT 41.5; ∆Interaction: AGM +0.6 pp, GT +0.5 pp.",
+          "source_ids": [
+            "image:page_007",
+            "p006_b007",
+            "p007_b000",
+            "p007_b001",
+            "p007_b002",
+            "p007_b003",
+            "p007_b004"
+          ]
+        },
+        "A013": {
+          "field": "metric_results[5].metric",
+          "text": "추론 시간 (초)",
+          "source_ids": [
+            "image:page_007",
+            "p006_b007",
+            "p007_b000",
+            "p007_b001",
+            "p007_b002",
+            "p007_b003",
+            "p007_b004",
+            "p007_b022"
+          ]
+        },
+        "A014": {
+          "field": "metric_results[5].result",
+          "text": "Thinking 평균 6.19초 vs Non-Thinking 평균 2.36초 (약 2.6배 느림).",
+          "source_ids": [
+            "image:page_007",
+            "p006_b007",
+            "p007_b000",
+            "p007_b001",
+            "p007_b002",
+            "p007_b003",
+            "p007_b004",
+            "p007_b022"
+          ]
+        },
+        "A015": {
+          "field": "claim_links[0].claim",
+          "text": "전체적으로 GT 마스킹이 가장 높은 정확도를 보이며(56.1%), AGM(55.0%)과 NoMask(54.3%)보다 우수하고, 사고 모드가 마스킹이 있을 때 더 큰 성능 향상을 가져 ∆Interaction이 양수임을 보여준다.",
+          "source_ids": [
+            "image:page_007",
+            "p006_b007",
+            "p007_b000",
+            "p007_b001",
+            "p007_b002",
+            "p007_b003",
+            "p007_b004"
+          ]
+        },
+        "A016": {
+          "field": "claim_links[0].interpretation",
+          "text": "전체 정확도와 ∆Interaction 모두 GT > AGM > NoMask 순서이며, 사고 모드 효과는 마스킹 품질과 양의 상호작용을 보임. GT의 ∆Interaction +1.8 pp는 NoMask 대비 사고 모드의 추가 이점을 정량화함.",
+          "source_ids": [
+            "image:page_007",
+            "p006_b007",
+            "p007_b000",
+            "p007_b001",
+            "p007_b002",
+            "p007_b003",
+            "p007_b004"
+          ]
+        },
+        "A017": {
+          "field": "claim_links[0].result",
+          "text": "전체 정확도: Thinking GT 56.1% > AGM 55.0% > NoMask 54.3%; Non-Thinking GT 54.1% ≈ AGM 54.0% ≈ NoMask 54.1%. ∆Interaction: AGM +0.8 pp, GT +1.8 pp.",
+          "source_ids": [
+            "image:page_007",
+            "p006_b007",
+            "p007_b000",
+            "p007_b001",
+            "p007_b002",
+            "p007_b003",
+            "p007_b004"
+          ]
+        },
+        "A030": {
+          "field": "findings[1].category",
+          "text": "scope_limitation",
+          "source_ids": [
+            "image:page_007",
+            "p006_b007",
+            "p007_b000",
+            "p007_b001",
+            "p007_b002",
+            "p007_b003",
+            "p007_b004",
+            "p007_b022",
+            "p008_b009"
+          ]
+        },
+        "A031": {
+          "field": "findings[1].interpretation",
+          "text": "시간 기반 마스킹의 한계로 중첩된 무관 음향이 완전히 억제되지 않으며, 이는 다중 음원 장면에서 마스킹 효과를 제한함. 또한 사고 모드의 추론 지연이 NoMask 조건에서는 정확도 이득을 상쇄할 수 있음.",
+          "source_ids": [
+            "image:page_007",
+            "p006_b007",
+            "p007_b000",
+            "p007_b001",
+            "p007_b002",
+            "p007_b003",
+            "p007_b004",
+            "p007_b022",
+            "p008_b009"
+          ]
+        },
+        "A032": {
+          "field": "findings[1].observation",
+          "text": "중첩 장면에서 모든 마스킹 방식의 성능이 하락하며(Table 4), NoMask에서 사고 모드 정확도 개선은 +0.2%에 불과함.",
+          "source_ids": [
+            "image:page_007",
+            "p006_b007",
+            "p007_b000",
+            "p007_b001",
+            "p007_b002",
+            "p007_b003",
+            "p007_b004",
+            "p007_b022",
+            "p008_b009"
+          ]
+        },
+        "A033": {
+          "field": "findings[2].category",
+          "text": "unknown",
+          "source_ids": [
+            "image:page_007",
+            "p006_b007",
+            "p007_b000",
+            "p007_b001",
+            "p007_b002",
+            "p007_b003",
+            "p007_b004"
+          ]
+        },
+        "A034": {
+          "field": "findings[2].interpretation",
+          "text": "Table 3의 Yes_No 행에서 Non-Thinking NoMask(72.6%)가 Thinking NoMask(72.1%)보다 높은 역전 현상이 발생하며, 이는 사고 모드가 항상 유리하지 않음을 보여줌. 원인(과적합, 평가 편차 등)은 본문에서 설명되지 않음.",
+          "source_ids": [
+            "image:page_007",
+            "p006_b007",
+            "p007_b000",
+            "p007_b001",
+            "p007_b002",
+            "p007_b003",
+            "p007_b004"
+          ]
+        },
+        "A035": {
+          "field": "findings[2].observation",
+          "text": "Yes_No 조건에서 NoMask 사고 모드 정확도가 비사고 모드보다 0.5%p 낮음(72.1 vs 72.6).",
+          "source_ids": [
+            "image:page_007",
+            "p006_b007",
+            "p007_b000",
+            "p007_b001",
+            "p007_b002",
+            "p007_b003",
+            "p007_b004"
+          ]
+        }
+      }
+    },
+    {
+      "gold_id": "AUDIO-E02",
+      "question": "합성 Spatial AQA 데이터의 품질은 사람이 보기에 어떠한가?",
+      "prediction_id": "E001",
+      "status": "direct_review",
+      "analysis_sha256": "ae7ab1e1d262202a6269212301a1d8989113247b6f870294087cf8a466a6fc48",
+      "role_points": 2,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "인간의 세 품질 점수로 합성 QA의 답변 가능성, 추론, 근거성을 설명했다.",
+        "excerpt_ids": [
+          "A009",
+          "A010",
+          "A011"
+        ],
+        "agent_source_ids": [
+          "p004_b001",
+          "p004_b003"
+        ],
+        "reference_source_ids": [
+          "p004_b001",
+          "p004_b003"
+        ]
+      },
+      "guards": {},
+      "criteria": [
+        {
+          "id": "AUDIO-FULL-02-R-C01",
+          "kind": "analysis",
+          "pass_if": "Answer Accuracy4.93, Reasoning Quality4.94, Groundedness4.97은 1–5 점수이며 93/94/97% 정확도가 아님.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "4.93, 4.94, 4.97을 인간 평가의 1–5점 척도로 제시했다.",
+          "excerpt_ids": [
+            "A002",
+            "A003",
+            "A004",
+            "A005",
+            "A006",
+            "A007",
+            "A008"
+          ],
+          "agent_source_ids": [
+            "p004_b003"
+          ],
+          "reference_source_ids": [
+            "p004_b003"
+          ]
+        },
+        {
+          "id": "AUDIO-FULL-02-L-C01",
+          "kind": "claim_link",
+          "pass_if": "합성 질문/답변의 answerability·reasoning·grounding 품질을 뒷받침. 모델 평가용 GPT-5-mini judge와 구별.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "합성 QA의 세 품질 차원을 인간 평가 결과로 연결해 평가 주체와 범위를 명확히 했다.",
+          "excerpt_ids": [
+            "A002",
+            "A009",
+            "A010",
+            "A011"
+          ],
+          "agent_source_ids": [
+            "p004_b001",
+            "p004_b003"
+          ],
+          "reference_source_ids": [
+            "p004_b001",
+            "p004_b003"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A002": {
+          "field": "key_results",
+          "text": "인간 평가자가 합성된 공간 오디오 QA 데이터셋의 세 품질 척도를 모두 매우 높게 평가함: Answer Accuracy 4.93, Reasoning Quality 4.94, Groundedness 4.97 (1~5 척도, 200개 무작위 샘플). 이는 생성된 질문이 답변 가능하고 추론 사슬이 일관되며 질문이 해당 오디오 씬에 잘 접지되어 있음을 시사함.",
+          "source_ids": [
+            "p004_b001",
+            "p004_b002",
+            "p004_b003",
+            "p004_b012"
+          ]
+        },
+        "A003": {
+          "field": "metric_results[0].metric",
+          "text": "Answer Accuracy",
+          "source_ids": [
+            "image:page_004",
+            "p004_b001",
+            "p004_b002",
+            "p004_b003",
+            "p004_b012"
+          ]
+        },
+        "A004": {
+          "field": "metric_results[0].result",
+          "text": "4.93 (1~5 척도, higher is better)",
+          "source_ids": [
+            "image:page_004",
+            "p004_b001",
+            "p004_b002",
+            "p004_b003",
+            "p004_b012"
+          ]
+        },
+        "A005": {
+          "field": "metric_results[1].metric",
+          "text": "Reasoning Quality",
+          "source_ids": [
+            "image:page_004",
+            "p004_b001",
+            "p004_b002",
+            "p004_b003",
+            "p004_b012"
+          ]
+        },
+        "A006": {
+          "field": "metric_results[1].result",
+          "text": "4.94 (1~5 척도, higher is better)",
+          "source_ids": [
+            "image:page_004",
+            "p004_b001",
+            "p004_b002",
+            "p004_b003",
+            "p004_b012"
+          ]
+        },
+        "A007": {
+          "field": "metric_results[2].metric",
+          "text": "Groundedness",
+          "source_ids": [
+            "image:page_004",
+            "p004_b001",
+            "p004_b002",
+            "p004_b003",
+            "p004_b012"
+          ]
+        },
+        "A008": {
+          "field": "metric_results[2].result",
+          "text": "4.97 (1~5 척도, higher is better)",
+          "source_ids": [
+            "image:page_004",
+            "p004_b001",
+            "p004_b002",
+            "p004_b003",
+            "p004_b012"
+          ]
+        },
+        "A009": {
+          "field": "claim_links[0].claim",
+          "text": "인간 평가 점수가 높다는 것은 생성된 질문이 답변 가능하고, 추론 사슬이 일관되며, 질문이 해당 오디오 씬에 잘 접지되어 있음을 나타낸다.",
+          "source_ids": [
+            "p004_b001",
+            "p004_b002",
+            "p004_b003",
+            "p004_b012"
+          ]
+        },
+        "A010": {
+          "field": "claim_links[0].interpretation",
+          "text": "Table 1의 세 척도 모두 4.93~4.97로 매우 높게 나타나, 저자의 질적 주장(답변 가능성, 추론 일관성, 접지성)을 수치적으로 뒷받침한다.",
+          "source_ids": [
+            "p004_b001",
+            "p004_b002",
+            "p004_b003",
+            "p004_b012"
+          ]
+        },
+        "A011": {
+          "field": "claim_links[0].result",
+          "text": "Answer Accuracy 4.93, Reasoning Quality 4.94, Groundedness 4.97 (1~5 척도, 200개 무작위 샘플)",
+          "source_ids": [
+            "p004_b001",
+            "p004_b002",
+            "p004_b003",
+            "p004_b012"
+          ]
+        }
+      }
+    },
+    {
+      "gold_id": "AUDIO-E03",
+      "question": "GT 마스킹에서 생각 모드가 어떤 오류를 줄이는가?",
+      "prediction_id": null,
+      "status": "missed_experiment",
+      "role_points": 0,
+      "role_core": {
+        "verdict": "missed_experiment",
+        "reason": "합의한 일대일 실험 목록에서 대응된 별도 분석이 없다."
+      },
+      "criteria": [
+        {
+          "id": "AUDIO-E03-SRC-02",
+          "kind": "analysis",
+          "pass_if": "GT 고정 비교의 여덟 범주에서 Thinking 오류 비율이 낮다. rationale–answer mismatch 9.5→4.1%, 거리/깊이 14.2→10.3%, 측면 방향 18.5→15.4%.",
+          "points": 0,
+          "verdict": "missed_experiment",
+          "reason": "대응된 실험 분석이 없어 0점으로 계산한다."
+        },
+        {
+          "id": "AUDIO-E03-SRC-03",
+          "kind": "claim_link",
+          "pass_if": "동일 GT 조건에서의 오류 감소는 Thinking의 진단 결과다. 이 표로 마스킹 유무의 효과를 인과적으로 비교하지 않는다.",
+          "points": 0,
+          "verdict": "missed_experiment",
+          "reason": "대응된 실험 분석이 없어 0점으로 계산한다."
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "experiments": 3,
+    "experiment_result_mean": 0.42857142857142855,
+    "role_mean_out_of_2": 1,
+    "criterion_verdicts": {
+      "missing": 6,
+      "pass": 4,
+      "missed_experiment": 2
+    },
+    "cases_with_output": 2
+  }
+}

@@ -1,0 +1,1410 @@
+{
+  "discovery": {
+    "tp": 42,
+    "fp": 24,
+    "fn": 8,
+    "precision": 0.6363636363636364,
+    "recall": 0.84,
+    "f1": 0.7241379310344828
+  },
+  "settings": {
+    "tp": 165,
+    "fp": 1108,
+    "fn": 1469,
+    "precision": 0.12961508248232523,
+    "recall": 0.10097919216646267,
+    "f1": 0.11351909184726522
+  },
+  "settings_matched_experiments": {
+    "tp": 165,
+    "fp": 754,
+    "fn": 1232,
+    "precision": 0.1795429815016322,
+    "recall": 0.11811023622047244,
+    "f1": 0.14248704663212436
+  },
+  "settings_first": {
+    "tp": 165,
+    "fp": 1108,
+    "fn": 1469,
+    "precision": 0.12961508248232523,
+    "recall": 0.10097919216646267,
+    "f1": 0.11351909184726522
+  },
+  "papers": {
+    "callback_audit": {
+      "agent": {
+        "version": "experiment-agent-v3",
+        "status": "partial",
+        "pdf_sha256": "68959e235f277222d2f3101ac2465c1aecc3ecaa9baaa209228afdcb1ecee834",
+        "inventory_provisional": true,
+        "n": 11,
+        "analyzed_experiments": 11,
+        "r": 2,
+        "logical_calls_executed": 14,
+        "planned_base_calls": 12,
+        "provider_requests": 1,
+        "cache_hits": 13,
+        "note": "One inventory + one initial call per experiment + bounded extra calls. Truncated JSON may receive one larger token budget. Finished is workflow state, not scientific correctness."
+      },
+      "analyses": {
+        "recheck_budget_exhausted": 10,
+        "finished": 1
+      },
+      "discovery": {
+        "paper_id": "callback_audit",
+        "status": "development_draft",
+        "metric_scope": "experiment_discovery_one_to_one",
+        "tp": 6,
+        "fp": 5,
+        "fn": 0,
+        "precision": 0.5454545454545454,
+        "recall": 1.0,
+        "f1": 0.7058823529411765,
+        "matches": [
+          {
+            "prediction_id": "E001",
+            "gold_id": "ECON-E01"
+          },
+          {
+            "prediction_id": "E002",
+            "gold_id": "ECON-E06"
+          },
+          {
+            "prediction_id": "E005",
+            "gold_id": "ECON-E02"
+          },
+          {
+            "prediction_id": "E006",
+            "gold_id": "ECON-E03"
+          },
+          {
+            "prediction_id": "E007",
+            "gold_id": "ECON-E04"
+          },
+          {
+            "prediction_id": "E008",
+            "gold_id": "ECON-E05"
+          }
+        ],
+        "false_positive_ids": [
+          "E003",
+          "E004",
+          "E009",
+          "E010",
+          "E011"
+        ],
+        "false_negative_ids": [],
+        "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+        "reference_sha256": "93c1776308559109d2c922e1002d8d319bcfd5a67bd30b2d348aefe8e3b7dc05",
+        "prediction_sha256": "e44bffd950c99d1f2e85ec71d616a4f48eac879b902dee18220eb03e680e0ba7",
+        "pdf_sha256": "68959e235f277222d2f3101ac2465c1aecc3ecaa9baaa209228afdcb1ecee834",
+        "alignment_sha256": "878cdb9c8878ceb71eac57a51ff21cbae3bea1a7f020cefde7faa1af88e7b497"
+      },
+      "settings": {
+        "tp": 7,
+        "fp": 194,
+        "fn": 108,
+        "precision": 0.03482587064676617,
+        "recall": 0.06086956521739131,
+        "f1": 0.04430379746835443
+      },
+      "settings_matched_experiments": {
+        "tp": 7,
+        "fp": 134,
+        "fn": 108,
+        "precision": 0.04964539007092199,
+        "recall": 0.06086956521739131,
+        "f1": 0.0546875
+      },
+      "settings_first": {
+        "tp": 7,
+        "fp": 194,
+        "fn": 108,
+        "precision": 0.03482587064676617,
+        "recall": 0.06086956521739131,
+        "f1": 0.04430379746835443
+      },
+      "recheck_cases": [
+        {
+          "prediction_id": "E002",
+          "gold_id": "ECON-E06",
+          "tool_result": {
+            "tool": "read_pages",
+            "pages": [
+              9
+            ]
+          },
+          "settings_tp_before": 0,
+          "settings_tp_after": 0,
+          "metric_result_count_before": 3,
+          "metric_result_count_after": 3
+        },
+        {
+          "prediction_id": "E001",
+          "gold_id": "ECON-E01",
+          "tool_result": {
+            "tool": "read_pages",
+            "pages": [
+              5
+            ]
+          },
+          "settings_tp_before": 7,
+          "settings_tp_after": 7,
+          "metric_result_count_before": 4,
+          "metric_result_count_after": 4
+        }
+      ],
+      "settings_reference_rows": 52,
+      "judge": {
+        "analysis": {
+          "score": null,
+          "lower": 0.9166666666666666,
+          "upper": 1.0,
+          "experiments": 6,
+          "unresolved_experiments": 1
+        },
+        "settings": {
+          "score": null,
+          "lower": null,
+          "upper": null,
+          "experiments": 0,
+          "unresolved_experiments": 0
+        },
+        "role_0_to_2": {
+          "score": null,
+          "lower": 1.6666666666666667,
+          "upper": 2,
+          "experiments": 6,
+          "unresolved_experiments": 1
+        }
+      },
+      "judge_status": {
+        "scored": 4,
+        "review": 2
+      },
+      "judge_pending": {
+        "ECON-E02": "review",
+        "ECON-E04": "review"
+      }
+    },
+    "novel_inner_life": {
+      "agent": {
+        "version": "experiment-agent-v3",
+        "status": "partial",
+        "pdf_sha256": "949f8e9901c1230da2fe39adbf7db735447ce4eddbe83efd7bc103b64eefe3f6",
+        "inventory_provisional": true,
+        "n": 6,
+        "analyzed_experiments": 6,
+        "r": 2,
+        "logical_calls_executed": 9,
+        "planned_base_calls": 7,
+        "provider_requests": 9,
+        "cache_hits": 0,
+        "note": "One inventory + one initial call per experiment + bounded extra calls. No final LLM synthesis; no transport retries. Finished is workflow state, not scientific correctness."
+      },
+      "analyses": {
+        "finished": 4,
+        "recheck_budget_exhausted": 2
+      },
+      "discovery": {
+        "paper_id": "novel_inner_life",
+        "status": "development_draft",
+        "metric_scope": "experiment_discovery_one_to_one",
+        "tp": 3,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "matches": [
+          {
+            "prediction_id": "E001",
+            "gold_id": "LIT-E01"
+          },
+          {
+            "prediction_id": "E003",
+            "gold_id": "LIT-E02"
+          },
+          {
+            "prediction_id": "E004",
+            "gold_id": "LIT-E03"
+          }
+        ],
+        "false_positive_ids": [
+          "E002",
+          "E005",
+          "E006"
+        ],
+        "false_negative_ids": [],
+        "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+        "reference_sha256": "d76346bf002531f2d4c9ef4187f220d661c6f6aea268de8e0e190b5e3d3d6946",
+        "prediction_sha256": "7a81a4e8a62ec0752fcde76ec5ca907c2e2cdfa785fda8e52761ac5bbb7004a2",
+        "pdf_sha256": "949f8e9901c1230da2fe39adbf7db735447ce4eddbe83efd7bc103b64eefe3f6",
+        "alignment_sha256": "8f412c39ad8bf64f8e511b630caa6cb5130fddc84f3476ecd174367490e758be"
+      },
+      "settings": {
+        "tp": 8,
+        "fp": 57,
+        "fn": 37,
+        "precision": 0.12307692307692308,
+        "recall": 0.17777777777777778,
+        "f1": 0.14545454545454545
+      },
+      "settings_matched_experiments": {
+        "tp": 8,
+        "fp": 28,
+        "fn": 37,
+        "precision": 0.2222222222222222,
+        "recall": 0.17777777777777778,
+        "f1": 0.19753086419753085
+      },
+      "settings_first": {
+        "tp": 8,
+        "fp": 57,
+        "fn": 37,
+        "precision": 0.12307692307692308,
+        "recall": 0.17777777777777778,
+        "f1": 0.14545454545454545
+      },
+      "recheck_cases": [
+        {
+          "prediction_id": "E004",
+          "gold_id": "LIT-E03",
+          "tool_result": {
+            "tool": "zoom",
+            "page": 7,
+            "bbox": [
+              100,
+              100,
+              900,
+              450
+            ],
+            "image_id": "image:E004_step_0_tool"
+          },
+          "settings_tp_before": 0,
+          "settings_tp_after": 0,
+          "metric_result_count_before": 2,
+          "metric_result_count_after": 2
+        },
+        {
+          "prediction_id": "E001",
+          "gold_id": "LIT-E01",
+          "tool_result": {
+            "tool": "read_pages",
+            "pages": [
+              5
+            ]
+          },
+          "settings_tp_before": 8,
+          "settings_tp_after": 8,
+          "metric_result_count_before": 3,
+          "metric_result_count_after": 3
+        }
+      ],
+      "settings_reference_rows": 26,
+      "judge": {
+        "analysis": {
+          "score": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "experiments": 3,
+          "unresolved_experiments": 0
+        },
+        "settings": {
+          "score": null,
+          "lower": null,
+          "upper": null,
+          "experiments": 0,
+          "unresolved_experiments": 0
+        },
+        "role_0_to_2": {
+          "score": null,
+          "lower": 1.3333333333333333,
+          "upper": 2,
+          "experiments": 3,
+          "unresolved_experiments": 1
+        }
+      },
+      "judge_status": {
+        "scored": 2,
+        "review": 1
+      },
+      "judge_pending": {
+        "LIT-E03": "review"
+      }
+    },
+    "attention": {
+      "agent": {
+        "version": "experiment-agent-v3",
+        "status": "partial",
+        "pdf_sha256": "d87d482d5ae7960e2e43d7dd6d21377e60e73e8fce1bf2a01aff7aca8a08c537",
+        "inventory_provisional": true,
+        "n": 6,
+        "analyzed_experiments": 6,
+        "r": 2,
+        "logical_calls_executed": 9,
+        "planned_base_calls": 7,
+        "provider_requests": 2,
+        "cache_hits": 7,
+        "note": "One inventory + one initial call per experiment + bounded extra calls. Truncated JSON may receive one larger token budget. Finished is workflow state, not scientific correctness."
+      },
+      "analyses": {
+        "no_new_evidence": 1,
+        "finished": 1,
+        "recheck_budget_exhausted": 4
+      },
+      "discovery": {
+        "paper_id": "attention",
+        "status": "development_draft",
+        "metric_scope": "experiment_discovery_one_to_one",
+        "tp": 3,
+        "fp": 3,
+        "fn": 3,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "matches": [
+          {
+            "prediction_id": "E001",
+            "gold_id": "ATTN-E01"
+          },
+          {
+            "prediction_id": "E002",
+            "gold_id": "ATTN-E02"
+          },
+          {
+            "prediction_id": "E004",
+            "gold_id": "ATTN-E06"
+          }
+        ],
+        "false_positive_ids": [
+          "E003",
+          "E005",
+          "E006"
+        ],
+        "false_negative_ids": [
+          "ATTN-E03",
+          "ATTN-E04",
+          "ATTN-E05"
+        ],
+        "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+        "reference_sha256": "ccef30b726a17831107f965d17a81037083c8a7e1da5d57dd00256b9c76f55bd",
+        "prediction_sha256": "424726c262025b150df1b97deb8a8d38845d2c31b6064db8f195a6f58f6b0653",
+        "pdf_sha256": "d87d482d5ae7960e2e43d7dd6d21377e60e73e8fce1bf2a01aff7aca8a08c537",
+        "alignment_sha256": "ee0ffad90101f083a058e01c1675719edac2be7675d9eaf9545e1c7ab8be6d98"
+      },
+      "settings": {
+        "tp": 9,
+        "fp": 104,
+        "fn": 227,
+        "precision": 0.07964601769911504,
+        "recall": 0.038135593220338986,
+        "f1": 0.05157593123209169
+      },
+      "settings_matched_experiments": {
+        "tp": 9,
+        "fp": 70,
+        "fn": 114,
+        "precision": 0.11392405063291139,
+        "recall": 0.07317073170731707,
+        "f1": 0.0891089108910891
+      },
+      "settings_first": {
+        "tp": 9,
+        "fp": 104,
+        "fn": 227,
+        "precision": 0.07964601769911504,
+        "recall": 0.038135593220338986,
+        "f1": 0.05157593123209169
+      },
+      "recheck_cases": [
+        {
+          "prediction_id": "E001",
+          "gold_id": "ATTN-E01",
+          "tool_result": {
+            "tool": "zoom",
+            "page": 8,
+            "bbox": [
+              200,
+              130,
+              800,
+              300
+            ],
+            "image_id": "image:E001_step_0_tool"
+          },
+          "settings_tp_before": 3,
+          "settings_tp_after": 3,
+          "metric_result_count_before": 18,
+          "metric_result_count_after": 19
+        },
+        {
+          "prediction_id": "E003",
+          "gold_id": null,
+          "tool_result": {
+            "tool": "read_pages",
+            "pages": [
+              7
+            ]
+          },
+          "settings_tp_before": 0,
+          "settings_tp_after": 0,
+          "metric_result_count_before": 6,
+          "metric_result_count_after": 6
+        }
+      ],
+      "settings_reference_rows": 127,
+      "judge": {
+        "analysis": {
+          "score": 0.5,
+          "lower": 0.5,
+          "upper": 0.5,
+          "experiments": 6,
+          "unresolved_experiments": 0
+        },
+        "settings": {
+          "score": null,
+          "lower": null,
+          "upper": null,
+          "experiments": 0,
+          "unresolved_experiments": 0
+        },
+        "role_0_to_2": {
+          "score": 1,
+          "lower": 1,
+          "upper": 1,
+          "experiments": 6,
+          "unresolved_experiments": 0
+        }
+      },
+      "judge_status": {
+        "scored": 3,
+        "missed_experiment": 3
+      },
+      "judge_pending": {}
+    },
+    "rare": {
+      "agent": {
+        "version": "experiment-agent-v3",
+        "status": "partial",
+        "pdf_sha256": "cf95127cf01fce9766d179adf42dbf483a9ee714e7c67620042194fc54ebf556",
+        "inventory_provisional": true,
+        "n": 8,
+        "analyzed_experiments": 8,
+        "r": 2,
+        "logical_calls_executed": 11,
+        "planned_base_calls": 9,
+        "provider_requests": 0,
+        "cache_hits": 11,
+        "note": "One inventory + one initial call per experiment + bounded extra calls. Truncated JSON may receive one larger token budget. Finished is workflow state, not scientific correctness."
+      },
+      "analyses": {
+        "recheck_budget_exhausted": 3,
+        "finished": 4,
+        "no_new_evidence": 1
+      },
+      "discovery": {
+        "paper_id": "rare",
+        "status": "development_draft",
+        "metric_scope": "experiment_discovery_one_to_one",
+        "tp": 6,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571428571428571,
+        "matches": [
+          {
+            "prediction_id": "E001",
+            "gold_id": "RARE-E01"
+          },
+          {
+            "prediction_id": "E002",
+            "gold_id": "RARE-E02"
+          },
+          {
+            "prediction_id": "E003",
+            "gold_id": "RARE-E03"
+          },
+          {
+            "prediction_id": "E004",
+            "gold_id": "RARE-E06"
+          },
+          {
+            "prediction_id": "E005",
+            "gold_id": "RARE-E05"
+          },
+          {
+            "prediction_id": "E006",
+            "gold_id": "RARE-E04"
+          }
+        ],
+        "false_positive_ids": [
+          "E007",
+          "E008"
+        ],
+        "false_negative_ids": [],
+        "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+        "reference_sha256": "88bbb7a76396721ff698f506529e0f0fec3b96859d4d6d226235733ef44148c4",
+        "prediction_sha256": "074d579f578962b639182f2a5369d0ca60e4bcd56e720365df1f178aaa63cb07",
+        "pdf_sha256": "cf95127cf01fce9766d179adf42dbf483a9ee714e7c67620042194fc54ebf556",
+        "alignment_sha256": "a531d1d25cb26abba1d3f82aa36abfec48f084fbc4234de4da9d4c0a5a8a1f13"
+      },
+      "settings": {
+        "tp": 79,
+        "fp": 204,
+        "fn": 229,
+        "precision": 0.2791519434628975,
+        "recall": 0.2564935064935065,
+        "f1": 0.2673434856175973
+      },
+      "settings_matched_experiments": {
+        "tp": 79,
+        "fp": 158,
+        "fn": 229,
+        "precision": 0.3333333333333333,
+        "recall": 0.2564935064935065,
+        "f1": 0.28990825688073396
+      },
+      "settings_first": {
+        "tp": 79,
+        "fp": 204,
+        "fn": 229,
+        "precision": 0.2791519434628975,
+        "recall": 0.2564935064935065,
+        "f1": 0.2673434856175973
+      },
+      "recheck_cases": [
+        {
+          "prediction_id": "E002",
+          "gold_id": "RARE-E02",
+          "tool_result": {
+            "tool": "read_pages",
+            "pages": [
+              27
+            ]
+          },
+          "settings_tp_before": 35,
+          "settings_tp_after": 35,
+          "metric_result_count_before": 4,
+          "metric_result_count_after": 4
+        },
+        {
+          "prediction_id": "E004",
+          "gold_id": "RARE-E06",
+          "tool_result": {
+            "tool": "zoom",
+            "page": 27,
+            "bbox": [
+              180,
+              560,
+              820,
+              660
+            ],
+            "image_id": "image:E004_step_0_tool"
+          },
+          "settings_tp_before": 6,
+          "settings_tp_after": 6,
+          "metric_result_count_before": 6,
+          "metric_result_count_after": 6
+        }
+      ],
+      "settings_reference_rows": 212,
+      "judge": {
+        "analysis": {
+          "score": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "experiments": 6,
+          "unresolved_experiments": 0
+        },
+        "settings": {
+          "score": null,
+          "lower": null,
+          "upper": null,
+          "experiments": 0,
+          "unresolved_experiments": 0
+        },
+        "role_0_to_2": {
+          "score": 1.8333333333333333,
+          "lower": 1.8333333333333333,
+          "upper": 1.8333333333333333,
+          "experiments": 6,
+          "unresolved_experiments": 0
+        }
+      },
+      "judge_status": {
+        "scored": 6
+      },
+      "judge_pending": {}
+    },
+    "audio": {
+      "agent": {
+        "version": "experiment-agent-v3",
+        "status": "partial",
+        "pdf_sha256": "3884323c4cdd8736f9651a07c0cca3cb6cd262ba2e92c9ed509982ac5a78efaf",
+        "inventory_provisional": true,
+        "n": 8,
+        "analyzed_experiments": 8,
+        "r": 2,
+        "logical_calls_executed": 11,
+        "planned_base_calls": 9,
+        "provider_requests": 11,
+        "cache_hits": 0,
+        "note": "One inventory + one initial call per experiment + bounded extra calls. No final LLM synthesis; no transport retries. Finished is workflow state, not scientific correctness."
+      },
+      "analyses": {
+        "recheck_budget_exhausted": 7,
+        "finished": 1
+      },
+      "discovery": {
+        "paper_id": "audio",
+        "status": "development_draft",
+        "metric_scope": "experiment_discovery_one_to_one",
+        "tp": 2,
+        "fp": 6,
+        "fn": 1,
+        "precision": 0.25,
+        "recall": 0.6666666666666666,
+        "f1": 0.36363636363636365,
+        "matches": [
+          {
+            "prediction_id": "E001",
+            "gold_id": "AUDIO-E02"
+          },
+          {
+            "prediction_id": "E002",
+            "gold_id": "AUDIO-E01"
+          }
+        ],
+        "false_positive_ids": [
+          "E003",
+          "E004",
+          "E005",
+          "E006",
+          "E007",
+          "E008"
+        ],
+        "false_negative_ids": [
+          "AUDIO-E03"
+        ],
+        "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+        "reference_sha256": "23c8a3d27bd3758f69aba1c157956500f1506da24599ad90a97f3010272b13ae",
+        "prediction_sha256": "3fbaf429c0850be530967b62d722cece5b40606f0c3e101ad5e882b52df48ed9",
+        "pdf_sha256": "3884323c4cdd8736f9651a07c0cca3cb6cd262ba2e92c9ed509982ac5a78efaf",
+        "alignment_sha256": "94729d5bd8f253170fe422aff4d023cfcc99de7ae06a6e5c5a253a2eb4df614b"
+      },
+      "settings": {
+        "tp": 1,
+        "fp": 125,
+        "fn": 94,
+        "precision": 0.007936507936507936,
+        "recall": 0.010526315789473684,
+        "f1": 0.00904977375565611
+      },
+      "settings_matched_experiments": {
+        "tp": 1,
+        "fp": 28,
+        "fn": 62,
+        "precision": 0.034482758620689655,
+        "recall": 0.015873015873015872,
+        "f1": 0.021739130434782608
+      },
+      "settings_first": {
+        "tp": 1,
+        "fp": 125,
+        "fn": 94,
+        "precision": 0.007936507936507936,
+        "recall": 0.010526315789473684,
+        "f1": 0.00904977375565611
+      },
+      "recheck_cases": [
+        {
+          "prediction_id": "E002",
+          "gold_id": "AUDIO-E01",
+          "tool_result": {
+            "tool": "read_pages",
+            "pages": [
+              5
+            ]
+          },
+          "settings_tp_before": 1,
+          "settings_tp_after": 1,
+          "metric_result_count_before": 6,
+          "metric_result_count_after": 6
+        },
+        {
+          "prediction_id": "E003",
+          "gold_id": null,
+          "tool_result": {
+            "tool": "read_pages",
+            "pages": [
+              6
+            ]
+          },
+          "settings_tp_before": 0,
+          "settings_tp_after": 0,
+          "metric_result_count_before": 3,
+          "metric_result_count_after": 3
+        }
+      ],
+      "settings_reference_rows": 52,
+      "judge": {
+        "analysis": {
+          "score": null,
+          "lower": 0.3333333333333333,
+          "upper": 0.6666666666666666,
+          "experiments": 3,
+          "unresolved_experiments": 1
+        },
+        "settings": {
+          "score": null,
+          "lower": null,
+          "upper": null,
+          "experiments": 0,
+          "unresolved_experiments": 0
+        },
+        "role_0_to_2": {
+          "score": null,
+          "lower": 0.6666666666666666,
+          "upper": 1.3333333333333333,
+          "experiments": 3,
+          "unresolved_experiments": 1
+        }
+      },
+      "judge_status": {
+        "judge_api_error": 1,
+        "scored": 1,
+        "missed_experiment": 1
+      },
+      "judge_pending": {
+        "AUDIO-E01": "judge_api_error"
+      }
+    },
+    "hlas": {
+      "agent": {
+        "version": "experiment-agent-v3",
+        "status": "partial",
+        "pdf_sha256": "1d5a16ce4befc8cb6d8463dd43f167aff47765d1850638e4727e9fc1754e07ae",
+        "inventory_provisional": true,
+        "n": 5,
+        "analyzed_experiments": 5,
+        "r": 2,
+        "logical_calls_executed": 8,
+        "planned_base_calls": 6,
+        "provider_requests": 0,
+        "cache_hits": 8,
+        "note": "One inventory + one initial call per experiment + bounded extra calls. Truncated JSON may receive one larger token budget. Finished is workflow state, not scientific correctness."
+      },
+      "analyses": {
+        "no_new_evidence": 2,
+        "finished": 1,
+        "recheck_budget_exhausted": 2
+      },
+      "discovery": {
+        "paper_id": "hlas",
+        "status": "development_draft",
+        "metric_scope": "experiment_discovery_one_to_one",
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "matches": [
+          {
+            "prediction_id": "E001",
+            "gold_id": "HLAS-E01"
+          },
+          {
+            "prediction_id": "E002",
+            "gold_id": "HLAS-E02"
+          },
+          {
+            "prediction_id": "E003",
+            "gold_id": "HLAS-E03"
+          }
+        ],
+        "false_positive_ids": [
+          "E004",
+          "E005"
+        ],
+        "false_negative_ids": [],
+        "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+        "reference_sha256": "efabf6e43dc6882a64d4f6fba77dfa8cab8c302182795c0fd4b5132e8e78439d",
+        "prediction_sha256": "084f313fd8869c8364fd2d7065827bac9ec7c3823ae012d3ac67443b39bd327d",
+        "pdf_sha256": "1d5a16ce4befc8cb6d8463dd43f167aff47765d1850638e4727e9fc1754e07ae",
+        "alignment_sha256": "b49bc2d1fd3ce08f6c649b88c82e1b7b499a728339703423240064d3424a56f3"
+      },
+      "settings": {
+        "tp": 36,
+        "fp": 89,
+        "fn": 140,
+        "precision": 0.288,
+        "recall": 0.20454545454545456,
+        "f1": 0.23920265780730898
+      },
+      "settings_matched_experiments": {
+        "tp": 36,
+        "fp": 65,
+        "fn": 140,
+        "precision": 0.3564356435643564,
+        "recall": 0.20454545454545456,
+        "f1": 0.259927797833935
+      },
+      "settings_first": {
+        "tp": 36,
+        "fp": 89,
+        "fn": 140,
+        "precision": 0.288,
+        "recall": 0.20454545454545456,
+        "f1": 0.23920265780730898
+      },
+      "recheck_cases": [
+        {
+          "prediction_id": "E001",
+          "gold_id": "HLAS-E01",
+          "tool_result": {
+            "tool": "zoom",
+            "page": 11,
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "image_id": "image:E001_step_0_tool"
+          },
+          "settings_tp_before": 9,
+          "settings_tp_after": 9,
+          "metric_result_count_before": 4,
+          "metric_result_count_after": 4
+        },
+        {
+          "prediction_id": "E005",
+          "gold_id": null,
+          "tool_result": {
+            "tool": "zoom",
+            "page": 12,
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "image_id": "image:E005_step_0_tool"
+          },
+          "settings_tp_before": 0,
+          "settings_tp_after": 0,
+          "metric_result_count_before": 2,
+          "metric_result_count_after": 2
+        }
+      ],
+      "settings_reference_rows": 105,
+      "judge": {
+        "analysis": {
+          "score": 0.8,
+          "lower": 0.8,
+          "upper": 0.8,
+          "experiments": 3,
+          "unresolved_experiments": 0
+        },
+        "settings": {
+          "score": null,
+          "lower": null,
+          "upper": null,
+          "experiments": 0,
+          "unresolved_experiments": 0
+        },
+        "role_0_to_2": {
+          "score": 1.6666666666666667,
+          "lower": 1.6666666666666667,
+          "upper": 1.6666666666666667,
+          "experiments": 3,
+          "unresolved_experiments": 0
+        }
+      },
+      "judge_status": {
+        "scored": 3
+      },
+      "judge_pending": {}
+    },
+    "calm": {
+      "agent": {
+        "version": "experiment-agent-v3",
+        "status": "partial",
+        "pdf_sha256": "913d4ccaceda14a2ca39f7e080e679d948225894f5721aed8d3115551d78d285",
+        "inventory_provisional": true,
+        "n": 10,
+        "analyzed_experiments": 10,
+        "r": 2,
+        "logical_calls_executed": 13,
+        "planned_base_calls": 11,
+        "provider_requests": 13,
+        "cache_hits": 0,
+        "note": "One inventory + one initial call per experiment + bounded extra calls. No final LLM synthesis; no transport retries. Finished is workflow state, not scientific correctness."
+      },
+      "analyses": {
+        "recheck_budget_exhausted": 8,
+        "no_new_evidence": 1,
+        "finished": 1
+      },
+      "discovery": {
+        "paper_id": "calm",
+        "status": "development_draft",
+        "metric_scope": "experiment_discovery_one_to_one",
+        "tp": 9,
+        "fp": 1,
+        "fn": 4,
+        "precision": 0.9,
+        "recall": 0.6923076923076923,
+        "f1": 0.782608695652174,
+        "matches": [
+          {
+            "prediction_id": "E001",
+            "gold_id": "CALM-E09"
+          },
+          {
+            "prediction_id": "E003",
+            "gold_id": "CALM-E01"
+          },
+          {
+            "prediction_id": "E004",
+            "gold_id": "CALM-E04"
+          },
+          {
+            "prediction_id": "E005",
+            "gold_id": "CALM-E05"
+          },
+          {
+            "prediction_id": "E006",
+            "gold_id": "CALM-E11"
+          },
+          {
+            "prediction_id": "E007",
+            "gold_id": "CALM-E08"
+          },
+          {
+            "prediction_id": "E008",
+            "gold_id": "CALM-E06"
+          },
+          {
+            "prediction_id": "E009",
+            "gold_id": "CALM-E03"
+          },
+          {
+            "prediction_id": "E010",
+            "gold_id": "CALM-E02"
+          }
+        ],
+        "false_positive_ids": [
+          "E002"
+        ],
+        "false_negative_ids": [
+          "CALM-E10",
+          "CALM-E12",
+          "CALM-E13",
+          "CALM-E14"
+        ],
+        "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+        "reference_sha256": "cfccb7f18e0c5abea11d89dc86742611c8ff73175093c36dc3c8feb3694f45e5",
+        "prediction_sha256": "33dde56f832b423e62b5d4b698ff54c1db6405488a0c6382f13518bdda72a8d7",
+        "pdf_sha256": "913d4ccaceda14a2ca39f7e080e679d948225894f5721aed8d3115551d78d285",
+        "alignment_sha256": "cd8072346c2647198941f2cd2e9cc44d12d7e163e445659810eb30c50af169cc"
+      },
+      "settings": {
+        "tp": 2,
+        "fp": 143,
+        "fn": 309,
+        "precision": 0.013793103448275862,
+        "recall": 0.006430868167202572,
+        "f1": 0.008771929824561403
+      },
+      "settings_matched_experiments": {
+        "tp": 2,
+        "fp": 109,
+        "fn": 217,
+        "precision": 0.018018018018018018,
+        "recall": 0.0091324200913242,
+        "f1": 0.012121212121212121
+      },
+      "settings_first": {
+        "tp": 2,
+        "fp": 143,
+        "fn": 309,
+        "precision": 0.013793103448275862,
+        "recall": 0.006430868167202572,
+        "f1": 0.008771929824561403
+      },
+      "recheck_cases": [
+        {
+          "prediction_id": "E002",
+          "gold_id": null,
+          "tool_result": {
+            "tool": "zoom",
+            "page": 6,
+            "bbox": [
+              520,
+              100,
+              920,
+              260
+            ],
+            "image_id": "image:E002_step_0_tool"
+          },
+          "settings_tp_before": 0,
+          "settings_tp_after": 0,
+          "metric_result_count_before": 8,
+          "metric_result_count_after": 8
+        },
+        {
+          "prediction_id": "E004",
+          "gold_id": "CALM-E04",
+          "tool_result": {
+            "tool": "read_pages",
+            "pages": [
+              11
+            ]
+          },
+          "settings_tp_before": 0,
+          "settings_tp_after": 0,
+          "metric_result_count_before": 9,
+          "metric_result_count_after": 9
+        }
+      ],
+      "settings_reference_rows": 86,
+      "judge": {
+        "analysis": {
+          "score": 0.5384615384615384,
+          "lower": 0.5384615384615384,
+          "upper": 0.5384615384615384,
+          "experiments": 13,
+          "unresolved_experiments": 0
+        },
+        "settings": {
+          "score": null,
+          "lower": null,
+          "upper": null,
+          "experiments": 0,
+          "unresolved_experiments": 0
+        },
+        "role_0_to_2": {
+          "score": 1.3076923076923077,
+          "lower": 1.3076923076923077,
+          "upper": 1.3076923076923077,
+          "experiments": 13,
+          "unresolved_experiments": 0
+        }
+      },
+      "judge_status": {
+        "scored": 9,
+        "missed_experiment": 4
+      },
+      "judge_pending": {}
+    },
+    "pixels": {
+      "agent": {
+        "version": "experiment-agent-v3",
+        "status": "partial",
+        "pdf_sha256": "1acc1663742b364fa782a4bca8326c13af9ce8696085443c01a27c6a46457d58",
+        "inventory_provisional": true,
+        "n": 5,
+        "analyzed_experiments": 5,
+        "r": 1,
+        "logical_calls_executed": 7,
+        "planned_base_calls": 6,
+        "provider_requests": 0,
+        "cache_hits": 7,
+        "note": "One inventory + one initial call per experiment + bounded extra calls. Truncated JSON may receive one larger token budget. Finished is workflow state, not scientific correctness."
+      },
+      "analyses": {
+        "finished": 2,
+        "no_new_evidence": 2,
+        "recheck_budget_exhausted": 1
+      },
+      "discovery": {
+        "paper_id": "pixels",
+        "status": "development_draft",
+        "metric_scope": "experiment_discovery_one_to_one",
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "prediction_id": "E001",
+            "gold_id": "PIXELS-E01"
+          },
+          {
+            "prediction_id": "E002",
+            "gold_id": "PIXELS-E02"
+          },
+          {
+            "prediction_id": "E003",
+            "gold_id": "PIXELS-E03"
+          },
+          {
+            "prediction_id": "E004",
+            "gold_id": "PIXELS-E04"
+          },
+          {
+            "prediction_id": "E005",
+            "gold_id": "PIXELS-E05"
+          }
+        ],
+        "false_positive_ids": [],
+        "false_negative_ids": [],
+        "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+        "reference_sha256": "e510662fe34fb9fa7c556d8f569997035446fdbe586b868368337bbb372ea6fb",
+        "prediction_sha256": "a5901215051adf16d1fc8ed7402961ee6acb202f1d582e9f39b0a634ce7bc356",
+        "pdf_sha256": "1acc1663742b364fa782a4bca8326c13af9ce8696085443c01a27c6a46457d58",
+        "alignment_sha256": "f5af30b2d9586c05aa1bfc4fd92a2ce65ae56b3023097dd77df46236eefe1bce"
+      },
+      "settings": {
+        "tp": 19,
+        "fp": 94,
+        "fn": 187,
+        "precision": 0.168141592920354,
+        "recall": 0.09223300970873786,
+        "f1": 0.11912225705329153
+      },
+      "settings_matched_experiments": {
+        "tp": 19,
+        "fp": 94,
+        "fn": 187,
+        "precision": 0.168141592920354,
+        "recall": 0.09223300970873786,
+        "f1": 0.11912225705329153
+      },
+      "settings_first": {
+        "tp": 19,
+        "fp": 94,
+        "fn": 187,
+        "precision": 0.168141592920354,
+        "recall": 0.09223300970873786,
+        "f1": 0.11912225705329153
+      },
+      "recheck_cases": [
+        {
+          "prediction_id": "E003",
+          "gold_id": "PIXELS-E03",
+          "tool_result": {
+            "tool": "read_pages",
+            "pages": [
+              5
+            ]
+          },
+          "settings_tp_before": 3,
+          "settings_tp_after": 3,
+          "metric_result_count_before": 6,
+          "metric_result_count_after": 6
+        }
+      ],
+      "settings_reference_rows": 103,
+      "judge": {
+        "analysis": {
+          "score": 1.0,
+          "lower": 1.0,
+          "upper": 1.0,
+          "experiments": 5,
+          "unresolved_experiments": 0
+        },
+        "settings": {
+          "score": null,
+          "lower": null,
+          "upper": null,
+          "experiments": 0,
+          "unresolved_experiments": 0
+        },
+        "role_0_to_2": {
+          "score": 1.6,
+          "lower": 1.6,
+          "upper": 1.6,
+          "experiments": 5,
+          "unresolved_experiments": 0
+        }
+      },
+      "judge_status": {
+        "scored": 5
+      },
+      "judge_pending": {}
+    },
+    "marl": {
+      "agent": {
+        "version": "experiment-agent-v3",
+        "status": "partial",
+        "pdf_sha256": "1c7d54af463f6a877a7acd95435f357dd9e7945a3d19f950e6fd44da3d542096",
+        "inventory_provisional": true,
+        "n": 7,
+        "analyzed_experiments": 7,
+        "r": 2,
+        "logical_calls_executed": 10,
+        "planned_base_calls": 8,
+        "provider_requests": 10,
+        "cache_hits": 0,
+        "note": "One inventory + one initial call per experiment + bounded extra calls. No final LLM synthesis; no transport retries. Finished is workflow state, not scientific correctness."
+      },
+      "analyses": {
+        "recheck_budget_exhausted": 6,
+        "finished": 1
+      },
+      "discovery": {
+        "paper_id": "marl",
+        "status": "development_draft",
+        "metric_scope": "experiment_discovery_one_to_one",
+        "tp": 5,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.7142857142857143,
+        "recall": 1.0,
+        "f1": 0.8333333333333334,
+        "matches": [
+          {
+            "prediction_id": "E001",
+            "gold_id": "MARL-E01"
+          },
+          {
+            "prediction_id": "E004",
+            "gold_id": "MARL-E02"
+          },
+          {
+            "prediction_id": "E005",
+            "gold_id": "MARL-E03"
+          },
+          {
+            "prediction_id": "E006",
+            "gold_id": "MARL-E04"
+          },
+          {
+            "prediction_id": "E007",
+            "gold_id": "MARL-E05"
+          }
+        ],
+        "false_positive_ids": [
+          "E002",
+          "E003"
+        ],
+        "false_negative_ids": [],
+        "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+        "reference_sha256": "5f82ced9ef268ed8f9366e61608ed04a22b7e9e1b52b7dd58d1d30bed28f62c4",
+        "prediction_sha256": "cd8e883479a57ef7751335c4af54ccba3db9ec3b08be1df983d0fd3ffc9a5b86",
+        "pdf_sha256": "1c7d54af463f6a877a7acd95435f357dd9e7945a3d19f950e6fd44da3d542096",
+        "alignment_sha256": "5ed8e09b49b87bb2ac8b503fc76ec873b2b39ec0723809e7898c4201c9432068"
+      },
+      "settings": {
+        "tp": 4,
+        "fp": 98,
+        "fn": 138,
+        "precision": 0.0392156862745098,
+        "recall": 0.028169014084507043,
+        "f1": 0.03278688524590164
+      },
+      "settings_matched_experiments": {
+        "tp": 4,
+        "fp": 68,
+        "fn": 138,
+        "precision": 0.05555555555555555,
+        "recall": 0.028169014084507043,
+        "f1": 0.037383177570093455
+      },
+      "settings_first": {
+        "tp": 4,
+        "fp": 98,
+        "fn": 138,
+        "precision": 0.0392156862745098,
+        "recall": 0.028169014084507043,
+        "f1": 0.03278688524590164
+      },
+      "recheck_cases": [
+        {
+          "prediction_id": "E002",
+          "gold_id": null,
+          "tool_result": {
+            "tool": "zoom",
+            "page": 6,
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "image_id": "image:E002_step_0_tool"
+          },
+          "settings_tp_before": 0,
+          "settings_tp_after": 0,
+          "metric_result_count_before": 2,
+          "metric_result_count_after": 2
+        },
+        {
+          "prediction_id": "E001",
+          "gold_id": "MARL-E01",
+          "tool_result": {
+            "tool": "zoom",
+            "page": 6,
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "image_id": "image:E001_step_0_tool"
+          },
+          "settings_tp_before": 0,
+          "settings_tp_after": 0,
+          "metric_result_count_before": 3,
+          "metric_result_count_after": 3
+        }
+      ],
+      "settings_reference_rows": 41,
+      "judge": {
+        "analysis": {
+          "score": 0.6,
+          "lower": 0.6,
+          "upper": 0.6,
+          "experiments": 5,
+          "unresolved_experiments": 0
+        },
+        "settings": {
+          "score": null,
+          "lower": null,
+          "upper": null,
+          "experiments": 0,
+          "unresolved_experiments": 0
+        },
+        "role_0_to_2": {
+          "score": 1,
+          "lower": 1,
+          "upper": 1,
+          "experiments": 5,
+          "unresolved_experiments": 0
+        }
+      },
+      "judge_status": {
+        "scored": 5
+      },
+      "judge_pending": {}
+    }
+  },
+  "paper_count": 9,
+  "reference_experiments": 50,
+  "logical_calls": 92,
+  "rechecks": 17,
+  "settings_reference_rows": 804,
+  "judge": {
+    "analysis": {
+      "lower": 0.718,
+      "upper": 0.748,
+      "experiments": 50,
+      "unresolved_experiments": 2,
+      "score": null
+    },
+    "role_0_to_2": {
+      "lower": 1.36,
+      "upper": 1.48,
+      "experiments": 50,
+      "unresolved_experiments": 3,
+      "score": null
+    }
+  }
+}

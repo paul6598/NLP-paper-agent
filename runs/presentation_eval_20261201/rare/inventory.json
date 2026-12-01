@@ -1,0 +1,474 @@
+{
+  "paper_summary": "RARe (Risk-Aware Repetition) replaces greedy terminal bootstrapping in open-loop action repetition with expected skip evaluation under a skip-evaluation policy πe. Empirical comparisons span six grid worlds and four continuous-control environments, plus ablations, non-stationary grid conditions, a TAAC loop-type comparison, and dummy-environment timing benchmarks.",
+  "experiments": [
+    {
+      "question": "Does expected skip evaluation improve reward AUC, risk per step, and risk-aware optimal decisions versus fixed-frequency and open-loop baselines on grid worlds?",
+      "comparison": "RARe-sh and RARe-se vs DDQN, TempoRL, UTE on six grid environments (Cliff, Bridge, ZigZag, RCliff, RBridge, RZigZag)",
+      "evidence_ids": [
+        "p007_b044",
+        "p006_b040",
+        "p007_b000",
+        "p007_b007",
+        "p008_b000"
+      ],
+      "design": {
+        "anchor_id": "p007_b044",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "DDQN",
+          "TempoRL",
+          "UTE",
+          "RARe-sh",
+          "RARe-se"
+        ],
+        "evaluation_units": [
+          "20 random seeds per method per environment",
+          "post-warm-up evaluation checkpoints"
+        ],
+        "protocol": "Train each method on each grid environment for its budget (Table 7); evaluate without exploration every 1% of training over all start–goal cases; summarize with interquartile mean and 95% bootstrap CI; RARe-sh uses behavior ϵ for πe, RARe-se uses independent πe schedule (Table 7)."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 1 normalized reward AUC on grid environments",
+          "role": "outcome",
+          "pages": [
+            7
+          ]
+        },
+        {
+          "label": "Table 2 risk per step on grid environments",
+          "role": "outcome",
+          "pages": [
+            7
+          ]
+        },
+        {
+          "label": "Table 3 RODR on grid environments",
+          "role": "outcome",
+          "pages": [
+            8
+          ]
+        },
+        {
+          "label": "Figures 4–6 learning curves (reward, risk per step, RODR)",
+          "role": "supporting_view",
+          "pages": [
+            25,
+            26
+          ]
+        }
+      ],
+      "setup_pages": [
+        6,
+        7,
+        16,
+        19,
+        20
+      ],
+      "visual_pages": [
+        7,
+        8
+      ],
+      "source_questions": [
+        "Does expected skip evaluation improve reward AUC, risk per step, and risk-aware optimal decisions versus fixed-frequency and open-loop baselines on grid worlds?"
+      ],
+      "result_pages": [
+        7,
+        8,
+        25,
+        26
+      ],
+      "experiment_id": "E001"
+    },
+    {
+      "question": "Does expected skip evaluation improve reward AUC versus fixed-frequency, open-loop, and closed-loop baselines on continuous-control and Safe RL tasks?",
+      "comparison": "RARe-sh and RARe-se vs DDPG, TAAC, TempoRL, UTE on four continuous environments (MountainCar, PointMaze, Goal, Button)",
+      "evidence_ids": [
+        "p008_b016",
+        "p006_b040",
+        "p008_b007"
+      ],
+      "design": {
+        "anchor_id": "p008_b016",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "DDPG",
+          "TAAC",
+          "TempoRL",
+          "UTE",
+          "RARe-sh",
+          "RARe-se"
+        ],
+        "evaluation_units": [
+          "20 random seeds per method per environment (HalfCheetah uses 3, not in this table)",
+          "post-warm-up evaluation checkpoints"
+        ],
+        "protocol": "Train each method on each continuous environment for its budget (Table 8); evaluate without exploration at the schedule in Table 8; normalize scores using Table 15 references; summarize with IQM and 95% bootstrap CI; scalarized reward ˜R = wr·R − wc·C for Goal/Button."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 4 normalized reward AUC on continuous environments",
+          "role": "outcome",
+          "pages": [
+            8
+          ]
+        },
+        {
+          "label": "Figure 7 normalized reward learning curves",
+          "role": "supporting_view",
+          "pages": [
+            27
+          ]
+        }
+      ],
+      "setup_pages": [
+        8,
+        17,
+        19,
+        20
+      ],
+      "visual_pages": [
+        8
+      ],
+      "source_questions": [
+        "Does expected skip evaluation improve reward AUC versus fixed-frequency, open-loop, and closed-loop baselines on continuous-control and Safe RL tasks?"
+      ],
+      "result_pages": [
+        8,
+        27
+      ],
+      "experiment_id": "E002"
+    },
+    {
+      "question": "Does the separate evaluation critic or the expected skip backup explain RARe's gains, and is expected skip evaluation distinct from Expected SARSA on the action critic?",
+      "comparison": "TD-backup ablation arms on grid environments: shared vs separate critic × greedy vs expected action backup × greedy vs expected skip backup",
+      "evidence_ids": [
+        "p009_b007",
+        "p009_b000",
+        "p022_b000"
+      ],
+      "design": {
+        "anchor_id": "p009_b007",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "Shared E/G",
+          "Shared E/E",
+          "TempoRL (Shared G/G)",
+          "RARe-sh (Shared G/E)",
+          "Separate E/G",
+          "Separate E/E",
+          "Separate G/G",
+          "RARe-se (Separate G/E)"
+        ],
+        "evaluation_units": [
+          "20 random seeds per arm per grid environment",
+          "same budgets as Table 7"
+        ],
+        "protocol": "Run each ablation arm with the budget of its matching RARe variant (Table 7); only the backup rule changes; Expected SARSA uses behavior ϵ; expected skip backups use the matching RARe variant's πe; report normalized AUC."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 5 TD-backup ablation normalized AUC on grid environments",
+          "role": "outcome",
+          "pages": [
+            9
+          ]
+        },
+        {
+          "label": "Table 10 arm definitions",
+          "role": "supporting_view",
+          "pages": [
+            22
+          ]
+        }
+      ],
+      "setup_pages": [
+        9,
+        21,
+        22
+      ],
+      "visual_pages": [
+        9
+      ],
+      "source_questions": [
+        "Does the separate evaluation critic or the expected skip backup explain RARe's gains, and is expected skip evaluation distinct from Expected SARSA on the action critic?"
+      ],
+      "result_pages": [
+        9,
+        22
+      ],
+      "experiment_id": "E003"
+    },
+    {
+      "question": "Does expected skip evaluation remain useful under non-stationary grid dynamics compared to UTE?",
+      "comparison": "RARe-sh and RARe-se vs UTE on six non-stationary grid conditions (WindShift, Random, Episodic, and shift-count sweep 1/3/5)",
+      "evidence_ids": [
+        "p026_b046",
+        "p027_b023",
+        "p027_b025"
+      ],
+      "design": {
+        "anchor_id": "p026_b046",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "UTE",
+          "RARe-sh",
+          "RARe-se"
+        ],
+        "evaluation_units": [
+          "20 seeds for WindShift/Random/Episodic; 10 seeds for shift-count sweep",
+          "post-change steps 20k–40k"
+        ],
+        "protocol": "Train on hazard-free windy 10×10 grids with gust probability changes; evaluate post-change AUC of 1 − length/max steps over steps 20k–40k; IQM with 95% bootstrap CI; hidden width 64, J=6, 40k training steps."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 17 post-change AUC on non-stationary grids",
+          "role": "outcome",
+          "pages": [
+            27
+          ]
+        },
+        {
+          "label": "Table 6 non-stationary grid conditions",
+          "role": "supporting_view",
+          "pages": [
+            17
+          ]
+        }
+      ],
+      "setup_pages": [
+        17,
+        26,
+        27
+      ],
+      "visual_pages": [
+        27
+      ],
+      "source_questions": [
+        "Does expected skip evaluation remain useful under non-stationary grid dynamics compared to UTE?"
+      ],
+      "result_pages": [
+        17,
+        27
+      ],
+      "experiment_id": "E004"
+    },
+    {
+      "question": "How do open-loop RARe-se and closed-loop TAAC compare in reward AUC across action dimensions (Pendulum vs HalfCheetah)?",
+      "comparison": "RARe-se vs TAAC on Pendulum (action dim 1, 17K steps) and HalfCheetah (action dim 6, 3M steps)",
+      "evidence_ids": [
+        "p026_b044",
+        "p027_b019"
+      ],
+      "design": {
+        "anchor_id": "p026_b044",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "TAAC (closed-loop)",
+          "RARe-se (open-loop)"
+        ],
+        "evaluation_units": [
+          "Pendulum: 20 seeds with 95% bootstrap CI; HalfCheetah: 3 seeds with seed range"
+        ],
+        "protocol": "Train TAAC and RARe-se on Pendulum and HalfCheetah with their respective budgets (Table 8); report normalized reward AUC; note tasks differ in action dimension and budget so loop type is not isolated."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 16 normalized reward AUC of TAAC vs RARe-se",
+          "role": "outcome",
+          "pages": [
+            27
+          ]
+        }
+      ],
+      "setup_pages": [
+        18,
+        19,
+        26,
+        27
+      ],
+      "visual_pages": [
+        27
+      ],
+      "source_questions": [
+        "How do open-loop RARe-se and closed-loop TAAC compare in reward AUC across action dimensions (Pendulum vs HalfCheetah)?"
+      ],
+      "result_pages": [
+        27
+      ],
+      "experiment_id": "E005"
+    },
+    {
+      "question": "What is the training and inference computational cost of each method on dummy data?",
+      "comparison": "Dummy-environment timing benchmark: DDQN, TempoRL, UTE, RARe-sh, RARe-se (discrete; RBridge sizes) and DDPG, TAAC, TempoRL, UTE, RARe-sh, RARe-se (continuous; Goal sizes)",
+      "evidence_ids": [
+        "p022_b007",
+        "p023_b004",
+        "p024_b000"
+      ],
+      "design": {
+        "anchor_id": "p022_b007",
+        "separate_comparison": "discrete vs continuous dummy environment",
+        "varied_conditions": [
+          "DDQN",
+          "TempoRL",
+          "UTE",
+          "RARe-sh",
+          "RARe-se"
+        ],
+        "evaluation_units": [
+          "5 seeds per method",
+          "one RTX A6000 GPU, jobs run one at a time"
+        ],
+        "protocol": "Run the actual training loop on a dummy environment returning random observations/rewards, keeping network and batch sizes of the RBridge (discrete) and Goal (continuous) runs; measure training time per interaction step after warm-up (action selection, replay writes, all updates, excluding compilation) and inference time for one frozen policy decision at batch size 1 in a compiled loop (excluding ~90 µs host dispatch)."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 13 discrete method cost on dummy data (RBridge sizes)",
+          "role": "outcome",
+          "pages": [
+            23
+          ]
+        },
+        {
+          "label": "Table 14 continuous method cost on dummy data (Goal sizes)",
+          "role": "outcome",
+          "pages": [
+            24
+          ]
+        }
+      ],
+      "setup_pages": [
+        20,
+        22
+      ],
+      "visual_pages": [
+        23,
+        24
+      ],
+      "source_questions": [
+        "What is the training and inference computational cost of each method on dummy data?"
+      ],
+      "result_pages": [
+        23,
+        24
+      ],
+      "experiment_id": "E006"
+    },
+    {
+      "question": "How many parameters do the methods use at inference and during training?",
+      "comparison": "Parameter count comparison: DDQN, TempoRL, UTE, RARe-sh, RARe-se on grid and continuous environments",
+      "evidence_ids": [
+        "p021_b011",
+        "p022_b004",
+        "p023_b000"
+      ],
+      "design": {
+        "anchor_id": "p021_b011",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "DDQN",
+          "TempoRL",
+          "UTE",
+          "RARe-sh",
+          "RARe-se"
+        ],
+        "evaluation_units": [
+          "network parameter counts (no training runs)"
+        ],
+        "protocol": "Count inference parameters (action network + skip network + TAAC critic where applicable) and training parameters (online + target critics, RARe-se evaluation critic, excluding optimizer states); Tables 11 and 12."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 11 parameters on discrete environments",
+          "role": "outcome",
+          "pages": [
+            22
+          ]
+        },
+        {
+          "label": "Table 12 parameters on continuous environments",
+          "role": "outcome",
+          "pages": [
+            23
+          ]
+        }
+      ],
+      "setup_pages": [
+        21,
+        22,
+        23
+      ],
+      "visual_pages": [
+        22,
+        23
+      ],
+      "source_questions": [
+        "How many parameters do the methods use at inference and during training?"
+      ],
+      "result_pages": [
+        22,
+        23
+      ],
+      "experiment_id": "E007"
+    },
+    {
+      "question": "What are the reference scores (random and expert) used for normalized AUC normalization?",
+      "comparison": "Reference score specification (not an empirical run; static reference values)",
+      "evidence_ids": [
+        "p022_b008",
+        "p024_b003"
+      ],
+      "design": {
+        "anchor_id": "p022_b008",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "CliffWalking",
+          "Bridge",
+          "ZigZag",
+          "RCliffWalking",
+          "RBridge",
+          "RZigZag",
+          "MountainCar",
+          "PointMaze",
+          "Goal",
+          "Button",
+          "Pendulum",
+          "HalfCheetah"
+        ],
+        "evaluation_units": [
+          "fixed reference scores per environment"
+        ],
+        "protocol": "Specify floor/random and expert reference scores per environment (Table 15); expert is a reference, not an upper bound; HalfCheetah expert is final score of a Brax PPO reference."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 15 reference scores of normalized AUC",
+          "role": "outcome",
+          "pages": [
+            24
+          ]
+        }
+      ],
+      "setup_pages": [
+        22,
+        24
+      ],
+      "visual_pages": [
+        24
+      ],
+      "source_questions": [
+        "What are the reference scores (random and expert) used for normalized AUC normalization?"
+      ],
+      "result_pages": [
+        24
+      ],
+      "experiment_id": "E008"
+    }
+  ],
+  "limitations": [
+    "Table 5 ablation arms share runs within each arm but the paper does not explicitly state whether the E/G and E/E shared arms use identical seeds to TempoRL/RARe-sh; treated as separate arms per Table 10. The HalfCheetah TAAC vs RARe-se comparison (Table 16) does not isolate loop type due to differing action dimensions and budgets, as noted in the paper. Computational cost tables (13, 14) use dummy data and are independent of the main training runs. No human studies or trained evaluator comparisons are present in the paper."
+  ],
+  "unattached_supporting_evidence": []
+}

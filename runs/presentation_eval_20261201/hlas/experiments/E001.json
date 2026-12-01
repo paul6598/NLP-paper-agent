@@ -1,0 +1,642 @@
+{
+  "experiment": {
+    "question": "문제 1에서 HLAS-Output과 HLAS-Control이 NLP 기준 솔루션과 비교해 경로 성능(최종 위도, 단말 오차)에서 어느 정도 성능을 보이는가?",
+    "comparison": "HLAS-Output vs HLAS-Control vs NLP(IPOPT/Pyomo)",
+    "evidence_ids": [
+      "p011_b041",
+      "p011_b042",
+      "p011_b046",
+      "p011_b047"
+    ],
+    "design": {
+      "anchor_id": "p011_b041",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "HLAS-Output (ẏdes 표현, 항i윈드업 항 포함)",
+        "HLAS-Control (u=αcmd, σcmd 직접 표현)",
+        "NLP 기준 (Pyomo+IPOPT)"
+      ],
+      "evaluation_units": [
+        "명목 초기 조건 및 1000개 무작위 초기 조건 교란(문제 1 후속 변형 비교에서 사용)",
+        "훈련된 정책을 시뮬레이터에 순차 적용해 생성된 단일 궤적"
+      ],
+      "protocol": "PPO(Stable Baselines3), 6개 병렬 환경, 환경당 4096 액션 스텝, 미니배치 128, 은닉층 256×3, ReLU, dt=2초, 학습률 5×10⁻⁵, 클리핑 0.2, 감가율 γ=0.9999. 정책은 행동 평균 µθ(s)로 결정적 평가. NLP는 Pyomo로 모델링하고 IPOPT 내부점 솔버로 풀며, 약 30초 소요. HLAS 정책 추론은 약 0.001초."
+    },
+    "result_evidence": [
+      {
+        "label": "NLP 최종 위도 32.19 deg, 단말 조건 만족, 해 탐색 약 30초",
+        "role": "outcome",
+        "pages": [
+          11
+        ]
+      },
+      {
+        "label": "HLAS-Control 최종 위도 31.05 deg(NLP의 96%), 단말 오차 h=128.8 m, v=2.14 m/s, γ=0.035 deg",
+        "role": "outcome",
+        "pages": [
+          11
+        ]
+      },
+      {
+        "label": "HLAS-Output 최종 위도 29.96 deg(약간 더 나쁨)",
+        "role": "outcome",
+        "pages": [
+          11
+        ]
+      },
+      {
+        "label": "Fig. 6: 생성된 궤적 비교(HLAS-Output 파랑, HLAS-Control 빨강, NLP 점선 회색)",
+        "role": "supporting_view",
+        "pages": [
+          11
+        ]
+      },
+      {
+        "label": "Fig. 7: 세로/수평 비행 경로 각도와 행동 지속 시간 τ(수평선 따라)",
+        "role": "supporting_view",
+        "pages": [
+          12
+        ]
+      },
+      {
+        "label": "Table I: 변형별 PPO 하이퍼파라미터(τmax/min, VF Coef, Ent Coef, AntiWindup, 스텝/프로세스, 배치 크기)",
+        "role": "supporting_view",
+        "pages": [
+          13
+        ]
+      }
+    ],
+    "setup_pages": [
+      10,
+      11
+    ],
+    "visual_pages": [
+      11,
+      12
+    ],
+    "source_questions": [
+      "문제 1에서 HLAS-Output과 HLAS-Control이 NLP 기준 솔루션과 비교해 경로 성능(최종 위도, 단말 오차)에서 어느 정도 성능을 보이는가?"
+    ],
+    "result_pages": [
+      11,
+      12,
+      13
+    ],
+    "experiment_id": "E001"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "HLAS-Control은 NLP 솔루션의 96%에 해당하는 최종 위도(31.05 deg)를 달성하며 단말 오차가 작다(h_err=128.8 m, v_err=2.14 m/s, γ_err=0.035 deg).",
+        "evidence_ids": [
+          "p011_b046",
+          "p011_b047",
+          "p013_b004",
+          "p013_b005"
+        ],
+        "interpretation": "HLAS-Control이 NLP 기준에 근접한 경로 성능을 보임을 뒷받침한다.",
+        "result": "HLAS-Control 최종 위도 31.05 deg, 단말 오차 h=128.8 m, v=2.14 m/s, γ=0.035 deg."
+      },
+      {
+        "claim": "HLAS-Output은 HLAS-Control보다 약간 더 나쁜 성능을 보이며 최종 위도 29.96 deg를 달성한다.",
+        "evidence_ids": [
+          "p011_b047",
+          "p013_b004"
+        ],
+        "interpretation": "출력 함수 표현 방식이 직접 제어 입력 표현 방식보다 이 문제에서 열등함을 시사한다.",
+        "result": "HLAS-Output 최종 위도 29.96 deg."
+      },
+      {
+        "claim": "NLP 기준은 최종 위도 32.19 deg를 달성하며 단말 조건을 만족하고 약 30초가 소요된다.",
+        "evidence_ids": [
+          "p011_b046"
+        ],
+        "interpretation": "최적 해 기준점으로서의 성능과 계산 비용을 제시한다.",
+        "result": "NLP 최종 위도 32.19 deg, 해 탐색 약 30초."
+      }
+    ],
+    "conditions": "HLAS-Output (ẏdes 표현, 항i윈드업 항 포함), HLAS-Control (u=αcmd, σcmd 직접 표현), NLP 기준 (Pyomo+IPOPT)",
+    "evidence_ids": [
+      "p011_b041",
+      "p011_b042",
+      "p011_b046",
+      "p011_b047",
+      "p013_b000",
+      "p013_b001",
+      "p013_b002",
+      "p013_b003",
+      "p013_b004",
+      "p013_b005",
+      "p013_b006",
+      "p013_b007",
+      "p013_b008"
+    ],
+    "experiment_id": "E001",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p011_b046",
+          "p011_b047"
+        ],
+        "interpretation": "HLAS-Output의 단말 오차(h_err, v_err, γ_err) 수치는 본문에서 명시적으로 보고되지 않았다.",
+        "observation": "HLAS-Output의 단말 오차 값이 누락됨."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p011_b046",
+          "p011_b047"
+        ],
+        "interpretation": "결과는 명목 초기 조건에서 단일 궤적 시뮬레이션에 기반하며, 1000개 무작위 초기 조건 교환에 대한 이 실험의 평균 성능은 Table II에 별도로 보고되지만 본문 비교 지표와는 다를 수 있다.",
+        "observation": "본문 비교 결과는 단일 명목 궤적 기준임."
+      },
+      {
+        "category": "unknown",
+        "evidence_ids": [
+          "p011_b041",
+          "p011_b042"
+        ],
+        "interpretation": "병렬 환경 수(6개)는 제공된 페이지 텍스트에서 명시적으로 확인되지 않으며, 사용자 제공 설계 설명에만 존재한다.",
+        "observation": "병렬 환경 수에 대한 논문 본문 명시 누락."
+      }
+    ],
+    "key_results": "NLP 기준은 최종 위도 32.19 deg를 달성하며 약 30초가 소요된다. HLAS-Control은 최종 위도 31.05 deg(NLP의 96%)를 달성하고 단말 오차 h=128.8 m, v=2.14 m/s, γ=0.035 deg를 기록한다. HLAS-Output은 최종 위도 29.96 deg로 약간 더 나쁜 성능을 보인다. HLAS-Control이 HLAS-Output보다 우수하며, 둘 다 NLP에 비해 추론 속도(약 0.001초)에서 큰 이점을 가진다.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p011_b046"
+        ],
+        "metric": "최종 위도",
+        "result": "32.19 deg (단말 조건 만족, 해 탐색 약 30초 소요)"
+      },
+      {
+        "evidence_ids": [
+          "p011_b047",
+          "p013_b004"
+        ],
+        "metric": "최종 위도",
+        "result": "31.05 deg (NLP의 96%)"
+      },
+      {
+        "evidence_ids": [
+          "p011_b047",
+          "p013_b005"
+        ],
+        "metric": "단말 오차",
+        "result": "h_err = 128.8 m, v_err = 2.14 m/s, γ_err = 0.035 deg"
+      },
+      {
+        "evidence_ids": [
+          "p011_b047",
+          "p013_b004"
+        ],
+        "metric": "최종 위도",
+        "result": "29.96 deg (약간 더 나쁨)"
+      }
+    ],
+    "metrics": [
+      "최종 위도 (deg)",
+      "단말 오차 h_err (m), v_err (m/s), γ_err (deg)",
+      "해 탐색 시간 (초)"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        11
+      ],
+      "query": "HLAS-Output 단말 오차 수치 확인",
+      "reason": "HLAS-Output의 단말 오차(h_err, v_err, γ_err) 값이 본문에서 누락된 것으로 보이며, 페이지 11 전체 이미지를 확대하여 누락된 수치나 표가 있는지 확인해야 한다.",
+      "tool": "zoom"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b041",
+          "p011_b042",
+          "p011_b046",
+          "p011_b047",
+          "p013_b000",
+          "p013_b001",
+          "p013_b002",
+          "p013_b003"
+        ],
+        "name": "PPO 클리핑",
+        "unit": "",
+        "value": "0.2"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b041",
+          "p011_b042",
+          "p011_b046",
+          "p011_b047",
+          "p013_b000",
+          "p013_b001",
+          "p013_b002",
+          "p013_b003"
+        ],
+        "name": "학습률",
+        "unit": "",
+        "value": "5×10⁻⁵"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b041",
+          "p011_b042",
+          "p011_b046",
+          "p011_b047",
+          "p013_b000",
+          "p013_b001",
+          "p013_b002",
+          "p013_b003"
+        ],
+        "name": "감가율 γ",
+        "unit": "",
+        "value": "0.9999"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b041",
+          "p011_b042",
+          "p011_b046",
+          "p011_b047",
+          "p013_b000",
+          "p013_b001",
+          "p013_b002",
+          "p013_b003"
+        ],
+        "name": "은닉층 구조",
+        "unit": "",
+        "value": "256×3"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b041",
+          "p011_b042",
+          "p011_b046",
+          "p011_b047",
+          "p013_b000",
+          "p013_b001",
+          "p013_b002",
+          "p013_b003"
+        ],
+        "name": "활성화 함수",
+        "unit": "",
+        "value": "ReLU"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b041",
+          "p011_b042",
+          "p011_b046",
+          "p011_b047",
+          "p013_b000",
+          "p013_b001",
+          "p013_b002",
+          "p013_b003"
+        ],
+        "name": "액션 스텝/프로세스",
+        "unit": "",
+        "value": "4096"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b041",
+          "p011_b042",
+          "p011_b046",
+          "p011_b047",
+          "p013_b000",
+          "p013_b001",
+          "p013_b002",
+          "p013_b003"
+        ],
+        "name": "미니배치 크기",
+        "unit": "",
+        "value": "128"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b041",
+          "p011_b042",
+          "p011_b046",
+          "p011_b047",
+          "p013_b000",
+          "p013_b001",
+          "p013_b002",
+          "p013_b003"
+        ],
+        "name": "평가 정책",
+        "unit": "",
+        "value": "행동 평균 µθ(s) 결정적 평가"
+      },
+      {
+        "applies_to": "NLP 기준",
+        "evidence_ids": [
+          "p011_b040",
+          "p011_b046"
+        ],
+        "name": "모델링 언어",
+        "unit": "",
+        "value": "Pyomo"
+      },
+      {
+        "applies_to": "NLP 기준",
+        "evidence_ids": [
+          "p011_b040",
+          "p011_b046"
+        ],
+        "name": "솔버",
+        "unit": "",
+        "value": "IPOPT 내부점 솔버"
+      },
+      {
+        "applies_to": "NLP 기준",
+        "evidence_ids": [
+          "p011_b046"
+        ],
+        "name": "해 탐색 시간",
+        "unit": "초",
+        "value": "약 30초"
+      },
+      {
+        "applies_to": "HLAS 정책",
+        "evidence_ids": [
+          "p011_b046"
+        ],
+        "name": "추론 시간",
+        "unit": "초",
+        "value": "약 0.001초"
+      },
+      {
+        "applies_to": "HLAS-Output",
+        "evidence_ids": [
+          "p011_b042",
+          "p013_b001"
+        ],
+        "name": "행동 표현",
+        "unit": "",
+        "value": "ẏdes(t) = zh(t) (출력 함수 표현)"
+      },
+      {
+        "applies_to": "HLAS-Output",
+        "evidence_ids": [
+          "p011_b042",
+          "p013_b001"
+        ],
+        "name": "항i윈드업 항",
+        "unit": "",
+        "value": "포함 (Yes)"
+      },
+      {
+        "applies_to": "HLAS-Output",
+        "evidence_ids": [
+          "p011_b042",
+          "p013_b001"
+        ],
+        "name": "τmax, τmin",
+        "unit": "s",
+        "value": "30, 2"
+      },
+      {
+        "applies_to": "HLAS-Output",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "VF Coef",
+        "unit": "",
+        "value": "0.5"
+      },
+      {
+        "applies_to": "HLAS-Output",
+        "evidence_ids": [
+          "p013_b001"
+        ],
+        "name": "Ent Coef",
+        "unit": "",
+        "value": "0"
+      },
+      {
+        "applies_to": "HLAS-Control",
+        "evidence_ids": [
+          "p011_b047",
+          "p013_b002"
+        ],
+        "name": "행동 표현",
+        "unit": "",
+        "value": "u=[αcmd, σcmd] (제어 입력 직접 표현)"
+      },
+      {
+        "applies_to": "HLAS-Control",
+        "evidence_ids": [
+          "p011_b047",
+          "p013_b002"
+        ],
+        "name": "항i윈드업 항",
+        "unit": "",
+        "value": "포함 (Yes)"
+      },
+      {
+        "applies_to": "HLAS-Control",
+        "evidence_ids": [
+          "p013_b002"
+        ],
+        "name": "τmax, τmin",
+        "unit": "s",
+        "value": "30, 2"
+      },
+      {
+        "applies_to": "HLAS-Control",
+        "evidence_ids": [
+          "p013_b002"
+        ],
+        "name": "VF Coef",
+        "unit": "",
+        "value": "0.5"
+      },
+      {
+        "applies_to": "HLAS-Control",
+        "evidence_ids": [
+          "p013_b002"
+        ],
+        "name": "Ent Coef",
+        "unit": "",
+        "value": "0"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b037",
+          "p011_b038",
+          "p011_b039"
+        ],
+        "name": "초기 조건 교란 범위",
+        "unit": "",
+        "value": "[4km, 390m/s, 2deg, 2deg, 2deg, 2deg, 0, 0]ᵀ"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b012",
+          "p011_b013",
+          "p011_b014",
+          "p011_b015",
+          "p011_b016",
+          "p011_b017",
+          "p011_b018",
+          "p011_b019",
+          "p011_b020",
+          "p011_b021",
+          "p011_b022",
+          "p011_b023",
+          "p011_b024",
+          "p011_b025",
+          "p011_b026",
+          "p011_b027",
+          "p011_b028",
+          "p011_b029",
+          "p011_b030",
+          "p011_b031"
+        ],
+        "name": "단말 허용 오차",
+        "unit": "",
+        "value": "htol=500 m, vtol=16 m/s, γtol=0.5 deg"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b012",
+          "p011_b013",
+          "p011_b014",
+          "p011_b015",
+          "p011_b016",
+          "p011_b017",
+          "p011_b018",
+          "p011_b019",
+          "p011_b020",
+          "p011_b021",
+          "p011_b022",
+          "p011_b023",
+          "p011_b024",
+          "p011_b025",
+          "p011_b026",
+          "p011_b027",
+          "p011_b028",
+          "p011_b029",
+          "p011_b030",
+          "p011_b031"
+        ],
+        "name": "단말 목표 상태",
+        "unit": "",
+        "value": "hf=24384 m, vf=762 m/s, γf=-5 deg"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p011_b000",
+          "p011_b001",
+          "p011_b002",
+          "p011_b003",
+          "p011_b004",
+          "p011_b005",
+          "p011_b006",
+          "p011_b007",
+          "p011_b008",
+          "p011_b009",
+          "p011_b010",
+          "p011_b011",
+          "p011_b012"
+        ],
+        "name": "보상 함수",
+        "unit": "",
+        "value": "Φ = e^φ×1_{φ<0} + (1+φ)×1_{φ≥0}, L=0"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p010_b003",
+          "p010_b004",
+          "p010_b005",
+          "p010_b006",
+          "p010_b007",
+          "p010_b008",
+          "p010_b009",
+          "p010_b010",
+          "p010_b011",
+          "p010_b012",
+          "p010_b013",
+          "p010_b014",
+          "p010_b015",
+          "p010_b016",
+          "p010_b017",
+          "p010_b018",
+          "p010_b019",
+          "p010_b020",
+          "p010_b021"
+        ],
+        "name": "시뮬레이션 타임스텝 dt",
+        "unit": "초",
+        "value": "2"
+      }
+    ],
+    "summary": "문제 1에서 HLAS-Control은 NLP 기준(32.19 deg)에 비해 최종 위도 31.05 deg(96%)를 달성하며 단말 오차가 작다. HLAS-Output은 29.96 deg로 약간 더 나쁜 성능을 보인다. 두 HLAS 정책 모두 NLP(약 30초)에 비해 추론 속도(약 0.001초)에서 큰 이점을 가진다.",
+    "unresolved": [
+      "HLAS-Output의 단말 오차(h_err, v_err, γ_err) 수치 누락",
+      "병렬 환경 수(6개)에 대한 논문 본문 명시 누락"
+    ]
+  },
+  "text_coverage_pages": [
+    10,
+    11,
+    12,
+    13
+  ],
+  "image_ids": [
+    "image:page_011",
+    "image:page_012",
+    "image:E001_step_0_tool"
+  ],
+  "tool_history": [
+    {
+      "requested_action": {
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "pages": [
+          11
+        ],
+        "query": "HLAS-Output 단말 오차 수치 확인",
+        "reason": "HLAS-Output의 단말 오차(h_err, v_err, γ_err) 값이 본문에서 누락된 것으로 보이며, 페이지 11 전체 이미지를 확대하여 누락된 수치나 표가 있는지 확인해야 한다.",
+        "tool": "zoom"
+      },
+      "result": {
+        "tool": "zoom",
+        "page": 11,
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "image_id": "image:E001_step_0_tool"
+      }
+    }
+  ]
+}

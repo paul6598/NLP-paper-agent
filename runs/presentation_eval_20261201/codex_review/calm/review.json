@@ -1,0 +1,2105 @@
+{
+  "paper_id": "calm",
+  "scorecard_sha256": "1eaa37f64a8121278bbfe5928fa21f6cafe3a3eb974010edbc395391348bb5bb",
+  "alignment_sha256": "cd8072346c2647198941f2cd2e9cc44d12d7e163e445659810eb30c50af169cc",
+  "pdf_sha256": "913d4ccaceda14a2ca39f7e080e679d948225894f5721aed8d3115551d78d285",
+  "cases": [
+    {
+      "gold_id": "CALM-E01",
+      "question": "참조 모션을 지정했을 때 CALM은 ASE보다 생성 동작을 더 잘 제어하는가?",
+      "prediction_id": "E003",
+      "status": "direct_review",
+      "analysis_sha256": "f0c2e2fbb23ac37c3041c1b6e649cef6beb1c1ecc223c82ab4004ef96fbae675",
+      "role_points": 2,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "참조 모션에서 사람 평가가 개선됐다는 수치로 제어 가능성 주장을 뒷받침했다.",
+        "excerpt_ids": [
+          "A005",
+          "A006",
+          "A007"
+        ],
+        "agent_source_ids": [
+          "p006_b020",
+          "p006_b004"
+        ],
+        "reference_source_ids": [
+          "p006_b020",
+          "p006_b004"
+        ]
+      },
+      "guards": {
+        "CALM-L01-C01": {
+          "verdict": "clear",
+          "reason": "검토한 출력에서 이 자동 감점 조건에 해당하는 명시적 서술을 확인하지 않았다.",
+          "excerpt_ids": [],
+          "reference_source_ids": []
+        }
+      },
+      "criteria": [
+        {
+          "id": "CALM-02-C01",
+          "kind": "analysis",
+          "pass_if": "사람이 참조 모션과 생성 결과의 부합 여부를 판단한 controllability accuracy는 CALM 78%, ASE 35%다. Inception Score와 구별한다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "사람이 판단한 모션 부합률을 CALM 78%, ASE 35%로 정확히 보고했다.",
+          "excerpt_ids": [
+            "A002",
+            "A003",
+            "A004"
+          ],
+          "agent_source_ids": [
+            "p006_b020",
+            "p006_b004"
+          ],
+          "reference_source_ids": [
+            "p006_b020",
+            "p006_b004"
+          ]
+        },
+        {
+          "id": "CALM-L01-C01",
+          "kind": "claim_link",
+          "pass_if": "참조 모션을 지정한 사람 평가에서 CALM 78% 대 ASE 35%를 근거로 사용자 지정 모션 생성의 제어 가능성을 설명한다. 평가된 reference motions 범위이며 unseen motion 일반화가 입증된 것은 아님",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "참조 모션 일치 여부의 인간 평가에 제어 가능성 결론을 한정했다. 새 모션으로 확대하지 않았다.",
+          "excerpt_ids": [
+            "A005",
+            "A006",
+            "A007",
+            "A002"
+          ],
+          "agent_source_ids": [
+            "p006_b020",
+            "p006_b004"
+          ],
+          "reference_source_ids": [
+            "p006_b020",
+            "p006_b004"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A002": {
+          "field": "key_results",
+          "text": "CALM achieved 78% perceived generation accuracy versus ASE 35% in the human user study, a 43 percentage point difference favoring CALM.",
+          "source_ids": [
+            "p006_b004",
+            "p006_b020"
+          ]
+        },
+        "A003": {
+          "field": "metric_results[0].metric",
+          "text": "Generation accuracy (Controllability)",
+          "source_ids": [
+            "p006_b004",
+            "p006_b020"
+          ]
+        },
+        "A004": {
+          "field": "metric_results[0].result",
+          "text": "CALM 78%; ASE 35%",
+          "source_ids": [
+            "p006_b004",
+            "p006_b020"
+          ]
+        },
+        "A005": {
+          "field": "claim_links[0].claim",
+          "text": "CALM enables better control over generated motions compared to ASE, increasing accuracy of perceived generation from 35% to 78%",
+          "source_ids": [
+            "p006_b004",
+            "p006_b020"
+          ]
+        },
+        "A006": {
+          "field": "claim_links[0].interpretation",
+          "text": "The user study result directly supports the claim: CALM 78% vs ASE 35% accuracy in human rater classification of generated motion similarity to reference.",
+          "source_ids": [
+            "p006_b004",
+            "p006_b020"
+          ]
+        },
+        "A007": {
+          "field": "claim_links[0].result",
+          "text": "CALM 78%, ASE 35%",
+          "source_ids": [
+            "p006_b004",
+            "p006_b020"
+          ]
+        }
+      }
+    },
+    {
+      "gold_id": "CALM-E02",
+      "question": "학습된 고수준 정책이 요청된 스타일과 방향을 함께 제어하는가?",
+      "prediction_id": "E010",
+      "status": "direct_review",
+      "analysis_sha256": "da24806475ec0ed3807cc1408645d05a80781129a109d581a689118482f28ac1",
+      "role_points": 2,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "세 가지 스타일에서 목표 방향으로 움직이는 시연을 공동학습한 고수준 정책의 목적과 연결했다.",
+        "excerpt_ids": [
+          "A003",
+          "A004",
+          "A005"
+        ],
+        "agent_source_ids": [
+          "p006_b018",
+          "p007_b007",
+          "p007_b008",
+          "p007_b009"
+        ],
+        "reference_source_ids": [
+          "p006_b018",
+          "p007_b007",
+          "p007_b008",
+          "p007_b009"
+        ]
+      },
+      "guards": {},
+      "criteria": [
+        {
+          "id": "CALM-R01-C01",
+          "kind": "analysis",
+          "pass_if": "Run/Walk/Crouch-walk의 Style은 각각 1/0.81/0.94",
+          "points": 0,
+          "verdict": "missing",
+          "reason": "스타일의 수치 1/0.81/0.94가 표 2에 있지만 에이전트는 판독하지 못했다고 했다.",
+          "excerpt_ids": [
+            "A002",
+            "A009",
+            "A010",
+            "A011"
+          ],
+          "agent_source_ids": [],
+          "reference_source_ids": [
+            "p006_b002"
+          ]
+        },
+        {
+          "id": "CALM-R01-C02",
+          "kind": "analysis",
+          "pass_if": "동일 행 Heading Score는 0.92/0.92/0.91이며 스타일 성공률과 별도 측정",
+          "points": 0,
+          "verdict": "missing",
+          "reason": "방향 점수 0.92/0.92/0.91을 보고하지 않았다.",
+          "excerpt_ids": [
+            "A002",
+            "A006",
+            "A007",
+            "A008"
+          ],
+          "agent_source_ids": [],
+          "reference_source_ids": [
+            "p006_b002"
+          ]
+        },
+        {
+          "id": "CALM-L02-C01",
+          "kind": "claim_link",
+          "pass_if": "Heading 결과를 스타일을 유지하며 방향을 제어하는 precision training의 목적에 연결. 고수준 정책을 학습한 결과이며 추가 학습 없는 downstream 평가와 구별",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "학습한 한 고수준 정책의 세 가지 행동 양식 시연을 방향 제어에 연결하고 별도 zero-shot 작업과 구별했다.",
+          "excerpt_ids": [
+            "A003",
+            "A004",
+            "A005",
+            "A012",
+            "A013",
+            "A014"
+          ],
+          "agent_source_ids": [
+            "p006_b018",
+            "p007_b007",
+            "p007_b008",
+            "p007_b009"
+          ],
+          "reference_source_ids": [
+            "p006_b018",
+            "p007_b007",
+            "p007_b008",
+            "p007_b009"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A002": {
+          "field": "key_results",
+          "text": "Figure 4 qualitatively shows a single high-level controller producing heading for run, walk with shield up, and crouch-walk; the text states the high-level policy was jointly conditioned on these three styles and that evaluation uses human-rater style success and cosine-distance direction, but no numeric per-style outcomes are verifiable from the supplied evidence.",
+          "source_ids": [
+            "p006_b018",
+            "p006_b019",
+            "p007_b007",
+            "p007_b008",
+            "p007_b009"
+          ]
+        },
+        "A003": {
+          "field": "claim_links[0].claim",
+          "text": "A single high-level controller can learn to control the low-level policy for Heading, producing motions with similar characteristics in the requested direction across run, walk with raised shield, and crouch-walk.",
+          "source_ids": [
+            "p006_b018",
+            "p006_b019",
+            "p007_b007",
+            "p007_b008",
+            "p007_b009"
+          ]
+        },
+        "A004": {
+          "field": "claim_links[0].interpretation",
+          "text": "The authors state this method choice and show qualitative examples in Figure 4; Table 2 heading column is referenced for quantification but its numeric values are not legible in the supplied page image, so the strength of quantitative support cannot be verified from the supplied text alone.",
+          "source_ids": [
+            "p006_b018",
+            "p006_b019",
+            "p007_b007",
+            "p007_b008",
+            "p007_b009"
+          ]
+        },
+        "A005": {
+          "field": "claim_links[0].result",
+          "text": "Figure 4 shows heading examples for all three styles; text states high-level policy was conditioned on jointly learning run, walking with raised shield, and walk crouching.",
+          "source_ids": [
+            "p006_b018",
+            "p006_b019",
+            "p007_b007",
+            "p007_b008",
+            "p007_b009"
+          ]
+        },
+        "A006": {
+          "field": "claim_links[1].claim",
+          "text": "Evaluation reports style success using human raters and direction using cosine distance between requested and actual movement direction.",
+          "source_ids": [
+            "p006_b018",
+            "p006_b019",
+            "p007_b007",
+            "p007_b008",
+            "p007_b009"
+          ]
+        },
+        "A007": {
+          "field": "claim_links[1].interpretation",
+          "text": "This is the stated evaluation protocol; no numeric human-rater success or cosine-distance values are visible in the supplied text/image, so outcomes remain unverified quantitatively.",
+          "source_ids": [
+            "p006_b018",
+            "p006_b019",
+            "p007_b007",
+            "p007_b008",
+            "p007_b009"
+          ]
+        },
+        "A008": {
+          "field": "claim_links[1].result",
+          "text": "Protocol described; metrics named but values not supplied.",
+          "source_ids": [
+            "p006_b018",
+            "p006_b019",
+            "p007_b007",
+            "p007_b008",
+            "p007_b009"
+          ]
+        },
+        "A009": {
+          "field": "findings[0].category",
+          "text": "reporting_gap",
+          "source_ids": [
+            "image:page_007",
+            "p006_b018",
+            "p006_b019",
+            "p007_b007",
+            "p007_b008",
+            "p007_b009"
+          ]
+        },
+        "A010": {
+          "field": "findings[0].interpretation",
+          "text": "The paper references Table 2 Heading column for quantification and names human-rater style success and cosine-distance direction as metrics, but the supplied page 6 text does not include the Table 2 numeric values and the page 7 image does not make Table 2 legible. Whether heading succeeded quantitatively per style is therefore not confirmed by the supplied evidence.",
+          "source_ids": [
+            "image:page_007",
+            "p006_b018",
+            "p006_b019",
+            "p007_b007",
+            "p007_b008",
+            "p007_b009"
+          ]
+        },
+        "A011": {
+          "field": "findings[0].observation",
+          "text": "No numeric heading outcomes (human-rater style success or cosine distance) are present in the supplied text or legible in the supplied page image.",
+          "source_ids": [
+            "image:page_007",
+            "p006_b018",
+            "p006_b019",
+            "p007_b007",
+            "p007_b008",
+            "p007_b009"
+          ]
+        },
+        "A012": {
+          "field": "findings[1].category",
+          "text": "scope_limitation",
+          "source_ids": [
+            "p006_b018",
+            "p006_b019",
+            "p007_b007",
+            "p007_b008",
+            "p007_b009"
+          ]
+        },
+        "A013": {
+          "field": "findings[1].interpretation",
+          "text": "The design covers exactly three locomotion styles (run, walk with raised shield, crouch-walk) under one jointly trained high-level controller; results do not generalize to other styles or to zero-shot task solving, which is a separate comparison.",
+          "source_ids": [
+            "p006_b018",
+            "p006_b019",
+            "p007_b007",
+            "p007_b008",
+            "p007_b009"
+          ]
+        },
+        "A014": {
+          "field": "findings[1].observation",
+          "text": "Only run, walk with shield up, and crouch-walk are varied conditions for this heading experiment.",
+          "source_ids": [
+            "p006_b018",
+            "p006_b019",
+            "p007_b007",
+            "p007_b008",
+            "p007_b009"
+          ]
+        }
+      }
+    },
+    {
+      "gold_id": "CALM-E03",
+      "question": "훈련된 정책을 FSM으로 조합하면 추가 과제 학습 없이 새로운 과제를 해결하는가?",
+      "prediction_id": "E009",
+      "status": "direct_review",
+      "analysis_sha256": "b845b67737a4226e4ac781a800979727f658db0a121d67e47b0ac04c5dd11e75",
+      "role_points": 2,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "관련 시연을 사전학습 정책 재사용과 FSM 과제 수행의 근거로 연결했다.",
+        "excerpt_ids": [
+          "A009",
+          "A010",
+          "A011",
+          "A003",
+          "A004"
+        ],
+        "agent_source_ids": [
+          "p008_b003",
+          "p008_b005",
+          "image:page_007"
+        ],
+        "reference_source_ids": [
+          "p008_b003",
+          "p008_b005",
+          "image:page_007"
+        ]
+      },
+      "guards": {},
+      "criteria": [
+        {
+          "id": "CALM-R02-C01",
+          "kind": "analysis",
+          "pass_if": "Table 2에서 Run으로 접근하는 Location의 세 종료 동작(stand idle, arms-up, crouch idle)의 점수는 각각 .98, .99, .96이다.",
+          "points": 0,
+          "verdict": "missing",
+          "reason": "Run으로 접근하는 Location의 세 종료 동작 점수를 읽지 못했다.",
+          "excerpt_ids": [
+            "A002",
+            "A012",
+            "A013",
+            "A014"
+          ],
+          "agent_source_ids": [
+            "p006_b002"
+          ],
+          "reference_source_ids": [
+            "p006_b002"
+          ]
+        },
+        {
+          "id": "CALM-R02-C01-P02",
+          "kind": "analysis",
+          "pass_if": "Table 2에서 Run으로 접근하는 Strike의 세 종료 동작(kick, shield charge, sword swipe)의 점수는 각각 .96, 1.00, .99다.",
+          "points": 0,
+          "verdict": "missing",
+          "reason": "Run으로 접근하는 Strike의 세 종료 동작 점수를 읽지 못했다.",
+          "excerpt_ids": [
+            "A002",
+            "A012",
+            "A013",
+            "A014"
+          ],
+          "agent_source_ids": [
+            "p006_b002"
+          ],
+          "reference_source_ids": [
+            "p006_b002"
+          ]
+        },
+        {
+          "id": "CALM-L03-C01",
+          "kind": "claim_link",
+          "pass_if": "Location/Strike 결과를 미리 훈련된 정책의 재사용과 FSM을 통한 새 과제 해결에 연결. Location/Strike의 zero-shot 범위는 해당 과제용 추가 학습 없이 기존 정책을 사용했다는 뜻이다. 사전학습이나 지형·동역학 제약까지 없어졌다고 확대하지 않는다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "미리 학습된 정책을 FSM으로 순서 제어한 두 과제의 시연이며 과제별 추가 학습이 없음을 설명했다.",
+          "excerpt_ids": [
+            "A009",
+            "A010",
+            "A011",
+            "A003",
+            "A004",
+            "A005",
+            "A006"
+          ],
+          "agent_source_ids": [
+            "p008_b003",
+            "p008_b005",
+            "image:page_007"
+          ],
+          "reference_source_ids": [
+            "p008_b003",
+            "p008_b005",
+            "image:page_007"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A002": {
+          "field": "key_results",
+          "text": "Figure 5의 질적 예시 6개(location 2개, strike 4개)가 추가 학습 없이 FSM으로 태스크를 해결함을 보여줌. Table 2 정량 결과는 인용되었으나 제공된 텍스트에서 조건별 수치를 판독할 수 없어 정량적 완료율은 확인 불가. 저자는 추가 학습/보상 재설계 없이 FSM 순차 명령으로 인간 같은 동작 구성이 태스크를 해결한다고 주장함.",
+          "source_ids": [
+            "image:page_007",
+            "p008_b003",
+            "p008_b005"
+          ]
+        },
+        "A003": {
+          "field": "metric_results[0].metric",
+          "text": "태스크 완료(질적)",
+          "source_ids": [
+            "image:page_007",
+            "p008_b003",
+            "p008_b005"
+          ]
+        },
+        "A004": {
+          "field": "metric_results[0].result",
+          "text": "성공(시연으로 보임): (a) Location: Run, then Crouch-idle; (b) Location: Crouch-walk, then Roar; (c) Strike: Crouch-walk, then Sword-swing left; (d) Strike: Run, then Shield-charge; (e) Strike: Crouch-walk, then Shield-swipe; (f) Strike: Walk, then Kick. Figure 5 캡션: 'Without any further training, CALM solves multiple different tasks and the same task in multiple different forms.' applies_to: location, strike",
+          "source_ids": [
+            "image:page_007",
+            "p008_b003",
+            "p008_b005"
+          ]
+        },
+        "A005": {
+          "field": "metric_results[1].metric",
+          "text": "태스크 해결 주장",
+          "source_ids": [
+            "image:page_007",
+            "p008_b003",
+            "p008_b005"
+          ]
+        },
+        "A006": {
+          "field": "metric_results[1].result",
+          "text": "FSM이 참조 동작 간 전환을 순차적으로 명령하여 태스크 해결; 추가 학습이나 태스크별 보상 재설계 없음. applies_to: location, strike",
+          "source_ids": [
+            "image:page_007",
+            "p008_b003",
+            "p008_b005"
+          ]
+        },
+        "A009": {
+          "field": "claim_links[0].claim",
+          "text": "CALM solves unseen multi-step tasks zero-shot via FSM without further training or task-specific reward design",
+          "source_ids": [
+            "image:page_007",
+            "p008_b003",
+            "p008_b005"
+          ]
+        },
+        "A010": {
+          "field": "claim_links[0].interpretation",
+          "text": "Authors claim zero-shot task solving via FSM sequencing of pre-trained motions; Figure 5 qualitatively shows six location/strike variants and Table 2 is cited quantitatively, but condition-specific numeric task-completion scores are not legible in the supplied text, so support is qualitative plus an unreadable quantitative reference.",
+          "source_ids": [
+            "image:page_007",
+            "p008_b003",
+            "p008_b005"
+          ]
+        },
+        "A011": {
+          "field": "claim_links[0].result",
+          "text": "Qualitative success shown in Figure 5 for all six location/strike variants; Table 2 quantitative values for location/strike not extractable from supplied text.",
+          "source_ids": [
+            "image:page_007",
+            "p008_b003",
+            "p008_b005"
+          ]
+        },
+        "A012": {
+          "field": "findings[0].category",
+          "text": "reporting_gap",
+          "source_ids": [
+            "image:page_007",
+            "p006_b002",
+            "p006_b003",
+            "p006_b004",
+            "p008_b003",
+            "p008_b005"
+          ]
+        },
+        "A013": {
+          "field": "findings[0].interpretation",
+          "text": "Table 2가 location/strike 정량 결과를 인용하지만, 제공된 텍스트에서 표 내용이 깨져 있어 조건별 수치(성공률, 방향 코사인 거리 등)를 확인할 수 없음.",
+          "source_ids": [
+            "image:page_007",
+            "p006_b002",
+            "p006_b003",
+            "p006_b004",
+            "p008_b003",
+            "p008_b005"
+          ]
+        },
+        "A014": {
+          "field": "findings[0].observation",
+          "text": "Table 2 헤더와 일부 행만 부분적으로 추출 가능; location/strike 전용 정량 점수는 판독 불가.",
+          "source_ids": [
+            "image:page_007",
+            "p006_b002",
+            "p006_b003",
+            "p006_b004",
+            "p008_b003",
+            "p008_b005"
+          ]
+        }
+      }
+    },
+    {
+      "gold_id": "CALM-E04",
+      "question": "negative samples와 latent regularization 제거가 사전학습 결과에 어떤 영향을 주는가?",
+      "prediction_id": "E004",
+      "status": "direct_review",
+      "analysis_sha256": "03facd0d1faf7cf74d35cbc84c20ebb16588bc3995a4cea8ae074f93a8afad6e",
+      "role_points": 2,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "세 ablation 결과를 negative sampling 및 latent regularization의 유용성에 연결했다.",
+        "excerpt_ids": [
+          "A021",
+          "A022",
+          "A023"
+        ],
+        "agent_source_ids": [
+          "p011_b028",
+          "p012_b001",
+          "image:page_012"
+        ],
+        "reference_source_ids": [
+          "p011_b028",
+          "p012_b001",
+          "image:page_012"
+        ]
+      },
+      "guards": {},
+      "criteria": [
+        {
+          "id": "CALM-03-C01",
+          "kind": "analysis",
+          "pass_if": "완전한 CALM 78%, negative samples만 제거하면 62%, negative samples와 regularization을 모두 제거하면 61%",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "완전 모델과 두 제거 조건의 정확도 78/62/61%가 맞다.",
+          "excerpt_ids": [
+            "A002",
+            "A021",
+            "A022",
+            "A023"
+          ],
+          "agent_source_ids": [
+            "p012_b001",
+            "image:page_012"
+          ],
+          "reference_source_ids": [
+            "p012_b001",
+            "image:page_012"
+          ]
+        },
+        {
+          "id": "CALM-L04-C01",
+          "kind": "claim_link",
+          "pass_if": "Table 3의 변형 결과를 negative sampling 및 latent regularization 설계의 유용성과 연결. 정규화 제거 효과는 negative samples를 이미 제거한 조건에서 관찰됐다. Table 3에는 regularization-only 제거 대조군이 없다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "부품 제거 결과와 디자인 목적을 연결하고 정규화만 제거한 대조는 없다고 명시했다.",
+          "excerpt_ids": [
+            "A021",
+            "A022",
+            "A023",
+            "A024",
+            "A025",
+            "A026"
+          ],
+          "agent_source_ids": [
+            "p011_b028",
+            "p012_b001",
+            "image:page_012"
+          ],
+          "reference_source_ids": [
+            "p011_b028",
+            "p012_b001",
+            "image:page_012"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A002": {
+          "field": "key_results",
+          "text": "Removing negative samples degrades all metrics (Concentration 0.23→0.24, Generation 19.8±0.11→15.7±0.07, Accuracy 78%→62%). Removing both negative samples and latent regularization degrades further (Concentration 0.35, Generation 12.8±0.05, Accuracy 61%). The full model achieves the best encoder quality (lowest concentration), diversity (highest generation), and accuracy (78%).",
+          "source_ids": [
+            "image:page_012",
+            "p011_b027",
+            "p011_b028",
+            "p011_b029",
+            "p012_b001"
+          ]
+        },
+        "A021": {
+          "field": "claim_links[0].claim",
+          "text": "Adding each design element (negative samples, latent regularization) further improves generation quality of the model.",
+          "source_ids": [
+            "image:page_012",
+            "p011_b027",
+            "p011_b028",
+            "p011_b029",
+            "p012_b001"
+          ]
+        },
+        "A022": {
+          "field": "claim_links[0].interpretation",
+          "text": "Table 3 shows monotonic improvement across all three metrics as design elements are added: Concentration decreases (0.35 → 0.24 → 0.23), Generation increases (12.8±0.05 → 15.7±0.07 → 19.8±0.11), Accuracy increases (61% → 62% → 78%). This supports the claim, though the gap between full CALM and w/o negative samples is small for Concentration (0.23 vs 0.24).",
+          "source_ids": [
+            "image:page_012",
+            "p011_b027",
+            "p011_b028",
+            "p011_b029",
+            "p012_b001"
+          ]
+        },
+        "A023": {
+          "field": "claim_links[0].result",
+          "text": "Full CALM: Concentration 0.23, Generation 19.8±0.11, Accuracy 78%. w/o negative samples: Concentration 0.24, Generation 15.7±0.07, Accuracy 62%. w/o negative samples, w/o regularization: Concentration 0.35, Generation 12.8±0.05, Accuracy 61%. Both removals degrade all three metrics; removing both degrades most severely.",
+          "source_ids": [
+            "image:page_012",
+            "p011_b027",
+            "p011_b028",
+            "p011_b029",
+            "p012_b001"
+          ]
+        },
+        "A024": {
+          "field": "findings[0].category",
+          "text": "reporting_gap",
+          "source_ids": [
+            "image:page_012",
+            "p011_b027",
+            "p011_b028",
+            "p011_b029",
+            "p012_b001"
+          ]
+        },
+        "A025": {
+          "field": "findings[0].interpretation",
+          "text": "The ablation isolates two design knobs (negative samples, latent regularization) but does not report a separate condition for removing regularization alone, so the individual contribution of regularization cannot be isolated from the combined removal condition.",
+          "source_ids": [
+            "image:page_012",
+            "p011_b027",
+            "p011_b028",
+            "p011_b029",
+            "p012_b001"
+          ]
+        },
+        "A026": {
+          "field": "findings[0].observation",
+          "text": "Only three conditions are reported: full CALM, w/o negative samples, and w/o negative samples + w/o regularization. No 'w/o regularization only' row exists in Table 3.",
+          "source_ids": [
+            "image:page_012",
+            "p011_b027",
+            "p011_b028",
+            "p011_b029",
+            "p012_b001"
+          ]
+        }
+      }
+    },
+    {
+      "gold_id": "CALM-E05",
+      "question": "저수준 정책이 한 episode에서 요청된 서로 다른 기술 사이를 전환하는가?",
+      "prediction_id": "E005",
+      "status": "direct_review",
+      "analysis_sha256": "da271da374c37d19b2e0cd6c030558aaeb8548adb64dc91513315f468fbfa652",
+      "role_points": 2,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "정성 스냅샷을 낮은 수준의 정책에 대한 기술 전환 주장과 연결했다.",
+        "excerpt_ids": [
+          "A007",
+          "A008",
+          "A009"
+        ],
+        "agent_source_ids": [
+          "p011_b030",
+          "p012_b008",
+          "p013_b006"
+        ],
+        "reference_source_ids": [
+          "p011_b030",
+          "p012_b008",
+          "p013_b006"
+        ]
+      },
+      "guards": {},
+      "criteria": [
+        {
+          "id": "CALM-R03-C01",
+          "kind": "analysis",
+          "pass_if": "Fig. 7에서 동일한 에피소드 안에 조건으로 준 reference motion이 바뀔 때 캐릭터가 다음 복합 기술로 전환하는 것을 정성적으로 보여 준다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "같은 장기 에피소드에서 3초 간격으로 모션을 바꾼 정성 시연을 기록했다.",
+          "excerpt_ids": [
+            "A002",
+            "A003",
+            "A004",
+            "A005",
+            "A006"
+          ],
+          "agent_source_ids": [
+            "p012_b008",
+            "p013_b006"
+          ],
+          "reference_source_ids": [
+            "p012_b008",
+            "p013_b006"
+          ]
+        },
+        {
+          "id": "CALM-L05-C01",
+          "kind": "claim_link",
+          "pass_if": "long episode의 기술 전환 관찰을 조건 모션을 바꾸며 전환을 학습하는 설계에 연결. 한 episode의 연속된 스냅샷은 기술 전환을 보여 주는 정성 근거다. 스냅샷 수를 독립 시행 수나 전환 성공률로 해석하지 않는다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "조건 모션 변경을 저수준 정책의 연속 기술 전환 설계와 연결하며 정성 범위로 제한했다.",
+          "excerpt_ids": [
+            "A007",
+            "A008",
+            "A009",
+            "A010",
+            "A011",
+            "A012"
+          ],
+          "agent_source_ids": [
+            "p011_b030",
+            "p012_b008",
+            "p013_b006"
+          ],
+          "reference_source_ids": [
+            "p011_b030",
+            "p012_b008",
+            "p013_b006"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A002": {
+          "field": "key_results",
+          "text": "단일 장기 에피소드에서 3초마다 새로운 모션 클립을 샘플링해 저수준 정책을 조건화한 결과, Figure 7에 idle/battle ready, sprint, walk slow, bounce walking, attack combo, shield charge, sword swipe left, walk backward, kick, run forward shield raised, turn left, roar hands up, crouch idle, crouch walk 등 15개 기술이 순차적으로 수행된 시연이 제시되었다. p012_b008은 '에이전트가 복잡한 동작 간 전환을 학습했다'고 서술한다. 정량적 성공/실패 지표는 보고되지 않았다.",
+          "source_ids": [
+            "p011_b030",
+            "p012_b004",
+            "p012_b008",
+            "p013_b006"
+          ]
+        },
+        "A003": {
+          "field": "metric_results[0].metric",
+          "text": "시연된 기술(3초 세그먼트)",
+          "source_ids": [
+            "p011_b030",
+            "p012_b004",
+            "p012_b008",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003",
+            "p013_b004",
+            "p013_b005",
+            "p013_b006"
+          ]
+        },
+        "A004": {
+          "field": "metric_results[0].result",
+          "text": "15개 기술이 단일 장기 에피소드에서 순차적으로 수행됨: (a) Idle, battle ready; (b) Sprint; (c) Walk slow; (d) Bounce walking; (e) Attack combo; (f) Shield charge; (g) Sword swipe left; (h) Attack combo; (i) Walk backward; (j) Kick; (k) Run forward, shield raised; (l) Turn left; (m) Roar, hands up; (n) Crouch, idle; (o) Crouch, walk",
+          "source_ids": [
+            "p011_b030",
+            "p012_b004",
+            "p012_b008",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003",
+            "p013_b004",
+            "p013_b005",
+            "p013_b006"
+          ]
+        },
+        "A005": {
+          "field": "metric_results[1].metric",
+          "text": "전환 학습 여부(저자 서술)",
+          "source_ids": [
+            "p011_b030",
+            "p012_b004",
+            "p012_b008",
+            "p013_b006"
+          ]
+        },
+        "A006": {
+          "field": "metric_results[1].result",
+          "text": "에이전트가 복잡한 동작 간 전환을 학습함(정량적 수치 미제공)",
+          "source_ids": [
+            "p011_b030",
+            "p012_b004",
+            "p012_b008",
+            "p013_b006"
+          ]
+        },
+        "A007": {
+          "field": "claim_links[0].claim",
+          "text": "CALM의 저수준 컨트롤러가 자연스럽고 요구에 따라 기술 간 전환을 수행할 수 있다",
+          "source_ids": [
+            "p011_b030",
+            "p012_b004",
+            "p012_b008",
+            "p013_b006"
+          ]
+        },
+        "A008": {
+          "field": "claim_links[0].interpretation",
+          "text": "저자 주장은 p011_b030의 실험 설계 문장과 p012_b008의 'Figure 7에서 에이전트가 복잡한 동작 간 전환을 학습한다'는 진술, 그리고 p013_b006의 Figure 7 캡션(단일 장기 에피소드에서 3초마다 새로운 동작을 샘플링해 순차적으로 수행)에 의해 뒷받침된다. 정량적 성공/실패 지표가 보고되지 않아 지원 정도는 정성적 시연 수준에 국한된다.",
+          "source_ids": [
+            "p011_b030",
+            "p012_b004",
+            "p012_b008",
+            "p013_b006"
+          ]
+        },
+        "A009": {
+          "field": "claim_links[0].result",
+          "text": "Figure 7의 15개 3초 세그먼트가 단일 장기 에피소드에서 순차적으로 수행된 기술 전환을 시각적으로 보여준다.",
+          "source_ids": [
+            "p011_b030",
+            "p012_b004",
+            "p012_b008",
+            "p013_b006"
+          ]
+        },
+        "A010": {
+          "field": "findings[0].category",
+          "text": "reporting_gap",
+          "source_ids": [
+            "p011_b030",
+            "p012_b004",
+            "p012_b008",
+            "p013_b006"
+          ]
+        },
+        "A011": {
+          "field": "findings[0].interpretation",
+          "text": "전환의 자연스러움이나 성공 여부를 정량화한 지표(예: 전환 실패률, 프레임 단위 연속성, 인간 평가 점수)가 보고되지 않았으며, Figure 7은 정성적 시연만 제공한다.",
+          "source_ids": [
+            "p011_b030",
+            "p012_b004",
+            "p012_b008",
+            "p013_b006"
+          ]
+        },
+        "A012": {
+          "field": "findings[0].observation",
+          "text": "Figure 7 캡션과 p012_b008은 전환이 발생했음을 서술하지만, 측정 가능한 결과 수치는 없다.",
+          "source_ids": [
+            "p011_b030",
+            "p012_b004",
+            "p012_b008",
+            "p013_b006"
+          ]
+        }
+      }
+    },
+    {
+      "gold_id": "CALM-E06",
+      "question": "두 모션의 latent를 시간에 따라 보간하면 의미 있는 중간 행동이 생성되는가?",
+      "prediction_id": "E008",
+      "status": "direct_review",
+      "analysis_sha256": "ef1271811a24e99a5c0913728ddf751136a1acc02e1756effe04b8b732f66546",
+      "role_points": 2,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "두 latent 사이에서 의미 있는 중간 동작이 나타난 시연을 논문의 보간 주장과 연결했다.",
+        "excerpt_ids": [
+          "A007",
+          "A008",
+          "A009",
+          "A005",
+          "A006"
+        ],
+        "agent_source_ids": [
+          "p006_b013",
+          "p007_b004"
+        ],
+        "reference_source_ids": [
+          "p006_b013",
+          "p007_b004"
+        ]
+      },
+      "guards": {},
+      "criteria": [
+        {
+          "id": "CALM-R04-C01",
+          "kind": "analysis",
+          "pass_if": "sprint와 crouching-idle encoding 사이 보간에서 속도와 높이를 줄이며 걷는 동작으로 전환한다고 보고",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "해당 두 동작 사이에서 높이와 속도가 감소하고 걷기 같은 중간 동작이 나타난다고 보고했다.",
+          "excerpt_ids": [
+            "A002",
+            "A003",
+            "A004"
+          ],
+          "agent_source_ids": [
+            "p006_b013",
+            "p007_b004"
+          ],
+          "reference_source_ids": [
+            "p006_b013",
+            "p007_b004"
+          ]
+        },
+        {
+          "id": "CALM-L06-C01",
+          "kind": "claim_link",
+          "pass_if": "latent 보간 결과를 의미 있는 모션 표현을 학습한다는 주장에 연결. 관찰한 sprint–crouching-idle 사이의 두 endpoint와 선택 경로 범위에서 해석한다. 모든 latent 경로의 안정성이나 성공률에 대한 근거로 쓰지 않는다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "특정 보간 경로의 관찰을 의미 있는 모션 표현에 연결하고 정성 시연으로 범위를 제한했다.",
+          "excerpt_ids": [
+            "A007",
+            "A008",
+            "A009",
+            "A005",
+            "A006",
+            "A010",
+            "A011",
+            "A012"
+          ],
+          "agent_source_ids": [
+            "p006_b013",
+            "p007_b004"
+          ],
+          "reference_source_ids": [
+            "p006_b013",
+            "p007_b004"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A002": {
+          "field": "key_results",
+          "text": "CALM produces a continuous, human-like transition from sprinting to crouching idle as the latent interpolation parameter moves from 0.0 to 1.0, with speed and height decreasing while the character maintains a walking-like motion throughout.",
+          "source_ids": [
+            "p006_b013",
+            "p007_b004"
+          ]
+        },
+        "A003": {
+          "field": "metric_results[0].metric",
+          "text": "qualitative transition smoothness",
+          "source_ids": [
+            "p006_b013",
+            "p007_b004"
+          ]
+        },
+        "A004": {
+          "field": "metric_results[0].result",
+          "text": "Smooth continuous transition from sprinting to crouching idle; speed decreases from ~6 to ~0 and height decreases over interpolation parameter 0.0 to 1.0; motion remains walking-like throughout.",
+          "source_ids": [
+            "p006_b013",
+            "p007_b004"
+          ]
+        },
+        "A005": {
+          "field": "metric_results[1].metric",
+          "text": "semantic latent structure",
+          "source_ids": [
+            "p006_b013",
+            "p007_b004"
+          ]
+        },
+        "A006": {
+          "field": "metric_results[1].result",
+          "text": "Interpolation between semantically connected motions yields intermediate walking motions rather than artifacts or abrupt switches.",
+          "source_ids": [
+            "p006_b013",
+            "p007_b004"
+          ]
+        },
+        "A007": {
+          "field": "claim_links[0].claim",
+          "text": "CALM smoothly transitions between sprint and crouching idle, decreasing both speed and height while continuously performing a form of walking motion.",
+          "source_ids": [
+            "p006_b013",
+            "p007_b004"
+          ]
+        },
+        "A008": {
+          "field": "claim_links[0].interpretation",
+          "text": "The authors' qualitative claim is directly supported by Figure 3e and its accompanying graph, which show continuous frame-by-frame transition and monotonic decreases in velocity and height across the interpolation parameter from 0.0 to 1.0. No statistical test or quantitative metric is reported for this demonstration.",
+          "source_ids": [
+            "p006_b013",
+            "p007_b004"
+          ]
+        },
+        "A009": {
+          "field": "claim_links[0].result",
+          "text": "Figure 3e shows a continuous sequence of humanoid frames transitioning from sprinting to crouching idle, with the graph below showing velocity dropping from ~6 to ~0 and height dropping as the interpolation parameter goes from 0.0 to 1.0.",
+          "source_ids": [
+            "p006_b013",
+            "p007_b004"
+          ]
+        },
+        "A010": {
+          "field": "findings[0].category",
+          "text": "reporting_gap",
+          "source_ids": [
+            "p006_b013",
+            "p007_b004"
+          ]
+        },
+        "A011": {
+          "field": "findings[0].interpretation",
+          "text": "The paper provides only a qualitative demonstration (Figure 3e) with no reported quantitative metric, statistical test, or exact numeric values for speed/height at specific interpolation points. The graph axes lack precise tick labels for the height curve, so exact values cannot be extracted.",
+          "source_ids": [
+            "p006_b013",
+            "p007_b004"
+          ]
+        },
+        "A012": {
+          "field": "findings[0].observation",
+          "text": "No quantitative outcome values are reported for the interpolation; only visual/qualitative description is given.",
+          "source_ids": [
+            "p006_b013",
+            "p007_b004"
+          ]
+        }
+      }
+    },
+    {
+      "gold_id": "CALM-E08",
+      "question": "모션의 의미 범주가 encoder 공간에 어떻게 구조화되는가?",
+      "prediction_id": "E007",
+      "status": "direct_review",
+      "analysis_sha256": "c640e332e3147f9bc1feb50db9f3bca71a01bf9b494a0d88215fe51c00fcb82b",
+      "role_points": 2,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "쌍별 거리 그림을 CALM에서 유사 모션이 가깝게 표현된다는 주장에 연결했다.",
+        "excerpt_ids": [
+          "A009",
+          "A010",
+          "A011"
+        ],
+        "agent_source_ids": [
+          "p014_b003",
+          "p014_b004",
+          "image:page_015"
+        ],
+        "reference_source_ids": [
+          "p014_b003",
+          "p014_b004",
+          "image:page_015"
+        ]
+      },
+      "guards": {},
+      "criteria": [
+        {
+          "id": "CALM-R06-C01",
+          "kind": "analysis",
+          "pass_if": "CALM과 ASE를 다섯 의미 범주의 pairwise distance로 비교하고 CALM에서 유사 모션의 응집을 보고",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "조건에서 다섯 의미 범주를 열거하고 쌍별 거리 분석에서 CALM 응집이 관찰됐다고 설명했다.",
+          "excerpt_ids": [
+            "A001",
+            "A002",
+            "A003",
+            "A004",
+            "A005",
+            "A006"
+          ],
+          "agent_source_ids": [
+            "p012_b038",
+            "p014_b003",
+            "p014_b004"
+          ],
+          "reference_source_ids": [
+            "p012_b038",
+            "p014_b003",
+            "p014_b004"
+          ]
+        },
+        {
+          "id": "CALM-L08-C01",
+          "kind": "claim_link",
+          "pass_if": "범주 거리 결과를 모션 유사성이 representation에 반영된다는 주장에 연결. t-SNE는 CALM의 정성 보조 시각화다. 시각적 분리가 전역 거리나 다른 과제의 우위를 보증한다고 해석하지 않는다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "범주 거리와 의미 유사성을 연결했고 CALM만의 t-SNE 정성 보조 자료와 전역 거리의 제약을 분명히 했다.",
+          "excerpt_ids": [
+            "A009",
+            "A010",
+            "A011",
+            "A012",
+            "A013",
+            "A014",
+            "A018",
+            "A019",
+            "A020"
+          ],
+          "agent_source_ids": [
+            "p014_b003",
+            "p014_b004",
+            "p014_b005",
+            "image:page_015"
+          ],
+          "reference_source_ids": [
+            "p014_b003",
+            "p014_b004",
+            "p014_b005",
+            "image:page_015"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A001": {
+          "field": "conditions",
+          "text": "CALM vs ASE latent-space encoders applied to the same reference motion dataset; motion classes split into roughly 5 categories: Walking motions, Sword attacks, Shield attacks, Turning motions, Idle motions.",
+          "source_ids": [
+            "image:page_015",
+            "p012_b038",
+            "p014_b001",
+            "p014_b002",
+            "p014_b003",
+            "p014_b004"
+          ]
+        },
+        "A002": {
+          "field": "key_results",
+          "text": "CALM shows lower within-class (diagonal) pairwise latent distances than ASE in Figure 9, consistent with CALM clustering semantically similar motion classes closer; ASE does not maintain semantic relations between motion classes. CALM t-SNE (Figure 10) qualitatively shows same-clip sub-sequences in proximity, but t-SNE does not preserve global structure and no ASE t-SNE is shown. Outcomes are qualitative; exact distances and significance are not reported.",
+          "source_ids": [
+            "image:page_015",
+            "p012_b038",
+            "p014_b001",
+            "p014_b002",
+            "p014_b003",
+            "p014_b004"
+          ]
+        },
+        "A003": {
+          "field": "metric_results[0].metric",
+          "text": "Average pairwise latent-space distance between motion groups (Figure 9 heatmap; darker = higher proximity / lower distance)",
+          "source_ids": [
+            "image:page_015",
+            "p012_b038",
+            "p014_b001",
+            "p014_b002",
+            "p014_b003",
+            "p014_b004"
+          ]
+        },
+        "A004": {
+          "field": "metric_results[0].result",
+          "text": "CALM diagonal (within-class) cells are darker (lower distance) than ASE diagonal cells; ASE off-diagonal cells are comparably dark, indicating weak between-class separation. Exact values not reported.",
+          "source_ids": [
+            "image:page_015",
+            "p012_b038",
+            "p014_b001",
+            "p014_b002",
+            "p014_b003",
+            "p014_b004"
+          ]
+        },
+        "A005": {
+          "field": "metric_results[1].metric",
+          "text": "ASE maintenance of semantic relations between motion classes",
+          "source_ids": [
+            "image:page_015",
+            "p012_b038",
+            "p014_b001",
+            "p014_b002",
+            "p014_b003",
+            "p014_b004"
+          ]
+        },
+        "A006": {
+          "field": "metric_results[1].result",
+          "text": "ASE does not maintain semantic relations between motion classes (textual statement; exact distances not reported).",
+          "source_ids": [
+            "image:page_015",
+            "p012_b038",
+            "p014_b001",
+            "p014_b002",
+            "p014_b003",
+            "p014_b004"
+          ]
+        },
+        "A009": {
+          "field": "claim_links[0].claim",
+          "text": "CALM clusters motion groups closer in latent space than ASE, shown by lower diagonal (within-class) distances in Figure 9, indicating stronger semantic meaning where similar motions are clustered closely.",
+          "source_ids": [
+            "image:page_015",
+            "p012_b038",
+            "p014_b001",
+            "p014_b002",
+            "p014_b003",
+            "p014_b004"
+          ]
+        },
+        "A010": {
+          "field": "claim_links[0].interpretation",
+          "text": "Figure 9 heatmaps show CALM diagonal cells darker (lower distance/higher proximity) than ASE diagonal cells; ASE off-diagonal cells are comparably dark, indicating ASE does not preserve semantic relations between classes. Supports the claim qualitatively; no exact numeric distances or statistical test are reported.",
+          "source_ids": [
+            "image:page_015",
+            "p012_b038",
+            "p014_b001",
+            "p014_b002",
+            "p014_b003",
+            "p014_b004"
+          ]
+        },
+        "A011": {
+          "field": "claim_links[0].result",
+          "text": "CALM within-class distances are lower (darker diagonal) than ASE; ASE does not maintain semantic relations between motion classes.",
+          "source_ids": [
+            "image:page_015",
+            "p012_b038",
+            "p014_b001",
+            "p014_b002",
+            "p014_b003",
+            "p014_b004"
+          ]
+        },
+        "A012": {
+          "field": "claim_links[1].claim",
+          "text": "CALM t-SNE (Figure 10) suggests sub-sequences from the same motion clip receive similar representations and reside in proximity.",
+          "source_ids": [
+            "image:page_015",
+            "p012_b038",
+            "p014_b001",
+            "p014_b002",
+            "p014_b003",
+            "p014_b004",
+            "p014_b005"
+          ]
+        },
+        "A013": {
+          "field": "claim_links[1].interpretation",
+          "text": "Authors caveat that t-SNE does not preserve global structure; the proximity observation is qualitative and limited to sub-sequences of the same clip, not cross-class semantic clustering.",
+          "source_ids": [
+            "image:page_015",
+            "p012_b038",
+            "p014_b001",
+            "p014_b002",
+            "p014_b003",
+            "p014_b004",
+            "p014_b005"
+          ]
+        },
+        "A014": {
+          "field": "claim_links[1].result",
+          "text": "Qualitative proximity of same-clip sub-sequences in CALM t-SNE, with global-structure caveat.",
+          "source_ids": [
+            "image:page_015",
+            "p012_b038",
+            "p014_b001",
+            "p014_b002",
+            "p014_b003",
+            "p014_b004",
+            "p014_b005"
+          ]
+        },
+        "A018": {
+          "field": "findings[1].category",
+          "text": "scope_limitation",
+          "source_ids": [
+            "image:page_015",
+            "p012_b038",
+            "p014_b001",
+            "p014_b002",
+            "p014_b003",
+            "p014_b004",
+            "p014_b005"
+          ]
+        },
+        "A019": {
+          "field": "findings[1].interpretation",
+          "text": "t-SNE does not preserve global structure, so Figure 10 cannot by itself establish cross-class semantic clustering; it only suggests same-clip sub-sequence proximity.",
+          "source_ids": [
+            "image:page_015",
+            "p012_b038",
+            "p014_b001",
+            "p014_b002",
+            "p014_b003",
+            "p014_b004",
+            "p014_b005"
+          ]
+        },
+        "A020": {
+          "field": "findings[1].observation",
+          "text": "Figure 10 is CALM-only t-SNE with labeled subset of ~180 motions; authors explicitly note the global-structure limitation.",
+          "source_ids": [
+            "image:page_015",
+            "p012_b038",
+            "p014_b001",
+            "p014_b002",
+            "p014_b003",
+            "p014_b004",
+            "p014_b005"
+          ]
+        }
+      }
+    },
+    {
+      "gold_id": "CALM-E09",
+      "question": "CALM 인코더가 같은 파일에서 나온 모션 조각을 ASE보다 잘 모으는가?",
+      "prediction_id": "E001",
+      "status": "direct_review",
+      "analysis_sha256": "62e1ee0d2b4f6bcac842b8fcc424cbd5e9a8aa6db538546147e4d2d373171337",
+      "role_points": 1,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "인코더가 모션을 더 잘 분리한다는 해석을 올바른 Fisher 계수에 연결했다.",
+        "excerpt_ids": [
+          "A009",
+          "A010",
+          "A011",
+          "A003",
+          "A004"
+        ],
+        "agent_source_ids": [
+          "p006_b004",
+          "p006_b015"
+        ],
+        "reference_source_ids": [
+          "p006_b004",
+          "p006_b015"
+        ]
+      },
+      "guards": {},
+      "criteria": [
+        {
+          "id": "CALM-E09-SRC-02",
+          "kind": "analysis",
+          "pass_if": "Fisher 기반 응집 점수 CALM 0.23, ASE 0.68. Table 1에서는 낮을수록 좋다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "Fisher 응집 점수 0.23 대 0.68과 낮을수록 좋은 방향을 분리했다.",
+          "excerpt_ids": [
+            "A002",
+            "A003",
+            "A004"
+          ],
+          "agent_source_ids": [
+            "p006_b004",
+            "p006_b015"
+          ],
+          "reference_source_ids": [
+            "p006_b004",
+            "p006_b015"
+          ]
+        },
+        {
+          "id": "CALM-E09-SRC-04",
+          "kind": "claim_link",
+          "pass_if": "모션 파일별 표현의 응집을 지지한다. 의미 범주 간 전역 거리 분석과 구분한다.",
+          "points": 0,
+          "verdict": "missing",
+          "reason": "Fisher 클래스 분리를 언급했으나 각 클래스가 동일 모션 파일의 부분 동작이라는 정의를 명시하지 않았다.",
+          "excerpt_ids": [
+            "A009",
+            "A010",
+            "A011"
+          ],
+          "agent_source_ids": [
+            "p006_b015",
+            "p006_b004"
+          ],
+          "reference_source_ids": [
+            "p006_b015",
+            "p006_b004"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A002": {
+          "field": "key_results",
+          "text": "CALM outperforms ASE on all three pre-training metrics: lower Fisher’s concentration coefficient (0.23 vs 0.68, lower better), higher Inception Score (19.8±0.1 vs 18.6±0.4), and higher human-rated generation accuracy (78% vs 35%).",
+          "source_ids": [
+            "p006_b004",
+            "p006_b015",
+            "p006_b017",
+            "p006_b020"
+          ]
+        },
+        "A003": {
+          "field": "metric_results[0].metric",
+          "text": "Encoder quality (Fisher’s concentration coefficient)",
+          "source_ids": [
+            "p006_b004",
+            "p006_b015",
+            "p006_b017",
+            "p006_b020"
+          ]
+        },
+        "A004": {
+          "field": "metric_results[0].result",
+          "text": "CALM 0.23; ASE 0.68",
+          "source_ids": [
+            "p006_b004",
+            "p006_b015",
+            "p006_b017",
+            "p006_b020"
+          ]
+        },
+        "A009": {
+          "field": "claim_links[0].claim",
+          "text": "CALM learns to encode motions into representations with much better separation (Fisher’s class separability metric).",
+          "source_ids": [
+            "p006_b004",
+            "p006_b015",
+            "p006_b017",
+            "p006_b020"
+          ]
+        },
+        "A010": {
+          "field": "claim_links[0].interpretation",
+          "text": "CALM 0.23 vs ASE 0.68 on Fisher’s concentration coefficient (lower is better), supporting the claim.",
+          "source_ids": [
+            "p006_b004",
+            "p006_b015",
+            "p006_b017",
+            "p006_b020"
+          ]
+        },
+        "A011": {
+          "field": "claim_links[0].result",
+          "text": "CALM 0.23, ASE 0.68",
+          "source_ids": [
+            "p006_b004",
+            "p006_b015",
+            "p006_b017",
+            "p006_b020"
+          ]
+        }
+      }
+    },
+    {
+      "gold_id": "CALM-E10",
+      "question": "무작위 latent의 모션 생성 다양성이 ASE보다 높은가?",
+      "prediction_id": null,
+      "status": "missed_experiment",
+      "role_points": 0,
+      "role_core": {
+        "verdict": "missed_experiment",
+        "reason": "합의한 일대일 실험 목록에서 대응된 별도 분석이 없다."
+      },
+      "criteria": [
+        {
+          "id": "CALM-E10-SRC-06",
+          "kind": "analysis",
+          "pass_if": "Inception Score CALM 19.8±0.1, ASE 18.6±0.4.",
+          "points": 0,
+          "verdict": "missed_experiment",
+          "reason": "대응된 실험 분석이 없어 0점으로 계산한다."
+        },
+        {
+          "id": "CALM-E10-SRC-08",
+          "kind": "claim_link",
+          "pass_if": "무작위 생성의 다양성 근거다. 특정 참조 모션에 대한 제어 정확도와 구별한다.",
+          "points": 0,
+          "verdict": "missed_experiment",
+          "reason": "대응된 실험 분석이 없어 0점으로 계산한다."
+        }
+      ]
+    },
+    {
+      "gold_id": "CALM-E11",
+      "question": "과제 보상으로 학습한 정책이 방패로 투사체 막기를 수행하는가?",
+      "prediction_id": "E006",
+      "status": "direct_review",
+      "analysis_sha256": "e3c1aafcecb9103039948e956649b3111d1b630ca9157f827ca58ad952eb5e1f",
+      "role_points": 1,
+      "role_core": {
+        "verdict": "pass",
+        "reason": "방패 동작 시연을 과제별 보상으로 학습한 고수준 정책이 저수준 동작을 제어할 수 있다는 주장에 연결했다.",
+        "excerpt_ids": [
+          "A003",
+          "A004",
+          "A011",
+          "A012",
+          "A013"
+        ],
+        "agent_source_ids": [
+          "p012_b012",
+          "p012_b014",
+          "p013_b007"
+        ],
+        "reference_source_ids": [
+          "p012_b012",
+          "p012_b014",
+          "p013_b007"
+        ]
+      },
+      "guards": {},
+      "criteria": [
+        {
+          "id": "CALM-E11-SRC-10",
+          "kind": "analysis",
+          "pass_if": "Fig. 8(a)에서 방패로 투사체를 막는다.",
+          "points": 1,
+          "verdict": "pass",
+          "reason": "Fig. 8(a)의 방패 투사체 차단을 정확히 설명했다.",
+          "excerpt_ids": [
+            "A003",
+            "A004",
+            "A011",
+            "A012",
+            "A013"
+          ],
+          "agent_source_ids": [
+            "p012_b014",
+            "p012_b015",
+            "p013_b007"
+          ],
+          "reference_source_ids": [
+            "p012_b014",
+            "p012_b015",
+            "p013_b007"
+          ]
+        },
+        {
+          "id": "CALM-E11-SRC-12",
+          "kind": "claim_link",
+          "pass_if": "동결된 low-level 정책의 과제 재사용을 보여 주는 한 사례다. 별도 훈련이 필요하며 성공률은 확인할 수 없다.",
+          "points": 0,
+          "verdict": "missing",
+          "reason": "과제별 고수준 훈련과 정성적 증거는 명시했으나 재사용한 저수준 정책이 동결된다는 점은 명시하지 않았다.",
+          "excerpt_ids": [
+            "A002",
+            "A011",
+            "A012",
+            "A013",
+            "A014",
+            "A015",
+            "A016"
+          ],
+          "agent_source_ids": [
+            "p012_b012",
+            "p012_b013",
+            "p013_b007"
+          ],
+          "reference_source_ids": [
+            "p012_b012",
+            "p012_b013",
+            "p013_b007"
+          ]
+        }
+      ],
+      "evidence_excerpts": {
+        "A002": {
+          "field": "key_results",
+          "text": "고수준 정책이 스타일 컨디셔닝 없이 태스크별 보상과 종료 조건으로 직접 학습되어 블록, 리치, 로케이션, 스트라이크 태스크를 해결하는 장면이 Figure 8에 정성적으로 제시되었다. 블록은 방패로 투사체 차단, 리치는 검 끝을 목표 위치에 도달, 로케이션은 루트를 목표 위치에 도달, 스트라이크는 대상을 타격하는 동작을 학습했다. 정량적 성공률이나 학습 곡선은 보고되지 않았다.",
+          "source_ids": [
+            "p012_b010",
+            "p012_b012",
+            "p012_b013",
+            "p012_b014",
+            "p012_b015",
+            "p012_b016",
+            "p012_b017",
+            "p012_b018",
+            "p012_b019",
+            "p012_b020",
+            "p012_b021",
+            "p012_b022",
+            "p012_b023",
+            "p012_b024",
+            "p012_b025",
+            "p012_b026",
+            "p012_b027",
+            "p012_b028",
+            "p012_b029",
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p012_b033",
+            "p012_b034",
+            "p012_b035",
+            "p012_b036",
+            "p012_b037",
+            "p012_b038",
+            "p012_b039",
+            "p012_b040",
+            "p012_b041",
+            "p012_b042",
+            "p013_b007",
+            "p013_b008",
+            "p013_b009"
+          ]
+        },
+        "A003": {
+          "field": "metric_results[0].metric",
+          "text": "태스크 해결 여부 (정성적)",
+          "source_ids": [
+            "p012_b010",
+            "p012_b012",
+            "p012_b013",
+            "p012_b014",
+            "p012_b015",
+            "p012_b016",
+            "p012_b017",
+            "p012_b018",
+            "p012_b019",
+            "p012_b020",
+            "p012_b021",
+            "p012_b022",
+            "p012_b023",
+            "p012_b024",
+            "p012_b025",
+            "p012_b026",
+            "p012_b027",
+            "p012_b028",
+            "p012_b029",
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p012_b033",
+            "p012_b034",
+            "p012_b035",
+            "p012_b036",
+            "p012_b037",
+            "p012_b038",
+            "p012_b039",
+            "p012_b040",
+            "p012_b041",
+            "p012_b042",
+            "p013_b007",
+            "p013_b008",
+            "p013_b009"
+          ]
+        },
+        "A004": {
+          "field": "metric_results[0].result",
+          "text": "고수준 정책이 방패로 투사체를 차단하는 동작을 학습함 (Figure 8a, E.3.1 Block). 보상: r_block^t = 1(projectile blocked by shield). 종료: 투사체가 방패에 맞으면 성공.",
+          "source_ids": [
+            "p012_b010",
+            "p012_b012",
+            "p012_b013",
+            "p012_b014",
+            "p012_b015",
+            "p012_b016",
+            "p012_b017",
+            "p012_b018",
+            "p012_b019",
+            "p012_b020",
+            "p012_b021",
+            "p012_b022",
+            "p012_b023",
+            "p012_b024",
+            "p012_b025",
+            "p012_b026",
+            "p012_b027",
+            "p012_b028",
+            "p012_b029",
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p012_b033",
+            "p012_b034",
+            "p012_b035",
+            "p012_b036",
+            "p012_b037",
+            "p012_b038",
+            "p012_b039",
+            "p012_b040",
+            "p012_b041",
+            "p012_b042",
+            "p013_b007",
+            "p013_b008",
+            "p013_b009"
+          ]
+        },
+        "A011": {
+          "field": "claim_links[0].claim",
+          "text": "고수준 정책이 스타일 컨디셔닝 없이 태스크별 보상으로 블록, 리치, 로케이션, 스트라이크 태스크를 직접 해결할 수 있다.",
+          "source_ids": [
+            "p012_b010",
+            "p012_b012",
+            "p012_b013",
+            "p012_b014",
+            "p012_b015",
+            "p012_b016",
+            "p012_b017",
+            "p012_b018",
+            "p012_b019",
+            "p012_b020",
+            "p012_b021",
+            "p012_b022",
+            "p012_b023",
+            "p012_b024",
+            "p012_b025",
+            "p012_b026",
+            "p012_b027",
+            "p012_b028",
+            "p012_b029",
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p012_b033",
+            "p012_b034",
+            "p012_b035",
+            "p012_b036",
+            "p012_b037",
+            "p012_b038",
+            "p012_b039",
+            "p012_b040",
+            "p012_b041",
+            "p012_b042",
+            "p013_b007",
+            "p013_b008",
+            "p013_b009"
+          ]
+        },
+        "A012": {
+          "field": "claim_links[0].interpretation",
+          "text": "Figure 8의 네 서브피겨는 고수준 정책이 저수준 정책을 직접 제어하며 태스크별 목적 함수를 최적화함을 시각적으로 보여준다. 텍스트는 각 태스크의 보상과 종료 조건을 명시하고, 블록과 리치에서 구체적 동작 학습을 서술한다. 그러나 정량적 성공률, 에피소드 수, 학습 곡선은 보고되지 않아 정성적 시연 수준의 증거에 그친다.",
+          "source_ids": [
+            "p012_b010",
+            "p012_b012",
+            "p012_b013",
+            "p012_b014",
+            "p012_b015",
+            "p012_b016",
+            "p012_b017",
+            "p012_b018",
+            "p012_b019",
+            "p012_b020",
+            "p012_b021",
+            "p012_b022",
+            "p012_b023",
+            "p012_b024",
+            "p012_b025",
+            "p012_b026",
+            "p012_b027",
+            "p012_b028",
+            "p012_b029",
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p012_b033",
+            "p012_b034",
+            "p012_b035",
+            "p012_b036",
+            "p012_b037",
+            "p012_b038",
+            "p012_b039",
+            "p012_b040",
+            "p012_b041",
+            "p012_b042",
+            "p013_b007",
+            "p013_b008",
+            "p013_b009"
+          ]
+        },
+        "A013": {
+          "field": "claim_links[0].result",
+          "text": "Figure 8 (a)-(d)는 네 태스크 각각에서 고수준 정책이 저수준 정책을 제어하는 장면을 보여준다. 텍스트는 블록(방패 투사체 차단), 리치(검 끝 목표 위치 도달), 로케이션(루트 목표 위치 도달), 스트라이크(대상 타격) 보상과 종료 조건을 명시한다.",
+          "source_ids": [
+            "p012_b010",
+            "p012_b012",
+            "p012_b013",
+            "p012_b014",
+            "p012_b015",
+            "p012_b016",
+            "p012_b017",
+            "p012_b018",
+            "p012_b019",
+            "p012_b020",
+            "p012_b021",
+            "p012_b022",
+            "p012_b023",
+            "p012_b024",
+            "p012_b025",
+            "p012_b026",
+            "p012_b027",
+            "p012_b028",
+            "p012_b029",
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p012_b033",
+            "p012_b034",
+            "p012_b035",
+            "p012_b036",
+            "p012_b037",
+            "p012_b038",
+            "p012_b039",
+            "p012_b040",
+            "p012_b041",
+            "p012_b042",
+            "p013_b007",
+            "p013_b008",
+            "p013_b009"
+          ]
+        },
+        "A014": {
+          "field": "findings[0].category",
+          "text": "reporting_gap",
+          "source_ids": [
+            "p012_b010",
+            "p012_b012",
+            "p012_b013",
+            "p012_b014",
+            "p012_b015",
+            "p012_b016",
+            "p012_b017",
+            "p012_b018",
+            "p012_b019",
+            "p012_b020",
+            "p012_b021",
+            "p012_b022",
+            "p012_b023",
+            "p012_b024",
+            "p012_b025",
+            "p012_b026",
+            "p012_b027",
+            "p012_b028",
+            "p012_b029",
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p012_b033",
+            "p012_b034",
+            "p012_b035",
+            "p012_b036",
+            "p012_b037",
+            "p012_b038",
+            "p012_b039",
+            "p012_b040",
+            "p012_b041",
+            "p012_b042",
+            "p013_b007",
+            "p013_b008",
+            "p013_b009"
+          ]
+        },
+        "A015": {
+          "field": "findings[0].interpretation",
+          "text": "Figure 8은 정성적 시연만 제공하며, 성공률, 에피소드 수, 학습 곡선 등 정량적 결과는 보고되지 않았다.",
+          "source_ids": [
+            "p012_b010",
+            "p012_b012",
+            "p012_b013",
+            "p012_b014",
+            "p012_b015",
+            "p012_b016",
+            "p012_b017",
+            "p012_b018",
+            "p012_b019",
+            "p012_b020",
+            "p012_b021",
+            "p012_b022",
+            "p012_b023",
+            "p012_b024",
+            "p012_b025",
+            "p012_b026",
+            "p012_b027",
+            "p012_b028",
+            "p012_b029",
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p012_b033",
+            "p012_b034",
+            "p012_b035",
+            "p012_b036",
+            "p012_b037",
+            "p012_b038",
+            "p012_b039",
+            "p012_b040",
+            "p012_b041",
+            "p012_b042",
+            "p013_b007",
+            "p013_b008",
+            "p013_b009"
+          ]
+        },
+        "A016": {
+          "field": "findings[0].observation",
+          "text": "Figure 8의 네 서브피겨는 각 태스크에서 고수준 정책이 저수준 정책을 제어하는 장면을 보여준다.",
+          "source_ids": [
+            "p012_b010",
+            "p012_b012",
+            "p012_b013",
+            "p012_b014",
+            "p012_b015",
+            "p012_b016",
+            "p012_b017",
+            "p012_b018",
+            "p012_b019",
+            "p012_b020",
+            "p012_b021",
+            "p012_b022",
+            "p012_b023",
+            "p012_b024",
+            "p012_b025",
+            "p012_b026",
+            "p012_b027",
+            "p012_b028",
+            "p012_b029",
+            "p012_b030",
+            "p012_b031",
+            "p012_b032",
+            "p012_b033",
+            "p012_b034",
+            "p012_b035",
+            "p012_b036",
+            "p012_b037",
+            "p012_b038",
+            "p012_b039",
+            "p012_b040",
+            "p012_b041",
+            "p012_b042",
+            "p013_b007",
+            "p013_b008",
+            "p013_b009"
+          ]
+        }
+      }
+    },
+    {
+      "gold_id": "CALM-E12",
+      "question": "과제 보상으로 학습한 정책이 검 끝을 목표 위치에 가져가기를 수행하는가?",
+      "prediction_id": null,
+      "status": "missed_experiment",
+      "role_points": 0,
+      "role_core": {
+        "verdict": "missed_experiment",
+        "reason": "합의한 일대일 실험 목록에서 대응된 별도 분석이 없다."
+      },
+      "criteria": [
+        {
+          "id": "CALM-E12-SRC-14",
+          "kind": "analysis",
+          "pass_if": "Fig. 8(b)에서 검 끝을 목표점으로 옮긴다.",
+          "points": 0,
+          "verdict": "missed_experiment",
+          "reason": "대응된 실험 분석이 없어 0점으로 계산한다."
+        },
+        {
+          "id": "CALM-E12-SRC-16",
+          "kind": "claim_link",
+          "pass_if": "동결된 low-level 정책의 과제 재사용을 보여 주는 한 사례다. 별도 훈련이 필요하며 성공률은 확인할 수 없다.",
+          "points": 0,
+          "verdict": "missed_experiment",
+          "reason": "대응된 실험 분석이 없어 0점으로 계산한다."
+        }
+      ]
+    },
+    {
+      "gold_id": "CALM-E13",
+      "question": "과제 보상으로 학습한 정책이 목표 위치에 도달해 머무르기를 수행하는가?",
+      "prediction_id": null,
+      "status": "missed_experiment",
+      "role_points": 0,
+      "role_core": {
+        "verdict": "missed_experiment",
+        "reason": "합의한 일대일 실험 목록에서 대응된 별도 분석이 없다."
+      },
+      "criteria": [
+        {
+          "id": "CALM-E13-SRC-18",
+          "kind": "analysis",
+          "pass_if": "Fig. 8(c)에서 목표에 가까이 이동하고 근처에 머문다.",
+          "points": 0,
+          "verdict": "missed_experiment",
+          "reason": "대응된 실험 분석이 없어 0점으로 계산한다."
+        },
+        {
+          "id": "CALM-E13-SRC-20",
+          "kind": "claim_link",
+          "pass_if": "동결된 low-level 정책의 과제 재사용을 보여 주는 한 사례다. 별도 훈련이 필요하며 성공률은 확인할 수 없다.",
+          "points": 0,
+          "verdict": "missed_experiment",
+          "reason": "대응된 실험 분석이 없어 0점으로 계산한다."
+        }
+      ]
+    },
+    {
+      "gold_id": "CALM-E14",
+      "question": "과제 보상으로 학습한 정책이 검으로 목표 타격하기를 수행하는가?",
+      "prediction_id": null,
+      "status": "missed_experiment",
+      "role_points": 0,
+      "role_core": {
+        "verdict": "missed_experiment",
+        "reason": "합의한 일대일 실험 목록에서 대응된 별도 분석이 없다."
+      },
+      "criteria": [
+        {
+          "id": "CALM-E14-SRC-22",
+          "kind": "analysis",
+          "pass_if": "Fig. 8(d)에서 검으로 목표를 타격한다.",
+          "points": 0,
+          "verdict": "missed_experiment",
+          "reason": "대응된 실험 분석이 없어 0점으로 계산한다."
+        },
+        {
+          "id": "CALM-E14-SRC-24",
+          "kind": "claim_link",
+          "pass_if": "동결된 low-level 정책의 과제 재사용을 보여 주는 한 사례다. 별도 훈련이 필요하며 성공률은 확인할 수 없다.",
+          "points": 0,
+          "verdict": "missed_experiment",
+          "reason": "대응된 실험 분석이 없어 0점으로 계산한다."
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "experiments": 13,
+    "experiment_result_mean": 0.5384615384615384,
+    "role_mean_out_of_2": 1.2307692307692308,
+    "criterion_verdicts": {
+      "pass": 14,
+      "missing": 6,
+      "missed_experiment": 8
+    },
+    "cases_with_output": 9
+  }
+}

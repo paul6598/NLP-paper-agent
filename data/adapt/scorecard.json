@@ -1,14 +1,14 @@
 {
   "schema_version": "paper-scorecard-v1",
   "paper_id": "adapt",
-  "rubric_revision": "2026-11-30",
+  "rubric_revision": "2026-11-30-source-reviewed",
   "checks_file": "evaluation_revised.jsonl",
   "pdf_sha256": "8157f1128a16a4a48c64dd43f2a097cd67ed6a71be0c2c7d3798f9d8d0c2db2a",
   "annotation_status": "assistant_draft",
   "inventory_review_status": "assistant_draft",
-  "inventory_sha256": "9c0afd672eb7683924461225dc9bc523392150762698ca10aa33a3a8ffac5af9",
-  "checks_sha256": "b1f51bc580744b63d3781f72e3a0bc3016fd520da75ef54933c528d2a5670600",
-  "distinct_criteria": 34,
+  "inventory_sha256": "024165c2888343363eccd2b3e3967d989e6a0ea5efef9e29be47b8f33a572da2",
+  "checks_sha256": "4ff3eb0e25bdcea644b7f80d42dc73675c88587444e39688dbc4e2e6f60bb66a",
+  "distinct_criteria": 37,
   "experiments": [
     {
       "id": "ADAPT-E01",
@@ -45,22 +45,39 @@
       "boundary_rule": "Table 6은 caption의 추가 지표. Table 1의 각 dataset 열은 별도 실험이 아니다.",
       "annotation_basis": {
         "analysis": [
-          "20K Correctness 평균 2.528이 Base 2.130보다 높지만 3K 평균 1.782는 낮음."
-        ],
-        "settings": [
-          "1,000 test와 200 ablation subset. Claude 3.5 Sonnet V1의 correctness/detailness는 1–5 척도."
+          "Base→3K Correctness는 SoccerNet 2.158→2.214로 증가",
+          "SoccerNet만 사용해 학습한 3K의 caption Correctness는 WyScout에서 Base 2.102→1.350, 전체에서 2.130→1.782로 낮아졌다.",
+          "Table 1 전체 correctness 2.130(Base)→2.528(20K). 학습 데이터 규모와 WyScout 포함이 동시에 달라졌다."
         ],
         "claim_link": [
-          "multi-stage domain adaptation의 caption 활용성을 지지하되 SoccerNet-only 학습의 WyScout 성능 저하와 전통 지표의 예외를 보존."
+          "축구 데이터로 적응한 모델이 SoccerNet caption에 도움이 된 결과를 domain adaptation의 목적에 연결하되, SoccerNet-only 3K가 WyScout에는 도움이 되지 않았다는 범위를 명시한다."
+        ],
+        "settings": [
+          "Stage 1의 concept alignment와 Stage 2의 instruction tuning은 visual encoder를 고정했다.",
+          "caption 기반 concept alignment에서는 언어 모델에 LoRA를 적용해 정답 caption을 next-token 방식으로 학습한다. 이 caption 학습 목적을 downstream VQA·분류 설정으로 일반화하지 않는다.",
+          "캡션은 주 평가 1,000개와 ablation 평가 200개를 사용했다.",
+          "Claude 3.5 Sonnet V1이 기준 캡션 대비 correctness와 detailness를 각각 1–5점으로 평가했다."
         ],
         "claim_evidence": [
           {
-            "pdf_page": 8,
-            "locator": "§6 Conclusion"
+            "pdf_page": 4,
+            "locator": "§5.1 Task 1"
           },
           {
             "pdf_page": 5,
             "locator": "§5.2"
+          },
+          {
+            "pdf_page": 6,
+            "locator": "Table 1"
+          },
+          {
+            "pdf_page": 17,
+            "locator": "Table 6"
+          },
+          {
+            "pdf_page": 8,
+            "locator": "§6 Conclusion"
           }
         ]
       },
@@ -104,21 +121,24 @@
         {
           "id": "ADAPT-04-C01",
           "kind": "settings",
-          "question": "고정한 모델 부분과 학습시킨 부분을 찾았는가?",
-          "pass_if": "시각 인코더는 고정",
+          "question": "재현 설정 · 축구 적응이 caption 품질을 어떻게 바꾸는가?",
+          "pass_if": "Stage 1의 concept alignment와 Stage 2의 instruction tuning은 visual encoder를 고정했다.",
           "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
           "requires_evidence": true,
           "points": 1,
           "reference_locations": [
             {
               "pdf_page": 4,
-              "locator": "§4의 Stage 1 학습 설명"
+              "locator": "§4 Stage 1 및 Stage 2 동결 문장, Stage 3 설명"
+            },
+            {
+              "pdf_page": 5,
+              "locator": "§5.1 Task 3"
             }
           ],
           "applies_to": [
             "ADAPT-E01",
-            "ADAPT-E02",
-            "ADAPT-E03"
+            "ADAPT-E02"
           ]
         },
         {
@@ -142,27 +162,41 @@
         {
           "id": "ADAPT-FULL-01-S-C01",
           "kind": "settings",
-          "question": "축구 적응이 caption 품질을 어떻게 바꾸는가? — 재현 설정을 근거와 적용 조건에 맞게 설명했는가?",
-          "pass_if": "caption 평가에서는 1,000개 test와 200개 ablation subset을 사용하고 Claude 3.5 Sonnet V1이 correctness와 detailness를 1–5 척도로 평가한다.",
+          "question": "재현 설정 · 축구 적응이 caption 품질을 어떻게 바꾸는가?",
+          "pass_if": "캡션은 주 평가 1,000개와 ablation 평가 200개를 사용했다.",
           "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
           "requires_evidence": true,
           "points": 1,
           "reference_locations": [
             {
               "pdf_page": 4,
-              "locator": "§5.1 Task 1"
+              "locator": "§5.1 Task 1 표본"
             },
             {
               "pdf_page": 5,
-              "locator": "§5.2"
+              "locator": "§5.1 Task 1 평가"
+            }
+          ],
+          "applies_to": [
+            "ADAPT-E01"
+          ]
+        },
+        {
+          "id": "ADAPT-FULL-01-S-C01-P02",
+          "kind": "settings",
+          "question": "재현 설정 · 축구 적응이 caption 품질을 어떻게 바꾸는가?",
+          "pass_if": "Claude 3.5 Sonnet V1이 기준 캡션 대비 correctness와 detailness를 각각 1–5점으로 평가했다.",
+          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 4,
+              "locator": "§5.1 Task 1 표본"
             },
             {
-              "pdf_page": 6,
-              "locator": "Table 1"
-            },
-            {
-              "pdf_page": 17,
-              "locator": "Table 6"
+              "pdf_page": 5,
+              "locator": "§5.1 Task 1 평가"
             }
           ],
           "applies_to": [
@@ -203,6 +237,24 @@
             "ADAPT-E01"
           ],
           "automatic_zero_if_judge_confirms": "Claims all caption metrics or all evaluation sets improve, including SoccerNet-only on WyScout."
+        },
+        {
+          "id": "ADAPT-E01-SRC-01",
+          "kind": "analysis",
+          "question": "핵심 결과 · 축구 적응이 caption 품질을 어떻게 바꾸는가?",
+          "pass_if": "Table 1 전체 correctness 2.130(Base)→2.528(20K). 학습 데이터 규모와 WyScout 포함이 동시에 달라졌다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 6,
+              "locator": "Table 1 20K와 Base 행"
+            }
+          ],
+          "applies_to": [
+            "ADAPT-E01"
+          ]
         }
       ]
     },
@@ -243,13 +295,32 @@
         "analysis": [
           "Table 2 overall Base 60.20, 3K 71.31, 10K 73.77, 20K 82.79. relative score이며 분류 정확도가 아님."
         ],
-        "settings": [
-          "1,000 및 200 test, SoccerNet/WyScout 균등, free-form:MC=4:1."
-        ],
         "claim_link": [
           "soccer query 대응 능력으로 전문 분야 적응의 활용성을 설명. judge 점수와 실제 오류 없는 답변을 동일시하지 않음."
         ],
+        "settings": [
+          "Stage 1의 concept alignment와 Stage 2의 instruction tuning은 visual encoder를 고정했다.",
+          "VQA의 두 평가 세트는 각각 1,000개와 200개이며 각 세트에서 SoccerNet과 WyScout 클립 수가 같다.",
+          "free-form 대 multiple-choice 비율 4:1",
+          "Claude 3.5 Sonnet V1이 VQA 예측과 기준 답을 각각 1–10으로 채점한다. 예측 점수를 기준 점수로 정규화한 뒤 평균하므로 상대 점수는 100을 넘을 수 있고 분류 정확도가 아니다."
+        ],
         "claim_evidence": [
+          {
+            "pdf_page": 5,
+            "locator": "§5.1 Task 2"
+          },
+          {
+            "pdf_page": 6,
+            "locator": "Fig. 2"
+          },
+          {
+            "pdf_page": 7,
+            "locator": "Table 2, Fig. 3"
+          },
+          {
+            "pdf_page": 21,
+            "locator": "Figs. 11–12"
+          },
           {
             "pdf_page": 8,
             "locator": "§6 Conclusion"
@@ -264,21 +335,24 @@
         {
           "id": "ADAPT-04-C01",
           "kind": "settings",
-          "question": "고정한 모델 부분과 학습시킨 부분을 찾았는가?",
-          "pass_if": "시각 인코더는 고정",
+          "question": "재현 설정 · 축구 적응이 caption 품질을 어떻게 바꾸는가?",
+          "pass_if": "Stage 1의 concept alignment와 Stage 2의 instruction tuning은 visual encoder를 고정했다.",
           "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
           "requires_evidence": true,
           "points": 1,
           "reference_locations": [
             {
               "pdf_page": 4,
-              "locator": "§4의 Stage 1 학습 설명"
+              "locator": "§4 Stage 1 및 Stage 2 동결 문장, Stage 3 설명"
+            },
+            {
+              "pdf_page": 5,
+              "locator": "§5.1 Task 3"
             }
           ],
           "applies_to": [
             "ADAPT-E01",
-            "ADAPT-E02",
-            "ADAPT-E03"
+            "ADAPT-E02"
           ]
         },
         {
@@ -447,44 +521,36 @@
           "Table 7은 Base accuracy 0.118, 3K 0.578, 10K 0.623, 20K 0.635.",
           "본문 6쪽은 20K를 57.8%로 서술하지만 Fig. 4와 Table 7은 63.5%여서 출처별 불일치를 보존."
         ],
+        "claim_link": [
+          "도메인 적응 후 task-specific fine-tuning으로 action classification을 수행한다는 목적을 분류 결과에 연결한다. 세부 수치 충돌은 결과 기준에서 판정한다."
+        ],
         "settings": [
           "Stage 3 training 3.3K, test 1,300 (13 classes×100) 및 100 subset. classifier head 추가 없이 instruction-following."
         ],
-        "claim_link": [
-          "도메인 적응 후 작은 task-specific 학습으로 action classification을 수행한다는 목적. 본문/표 충돌을 임의 수정하지 않음."
-        ],
         "claim_evidence": [
-          {
-            "pdf_page": 4,
-            "locator": "Stage 3 목적"
-          },
           {
             "pdf_page": 5,
             "locator": "Task 3"
+          },
+          {
+            "pdf_page": 6,
+            "locator": "§5.2"
+          },
+          {
+            "pdf_page": 8,
+            "locator": "Fig. 4"
+          },
+          {
+            "pdf_page": 17,
+            "locator": "Table 7"
+          },
+          {
+            "pdf_page": 4,
+            "locator": "Stage 3 목적"
           }
         ]
       },
       "criteria": [
-        {
-          "id": "ADAPT-04-C01",
-          "kind": "settings",
-          "question": "고정한 모델 부분과 학습시킨 부분을 찾았는가?",
-          "pass_if": "시각 인코더는 고정",
-          "zero_if": "Reject the right value for a different variant or phase, wrong units or scope, and unconfirmed settings presented as reported.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 4,
-              "locator": "§4의 Stage 1 학습 설명"
-            }
-          ],
-          "applies_to": [
-            "ADAPT-E01",
-            "ADAPT-E02",
-            "ADAPT-E03"
-          ]
-        },
         {
           "id": "ADAPT-FULL-03-R-C01",
           "kind": "analysis",
@@ -633,18 +699,22 @@
       "boundary_rule": "순서 양방향 비교가 아니라 사용 단계·CA→IT 조합 비교. AC ablation은 별도.",
       "annotation_basis": {
         "analysis": [
-          "58.57/54.85/79.09/85.80을 Base/CA/IT/CA→IT에 대응."
+          "같은 20K VQA 단계 ablation의 상대 점수는 Base 58.57, CA 54.85, IT 79.09, CA→IT 85.80이다. CA 단독 하락과 순차 조합의 최고 점수를 보존하며 분류 정확도로 표현하지 않는다."
+        ],
+        "claim_link": [
+          "합성 instruction 데이터로 일반 VLM을 축구에 다단계 적응시킬 수 있다는 결론에 CA→IT의 VQA 결과를 연결. 같은 VQA ablation에서 CA 단독은 Base보다 낮고 CA→IT 조합은 가장 높았다. 각 단계, 다른 VLM, 다른 분야에서도 항상 개선된다고 해석하지 않는다. 역할 채점에서 점수 네 개를 다시 요구하지 않는다."
         ],
         "settings": [
           "20K 단계 조합 ablation이며 Table 2의 main overall score와 분모/평가 결과를 혼용하지 않음."
         ],
-        "claim_link": [
-          "CA 다음 IT라는 학습 구성의 근거지만 CA 단독이 항상 유리하거나 IT→CA도 시험했다고 주장하지 않음."
-        ],
         "claim_evidence": [
           {
+            "pdf_page": 8,
+            "locator": "§5.4 및 §6"
+          },
+          {
             "pdf_page": 7,
-            "locator": "Table 3, Multi-Stage Training Process"
+            "locator": "Table 3"
           }
         ]
       },
@@ -671,29 +741,7 @@
           "id": "ADAPT-L01-C01",
           "kind": "claim_link",
           "question": "실험 결과를 논문의 목적·방법·주장과 연결하고 지지 범위를 보존하는가?",
-          "pass_if": "합성 instruction 데이터로 일반 VLM을 축구에 다단계 적응시킬 수 있다는 결론에 CA→IT의 VQA 결과를 연결",
-          "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
-          "requires_evidence": true,
-          "points": 1,
-          "reference_locations": [
-            {
-              "pdf_page": 8,
-              "locator": "§5.4 및 §6"
-            },
-            {
-              "pdf_page": 7,
-              "locator": "Table 3"
-            }
-          ],
-          "applies_to": [
-            "ADAPT-E04"
-          ]
-        },
-        {
-          "id": "ADAPT-L01-C03",
-          "kind": "claim_link",
-          "question": "실험 결과를 논문의 목적·방법·주장과 연결하고 지지 범위를 보존하는가?",
-          "pass_if": "같은 VQA ablation에서 CA 단독은 Base보다 낮고 CA→IT 조합은 가장 높았다. 각 단계, 다른 VLM, 다른 분야에서도 항상 개선된다고 해석하지 않는다. 역할 채점에서 점수 네 개를 다시 요구하지 않는다.",
+          "pass_if": "합성 instruction 데이터로 일반 VLM을 축구에 다단계 적응시킬 수 있다는 결론에 CA→IT의 VQA 결과를 연결. 같은 VQA ablation에서 CA 단독은 Base보다 낮고 CA→IT 조합은 가장 높았다. 각 단계, 다른 VLM, 다른 분야에서도 항상 개선된다고 해석하지 않는다. 역할 채점에서 점수 네 개를 다시 요구하지 않는다.",
           "zero_if": "Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.",
           "requires_evidence": true,
           "points": 1,
@@ -755,13 +803,14 @@
       "boundary_rule": "동일 training intervention의 두 평가 결과로 묶는다. 주 VQA와 독립 ablation.",
       "annotation_basis": {
         "analysis": [
-          "caption correctness 평균 1.76→1.92, VQA overall 71.85→72.99. WyScout VQA는 66.35→65.09로 하락."
-        ],
-        "settings": [
-          "3K 변형, 평가 200개 중 SoccerNet/WyScout 각100. projector 학습 유무 조작."
+          "Projector+LLM은 LLM only 대비 전체 캡션 correctness를 1.76에서 1.92로 높였다.",
+          "Projector+LLM은 VQA 전체 상대 점수를 71.85에서 72.99로 높였지만 WyScout에서는 66.35에서 65.09로 낮췄다."
         ],
         "claim_link": [
           "projector를 함께 학습하는 권고의 근거. 모든 source/task에서 이득이라고 일반화하지 않음."
+        ],
+        "settings": [
+          "3K 변형, 평가 200개 중 SoccerNet/WyScout 각100. projector 학습 유무 조작."
         ],
         "claim_evidence": [
           {
@@ -778,19 +827,33 @@
         {
           "id": "ADAPT-FULL-05-R-C01",
           "kind": "analysis",
-          "question": "projector까지 학습시키면 어떻게 달라지는가? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
-          "pass_if": "caption correctness 평균 1.76→1.92, VQA overall 71.85→72.99. WyScout VQA는 66.35→65.09로 하락.",
+          "question": "핵심 결과 · projector까지 학습시키면 어떻게 달라지는가?",
+          "pass_if": "Projector+LLM은 LLM only 대비 전체 캡션 correctness를 1.76에서 1.92로 높였다.",
           "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
           "requires_evidence": true,
           "points": 1,
           "reference_locations": [
             {
-              "pdf_page": 6,
-              "locator": "Training the Projector or Not"
-            },
+              "pdf_page": 18,
+              "locator": "Tables 8–9, Overall 및 WyScout 열"
+            }
+          ],
+          "applies_to": [
+            "ADAPT-E05"
+          ]
+        },
+        {
+          "id": "ADAPT-FULL-05-R-C01-P02",
+          "kind": "analysis",
+          "question": "핵심 결과 · projector까지 학습시키면 어떻게 달라지는가?",
+          "pass_if": "Projector+LLM은 VQA 전체 상대 점수를 71.85에서 72.99로 높였지만 WyScout에서는 66.35에서 65.09로 낮췄다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
             {
               "pdf_page": 18,
-              "locator": "Appendix 4.1, Tables 8–9"
+              "locator": "Tables 8–9, Overall 및 WyScout 열"
             }
           ],
           "applies_to": [
@@ -863,13 +926,14 @@
       "boundary_rule": "dataset·metric별 결과를 rank 비교의 outcomes로 둔다.",
       "annotation_basis": {
         "analysis": [
-          "caption correctness 평균 2.08→2.16, VQA overall 78.15→77.94로 서로 방향이 다름."
-        ],
-        "settings": [
-          "10K 학습 변형의 rank32/64. 20K 주 모델은 rank64 선택."
+          "LoRA rank를 32에서 64로 올렸을 때 캡션 correctness는 2.08에서 2.16으로 올랐다.",
+          "같은 rank 비교에서 전체 VQA 상대 점수는 78.15에서 77.94로 소폭 하락했다."
         ],
         "claim_link": [
           "capacity 선택 근거이지만 rank 증가가 모든 성능을 높인다는 결론은 지지하지 않음."
+        ],
+        "settings": [
+          "10K 학습 변형의 rank32/64. 20K 주 모델은 rank64 선택."
         ],
         "claim_evidence": [
           {
@@ -882,15 +946,33 @@
         {
           "id": "ADAPT-FULL-06-R-C01",
           "kind": "analysis",
-          "question": "LoRA rank 32와 64의 영향은 무엇인가? — 결과 설명을 근거와 적용 조건에 맞게 설명했는가?",
-          "pass_if": "caption correctness 평균 2.08→2.16, VQA overall 78.15→77.94로 서로 방향이 다름.",
+          "question": "핵심 결과 · LoRA rank 32와 64의 영향은 무엇인가?",
+          "pass_if": "LoRA rank를 32에서 64로 올렸을 때 캡션 correctness는 2.08에서 2.16으로 올랐다.",
           "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
           "requires_evidence": true,
           "points": 1,
           "reference_locations": [
             {
               "pdf_page": 19,
-              "locator": "Appendix 4.2, Tables 10–11"
+              "locator": "Tables 10–11"
+            }
+          ],
+          "applies_to": [
+            "ADAPT-E06"
+          ]
+        },
+        {
+          "id": "ADAPT-FULL-06-R-C01-P02",
+          "kind": "analysis",
+          "question": "핵심 결과 · LoRA rank 32와 64의 영향은 무엇인가?",
+          "pass_if": "같은 rank 비교에서 전체 VQA 상대 점수는 78.15에서 77.94로 소폭 하락했다.",
+          "zero_if": "Reject reversed comparison, different metric or unit, misassigned condition or denominator, and conclusions beyond the checked result.",
+          "requires_evidence": true,
+          "points": 1,
+          "reference_locations": [
+            {
+              "pdf_page": 19,
+              "locator": "Tables 10–11"
             }
           ],
           "applies_to": [
@@ -956,13 +1038,13 @@
       "boundary_rule": "Tables 12–13 같은 intervention, 이전 rank 표의 숫자와 임의 합치지 않음.",
       "annotation_basis": {
         "analysis": [
-          "VQA overall 78.15/79.04/76.18로 순차 포함은 높고 mixed는 낮음."
-        ],
-        "settings": [
-          "10K ablation. 주 실험에서는 이미지 데이터를 제외했다는 설명과 구별."
+          "Table 13의 10K VQA overall 상대 점수는 No Image 78.15, Image then Video 79.04, Image and Video Mixed 76.18이다."
         ],
         "claim_link": [
           "이미지 활용 가능성과 한계를 검토하는 설계. 이미지 양/epoch 증가 시 incoherent output 보고도 있어 항상 유리하다고 쓰지 않음."
+        ],
+        "settings": [
+          "10K ablation. 주 실험에서는 이미지 데이터를 제외했다는 설명과 구별."
         ],
         "claim_evidence": [
           {
@@ -1055,13 +1137,13 @@
       "boundary_rule": "VQA Table 3와 metric·downstream training protocol이 달라 별도.",
       "annotation_basis": {
         "analysis": [
-          "11.8/16/23/52/63.5%를 순서대로 대응."
-        ],
-        "settings": [
-          "Table 14의 20K CA/IT 단계와 AC task-specific fine-tuning 적용 여부를 보존."
+          "Table 14의 action classification에서 Base 11.8%, Base→AC 16%, 20K CA 23%, 20K CA→AC 52%, 20K CA→IT→AC 63.5%를 단계에 대응한다."
         ],
         "claim_link": [
           "완전한 CA→IT→AC 경로의 downstream 적용 근거. 모든 단계 단독의 인과 효과를 완전히 분리했다고 보지 않음."
+        ],
+        "settings": [
+          "Table 14의 20K CA/IT 단계와 AC task-specific fine-tuning 적용 여부를 보존."
         ],
         "claim_evidence": [
           {
@@ -1163,13 +1245,13 @@
       "boundary_rule": "Fig. 5의 2초/14초 프레임 도식은 동기 설명이며 이 2초/5초 모델 평가와 다르다.",
       "annotation_basis": {
         "analysis": [
-          "macro F1은 5초 0.61, 2초 0.63으로 보고. 큰 차이가 없다는 서술과 소폭 하락을 함께 보존."
-        ],
-        "settings": [
-          "바뀌는 것은 평가 clip duration. 5초 클립으로 재학습했다고 쓰지 않음."
+          "평가 clip이 2초에서 5초로 바뀔 때 macro F1이 0.63에서 0.61로 소폭 낮아졌다. 등가성 검정이 입증됐다고 쓰지 않는다."
         ],
         "claim_link": [
           "길이 변화에 대한 제한적 일반화 근거. 모든 길이의 견고함을 입증하지 않음."
+        ],
+        "settings": [
+          "바뀌는 것은 평가 clip duration. 5초 클립으로 재학습했다고 쓰지 않음."
         ],
         "claim_evidence": [
           {

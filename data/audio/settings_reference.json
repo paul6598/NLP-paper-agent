@@ -1,0 +1,922 @@
+{
+  "schema_version": "reported-settings-v1",
+  "paper_id": "audio",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": true,
+  "scope": "PDF-explicit configurable settings and concrete protocol choices applied to the reference experiments. Measured outcomes, algebraic derivations, unspecified defaults and unrelated experiments are excluded.",
+  "pdf_sha256": "3884323c4cdd8736f9651a07c0cca3cb6cd262ba2e92c9ed509982ac5a78efaf",
+  "inventory_sha256": "23c8a3d27bd3758f69aba1c157956500f1506da24599ad90a97f3010272b13ae",
+  "reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "source_note": "Gold conditions use setup values from §3–5 and Table 6. Reported accuracy/error rates and latencies are outcomes.",
+  "settings": [
+    {
+      "id": "AUDIO-S001",
+      "name": "source audio dataset",
+      "value": "AudioSet Strong",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E02",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "locator": "§3.1.1–3.1.2 dataset generation"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S002",
+      "name": "minimum event duration",
+      "value": "3",
+      "unit": "s",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E02",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "locator": "§3.1.1–3.1.2 dataset generation"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S003",
+      "name": "CLAP filter threshold",
+      "value": "0.45",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E02",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "locator": "§3.1.1–3.1.2 dataset generation"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S004",
+      "name": "scene duration",
+      "value": "10",
+      "unit": "s",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E02",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "locator": "§3.1.1–3.1.2 dataset generation"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S005",
+      "name": "audio channels",
+      "value": "2",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E02",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "locator": "§3.1.1–3.1.2 dataset generation"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S006",
+      "name": "azimuth range",
+      "value": "-90 to 90",
+      "unit": "deg",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E02",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "locator": "§3.1.1–3.1.2 dataset generation"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S007",
+      "name": "distance range",
+      "value": "0 to 6",
+      "unit": "m",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E02",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "locator": "§3.1.1–3.1.2 dataset generation"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S008",
+      "name": "maximum events per scene",
+      "value": "3",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E02",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "locator": "§3.1.1–3.1.2 dataset generation"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S009",
+      "name": "simulation library",
+      "value": "Pyroomacoustics",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E02",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "locator": "§3.1.1–3.1.2 dataset generation"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S010",
+      "name": "maximum reflection order",
+      "value": "2",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E02",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "locator": "§3.1.1–3.1.2 dataset generation"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S011",
+      "name": "surface absorption coefficient",
+      "value": "0.25",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E02",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "locator": "§3.1.1–3.1.2 dataset generation"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S012",
+      "name": "annotation model",
+      "value": "GPT-5-mini",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E02",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "§3.1.3 QA generation"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S013",
+      "name": "question formats",
+      "value": "Boolean, multiple-choice, open-ended",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E02",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "§3.1.3 QA generation"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S014",
+      "name": "thinking step range",
+      "value": "1 to 3",
+      "unit": "step",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E02",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "§3.1.3 QA generation"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S015",
+      "name": "language model",
+      "value": "Qwen3 4B Thinking",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.1–5.2 training"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S016",
+      "name": "projection module",
+      "value": "Q-Former",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.1–5.2 training"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S017",
+      "name": "audio encoder",
+      "value": "BAT spatial audio encoder with temporal penultimate layer",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.1–5.2 training"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S018",
+      "name": "GPU model",
+      "value": "NVIDIA A100",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.1–5.2 training"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S019",
+      "name": "GPU count",
+      "value": "4",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.1–5.2 training"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S020",
+      "name": "training epochs",
+      "value": "10",
+      "unit": "epoch",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.1–5.2 training"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S021",
+      "name": "loss function",
+      "value": "cross-entropy",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.1–5.2 training"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S022",
+      "name": "batch size per device",
+      "value": "8",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.1–5.2 training"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S023",
+      "name": "LoRA alpha",
+      "value": "16",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.1–5.2 training"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S024",
+      "name": "LoRA rank",
+      "value": "8",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.1–5.2 training"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S025",
+      "name": "learning rate",
+      "value": "5e-6",
+      "unit": "",
+      "applies_to": "spatial audio encoder",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.2 distributed fine-tuning"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S026",
+      "name": "learning rate",
+      "value": "1e-4",
+      "unit": "",
+      "applies_to": "Q-Former",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.2 distributed fine-tuning"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S027",
+      "name": "learning rate",
+      "value": "2e-5",
+      "unit": "",
+      "applies_to": "Qwen3 4B Thinking",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.2 distributed fine-tuning"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S028",
+      "name": "overlap sampling ratio",
+      "value": "1:1",
+      "unit": "",
+      "applies_to": "stage 2",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§3.2 stage 2"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S029",
+      "name": "maximum event overlap",
+      "value": "30",
+      "unit": "%",
+      "applies_to": "stage 2",
+      "experiment_ids": [
+        "AUDIO-E01",
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§3.2 stage 2"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S030",
+      "name": "Boolean and multiple choice scoring",
+      "value": "keyword match",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "QA scoring protocol"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S031",
+      "name": "open-ended scoring model",
+      "value": "GPT-5-mini",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "QA scoring protocol"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S032",
+      "name": "rationale scoring model",
+      "value": "GPT-5-mini",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "QA scoring protocol"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S033",
+      "name": "thought scoring dimensions",
+      "value": "logical coherence, step completeness, factual accuracy, ground-truth alignment",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "QA scoring protocol"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S034",
+      "name": "rationale scoring dimensions",
+      "value": "conciseness, accuracy, clarity",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "QA scoring protocol"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S035",
+      "name": "open-ended scoring dimensions",
+      "value": "factual accuracy and semantic similarity",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "QA scoring protocol"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S036",
+      "name": "convolutional layers",
+      "value": "8",
+      "unit": "",
+      "applies_to": "AGM",
+      "experiment_ids": [
+        "AUDIO-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§4.3 AGM grounding"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S037",
+      "name": "grounding threshold",
+      "value": "0.8",
+      "unit": "",
+      "applies_to": "AGM",
+      "experiment_ids": [
+        "AUDIO-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§4.3 AGM grounding"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S038",
+      "name": "median filter width",
+      "value": "0.3",
+      "unit": "s",
+      "applies_to": "AGM",
+      "experiment_ids": [
+        "AUDIO-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§4.3 AGM grounding"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S039",
+      "name": "grounding architecture",
+      "value": "CRNN plus bidirectional GRU",
+      "unit": "",
+      "applies_to": "AGM",
+      "experiment_ids": [
+        "AUDIO-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§4.3 AGM grounding"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S040",
+      "name": "grounding supervision",
+      "value": "AudioCaps",
+      "unit": "",
+      "applies_to": "AGM",
+      "experiment_ids": [
+        "AUDIO-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§4.3 AGM grounding"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S041",
+      "name": "masking operation",
+      "value": "zero waveform outside detected span",
+      "unit": "",
+      "applies_to": "AGM",
+      "experiment_ids": [
+        "AUDIO-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§4.3 AGM grounding"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S042",
+      "name": "no detection fallback",
+      "value": "no masking",
+      "unit": "",
+      "applies_to": "AGM",
+      "experiment_ids": [
+        "AUDIO-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§4.3 AGM grounding"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S043",
+      "name": "masking modes",
+      "value": "NoMask, AGM, GT",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§6 conditions"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "§6 conditions"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S044",
+      "name": "reasoning modes",
+      "value": "Thinking and Non-Thinking",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§6 conditions"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "§6 conditions"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S045",
+      "name": "comparison baseline",
+      "value": "BAT",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§6 conditions"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "§6 conditions"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S046",
+      "name": "number of sampled QA pairs",
+      "value": "200",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "Table 1 caption"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S047",
+      "name": "sampling method",
+      "value": "random",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "Table 1 caption"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S048",
+      "name": "rating scale",
+      "value": "1 to 5",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "Table 1 caption"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S049",
+      "name": "human rating dimensions",
+      "value": "answer accuracy, reasoning quality, groundedness",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "Table 1 caption"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S050",
+      "name": "masking mode",
+      "value": "GT",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "Table 6, error categorization"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S051",
+      "name": "reasoning modes",
+      "value": "Thinking and Non-Thinking",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "Table 6, error categorization"
+        }
+      ]
+    },
+    {
+      "id": "AUDIO-S052",
+      "name": "error taxonomy",
+      "value": "lateral direction, attribute swapping, source misidentification, distance/depth, crossing center, temporal sequence, rationale–answer mismatch, magnitude errors",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "AUDIO-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "Table 6, error categorization"
+        }
+      ]
+    }
+  ]
+}

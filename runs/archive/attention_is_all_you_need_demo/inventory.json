@@ -1,0 +1,509 @@
+{
+  "paper_summary": "Transformer architecture for sequence transduction; empirical comparisons on WMT 2014 EN-DE and EN-FR translation, plus ablations on newstest2013 dev set.",
+  "experiments": [
+    {
+      "question": "Transformer vs prior state-of-the-art translation models in quality and training cost",
+      "comparison": "Transformer (base, big) vs ByteNet, Deep-Att + PosUnk, GNMT + RL, ConvS2S, MoE, and their ensembles on WMT 2014 newstest2014; metrics BLEU and estimated training FLOPs.",
+      "evidence_ids": [
+        "p008_b013",
+        "p008_b000",
+        "p008_b015",
+        "p008_b016",
+        "p008_b018"
+      ],
+      "design": {
+        "anchor_id": "p008_b013",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "Transformer base",
+          "Transformer big",
+          "prior single models",
+          "prior ensembles"
+        ],
+        "evaluation_units": [
+          "WMT 2014 English-to-German newstest2014",
+          "WMT 2014 English-to-French newstest2014"
+        ],
+        "protocol": "Beam search size 4, length penalty α=0.6, max output length input+50; base: average last 5 checkpoints, big: average last 20 checkpoints; training cost estimated from time × GPUs × sustained TFLOPS."
+      },
+      "result_evidence": [
+        {
+          "label": "BLEU and training cost on EN-DE and EN-FR",
+          "role": "outcome",
+          "pages": [
+            8
+          ]
+        },
+        {
+          "label": "Section 6.1 result discussion (big model 28.4 BLEU EN-DE, 41.0 BLEU EN-FR; base surpasses published ensembles at lower cost)",
+          "role": "supporting_view",
+          "pages": [
+            8
+          ]
+        }
+      ],
+      "setup_pages": [
+        7
+      ],
+      "visual_pages": [
+        8
+      ],
+      "source_questions": [
+        "Transformer vs prior state-of-the-art translation models in quality and training cost"
+      ],
+      "result_pages": [
+        8
+      ],
+      "experiment_id": "E001"
+    },
+    {
+      "question": "Effect of number of attention heads and key/value dimensions at constant computation",
+      "comparison": "Ablation rows (A): vary h ∈ {1, 2, 4, 8, 16, 32} with dk=dv=dmodel/h on base Transformer; single-head 0.9 BLEU worse than best, quality drops with too many heads.",
+      "evidence_ids": [
+        "p008_b020",
+        "p008_b021",
+        "p009_b000",
+        "p009_b004"
+      ],
+      "design": {
+        "anchor_id": "p008_b020",
+        "separate_comparison": "heads_and_dimensions",
+        "varied_conditions": [
+          "h=1 dk=dv=512",
+          "h=2 dk=dv=256",
+          "h=4 dk=dv=128",
+          "h=8 dk=dv=64 (base)",
+          "h=16 dk=dv=32",
+          "h=32 dk=dv=16"
+        ],
+        "evaluation_units": [
+          "WMT 2014 English-to-German development set newstest2013"
+        ],
+        "protocol": "Base model hyperparameters; beam search as in 6.1; no checkpoint averaging; BLEU and perplexity on dev set."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 3 rows (A): BLEU 24.9/25.5/25.8/25.4/25.4 and PPL 5.29/5.00/4.91/5.01",
+          "role": "outcome",
+          "pages": [
+            9
+          ]
+        },
+        {
+          "label": "Text discussion of rows (A): single-head 0.9 BLEU worse; too many heads also drops quality",
+          "role": "supporting_view",
+          "pages": [
+            8
+          ]
+        }
+      ],
+      "setup_pages": [
+        8
+      ],
+      "visual_pages": [
+        9
+      ],
+      "source_questions": [
+        "Effect of number of attention heads and key/value dimensions at constant computation"
+      ],
+      "result_pages": [
+        8,
+        9
+      ],
+      "experiment_id": "E002"
+    },
+    {
+      "question": "Effect of attention key dimension dk on model quality",
+      "comparison": "Ablation rows (B): vary dk ∈ {128, 64, 32, 16} (with h adjusted) on base Transformer; reducing dk hurts quality.",
+      "evidence_ids": [
+        "p008_b020",
+        "p009_b000",
+        "p009_b005",
+        "p009_b010"
+      ],
+      "design": {
+        "anchor_id": "p008_b020",
+        "separate_comparison": "key_dimension",
+        "varied_conditions": [
+          "dk=128 h=4",
+          "dk=64 h=8 (base)",
+          "dk=32 h=16",
+          "dk=16 h=32"
+        ],
+        "evaluation_units": [
+          "WMT 2014 English-to-German development set newstest2013"
+        ],
+        "protocol": "Same as Table 3 base ablation protocol; beam search, no checkpoint averaging."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 3 rows (B): BLEU 25.1/25.4 and PPL 5.16/5.01",
+          "role": "outcome",
+          "pages": [
+            9
+          ]
+        },
+        {
+          "label": "Text discussion of rows (B): reducing dk hurts model quality; dot-product compatibility may be insufficient",
+          "role": "supporting_view",
+          "pages": [
+            9
+          ]
+        }
+      ],
+      "setup_pages": [
+        8
+      ],
+      "visual_pages": [
+        9
+      ],
+      "source_questions": [
+        "Effect of attention key dimension dk on model quality"
+      ],
+      "result_pages": [
+        9
+      ],
+      "experiment_id": "E003"
+    },
+    {
+      "question": "Effect of model size (layers N, dimensions dmodel/dff, parameters, training steps)",
+      "comparison": "Ablation rows (C): vary model capacity from small (N=2, dmodel=256) to big (N=6, dmodel=1024, dff=4096, 213M params, 300K steps); bigger models are better.",
+      "evidence_ids": [
+        "p008_b020",
+        "p009_b000",
+        "p009_b006",
+        "p009_b010"
+      ],
+      "design": {
+        "anchor_id": "p008_b020",
+        "separate_comparison": "model_size",
+        "varied_conditions": [
+          "N=2 dmodel=256 dff=1024 36M",
+          "N=4 dmodel=512 dff=2048 50M",
+          "N=4 dmodel=512 dff=2048 80M",
+          "N=6 dmodel=512 dff=2048 65M base",
+          "N=6 dmodel=1024 dff=4096 213M big"
+        ],
+        "evaluation_units": [
+          "WMT 2014 English-to-German development set newstest2013"
+        ],
+        "protocol": "Same as Table 3 base ablation protocol; beam search, no checkpoint averaging."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 3 rows (C): BLEU 23.7/25.3/25.5/25.8/26.0/26.2/26.4; PPL 6.11/5.19/4.88/4.92/4.66/4.75/4.33",
+          "role": "outcome",
+          "pages": [
+            9
+          ]
+        },
+        {
+          "label": "Text discussion of rows (C): bigger models are better",
+          "role": "supporting_view",
+          "pages": [
+            9
+          ]
+        }
+      ],
+      "setup_pages": [
+        8
+      ],
+      "visual_pages": [
+        9
+      ],
+      "source_questions": [
+        "Effect of model size (layers N, dimensions dmodel/dff, parameters, training steps)"
+      ],
+      "result_pages": [
+        9
+      ],
+      "experiment_id": "E004"
+    },
+    {
+      "question": "Effect of dropout rate on overfitting and quality",
+      "comparison": "Ablation rows (D): vary Pdrop ∈ {0.0, 0.1, 0.2, 0.3} on base Transformer; dropout is very helpful in avoiding overfitting.",
+      "evidence_ids": [
+        "p008_b020",
+        "p009_b000",
+        "p009_b007",
+        "p009_b010"
+      ],
+      "design": {
+        "anchor_id": "p008_b020",
+        "separate_comparison": "dropout",
+        "varied_conditions": [
+          "Pdrop=0.0",
+          "Pdrop=0.1 (base)",
+          "Pdrop=0.2",
+          "Pdrop=0.3"
+        ],
+        "evaluation_units": [
+          "WMT 2014 English-to-German development set newstest2013"
+        ],
+        "protocol": "Same as Table 3 base ablation protocol; beam search, no checkpoint averaging."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 3 rows (D): BLEU 24.6/25.5/25.3/25.7; PPL 5.77/4.95/4.67/5.47",
+          "role": "outcome",
+          "pages": [
+            9
+          ]
+        },
+        {
+          "label": "Text discussion of rows (D): dropout is very helpful in avoiding overfitting",
+          "role": "supporting_view",
+          "pages": [
+            9
+          ]
+        }
+      ],
+      "setup_pages": [
+        8
+      ],
+      "visual_pages": [
+        9
+      ],
+      "source_questions": [
+        "Effect of dropout rate on overfitting and quality"
+      ],
+      "result_pages": [
+        9
+      ],
+      "experiment_id": "E005"
+    },
+    {
+      "question": "Sinusoidal vs learned positional embeddings",
+      "comparison": "Ablation row (E): replace sinusoidal positional encoding with learned positional embeddings; nearly identical results to base model.",
+      "evidence_ids": [
+        "p006_b007",
+        "p008_b020",
+        "p009_b000",
+        "p009_b009",
+        "p009_b010"
+      ],
+      "design": {
+        "anchor_id": "p006_b007",
+        "separate_comparison": "positional_encoding_type",
+        "varied_conditions": [
+          "sinusoidal positional encoding (base)",
+          "learned positional embeddings"
+        ],
+        "evaluation_units": [
+          "WMT 2014 English-to-German development set newstest2013"
+        ],
+        "protocol": "Same as Table 3 base ablation protocol; beam search, no checkpoint averaging."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 3 row (E): BLEU 25.7, PPL 4.92 (nearly identical to base 25.8/4.92)",
+          "role": "outcome",
+          "pages": [
+            9
+          ]
+        },
+        {
+          "label": "Text discussion of row (E): nearly identical results to base; sinusoidal chosen for extrapolation",
+          "role": "supporting_view",
+          "pages": [
+            6,
+            9
+          ]
+        }
+      ],
+      "setup_pages": [
+        6
+      ],
+      "visual_pages": [
+        9
+      ],
+      "source_questions": [
+        "Sinusoidal vs learned positional embeddings"
+      ],
+      "result_pages": [
+        6,
+        9
+      ],
+      "experiment_id": "E006"
+    },
+    {
+      "question": "Training speed / cost of base vs big Transformer on eight P100 GPUs",
+      "comparison": "Timing measurement: base model ~0.4 s/step, 100K steps (12 hours); big model 1.0 s/step, 300K steps (3.5 days) on one machine with 8 P100 GPUs.",
+      "evidence_ids": [
+        "p007_b008",
+        "p008_b010",
+        "p008_b011",
+        "p008_b015",
+        "p008_b016"
+      ],
+      "design": {
+        "anchor_id": "p007_b008",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "Transformer base",
+          "Transformer big"
+        ],
+        "evaluation_units": [
+          "WMT 2014 English-German and English-French training on 8 NVIDIA P100 GPUs"
+        ],
+        "protocol": "Adam optimizer, warmup_steps=4000, label smoothing εls=0.1; base 100K steps, big 300K steps; step time measured on one machine with 8 P100 GPUs."
+      },
+      "result_evidence": [
+        {
+          "label": "Base: 0.4 s/step, 100K steps, 12 hours; big: 1.0 s/step, 300K steps, 3.5 days",
+          "role": "outcome",
+          "pages": [
+            7
+          ]
+        },
+        {
+          "label": "Table 2 training cost FLOPs: base 3.3·10^18, big 2.3·10^19",
+          "role": "supporting_view",
+          "pages": [
+            8
+          ]
+        }
+      ],
+      "setup_pages": [
+        7
+      ],
+      "visual_pages": [
+        8
+      ],
+      "source_questions": [
+        "Training speed / cost of base vs big Transformer on eight P100 GPUs"
+      ],
+      "result_pages": [
+        7,
+        8
+      ],
+      "experiment_id": "E007"
+    },
+    {
+      "question": "Interpretability of attention heads",
+      "comparison": "Qualitative inspection: attention distributions from models; individual heads learn different tasks and exhibit syntactic/semantic behavior (appendix examples).",
+      "evidence_ids": [
+        "p007_b002"
+      ],
+      "design": {
+        "anchor_id": "p007_b002",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "trained Transformer models"
+        ],
+        "evaluation_units": [
+          "attention heads from trained models"
+        ],
+        "protocol": "Inspect attention distributions; present and discuss examples in the appendix."
+      },
+      "result_evidence": [
+        {
+          "label": "Individual attention heads learn different tasks; many exhibit syntactic and semantic structure",
+          "role": "outcome",
+          "pages": [
+            7
+          ]
+        }
+      ],
+      "setup_pages": [
+        7
+      ],
+      "visual_pages": [],
+      "source_questions": [
+        "Interpretability of attention heads"
+      ],
+      "result_pages": [
+        7
+      ],
+      "experiment_id": "E008"
+    },
+    {
+      "question": "Restricted self-attention for long sequences (proposed future direction)",
+      "comparison": "Theoretical/complexity comparison only: self-attention restricted to neighborhood size r increases path length to O(n/r); planned future work, not empirically run in this paper.",
+      "evidence_ids": [
+        "p006_b013",
+        "p007_b000",
+        "p006_b001"
+      ],
+      "design": {
+        "anchor_id": "p006_b013",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "full self-attention",
+          "restricted self-attention (neighborhood r)"
+        ],
+        "evaluation_units": [
+          "sequence length n, representation dimension d"
+        ],
+        "protocol": "Complexity analysis from Table 1; no empirical run reported."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 1 complexity: self-attention O(n²·d), O(1) sequential; restricted self-attention O(r·n·d), O(n/r) path length",
+          "role": "outcome",
+          "pages": [
+            6
+          ]
+        }
+      ],
+      "setup_pages": [
+        6
+      ],
+      "visual_pages": [
+        6
+      ],
+      "source_questions": [
+        "Restricted self-attention for long sequences (proposed future direction)"
+      ],
+      "result_pages": [
+        6
+      ],
+      "experiment_id": "E009"
+    },
+    {
+      "question": "Positional encoding extrapolation to longer sequences",
+      "comparison": "Design rationale (not a separate empirical run): sinusoidal chosen because it may allow extrapolation to longer sequence lengths than seen in training; row (E) shows learned embeddings give nearly identical results on dev set.",
+      "evidence_ids": [
+        "p006_b007"
+      ],
+      "design": {
+        "anchor_id": "p006_b007",
+        "separate_comparison": "",
+        "varied_conditions": [
+          "sinusoidal positional encoding",
+          "learned positional embeddings"
+        ],
+        "evaluation_units": [
+          "WMT 2014 English-to-German development set newstest2013"
+        ],
+        "protocol": "Same ablation protocol as Table 3 row (E)."
+      },
+      "result_evidence": [
+        {
+          "label": "Row (E): learned positional embeddings BLEU 25.7 vs sinusoidal base 25.8; nearly identical",
+          "role": "outcome",
+          "pages": [
+            9
+          ]
+        }
+      ],
+      "setup_pages": [
+        6
+      ],
+      "visual_pages": [
+        9
+      ],
+      "source_questions": [
+        "Positional encoding extrapolation to longer sequences"
+      ],
+      "result_pages": [
+        9
+      ],
+      "experiment_id": "E010"
+    }
+  ],
+  "limitations": [
+    "Table 3 rows (A)-(E) share Section 6.2 and Table 3; grouped as separate comparisons by distinct varied condition and rationale per the paper's own row-wise discussion. The restricted-attention and extrapolation items are theoretical/design rationale rather than separately run experiments. No separate appendix pages (beyond p007_b002 mention) are supplied in the text, so visual evidence for attention-head examples is not page-attested."
+  ],
+  "unattached_supporting_evidence": []
+}

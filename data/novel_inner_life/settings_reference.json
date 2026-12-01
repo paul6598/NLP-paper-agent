@@ -1,0 +1,533 @@
+{
+  "schema_version": "reported-settings-v1",
+  "paper_id": "novel_inner_life",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": true,
+  "scope": "PDF-explicit configurable settings and concrete protocol choices applied to the reference experiments. Measured outcomes, algebraic derivations, unspecified defaults and unrelated experiments are excluded.",
+  "pdf_sha256": "949f8e9901c1230da2fe39adbf7db735447ce4eddbe83efd7bc103b64eefe3f6",
+  "inventory_sha256": "d76346bf002531f2d4c9ef4187f220d661c6f6aea268de8e0e190b5e3d3d6946",
+  "reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "source_note": "The abandoned nearest-neighbor method and results such as corpus frequencies are out of scope. Footnote 8 uses inclusive end years 1869 and 1919 for the statistical test, distinct from the main-text plot descriptions.",
+  "settings": [
+    {
+      "id": "LIT-S001",
+      "name": "inner-life verb categories",
+      "value": "6",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E01",
+        "LIT-E02",
+        "LIT-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "Methods, operationalization and prevalence"
+        }
+      ]
+    },
+    {
+      "id": "LIT-S002",
+      "name": "verbs per category",
+      "value": "3",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E01",
+        "LIT-E02",
+        "LIT-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "Methods, operationalization and prevalence"
+        }
+      ]
+    },
+    {
+      "id": "LIT-S003",
+      "name": "lexicon construction",
+      "value": "language experts select high-frequency verbs within each category",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E01",
+        "LIT-E02",
+        "LIT-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "Methods, operationalization and prevalence"
+        }
+      ]
+    },
+    {
+      "id": "LIT-S004",
+      "name": "syntactic filtering",
+      "value": "none",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E01",
+        "LIT-E02",
+        "LIT-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "Methods, operationalization and prevalence"
+        }
+      ]
+    },
+    {
+      "id": "LIT-S005",
+      "name": "prevalence denominator",
+      "value": "all verb tokens per novel",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E01",
+        "LIT-E02",
+        "LIT-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "Methods, operationalization and prevalence"
+        }
+      ],
+      "aliases": [
+        "유병률 정의",
+        "정규화 기준"
+      ],
+      "equivalents": [
+        {
+          "value": "각 내면 생활 동사 인스턴스 수 / 해당 소설의 모든 동사 인스턴스 수",
+          "unit": ""
+        },
+        {
+          "value": "전체 동사 수 대비 내면 생활 동사 비율",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "LIT-S006",
+      "name": "prevalence analysis grouping",
+      "value": "all categories together and each category separately",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E01",
+        "LIT-E02",
+        "LIT-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "Methods, operationalization and prevalence"
+        }
+      ]
+    },
+    {
+      "id": "LIT-S007",
+      "name": "trend estimator",
+      "value": "second-order polynomial regression",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E01",
+        "LIT-E02",
+        "LIT-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "Methods, operationalization and prevalence"
+        }
+      ]
+    },
+    {
+      "id": "LIT-S008",
+      "name": "trend x-axis",
+      "value": "publication year",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E01",
+        "LIT-E02",
+        "LIT-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "Methods, operationalization and prevalence"
+        }
+      ]
+    },
+    {
+      "id": "LIT-S009",
+      "name": "corpus",
+      "value": "ELTeC level 2",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E01",
+        "LIT-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "Methods, ELTeC corpus"
+        }
+      ],
+      "aliases": [
+        "ELTeC 레벨"
+      ],
+      "equivalents": [
+        {
+          "value": "level 2 (XML, TEI 인코딩, POS 태깅)",
+          "unit": ""
+        },
+        {
+          "value": "level 2",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "LIT-S010",
+      "name": "number of language corpora",
+      "value": "10",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E01",
+        "LIT-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "Methods, ELTeC corpus"
+        }
+      ],
+      "aliases": [
+        "코퍼스 수"
+      ],
+      "equivalents": [
+        {
+          "value": "10",
+          "unit": "개"
+        }
+      ]
+    },
+    {
+      "id": "LIT-S011",
+      "name": "ELTeC publication period",
+      "value": "1840 to 1920",
+      "unit": "year",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E01",
+        "LIT-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "Methods, ELTeC corpus"
+        }
+      ],
+      "aliases": [
+        "연대 범위"
+      ]
+    },
+    {
+      "id": "LIT-S012",
+      "name": "boxplot interval",
+      "value": "10",
+      "unit": "year",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "Methods, three visualizations"
+        }
+      ]
+    },
+    {
+      "id": "LIT-S013",
+      "name": "early comparison period",
+      "value": "1840 to 1870",
+      "unit": "year",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "Methods, three visualizations"
+        }
+      ]
+    },
+    {
+      "id": "LIT-S014",
+      "name": "late comparison period",
+      "value": "1890 to 1920",
+      "unit": "year",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "Methods, three visualizations"
+        }
+      ]
+    },
+    {
+      "id": "LIT-S015",
+      "name": "significance threshold",
+      "value": "0.05",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "Methods, three visualizations"
+        }
+      ],
+      "aliases": [
+        "유의 임계치"
+      ],
+      "equivalents": [
+        {
+          "value": "p < 0.05",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "LIT-S016",
+      "name": "canonicity categories",
+      "value": "2",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Results, footnote 9"
+        }
+      ]
+    },
+    {
+      "id": "LIT-S017",
+      "name": "canonicity grouping variable",
+      "value": "reprint count",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Results, footnote 9"
+        }
+      ]
+    },
+    {
+      "id": "LIT-S018",
+      "name": "author gender categories",
+      "value": "3",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Results, footnote 9"
+        }
+      ]
+    },
+    {
+      "id": "LIT-S019",
+      "name": "expanded corpora",
+      "value": "French, German, Portuguese",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Results, larger German, French and Portuguese corpora"
+        }
+      ]
+    },
+    {
+      "id": "LIT-S020",
+      "name": "publication period",
+      "value": "1750 to 2000",
+      "unit": "year",
+      "applies_to": "French",
+      "experiment_ids": [
+        "LIT-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Figure 2 and footnote 10"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "Figure 2 and footnote 10"
+        }
+      ]
+    },
+    {
+      "id": "LIT-S021",
+      "name": "early comparison period",
+      "value": "1750 to 1799",
+      "unit": "year",
+      "applies_to": "French",
+      "experiment_ids": [
+        "LIT-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Figure 2 and footnote 10"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "Figure 2 and footnote 10"
+        }
+      ]
+    },
+    {
+      "id": "LIT-S022",
+      "name": "late comparison period",
+      "value": "1950 to 1999",
+      "unit": "year",
+      "applies_to": "French",
+      "experiment_ids": [
+        "LIT-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "Figure 2 and footnote 10"
+        },
+        {
+          "pdf_page": 7,
+          "locator": "Figure 2 and footnote 10"
+        }
+      ]
+    },
+    {
+      "id": "LIT-S023",
+      "name": "statistical test",
+      "value": "Mann-Whitney U-test",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "Footnote 8"
+        }
+      ],
+      "aliases": [
+        "통계 검정"
+      ],
+      "equivalents": [
+        {
+          "value": "Mann-Whitney U-test (SciPy 구현, 비모수적)",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "LIT-S024",
+      "name": "statistical test implementation",
+      "value": "SciPy",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "Footnote 8"
+        }
+      ]
+    },
+    {
+      "id": "LIT-S025",
+      "name": "early statistical test period",
+      "value": "1840 to 1869",
+      "unit": "year",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "Footnote 8, tests use half-open intervals"
+        }
+      ],
+      "aliases": [
+        "비교 구간: 이전기"
+      ]
+    },
+    {
+      "id": "LIT-S026",
+      "name": "late statistical test period",
+      "value": "1890 to 1919",
+      "unit": "year",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "LIT-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "Footnote 8, tests use half-open intervals"
+        }
+      ],
+      "aliases": [
+        "비교 구간: 후기"
+      ]
+    }
+  ]
+}

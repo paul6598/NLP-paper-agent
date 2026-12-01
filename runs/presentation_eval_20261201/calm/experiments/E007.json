@@ -1,0 +1,279 @@
+{
+  "experiment": {
+    "question": "Does CALM cluster semantically similar motion classes closer in latent space than ASE?",
+    "comparison": "CALM vs ASE latent-space class proximity",
+    "evidence_ids": [
+      "p012_b038",
+      "p014_b001",
+      "p014_b002",
+      "p014_b003",
+      "p014_b004"
+    ],
+    "design": {
+      "anchor_id": "p012_b038",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "CALM",
+        "ASE"
+      ],
+      "evaluation_units": [
+        "motion class pairs"
+      ],
+      "protocol": "Encode each reference motion with each method's encoder; compute average pairwise distance between motion groups; compare diagonal (within-class) distances and inspect t-SNE of CALM representation."
+    },
+    "result_evidence": [
+      {
+        "label": "Figure 9 distance between motion classes; Figure 10 CALM t-SNE",
+        "role": "outcome",
+        "pages": [
+          14,
+          15
+        ]
+      }
+    ],
+    "setup_pages": [
+      12,
+      14
+    ],
+    "visual_pages": [
+      15
+    ],
+    "source_questions": [
+      "Does CALM cluster semantically similar motion classes closer in latent space than ASE?"
+    ],
+    "result_pages": [
+      14,
+      15
+    ],
+    "experiment_id": "E007"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "CALM clusters motion groups closer in latent space than ASE, shown by lower diagonal (within-class) distances in Figure 9, indicating stronger semantic meaning where similar motions are clustered closely.",
+        "evidence_ids": [
+          "p014_b003",
+          "p014_b004",
+          "image:page_015"
+        ],
+        "interpretation": "Figure 9 heatmaps show CALM diagonal cells darker (lower distance/higher proximity) than ASE diagonal cells; ASE off-diagonal cells are comparably dark, indicating ASE does not preserve semantic relations between classes. Supports the claim qualitatively; no exact numeric distances or statistical test are reported.",
+        "result": "CALM within-class distances are lower (darker diagonal) than ASE; ASE does not maintain semantic relations between motion classes."
+      },
+      {
+        "claim": "CALM t-SNE (Figure 10) suggests sub-sequences from the same motion clip receive similar representations and reside in proximity.",
+        "evidence_ids": [
+          "p014_b005",
+          "image:page_015"
+        ],
+        "interpretation": "Authors caveat that t-SNE does not preserve global structure; the proximity observation is qualitative and limited to sub-sequences of the same clip, not cross-class semantic clustering.",
+        "result": "Qualitative proximity of same-clip sub-sequences in CALM t-SNE, with global-structure caveat."
+      }
+    ],
+    "conditions": "CALM vs ASE latent-space encoders applied to the same reference motion dataset; motion classes split into roughly 5 categories: Walking motions, Sword attacks, Shield attacks, Turning motions, Idle motions.",
+    "evidence_ids": [
+      "p012_b038",
+      "p014_b001",
+      "p014_b002",
+      "p014_b003",
+      "p014_b004",
+      "image:page_015"
+    ],
+    "experiment_id": "E007",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p014_b003",
+          "p014_b004",
+          "image:page_015"
+        ],
+        "interpretation": "No exact pairwise distance values, no statistical significance test, and no ASE t-SNE panel are reported; ASE conclusion is textual only.",
+        "observation": "Figure 9 provides heatmaps and colorbars but no cell-level numeric values; text states ASE does not maintain semantic relations without quoting distances."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p014_b005",
+          "image:page_015"
+        ],
+        "interpretation": "t-SNE does not preserve global structure, so Figure 10 cannot by itself establish cross-class semantic clustering; it only suggests same-clip sub-sequence proximity.",
+        "observation": "Figure 10 is CALM-only t-SNE with labeled subset of ~180 motions; authors explicitly note the global-structure limitation."
+      },
+      {
+        "category": "unknown",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "interpretation": "The sentence about ASE distances is cut off in the supplied text ('...between motion'), so the exact ASE finding wording is incomplete.",
+        "observation": "Text truncation at p014_b004 prevents full capture of the ASE semantic-relation statement."
+      }
+    ],
+    "key_results": "CALM shows lower within-class (diagonal) pairwise latent distances than ASE in Figure 9, consistent with CALM clustering semantically similar motion classes closer; ASE does not maintain semantic relations between motion classes. CALM t-SNE (Figure 10) qualitatively shows same-clip sub-sequences in proximity, but t-SNE does not preserve global structure and no ASE t-SNE is shown. Outcomes are qualitative; exact distances and significance are not reported.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p014_b003",
+          "image:page_015"
+        ],
+        "metric": "Average pairwise latent-space distance between motion groups (Figure 9 heatmap; darker = higher proximity / lower distance)",
+        "result": "CALM diagonal (within-class) cells are darker (lower distance) than ASE diagonal cells; ASE off-diagonal cells are comparably dark, indicating weak between-class separation. Exact values not reported."
+      },
+      {
+        "evidence_ids": [
+          "p014_b004",
+          "image:page_015"
+        ],
+        "metric": "ASE maintenance of semantic relations between motion classes",
+        "result": "ASE does not maintain semantic relations between motion classes (textual statement; exact distances not reported)."
+      },
+      {
+        "evidence_ids": [
+          "p014_b005",
+          "image:page_015"
+        ],
+        "metric": "CALM t-SNE proximity of sub-sequences from the same motion clip",
+        "result": "Sub-sequences from the same motion clip reside in proximity in CALM latent space (qualitative; t-SNE does not preserve global structure)."
+      }
+    ],
+    "metrics": [
+      "Average pairwise latent-space distance between motion groups (Figure 9)",
+      "Maintenance of semantic relations between motion classes in ASE encodings",
+      "t-SNE proximity of same-clip sub-sequences in CALM (Figure 10)"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        14
+      ],
+      "query": "recover truncated ASE sentence and any exact distance values near Figure 9",
+      "reason": "The ASE semantic-relation sentence at p014_b004 is cut off ('...between motion'), and Figure 9 cell values are not legible; reading page 14 fully may recover the exact ASE finding and any reported numbers.",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p014_b003"
+        ],
+        "name": "Reference motion dataset categories",
+        "unit": "",
+        "value": "Walking motions, Sword attacks, Shield attacks, Turning motions, Idle motions (roughly 5 categories)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p014_b002",
+          "p014_b003"
+        ],
+        "name": "Number of motions in reference dataset",
+        "unit": "",
+        "value": "approximately 180"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p014_b003"
+        ],
+        "name": "Encoding procedure",
+        "unit": "",
+        "value": "Encode each motion in the reference dataset using each method's respective encoder"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p014_b003"
+        ],
+        "name": "Distance metric",
+        "unit": "",
+        "value": "Average pairwise distance between motion groups"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p014_b003",
+          "image:page_015"
+        ],
+        "name": "Figure 9 color scale meaning",
+        "unit": "",
+        "value": "Darker colors represent higher pairwise-latent-space proximity (lower distance) between the two motion classes"
+      },
+      {
+        "applies_to": "CALM",
+        "evidence_ids": [
+          "image:page_015"
+        ],
+        "name": "CALM colorbar range",
+        "unit": "",
+        "value": "1.00 to 1.25"
+      },
+      {
+        "applies_to": "ASE",
+        "evidence_ids": [
+          "image:page_015"
+        ],
+        "name": "ASE colorbar range",
+        "unit": "",
+        "value": "1.15 to 1.40"
+      },
+      {
+        "applies_to": "CALM",
+        "evidence_ids": [
+          "p014_b004",
+          "image:page_015"
+        ],
+        "name": "t-SNE method",
+        "unit": "",
+        "value": "t-SNE [Van der Maaten and Hinton 2008]"
+      },
+      {
+        "applies_to": "CALM",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "t-SNE labeling scope",
+        "unit": "",
+        "value": "Only a subset of motions labeled for clarity"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p014_b003"
+        ],
+        "name": "Comparison basis",
+        "unit": "",
+        "value": "Diagonal (within-class) distances in Figure 9"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p014_b003"
+        ],
+        "name": "Interpretation of lower diagonal distance",
+        "unit": "",
+        "value": "Stronger semantic meaning – similar motions clustered closely within latent space"
+      }
+    ],
+    "summary": "CALM clusters semantically similar motion classes closer in latent space than ASE: Figure 9 shows lower within-class (diagonal) pairwise distances for CALM than ASE, while ASE does not maintain semantic relations between motion classes. CALM t-SNE (Figure 10) qualitatively shows same-clip sub-sequence proximity, but t-SNE does not preserve global structure and no ASE t-SNE or exact distance values/significance tests are reported.",
+    "unresolved": [
+      "Exact ASE sentence after 'between motion' is truncated in supplied text (p014_b004).",
+      "Exact pairwise distance values for CALM and ASE cells are not reported; only heatmap colors/colorbars are visible.",
+      "No statistical significance test or confidence intervals for the distance comparison are reported.",
+      "No ASE t-SNE panel is provided for comparison with CALM Figure 10."
+    ]
+  },
+  "text_coverage_pages": [
+    12,
+    14,
+    15
+  ],
+  "image_ids": [
+    "image:page_015"
+  ],
+  "tool_history": []
+}

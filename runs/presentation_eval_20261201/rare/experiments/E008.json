@@ -1,0 +1,488 @@
+{
+  "experiment": {
+    "question": "What are the reference scores (random and expert) used for normalized AUC normalization?",
+    "comparison": "Reference score specification (not an empirical run; static reference values)",
+    "evidence_ids": [
+      "p022_b008",
+      "p024_b003"
+    ],
+    "design": {
+      "anchor_id": "p022_b008",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "CliffWalking",
+        "Bridge",
+        "ZigZag",
+        "RCliffWalking",
+        "RBridge",
+        "RZigZag",
+        "MountainCar",
+        "PointMaze",
+        "Goal",
+        "Button",
+        "Pendulum",
+        "HalfCheetah"
+      ],
+      "evaluation_units": [
+        "fixed reference scores per environment"
+      ],
+      "protocol": "Specify floor/random and expert reference scores per environment (Table 15); expert is a reference, not an upper bound; HalfCheetah expert is final score of a Brax PPO reference."
+    },
+    "result_evidence": [
+      {
+        "label": "Table 15 reference scores of normalized AUC",
+        "role": "outcome",
+        "pages": [
+          24
+        ]
+      }
+    ],
+    "setup_pages": [
+      22,
+      24
+    ],
+    "visual_pages": [
+      24
+    ],
+    "source_questions": [
+      "What are the reference scores (random and expert) used for normalized AUC normalization?"
+    ],
+    "result_pages": [
+      24
+    ],
+    "experiment_id": "E008"
+  },
+  "status": "finished",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "Table 15 provides fixed reference scores (floor/random and expert) for normalized AUC normalization across all environments.",
+        "evidence_ids": [
+          "p024_b003",
+          "p024_b004",
+          "p024_b005",
+          "p024_b006",
+          "p024_b007"
+        ],
+        "interpretation": "The table explicitly lists Floor/Random and Expert values for each environment, with randomized grid environments showing expert ranges over start–goal cases.",
+        "result": "Reference scores are: CliffWalking Floor −100 / Expert −13; Bridge Floor −100 / Expert −17; ZigZag Floor −100 / Expert −19; RCliffWalking Floor −100 / Expert [−15, −11]; RBridge Floor −100 / Expert [−18, −9]; RZigZag Floor −100 / Expert [−20, −10]; MountainCar Random −1.7 / Expert 99; PointMaze Random 17 / Expert 400; Goal Random −6 / Expert 100; Button Random −12 / Expert 50; Pendulum Random −1400 / Expert −173; HalfCheetah Random −65.5 / Expert 4936."
+      },
+      {
+        "claim": "The expert score is a reference, not an upper bound, so normalized scores can exceed 1.",
+        "evidence_ids": [
+          "p022_b014",
+          "p024_b003"
+        ],
+        "interpretation": "Page 22 states the expert is a reference, not an upper bound; page 24 repeats that the HalfCheetah expert is not an upper bound.",
+        "result": "Normalized AUC can exceed 1 when the agent outperforms the expert reference."
+      },
+      {
+        "claim": "HalfCheetah expert is the final score of a Brax PPO reference.",
+        "evidence_ids": [
+          "p024_b003"
+        ],
+        "interpretation": "Table 15 caption states this explicitly.",
+        "result": "HalfCheetah expert = 4936."
+      }
+    ],
+    "conditions": "CliffWalking, Bridge, ZigZag, RCliffWalking, RBridge, RZigZag, MountainCar, PointMaze, Goal, Button, Pendulum, HalfCheetah",
+    "evidence_ids": [
+      "p022_b008",
+      "p022_b009",
+      "p022_b010",
+      "p022_b011",
+      "p022_b012",
+      "p022_b013",
+      "p022_b014",
+      "p022_b015",
+      "p022_b016",
+      "p022_b017",
+      "p022_b018",
+      "p022_b019",
+      "p022_b020",
+      "p022_b021",
+      "p022_b022",
+      "p022_b023",
+      "p022_b024",
+      "p022_b025",
+      "p022_b026",
+      "p022_b027",
+      "p024_b003",
+      "p024_b004",
+      "p024_b005",
+      "p024_b006",
+      "p024_b007"
+    ],
+    "experiment_id": "E008",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p024_b004",
+          "p024_b005"
+        ],
+        "interpretation": "Grid environments use \"Floor\" rather than \"Random\" as the lower reference; all grid floors are −100. Randomized grid environments report expert as a range over start–goal cases rather than a single value.",
+        "observation": "CliffWalking/Bridge/ZigZag/RCliffWalking/RBridge/RZigZag all have Floor −100; expert values are −13, −17, −19, [−15, −11], [−18, −9], [−20, −10] respectively."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p022_b015",
+          "p022_b016",
+          "p022_b017",
+          "p022_b018",
+          "p022_b019"
+        ],
+        "interpretation": "On grid environments, normalization is case-specific: clip((R_c(t)+100)/(R*_c+100), 0, 1), where R*_c is the optimal return of the case. This differs from the global floor/expert formula used elsewhere.",
+        "observation": "Grid case-level normalization uses optimal return per start–goal case, not the table's single floor/expert pair directly."
+      }
+    ],
+    "key_results": "Table 15 specifies fixed lower and expert references for normalized AUC: grid environments use Floor −100 with expert optimal returns (−13, −17, −19 for deterministic; ranges [−15, −11], [−18, −9], [−20, −10] for randomized); continuous environments use Random (−1.7, 17, −6, −12, −1400, −65.5) and Expert (99, 400, 100, 50, −173, 4936) for MountainCar, PointMaze, Goal, Button, Pendulum, HalfCheetah respectively. The expert is a reference, not an upper bound, so normalized scores can exceed 1.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p024_b004",
+          "p024_b005"
+        ],
+        "metric": "Floor score",
+        "result": "−100 for all six grid environments (CliffWalking, Bridge, ZigZag, RCliffWalking, RBridge, RZigZag)."
+      },
+      {
+        "evidence_ids": [
+          "p024_b004",
+          "p024_b005"
+        ],
+        "metric": "Expert score",
+        "result": "CliffWalking −13; Bridge −17; ZigZag −19; RCliffWalking [−15, −11]; RBridge [−18, −9]; RZigZag [−20, −10]."
+      },
+      {
+        "evidence_ids": [
+          "p024_b006",
+          "p024_b007"
+        ],
+        "metric": "Random score",
+        "result": "MountainCar −1.7; PointMaze 17; Goal −6; Button −12; Pendulum −1400; HalfCheetah −65.5."
+      },
+      {
+        "evidence_ids": [
+          "p024_b006",
+          "p024_b007"
+        ],
+        "metric": "Expert score",
+        "result": "MountainCar 99; PointMaze 400; Goal 100; Button 50; Pendulum −173; HalfCheetah 4936."
+      }
+    ],
+    "metrics": [
+      "Floor/Random reference score",
+      "Expert reference score"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        24
+      ],
+      "query": "Table 15 reference scores",
+      "reason": "The full Table 15 image is already supplied and legible; no further tool call is needed. Finish directly.",
+      "tool": "finish"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p022_b010",
+          "p022_b011",
+          "p022_b012",
+          "p022_b013",
+          "p022_b014"
+        ],
+        "name": "Normalized score formula",
+        "unit": "",
+        "value": "scorenorm(t) = max(score_agent(t), score_random) − score_random / score_expert − score_random"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p022_b014"
+        ],
+        "name": "Expert score interpretation",
+        "unit": "",
+        "value": "Reference, not an upper bound; normalized score can exceed 1"
+      },
+      {
+        "applies_to": "CliffWalking, Bridge, ZigZag, RCliffWalking, RBridge, RZigZag",
+        "evidence_ids": [
+          "p024_b004",
+          "p024_b005"
+        ],
+        "name": "Floor score",
+        "unit": "",
+        "value": "−100"
+      },
+      {
+        "applies_to": "CliffWalking",
+        "evidence_ids": [
+          "p024_b004",
+          "p024_b005"
+        ],
+        "name": "Expert score",
+        "unit": "",
+        "value": "−13"
+      },
+      {
+        "applies_to": "Bridge",
+        "evidence_ids": [
+          "p024_b004",
+          "p024_b005"
+        ],
+        "name": "Expert score",
+        "unit": "",
+        "value": "−17"
+      },
+      {
+        "applies_to": "ZigZag",
+        "evidence_ids": [
+          "p024_b004",
+          "p024_b005"
+        ],
+        "name": "Expert score",
+        "unit": "",
+        "value": "−19"
+      },
+      {
+        "applies_to": "RCliffWalking",
+        "evidence_ids": [
+          "p024_b004",
+          "p024_b005"
+        ],
+        "name": "Expert score",
+        "unit": "",
+        "value": "[−15, −11]"
+      },
+      {
+        "applies_to": "RBridge",
+        "evidence_ids": [
+          "p024_b004",
+          "p024_b005"
+        ],
+        "name": "Expert score",
+        "unit": "",
+        "value": "[−18, −9]"
+      },
+      {
+        "applies_to": "RZigZag",
+        "evidence_ids": [
+          "p024_b004",
+          "p024_b005"
+        ],
+        "name": "Expert score",
+        "unit": "",
+        "value": "[−20, −10]"
+      },
+      {
+        "applies_to": "MountainCar",
+        "evidence_ids": [
+          "p024_b006",
+          "p024_b007"
+        ],
+        "name": "Random score",
+        "unit": "",
+        "value": "−1.7"
+      },
+      {
+        "applies_to": "MountainCar",
+        "evidence_ids": [
+          "p024_b006",
+          "p024_b007"
+        ],
+        "name": "Expert score",
+        "unit": "",
+        "value": "99"
+      },
+      {
+        "applies_to": "PointMaze",
+        "evidence_ids": [
+          "p024_b006",
+          "p024_b007"
+        ],
+        "name": "Random score",
+        "unit": "",
+        "value": "17"
+      },
+      {
+        "applies_to": "PointMaze",
+        "evidence_ids": [
+          "p024_b006",
+          "p024_b007"
+        ],
+        "name": "Expert score",
+        "unit": "",
+        "value": "400"
+      },
+      {
+        "applies_to": "Goal",
+        "evidence_ids": [
+          "p024_b006",
+          "p024_b007"
+        ],
+        "name": "Random score",
+        "unit": "",
+        "value": "−6"
+      },
+      {
+        "applies_to": "Goal",
+        "evidence_ids": [
+          "p024_b006",
+          "p024_b007"
+        ],
+        "name": "Expert score",
+        "unit": "",
+        "value": "100"
+      },
+      {
+        "applies_to": "Button",
+        "evidence_ids": [
+          "p024_b006",
+          "p024_b007"
+        ],
+        "name": "Random score",
+        "unit": "",
+        "value": "−12"
+      },
+      {
+        "applies_to": "Button",
+        "evidence_ids": [
+          "p024_b006",
+          "p024_b007"
+        ],
+        "name": "Expert score",
+        "unit": "",
+        "value": "50"
+      },
+      {
+        "applies_to": "Pendulum",
+        "evidence_ids": [
+          "p024_b006",
+          "p024_b007"
+        ],
+        "name": "Random score",
+        "unit": "",
+        "value": "−1400"
+      },
+      {
+        "applies_to": "Pendulum",
+        "evidence_ids": [
+          "p024_b006",
+          "p024_b007"
+        ],
+        "name": "Expert score",
+        "unit": "",
+        "value": "−173"
+      },
+      {
+        "applies_to": "HalfCheetah",
+        "evidence_ids": [
+          "p024_b006",
+          "p024_b007"
+        ],
+        "name": "Random score",
+        "unit": "",
+        "value": "−65.5"
+      },
+      {
+        "applies_to": "HalfCheetah",
+        "evidence_ids": [
+          "p024_b006",
+          "p024_b007"
+        ],
+        "name": "Expert score",
+        "unit": "",
+        "value": "4936"
+      },
+      {
+        "applies_to": "HalfCheetah",
+        "evidence_ids": [
+          "p024_b003"
+        ],
+        "name": "Expert score source",
+        "unit": "",
+        "value": "Final score of a Brax PPO reference"
+      },
+      {
+        "applies_to": "CliffWalking, Bridge, ZigZag, RCliffWalking, RBridge, RZigZag",
+        "evidence_ids": [
+          "p022_b015",
+          "p022_b016",
+          "p022_b017",
+          "p022_b018",
+          "p022_b019"
+        ],
+        "name": "Grid case-level normalization",
+        "unit": "",
+        "value": "clip((R_c(t) + 100) / (R*_c + 100), 0, 1)"
+      },
+      {
+        "applies_to": "RCliffWalking, RBridge, RZigZag",
+        "evidence_ids": [
+          "p022_b019"
+        ],
+        "name": "Non-stationary grid score",
+        "unit": "",
+        "value": "1 − length / limit"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p022_b020",
+          "p022_b021",
+          "p022_b022",
+          "p022_b023",
+          "p022_b024",
+          "p022_b025",
+          "p022_b026",
+          "p022_b027"
+        ],
+        "name": "AUCnorm integration",
+        "unit": "",
+        "value": "Trapezoidal rule over evaluation checkpoints t1 < ... < tK, normalized by (tK − t1)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p022_b020"
+        ],
+        "name": "Evaluation schedule",
+        "unit": "",
+        "value": "Every 1% of training on grid environments and on every start–goal pair of randomized versions; without exploration"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p022_b026"
+        ],
+        "name": "Checkpoint start",
+        "unit": "",
+        "value": "After warm-up (except non-stationary grid environments: steps 20k–40k starting at first change)"
+      }
+    ],
+    "summary": "Table 15 lists fixed reference scores for normalized AUC: Floor −100 for all six grid environments; expert optimal returns −13, −17, −19 (deterministic) and ranges [−15, −11], [−18, −9], [−20, −10] (randomized). Continuous environments use Random (−1.7, 17, −6, −12, −1400, −65.5) and Expert (99, 400, 100, 50, −173, 4936) for MountainCar, PointMaze, Goal, Button, Pendulum, HalfCheetah. Expert is a reference, not an upper bound.",
+    "unresolved": []
+  },
+  "text_coverage_pages": [
+    22,
+    24
+  ],
+  "image_ids": [
+    "image:page_024"
+  ],
+  "tool_history": [
+    {
+      "step": "E008_step_0",
+      "excluded_unsourced_findings": 1
+    }
+  ]
+}

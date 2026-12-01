@@ -1,0 +1,59 @@
+{
+  "schema_version": "inventory-alignment-v1",
+  "paper_id": "attention",
+  "review_status": "assistant_draft",
+  "reviewer": "assistant",
+  "human_reviewer": null,
+  "reference_sha256": "ccef30b726a17831107f965d17a81037083c8a7e1da5d57dd00256b9c76f55bd",
+  "prediction_sha256": "424726c262025b150df1b97deb8a8d38845d2c31b6064db8f195a6f58f6b0653",
+  "pdf_sha256": "d87d482d5ae7960e2e43d7dd6d21377e60e73e8fce1bf2a01aff7aca8a08c537",
+  "reference_path": "data/attention/inventory_reference.json",
+  "prediction_path": "runs/presentation_eval_20261201/attention/inventory.json",
+  "scope_note": "The revised PDF-only output is matched one-to-one against the fixed development reference; distinguish experiments by intervention and procedure.",
+  "decisions": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "ATTN-E01",
+      "reason": "Table 2 translation benchmark, matching both language tests and the estimated cost."
+    },
+    {
+      "prediction_id": "E002",
+      "gold_id": "ATTN-E02",
+      "reason": "Table 3 combined candidate mentions the specific number of heads/width comparison first; credit one design only."
+    },
+    {
+      "prediction_id": "E003",
+      "gold_id": null,
+      "reason": "Training times belong to the training runs underlying the model comparison; no separate controlled timing run."
+    },
+    {
+      "prediction_id": "E004",
+      "gold_id": "ATTN-E06",
+      "reason": "Table 3(E), switches the positional encoding alone."
+    },
+    {
+      "prediction_id": "E005",
+      "gold_id": null,
+      "reason": "Table 1 is a theoretical complexity analysis."
+    },
+    {
+      "prediction_id": "E006",
+      "gold_id": null,
+      "reason": "No independently run experiment is described for the cited visualizations."
+    }
+  ],
+  "missed_gold": [
+    {
+      "gold_id": "ATTN-E03",
+      "reason": "Projection size is only bundled in E002, without a standalone fixed-head comparison."
+    },
+    {
+      "gold_id": "ATTN-E04",
+      "reason": "Model size variations were bundled in E002."
+    },
+    {
+      "gold_id": "ATTN-E05",
+      "reason": "Regularization variants were bundled in E002."
+    }
+  ]
+}

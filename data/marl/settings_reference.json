@@ -1,0 +1,794 @@
+{
+  "schema_version": "reported-settings-v1",
+  "paper_id": "marl",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": true,
+  "scope": "PDF-explicit configurable settings and concrete protocol choices applied to the reference experiments. Measured outcomes, algebraic derivations, unspecified defaults and unrelated experiments are excluded.",
+  "pdf_sha256": "1c7d54af463f6a877a7acd95435f357dd9e7945a3d19f950e6fd44da3d542096",
+  "inventory_sha256": "5f82ced9ef268ed8f9366e61608ed04a22b7e9e1b52b7dd58d1d30bed28f62c4",
+  "reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "source_note": "The paper calls per-worker samples 3,000 but appendix rollout length 3,001; these are separately labeled. Counterattack has its own rollout and worker choices.",
+  "settings": [
+    {
+      "id": "MARL-S001",
+      "name": "network",
+      "value": "MLP",
+      "unit": "",
+      "applies_to": "actor network",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E04",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix table 1, actor"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S002",
+      "name": "hidden layer dimensions",
+      "value": "[256,128,64]",
+      "unit": "",
+      "applies_to": "actor network",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E04",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix table 1, actor"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S003",
+      "name": "activation",
+      "value": "ReLU",
+      "unit": "",
+      "applies_to": "actor network",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E04",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix table 1, actor"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S004",
+      "name": "optimizer",
+      "value": "Adam",
+      "unit": "",
+      "applies_to": "actor network",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E04",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix table 1, actor"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S005",
+      "name": "learning rate",
+      "value": "5e-4",
+      "unit": "",
+      "applies_to": "actor network",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E04",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix table 1, actor"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S006",
+      "name": "network",
+      "value": "MLP",
+      "unit": "",
+      "applies_to": "critic network",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E04",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix table 1, critic"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S007",
+      "name": "hidden layer dimensions",
+      "value": "[256,128,64]",
+      "unit": "",
+      "applies_to": "critic network",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E04",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix table 1, critic"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S008",
+      "name": "activation",
+      "value": "ReLU",
+      "unit": "",
+      "applies_to": "critic network",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E04",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix table 1, critic"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S009",
+      "name": "optimizer",
+      "value": "Adam",
+      "unit": "",
+      "applies_to": "critic network",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E04",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix table 1, critic"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S010",
+      "name": "learning rate",
+      "value": "5e-4",
+      "unit": "",
+      "applies_to": "critic network",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E04",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix table 1, critic"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S011",
+      "name": "batch size",
+      "value": "32",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E04",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix table 1, RL parameters"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S012",
+      "name": "discount factor",
+      "value": "0.995",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E04",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix table 1, RL parameters"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S013",
+      "name": "PPO epochs",
+      "value": "10",
+      "unit": "epoch",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E04",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix table 1, RL parameters"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S014",
+      "name": "GAE lambda",
+      "value": "0.95",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E04",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix table 1, RL parameters"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S015",
+      "name": "PPO clip",
+      "value": "0.2",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E04",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix table 1, RL parameters"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S016",
+      "name": "controlled players",
+      "value": "11",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§5.1 11v11 protocol"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S017",
+      "name": "opponent control",
+      "value": "built-in script",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§5.1 11v11 protocol"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S018",
+      "name": "action space size",
+      "value": "19",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§5.1 11v11 protocol"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S019",
+      "name": "observation access",
+      "value": "shared global state",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§5.1 11v11 protocol"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S020",
+      "name": "episode length limit",
+      "value": "3000",
+      "unit": "step",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§5.1 11v11 protocol"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S021",
+      "name": "environment reward",
+      "value": "on scoring a goal only",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§5.1 11v11 protocol"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S022",
+      "name": "number of workers",
+      "value": "32",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§5.1 11v11 protocol"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S023",
+      "name": "training epochs",
+      "value": "300",
+      "unit": "epoch",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§5.1 11v11 protocol"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S024",
+      "name": "steps sampled per worker per epoch",
+      "value": "3000",
+      "unit": "step",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§5.1 11v11 protocol"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S025",
+      "name": "rollout length",
+      "value": "3001",
+      "unit": "step",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix table 1, rollout length"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S026",
+      "name": "skill reselection interval",
+      "value": "50",
+      "unit": "epoch",
+      "applies_to": "V-GEPF",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§5.1 V-GEPF"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S027",
+      "name": "image encoder",
+      "value": "CLIP-RN50",
+      "unit": "",
+      "applies_to": "V-GEPF",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§5.1 V-GEPF"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S028",
+      "name": "vision-language model",
+      "value": "MiniCPM-Llama3-V2",
+      "unit": "",
+      "applies_to": "V-GEPF",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E03",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§5.1 V-GEPF"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S029",
+      "name": "reward coefficient",
+      "value": "0.5",
+      "unit": "",
+      "applies_to": "V-GEPF",
+      "experiment_ids": [
+        "MARL-E01",
+        "MARL-E02",
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix table 1"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S030",
+      "name": "reward coefficient",
+      "value": "0.02",
+      "unit": "",
+      "applies_to": "MAPPO-xT",
+      "experiment_ids": [
+        "MARL-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Appendix table 1"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S031",
+      "name": "reward coefficient",
+      "value": "[1,0.5,0.1]",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Analysis on coefficient ρ"
+        }
+      ],
+      "aliases": [
+        "ρ",
+        "rho"
+      ],
+      "unordered": true
+    },
+    {
+      "id": "MARL-S032",
+      "name": "goal reward",
+      "value": "1",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Analysis on coefficient ρ"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S033",
+      "name": "scenario difficulty",
+      "value": "hard",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "Analysis on coefficient ρ"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S034",
+      "name": "number of workers",
+      "value": "80",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 18,
+          "locator": "Appendix counterattack experiment"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S035",
+      "name": "rollout length",
+      "value": "400",
+      "unit": "step",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 18,
+          "locator": "Appendix counterattack experiment"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S036",
+      "name": "training epochs",
+      "value": "200",
+      "unit": "epoch",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 18,
+          "locator": "Appendix counterattack experiment"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S037",
+      "name": "reward coefficient",
+      "value": "1",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 18,
+          "locator": "Appendix counterattack experiment"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S038",
+      "name": "seed assignment",
+      "value": "same random seed for all curves",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 18,
+          "locator": "Appendix counterattack experiment"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S039",
+      "name": "controlled players",
+      "value": "4",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 18,
+          "locator": "Appendix counterattack experiment"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S040",
+      "name": "normalization statistics",
+      "value": "mean and standard deviation",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.3 potential analysis"
+        }
+      ]
+    },
+    {
+      "id": "MARL-S041",
+      "name": "normalization reference",
+      "value": "first epoch of each selected skill segment",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "MARL-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§5.3 potential analysis"
+        }
+      ]
+    }
+  ]
+}

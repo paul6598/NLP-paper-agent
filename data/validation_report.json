@@ -5,193 +5,224 @@
     {
       "paper_id": "adapt",
       "experiments": 9,
-      "checks": 29,
-      "criteria": 40,
+      "checks": 37,
+      "criteria": 37,
       "kinds": {
-        "analysis": 9,
-        "settings": 11,
+        "analysis": 14,
+        "settings": 14,
         "claim_link": 9
       },
       "source_bound": true,
       "coverage_complete": true,
       "annotation_status": "assistant_draft",
-      "revised_criteria": 34
+      "revised_criteria": 37
+    },
+    {
+      "paper_id": "attention",
+      "experiments": 6,
+      "checks": 25,
+      "criteria": 25,
+      "kinds": {
+        "analysis": 10,
+        "claim_link": 6,
+        "settings": 9
+      },
+      "source_bound": true,
+      "coverage_complete": true,
+      "annotation_status": "assistant_draft",
+      "revised_criteria": 16,
+      "reported_settings": 127,
+      "reported_setting_uses": 236
     },
     {
       "paper_id": "audio",
-      "experiments": 2,
-      "checks": 11,
-      "criteria": 20,
-      "kinds": {
-        "analysis": 5,
-        "settings": 4,
-        "claim_link": 2
-      },
-      "source_bound": true,
-      "coverage_complete": true,
-      "annotation_status": "assistant_draft",
-      "revised_criteria": 12
-    },
-    {
-      "paper_id": "callback_audit",
-      "experiments": 4,
+      "experiments": 3,
       "checks": 15,
       "criteria": 15,
       "kinds": {
-        "analysis": 5,
-        "settings": 5,
-        "claim_link": 5
+        "analysis": 9,
+        "settings": 3,
+        "claim_link": 3
       },
       "source_bound": true,
       "coverage_complete": true,
       "annotation_status": "assistant_draft",
-      "revised_criteria": 16
+      "revised_criteria": 12,
+      "reported_settings": 52,
+      "reported_setting_uses": 95
+    },
+    {
+      "paper_id": "callback_audit",
+      "experiments": 6,
+      "checks": 22,
+      "criteria": 22,
+      "kinds": {
+        "analysis": 8,
+        "settings": 8,
+        "claim_link": 6
+      },
+      "source_bound": true,
+      "coverage_complete": true,
+      "annotation_status": "assistant_draft",
+      "revised_criteria": 14,
+      "reported_settings": 52,
+      "reported_setting_uses": 115
     },
     {
       "paper_id": "calm",
-      "experiments": 8,
-      "checks": 26,
-      "criteria": 52,
+      "experiments": 13,
+      "checks": 48,
+      "criteria": 48,
       "kinds": {
-        "analysis": 8,
-        "settings": 10,
-        "claim_link": 8
+        "analysis": 15,
+        "settings": 20,
+        "claim_link": 13
       },
       "source_bound": true,
       "coverage_complete": true,
       "annotation_status": "assistant_draft",
-      "revised_criteria": 39
+      "revised_criteria": 28,
+      "reported_settings": 86,
+      "reported_setting_uses": 311
     },
     {
       "paper_id": "epv",
       "experiments": 11,
-      "checks": 35,
+      "checks": 45,
       "criteria": 45,
       "kinds": {
-        "analysis": 11,
-        "settings": 13,
+        "analysis": 20,
+        "settings": 14,
         "claim_link": 11
       },
       "source_bound": true,
       "coverage_complete": true,
       "annotation_status": "assistant_draft",
-      "revised_criteria": 38
+      "revised_criteria": 45
     },
     {
       "paper_id": "hlas",
       "experiments": 3,
-      "checks": 13,
-      "criteria": 30,
+      "checks": 20,
+      "criteria": 20,
+      "kinds": {
+        "analysis": 9,
+        "settings": 6,
+        "claim_link": 5
+      },
+      "source_bound": true,
+      "coverage_complete": true,
+      "annotation_status": "assistant_draft",
+      "revised_criteria": 14,
+      "reported_settings": 105,
+      "reported_setting_uses": 176
+    },
+    {
+      "paper_id": "intern",
+      "experiments": 22,
+      "checks": 77,
+      "criteria": 77,
+      "kinds": {
+        "analysis": 33,
+        "settings": 22,
+        "claim_link": 22
+      },
+      "source_bound": true,
+      "coverage_complete": true,
+      "annotation_status": "assistant_draft",
+      "revised_criteria": 77
+    },
+    {
+      "paper_id": "marl",
+      "experiments": 5,
+      "checks": 19,
+      "criteria": 19,
       "kinds": {
         "analysis": 5,
+        "settings": 9,
+        "claim_link": 5
+      },
+      "source_bound": true,
+      "coverage_complete": true,
+      "annotation_status": "assistant_draft",
+      "revised_criteria": 10,
+      "reported_settings": 41,
+      "reported_setting_uses": 142
+    },
+    {
+      "paper_id": "novel_inner_life",
+      "experiments": 3,
+      "checks": 11,
+      "criteria": 11,
+      "kinds": {
+        "analysis": 3,
         "settings": 5,
         "claim_link": 3
       },
       "source_bound": true,
       "coverage_complete": true,
       "annotation_status": "assistant_draft",
-      "revised_criteria": 21
-    },
-    {
-      "paper_id": "intern",
-      "experiments": 22,
-      "checks": 69,
-      "criteria": 82,
-      "kinds": {
-        "analysis": 23,
-        "settings": 24,
-        "claim_link": 22
-      },
-      "source_bound": true,
-      "coverage_complete": true,
-      "annotation_status": "assistant_draft",
-      "revised_criteria": 70
-    },
-    {
-      "paper_id": "marl",
-      "experiments": 4,
-      "checks": 14,
-      "criteria": 25,
-      "kinds": {
-        "analysis": 4,
-        "settings": 6,
-        "claim_link": 4
-      },
-      "source_bound": true,
-      "coverage_complete": true,
-      "annotation_status": "assistant_draft",
-      "revised_criteria": 18
-    },
-    {
-      "paper_id": "novel_inner_life",
-      "experiments": 3,
-      "checks": 10,
-      "criteria": 10,
-      "kinds": {
-        "analysis": 3,
-        "settings": 4,
-        "claim_link": 3
-      },
-      "source_bound": true,
-      "coverage_complete": true,
-      "annotation_status": "assistant_draft",
-      "revised_criteria": 10
+      "revised_criteria": 6,
+      "reported_settings": 26,
+      "reported_setting_uses": 45
     },
     {
       "paper_id": "pixels",
       "experiments": 5,
-      "checks": 17,
-      "criteria": 28,
+      "checks": 22,
+      "criteria": 22,
       "kinds": {
-        "analysis": 5,
-        "settings": 7,
-        "claim_link": 5
+        "analysis": 11,
+        "claim_link": 5,
+        "settings": 6
       },
       "source_bound": true,
       "coverage_complete": true,
       "annotation_status": "assistant_draft",
-      "revised_criteria": 19
+      "revised_criteria": 16,
+      "reported_settings": 103,
+      "reported_setting_uses": 206
     },
     {
-      "paper_id": "soccerclip",
+      "paper_id": "rare",
       "experiments": 6,
-      "checks": 19,
-      "criteria": 25,
+      "checks": 24,
+      "criteria": 24,
       "kinds": {
-        "analysis": 6,
-        "settings": 7,
-        "claim_link": 6
+        "analysis": 11,
+        "claim_link": 6,
+        "settings": 7
       },
-      "source_bound": false,
+      "source_bound": true,
       "coverage_complete": true,
       "annotation_status": "assistant_draft",
-      "revised_criteria": 21
+      "revised_criteria": 17,
+      "reported_settings": 212,
+      "reported_setting_uses": 308
     },
     {
       "paper_id": "unisoccer",
-      "experiments": 5,
-      "checks": 17,
-      "criteria": 25,
+      "experiments": 7,
+      "checks": 27,
+      "criteria": 27,
       "kinds": {
-        "analysis": 5,
-        "settings": 7,
-        "claim_link": 5
+        "analysis": 9,
+        "settings": 11,
+        "claim_link": 7
       },
       "source_bound": true,
       "coverage_complete": true,
       "annotation_status": "assistant_draft",
-      "revised_criteria": 21
+      "revised_criteria": 27
     }
   ],
   "totals": {
-    "papers": 12,
-    "experiments": 82,
-    "checks": 275,
-    "criteria": 397,
+    "papers": 13,
+    "experiments": 99,
+    "checks": 392,
+    "criteria": 392,
     "revised_criteria": 319
   },
-  "warnings": [
-    "soccerclip: local PDF/SHA binding incomplete; scoring blocked"
-  ],
+  "warnings": [],
   "errors": []
 }

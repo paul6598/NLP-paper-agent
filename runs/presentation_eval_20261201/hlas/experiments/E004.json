@@ -1,0 +1,205 @@
+{
+  "experiment": {
+    "question": "HLAS 접근법이 표준 DRL 구현과 비교해 훈련 단계 수(정상 상태 도달 시)와 목적 함수 값에서 어떤 개선을 보이는가?",
+    "comparison": "HLAS vs 표준 DRL(베이스라인) 훈련 효율성 및 목적 함수",
+    "evidence_ids": [
+      "p001_b007",
+      "p015_b009"
+    ],
+    "design": {
+      "anchor_id": "p001_b007",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "HLAS DRL",
+        "표준 DRL(저수준 입력, 매 타임스텝 행동 결정)"
+      ],
+      "evaluation_units": [
+        "훈련 곡선(정상 상태 도달 시점), 목적 함수 값"
+      ],
+      "protocol": "문제 1 설정과 동일한 PPO 훈련. HLAS는 약 75% 적은 훈련 단계로 정상 상태 달성, 목적 함수 18% 개선(초록 및 결론 섹션에서 주장)."
+    },
+    "result_evidence": [
+      {
+        "label": "경로 성능(위도 범위)이 베이스라인 RL 대비 18% 향상",
+        "role": "outcome",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "label": "정상 상태까지 약 75% 적은 훈련 단계",
+        "role": "outcome",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "label": "HLAS가 목적 함수 18% 개선, 더 효율적, 하이퍼파라미터에 덜 민감, 표준 DRL 대비 약 75% 적은 훈련 단계로 정상 상태",
+        "role": "outcome",
+        "pages": [
+          15
+        ]
+      }
+    ],
+    "setup_pages": [
+      1,
+      15
+    ],
+    "visual_pages": [],
+    "source_questions": [
+      "HLAS 접근법이 표준 DRL 구현과 비교해 훈련 단계 수(정상 상태 도달 시)와 목적 함수 값에서 어떤 개선을 보이는가?"
+    ],
+    "result_pages": [
+      1,
+      15
+    ],
+    "experiment_id": "E004"
+  },
+  "status": "finished",
+  "analysis": {
+    "experiment_id": "E004",
+    "summary": "HLAS DRL과 표준 DRL(저수준 입력, 매 타임스텝 행동 결정)을 문제 1(최대 위도 횡단) 설정에서 비교한 훈련 효율성 및 목적 함수 실험. HLAS는 정상 상태 도달에 약 75% 적은 훈련 단계, 목적 함수(위도 범위/경로 성능) 18% 개선을 보이며, 하이퍼파라미터 민감도도 낮다고 주장함.",
+    "conditions": "HLAS DRL(제약된 입력 시퀀스가 여러 타임스텝 동안 실행) vs 표준 DRL(저수준 입력, 매 타임스텝 행동 결정). 두 조건 모두 문제 1 설정과 동일한 PPO 훈련 프로토콜을 사용함.",
+    "metrics": [
+      "정상 상태(steady state) 도달 시 훈련 단계 수",
+      "목적 함수 값(경로 성능, 위도 범위)"
+    ],
+    "key_results": "HLAS DRL이 표준 DRL 대비 정상 상태 도달에 약 75% 적은 훈련 단계가 필요하며, 목적 함수(위도 범위 기준 경로 성능)가 18% 개선됨. 또한 하이퍼파라미터에 대한 민감도가 낮다고 보고됨. 이 결과는 초록(p001_b007)과 결론(p015_b009)에서 일관되게 주장됨.",
+    "evidence_ids": [
+      "p001_b007",
+      "p015_b009"
+    ],
+    "metric_results": [
+      {
+        "metric": "정상 상태 도달 시 훈련 단계 수",
+        "result": "HLAS DRL이 표준 DRL 대비 약 75% 적은 훈련 단계로 정상 상태 달성",
+        "evidence_ids": [
+          "p001_b007",
+          "p015_b009"
+        ]
+      },
+      {
+        "metric": "목적 함수 값(경로 성능/위도 범위)",
+        "result": "HLAS DRL이 표준 DRL 대비 18% 개선",
+        "evidence_ids": [
+          "p001_b007",
+          "p015_b009"
+        ]
+      },
+      {
+        "metric": "하이퍼파라미터 민감도",
+        "result": "HLAS DRL이 표준 DRL보다 덜 민감함",
+        "evidence_ids": [
+          "p015_b009"
+        ]
+      }
+    ],
+    "settings": [
+      {
+        "name": "비교 대상",
+        "value": "HLAS DRL vs 표준 DRL(저수준 입력, 매 타임스텝 행동 결정)",
+        "unit": "",
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p015_b009"
+        ]
+      },
+      {
+        "name": "HLAS 행동 정의",
+        "value": "제약된 입력 시퀀스가 여러 타임스텝 동안 실행",
+        "unit": "",
+        "applies_to": "HLAS DRL",
+        "evidence_ids": [
+          "p015_b009"
+        ]
+      },
+      {
+        "name": "표준 DRL 행동 정의",
+        "value": "저수준 입력, 행동 결정을 매 타임스텝 수행",
+        "unit": "",
+        "applies_to": "표준 DRL",
+        "evidence_ids": [
+          "p015_b009"
+        ]
+      },
+      {
+        "name": "훈련 알고리즘",
+        "value": "PPO",
+        "unit": "",
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p001_b007"
+        ]
+      },
+      {
+        "name": "문제 설정",
+        "value": "문제 1(최대 위도 횡단, 우주왕복선 재진입)",
+        "unit": "",
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p001_b007"
+        ]
+      },
+      {
+        "name": "총 훈련 시간(장애물 회피 문제 기준)",
+        "value": "약 16시간(사용 하드웨어 기준)",
+        "unit": "시간",
+        "applies_to": "장애물 필드 문제(문제 2)",
+        "evidence_ids": [
+          "p015_b009"
+        ]
+      }
+    ],
+    "claim_links": [
+      {
+        "claim": "HLAS가 표준 DRL 대비 경로 성능(위도 범위)을 18% 향상시킴",
+        "result": "HLAS DRL이 목적 함수(위도 범위 기준)에서 18% 개선 달성",
+        "interpretation": "초록(p001_b007)과 결론(p015_b009)에서 동일한 수치로 주장되며, 실험 결과와 일치함.",
+        "evidence_ids": [
+          "p001_b007",
+          "p015_b009"
+        ]
+      },
+      {
+        "claim": "HLAS가 정상 상태 도달에 약 75% 적은 훈련 단계 필요",
+        "result": "HLAS DRL이 표준 DRL 대비 약 75% 적은 훈련 단계로 정상 상태 달성",
+        "interpretation": "초록(p001_b007)과 결론(p015_b009)에서 일관되게 보고됨.",
+        "evidence_ids": [
+          "p001_b007",
+          "p015_b009"
+        ]
+      },
+      {
+        "claim": "HLAS가 하이퍼파라미터에 덜 민감함",
+        "result": "HLAS DRL이 표준 DRL보다 하이퍼파라미터에 대한 민감도가 낮음",
+        "interpretation": "결론(p015_b009)에서만 명시되며, 정량적 수치는 제시되지 않음.",
+        "evidence_ids": [
+          "p015_b009"
+        ]
+      }
+    ],
+    "findings": [],
+    "unresolved": [
+      "PPO 하이퍼파라미터 및 보상 함수 등 문제 1의 상세 훈련 설정",
+      "훈련 곡선 그래프(정상 상태 도달 시점의 시각적 근거) 및 정량적 단계 수"
+    ],
+    "next_action": {
+      "tool": "finish",
+      "query": "",
+      "pages": [],
+      "bbox": [],
+      "reason": "요청된 비교 실험(E004)의 결과와 설정은 공급된 페이지 1(초록)과 페이지 15(결론)에서 확인 가능하며, 추가 도구 호출 없이 분석을 완료할 수 있음. 누락된 상세 훈련 설정은 findings의 reporting_gap과 unresolved에 기록함."
+    }
+  },
+  "text_coverage_pages": [
+    1,
+    15
+  ],
+  "image_ids": [],
+  "tool_history": [
+    {
+      "step": "E004_step_0",
+      "excluded_unsourced_findings": 1
+    }
+  ]
+}

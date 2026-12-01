@@ -1,0 +1,1749 @@
+{
+  "scope": "reported-settings-v1",
+  "annotation_status": "assistant_draft",
+  "end_to_end": {
+    "tp": 36,
+    "fp": 89,
+    "fn": 140,
+    "precision": 0.288,
+    "recall": 0.20454545454545456,
+    "f1": 0.23920265780730898
+  },
+  "matched_experiments": {
+    "tp": 36,
+    "fp": 65,
+    "fn": 140,
+    "precision": 0.3564356435643564,
+    "recall": 0.20454545454545456,
+    "f1": 0.259927797833935
+  },
+  "rows": [
+    {
+      "gold_id": "HLAS-E01",
+      "prediction_id": "E001",
+      "status": "recheck_budget_exhausted",
+      "matched": [
+        {
+          "setting_id": "HLAS-S040",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p011_b041",
+              "p011_b042",
+              "p011_b046",
+              "p011_b047",
+              "p013_b000",
+              "p013_b001",
+              "p013_b002",
+              "p013_b003"
+            ],
+            "name": "학습률",
+            "unit": "",
+            "value": "5×10⁻⁵"
+          }
+        },
+        {
+          "setting_id": "HLAS-S042",
+          "prediction": {
+            "applies_to": "HLAS-Output",
+            "evidence_ids": [
+              "p011_b042",
+              "p013_b001"
+            ],
+            "name": "maximum action duration",
+            "unit": "s",
+            "value": "30"
+          }
+        },
+        {
+          "setting_id": "HLAS-S043",
+          "prediction": {
+            "applies_to": "HLAS-Output",
+            "evidence_ids": [
+              "p011_b042",
+              "p013_b001"
+            ],
+            "name": "minimum action duration",
+            "unit": "s",
+            "value": "2"
+          }
+        },
+        {
+          "setting_id": "HLAS-S044",
+          "prediction": {
+            "applies_to": "HLAS-Output",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "VF Coef",
+            "unit": "",
+            "value": "0.5"
+          }
+        },
+        {
+          "setting_id": "HLAS-S045",
+          "prediction": {
+            "applies_to": "HLAS-Output",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "Ent Coef",
+            "unit": "",
+            "value": "0"
+          }
+        },
+        {
+          "setting_id": "HLAS-S049",
+          "prediction": {
+            "applies_to": "HLAS-Control",
+            "evidence_ids": [
+              "p013_b002"
+            ],
+            "name": "maximum action duration",
+            "unit": "s",
+            "value": "30"
+          }
+        },
+        {
+          "setting_id": "HLAS-S050",
+          "prediction": {
+            "applies_to": "HLAS-Control",
+            "evidence_ids": [
+              "p013_b002"
+            ],
+            "name": "minimum action duration",
+            "unit": "s",
+            "value": "2"
+          }
+        },
+        {
+          "setting_id": "HLAS-S051",
+          "prediction": {
+            "applies_to": "HLAS-Control",
+            "evidence_ids": [
+              "p013_b002"
+            ],
+            "name": "VF Coef",
+            "unit": "",
+            "value": "0.5"
+          }
+        },
+        {
+          "setting_id": "HLAS-S052",
+          "prediction": {
+            "applies_to": "HLAS-Control",
+            "evidence_ids": [
+              "p013_b002"
+            ],
+            "name": "Ent Coef",
+            "unit": "",
+            "value": "0"
+          }
+        }
+      ],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b041",
+            "p011_b042",
+            "p011_b046",
+            "p011_b047",
+            "p013_b000",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003"
+          ],
+          "name": "PPO 클리핑",
+          "unit": "",
+          "value": "0.2"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b041",
+            "p011_b042",
+            "p011_b046",
+            "p011_b047",
+            "p013_b000",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003"
+          ],
+          "name": "감가율 γ",
+          "unit": "",
+          "value": "0.9999"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b041",
+            "p011_b042",
+            "p011_b046",
+            "p011_b047",
+            "p013_b000",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003"
+          ],
+          "name": "은닉층 구조",
+          "unit": "",
+          "value": "256×3"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b041",
+            "p011_b042",
+            "p011_b046",
+            "p011_b047",
+            "p013_b000",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003"
+          ],
+          "name": "활성화 함수",
+          "unit": "",
+          "value": "ReLU"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b041",
+            "p011_b042",
+            "p011_b046",
+            "p011_b047",
+            "p013_b000",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003"
+          ],
+          "name": "액션 스텝/프로세스",
+          "unit": "",
+          "value": "4096"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b041",
+            "p011_b042",
+            "p011_b046",
+            "p011_b047",
+            "p013_b000",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003"
+          ],
+          "name": "미니배치 크기",
+          "unit": "",
+          "value": "128"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b041",
+            "p011_b042",
+            "p011_b046",
+            "p011_b047",
+            "p013_b000",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003"
+          ],
+          "name": "평가 정책",
+          "unit": "",
+          "value": "행동 평균 µθ(s) 결정적 평가"
+        },
+        {
+          "applies_to": "NLP 기준",
+          "evidence_ids": [
+            "p011_b040",
+            "p011_b046"
+          ],
+          "name": "모델링 언어",
+          "unit": "",
+          "value": "Pyomo"
+        },
+        {
+          "applies_to": "NLP 기준",
+          "evidence_ids": [
+            "p011_b040",
+            "p011_b046"
+          ],
+          "name": "솔버",
+          "unit": "",
+          "value": "IPOPT 내부점 솔버"
+        },
+        {
+          "applies_to": "NLP 기준",
+          "evidence_ids": [
+            "p011_b046"
+          ],
+          "name": "해 탐색 시간",
+          "unit": "초",
+          "value": "약 30초"
+        },
+        {
+          "applies_to": "HLAS 정책",
+          "evidence_ids": [
+            "p011_b046"
+          ],
+          "name": "추론 시간",
+          "unit": "초",
+          "value": "약 0.001초"
+        },
+        {
+          "applies_to": "HLAS-Output",
+          "evidence_ids": [
+            "p011_b042",
+            "p013_b001"
+          ],
+          "name": "행동 표현",
+          "unit": "",
+          "value": "ẏdes(t) = zh(t) (출력 함수 표현)"
+        },
+        {
+          "applies_to": "HLAS-Output",
+          "evidence_ids": [
+            "p011_b042",
+            "p013_b001"
+          ],
+          "name": "항i윈드업 항",
+          "unit": "",
+          "value": "포함 (Yes)"
+        },
+        {
+          "applies_to": "HLAS-Control",
+          "evidence_ids": [
+            "p011_b047",
+            "p013_b002"
+          ],
+          "name": "행동 표현",
+          "unit": "",
+          "value": "u=[αcmd, σcmd] (제어 입력 직접 표현)"
+        },
+        {
+          "applies_to": "HLAS-Control",
+          "evidence_ids": [
+            "p011_b047",
+            "p013_b002"
+          ],
+          "name": "항i윈드업 항",
+          "unit": "",
+          "value": "포함 (Yes)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b037",
+            "p011_b038",
+            "p011_b039"
+          ],
+          "name": "초기 조건 교란 범위",
+          "unit": "",
+          "value": "[4km, 390m/s, 2deg, 2deg, 2deg, 2deg, 0, 0]ᵀ"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b012",
+            "p011_b013",
+            "p011_b014",
+            "p011_b015",
+            "p011_b016",
+            "p011_b017",
+            "p011_b018",
+            "p011_b019",
+            "p011_b020",
+            "p011_b021",
+            "p011_b022",
+            "p011_b023",
+            "p011_b024",
+            "p011_b025",
+            "p011_b026",
+            "p011_b027",
+            "p011_b028",
+            "p011_b029",
+            "p011_b030",
+            "p011_b031"
+          ],
+          "name": "단말 허용 오차",
+          "unit": "",
+          "value": "htol=500 m, vtol=16 m/s, γtol=0.5 deg"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b012",
+            "p011_b013",
+            "p011_b014",
+            "p011_b015",
+            "p011_b016",
+            "p011_b017",
+            "p011_b018",
+            "p011_b019",
+            "p011_b020",
+            "p011_b021",
+            "p011_b022",
+            "p011_b023",
+            "p011_b024",
+            "p011_b025",
+            "p011_b026",
+            "p011_b027",
+            "p011_b028",
+            "p011_b029",
+            "p011_b030",
+            "p011_b031"
+          ],
+          "name": "단말 목표 상태",
+          "unit": "",
+          "value": "hf=24384 m, vf=762 m/s, γf=-5 deg"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b000",
+            "p011_b001",
+            "p011_b002",
+            "p011_b003",
+            "p011_b004",
+            "p011_b005",
+            "p011_b006",
+            "p011_b007",
+            "p011_b008",
+            "p011_b009",
+            "p011_b010",
+            "p011_b011",
+            "p011_b012"
+          ],
+          "name": "보상 함수",
+          "unit": "",
+          "value": "Φ = e^φ×1_{φ<0} + (1+φ)×1_{φ≥0}, L=0"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p010_b003",
+            "p010_b004",
+            "p010_b005",
+            "p010_b006",
+            "p010_b007",
+            "p010_b008",
+            "p010_b009",
+            "p010_b010",
+            "p010_b011",
+            "p010_b012",
+            "p010_b013",
+            "p010_b014",
+            "p010_b015",
+            "p010_b016",
+            "p010_b017",
+            "p010_b018",
+            "p010_b019",
+            "p010_b020",
+            "p010_b021"
+          ],
+          "name": "시뮬레이션 타임스텝 dt",
+          "unit": "초",
+          "value": "2"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "HLAS-S001",
+        "HLAS-S002",
+        "HLAS-S003",
+        "HLAS-S004",
+        "HLAS-S005",
+        "HLAS-S006",
+        "HLAS-S007",
+        "HLAS-S008",
+        "HLAS-S009",
+        "HLAS-S010",
+        "HLAS-S011",
+        "HLAS-S012",
+        "HLAS-S013",
+        "HLAS-S014",
+        "HLAS-S015",
+        "HLAS-S016",
+        "HLAS-S017",
+        "HLAS-S018",
+        "HLAS-S019",
+        "HLAS-S020",
+        "HLAS-S021",
+        "HLAS-S022",
+        "HLAS-S023",
+        "HLAS-S024",
+        "HLAS-S025",
+        "HLAS-S026",
+        "HLAS-S027",
+        "HLAS-S028",
+        "HLAS-S029",
+        "HLAS-S030",
+        "HLAS-S031",
+        "HLAS-S032",
+        "HLAS-S033",
+        "HLAS-S034",
+        "HLAS-S035",
+        "HLAS-S036",
+        "HLAS-S037",
+        "HLAS-S039",
+        "HLAS-S041",
+        "HLAS-S046",
+        "HLAS-S047",
+        "HLAS-S048",
+        "HLAS-S053",
+        "HLAS-S054",
+        "HLAS-S055",
+        "HLAS-S102"
+      ]
+    },
+    {
+      "gold_id": "HLAS-E02",
+      "prediction_id": "E002",
+      "status": "no_new_evidence",
+      "matched": [
+        {
+          "setting_id": "HLAS-S039",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p013_b000"
+            ],
+            "name": "할인 인자 γ",
+            "unit": "",
+            "value": "0.9999"
+          }
+        },
+        {
+          "setting_id": "HLAS-S040",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p013_b000"
+            ],
+            "name": "학습률 LR",
+            "unit": "",
+            "value": "5 × 10⁻⁵"
+          }
+        },
+        {
+          "setting_id": "HLAS-S041",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p013_b000"
+            ],
+            "name": "PPO Clip",
+            "unit": "",
+            "value": "0.2"
+          }
+        },
+        {
+          "setting_id": "HLAS-S042",
+          "prediction": {
+            "applies_to": "HLAS-Output",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "maximum action duration",
+            "unit": "s",
+            "value": "30"
+          }
+        },
+        {
+          "setting_id": "HLAS-S043",
+          "prediction": {
+            "applies_to": "HLAS-Output",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "minimum action duration",
+            "unit": "s",
+            "value": "2"
+          }
+        },
+        {
+          "setting_id": "HLAS-S044",
+          "prediction": {
+            "applies_to": "HLAS-Output",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "VF Coef",
+            "unit": "",
+            "value": "0.5"
+          }
+        },
+        {
+          "setting_id": "HLAS-S045",
+          "prediction": {
+            "applies_to": "HLAS-Output",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "Ent Coef",
+            "unit": "",
+            "value": "0"
+          }
+        },
+        {
+          "setting_id": "HLAS-S048",
+          "prediction": {
+            "applies_to": "HLAS-Output",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "Batch Size",
+            "unit": "",
+            "value": "128"
+          }
+        },
+        {
+          "setting_id": "HLAS-S049",
+          "prediction": {
+            "applies_to": "HLAS-Control",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "maximum action duration",
+            "unit": "s",
+            "value": "30"
+          }
+        },
+        {
+          "setting_id": "HLAS-S050",
+          "prediction": {
+            "applies_to": "HLAS-Control",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "minimum action duration",
+            "unit": "s",
+            "value": "2"
+          }
+        },
+        {
+          "setting_id": "HLAS-S051",
+          "prediction": {
+            "applies_to": "HLAS-Control",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "VF Coef",
+            "unit": "",
+            "value": "0.5"
+          }
+        },
+        {
+          "setting_id": "HLAS-S052",
+          "prediction": {
+            "applies_to": "HLAS-Control",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "Ent Coef",
+            "unit": "",
+            "value": "0"
+          }
+        },
+        {
+          "setting_id": "HLAS-S055",
+          "prediction": {
+            "applies_to": "HLAS-Control",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "Batch Size",
+            "unit": "",
+            "value": "128"
+          }
+        },
+        {
+          "setting_id": "HLAS-S056",
+          "prediction": {
+            "applies_to": "HLAS-Output-NoAntiWindUp",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "maximum action duration",
+            "unit": "s",
+            "value": "30"
+          }
+        },
+        {
+          "setting_id": "HLAS-S057",
+          "prediction": {
+            "applies_to": "HLAS-Output-NoAntiWindUp",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "minimum action duration",
+            "unit": "s",
+            "value": "2"
+          }
+        },
+        {
+          "setting_id": "HLAS-S058",
+          "prediction": {
+            "applies_to": "HLAS-Output-NoAntiWindUp",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "VF Coef",
+            "unit": "",
+            "value": "0.5"
+          }
+        },
+        {
+          "setting_id": "HLAS-S059",
+          "prediction": {
+            "applies_to": "HLAS-Output-NoAntiWindUp",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "Ent Coef",
+            "unit": "",
+            "value": "0"
+          }
+        },
+        {
+          "setting_id": "HLAS-S062",
+          "prediction": {
+            "applies_to": "HLAS-Output-NoAntiWindUp",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "Batch Size",
+            "unit": "",
+            "value": "128"
+          }
+        },
+        {
+          "setting_id": "HLAS-S063",
+          "prediction": {
+            "applies_to": "HLAS-Output-Fixed-τ",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "fixed action duration",
+            "unit": "s",
+            "value": "4"
+          }
+        },
+        {
+          "setting_id": "HLAS-S064",
+          "prediction": {
+            "applies_to": "HLAS-Output-Fixed-τ",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "VF Coef",
+            "unit": "",
+            "value": "0.5"
+          }
+        },
+        {
+          "setting_id": "HLAS-S065",
+          "prediction": {
+            "applies_to": "HLAS-Output-Fixed-τ",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "Ent Coef",
+            "unit": "",
+            "value": "0.001"
+          }
+        },
+        {
+          "setting_id": "HLAS-S068",
+          "prediction": {
+            "applies_to": "HLAS-Output-Fixed-τ",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "Batch Size",
+            "unit": "",
+            "value": "128"
+          }
+        },
+        {
+          "setting_id": "HLAS-S069",
+          "prediction": {
+            "applies_to": "Baseline",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "fixed action duration",
+            "unit": "s",
+            "value": "2"
+          }
+        },
+        {
+          "setting_id": "HLAS-S070",
+          "prediction": {
+            "applies_to": "Baseline",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "VF Coef",
+            "unit": "",
+            "value": "100"
+          }
+        },
+        {
+          "setting_id": "HLAS-S071",
+          "prediction": {
+            "applies_to": "Baseline",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "Ent Coef",
+            "unit": "",
+            "value": "0.001"
+          }
+        },
+        {
+          "setting_id": "HLAS-S074",
+          "prediction": {
+            "applies_to": "Baseline",
+            "evidence_ids": [
+              "p013_b001"
+            ],
+            "name": "Batch Size",
+            "unit": "",
+            "value": "256"
+          }
+        }
+      ],
+      "false_positive_settings": [
+        {
+          "applies_to": "HLAS-Output",
+          "evidence_ids": [
+            "p013_b001"
+          ],
+          "name": "AntiWindup",
+          "unit": "",
+          "value": "Yes"
+        },
+        {
+          "applies_to": "HLAS-Output",
+          "evidence_ids": [
+            "p013_b001"
+          ],
+          "name": "Steps / Proc.",
+          "unit": "",
+          "value": "4096"
+        },
+        {
+          "applies_to": "HLAS-Control",
+          "evidence_ids": [
+            "p013_b001"
+          ],
+          "name": "AntiWindup",
+          "unit": "",
+          "value": "Yes"
+        },
+        {
+          "applies_to": "HLAS-Control",
+          "evidence_ids": [
+            "p013_b001"
+          ],
+          "name": "Steps / Proc.",
+          "unit": "",
+          "value": "4096"
+        },
+        {
+          "applies_to": "HLAS-Output-NoAntiWindUp",
+          "evidence_ids": [
+            "p013_b001"
+          ],
+          "name": "AntiWindup",
+          "unit": "",
+          "value": "No"
+        },
+        {
+          "applies_to": "HLAS-Output-NoAntiWindUp",
+          "evidence_ids": [
+            "p013_b001"
+          ],
+          "name": "Steps / Proc.",
+          "unit": "",
+          "value": "4096"
+        },
+        {
+          "applies_to": "HLAS-Output-Fixed-τ",
+          "evidence_ids": [
+            "p013_b001"
+          ],
+          "name": "AntiWindup",
+          "unit": "",
+          "value": "Yes"
+        },
+        {
+          "applies_to": "HLAS-Output-Fixed-τ",
+          "evidence_ids": [
+            "p013_b001"
+          ],
+          "name": "Steps / Proc.",
+          "unit": "",
+          "value": "4096"
+        },
+        {
+          "applies_to": "Baseline",
+          "evidence_ids": [
+            "p013_b001"
+          ],
+          "name": "AntiWindup",
+          "unit": "",
+          "value": "No"
+        },
+        {
+          "applies_to": "Baseline",
+          "evidence_ids": [
+            "p013_b001"
+          ],
+          "name": "Steps / Proc.",
+          "unit": "",
+          "value": "8192"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p012_b029",
+            "p012_b032"
+          ],
+          "name": "평가 초기 조건 수",
+          "unit": "",
+          "value": "1000"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p012_b029",
+            "p012_b032"
+          ],
+          "name": "초기 조건 교란 범위",
+          "unit": "",
+          "value": "x0 = x*₀ ± 0.5 × ∆x"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p012_b032"
+          ],
+          "name": "훈련 최대 시간",
+          "unit": "시간",
+          "value": "약 35"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p012_b032"
+          ],
+          "name": "데이터 포인트 평균 구간",
+          "unit": "에피소드",
+          "value": "직전 100개 에피소드 평균 수익"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p012_b032"
+          ],
+          "name": "이동 평균 유지 구간",
+          "unit": "에피소드",
+          "value": "100-에피소드 이동 평균"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p012_b032"
+          ],
+          "name": "네트워크 저장 조건",
+          "unit": "",
+          "value": "신규 최고 값 시 저장"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p012_b030",
+            "p012_b031"
+          ],
+          "name": "네트워크 아키텍처",
+          "unit": "",
+          "value": "Section III.D에 설명된 동일 아키텍처 사용"
+        },
+        {
+          "applies_to": "HLAS-Output-Fixed-τ",
+          "evidence_ids": [
+            "p012_b031"
+          ],
+          "name": "작용 지속 시간",
+          "unit": "초",
+          "value": "τh = 4초 고정"
+        },
+        {
+          "applies_to": "HLAS-Output-NoAntiWindUp",
+          "evidence_ids": [
+            "p012_b031"
+          ],
+          "name": "제거된 손실 항",
+          "unit": "",
+          "value": "항i윈드업 손실 항 Eq. (13) 제거 (PPO 서로게이트 목적 Eq. (12)에서)"
+        },
+        {
+          "applies_to": "Baseline",
+          "evidence_ids": [
+            "p012_b031"
+          ],
+          "name": "자세 명령 주기",
+          "unit": "초",
+          "value": "매 타임스텝 (2초마다)"
+        },
+        {
+          "applies_to": "Baseline",
+          "evidence_ids": [
+            "p012_b031"
+          ],
+          "name": "항i윈드업 손실 항 포함 여부",
+          "unit": "",
+          "value": "미포함 (PPO 서로게이트 목적 Eq. (12)에 Eq. (13) 미포함)"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "HLAS-S001",
+        "HLAS-S002",
+        "HLAS-S003",
+        "HLAS-S004",
+        "HLAS-S005",
+        "HLAS-S006",
+        "HLAS-S007",
+        "HLAS-S008",
+        "HLAS-S009",
+        "HLAS-S010",
+        "HLAS-S011",
+        "HLAS-S012",
+        "HLAS-S013",
+        "HLAS-S014",
+        "HLAS-S015",
+        "HLAS-S016",
+        "HLAS-S017",
+        "HLAS-S018",
+        "HLAS-S019",
+        "HLAS-S020",
+        "HLAS-S021",
+        "HLAS-S022",
+        "HLAS-S023",
+        "HLAS-S024",
+        "HLAS-S025",
+        "HLAS-S026",
+        "HLAS-S027",
+        "HLAS-S028",
+        "HLAS-S029",
+        "HLAS-S030",
+        "HLAS-S031",
+        "HLAS-S032",
+        "HLAS-S033",
+        "HLAS-S034",
+        "HLAS-S035",
+        "HLAS-S038",
+        "HLAS-S046",
+        "HLAS-S047",
+        "HLAS-S053",
+        "HLAS-S054",
+        "HLAS-S060",
+        "HLAS-S061",
+        "HLAS-S066",
+        "HLAS-S067",
+        "HLAS-S072",
+        "HLAS-S073",
+        "HLAS-S102",
+        "HLAS-S103",
+        "HLAS-S104",
+        "HLAS-S105"
+      ]
+    },
+    {
+      "gold_id": "HLAS-E03",
+      "prediction_id": "E003",
+      "status": "no_new_evidence",
+      "matched": [
+        {
+          "setting_id": "HLAS-S092",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p013_b033",
+              "p014_b038",
+              "image:page_014"
+            ],
+            "name": "C0",
+            "unit": "",
+            "value": "5"
+          }
+        }
+      ],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b015",
+            "p013_b033",
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "훈련 정책 변형",
+          "unit": "",
+          "value": "HLAS-Control"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b015",
+            "p013_b033",
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "보상 구조 Eq. (10) 항 L",
+          "unit": "",
+          "value": "0"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b015",
+            "p013_b033",
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "보상 구조 Eq. (10) 항 Φ",
+          "unit": "",
+          "value": "0"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b015",
+            "p013_b033",
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "보상 구조 Eq. (10) 항 Ψ",
+          "unit": "",
+          "value": "단말 타원체"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b033",
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "고도 스케일 ¯h",
+          "unit": "m",
+          "value": "1000"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b033",
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "경도 스케일 ¯θ",
+          "unit": "deg",
+          "value": "1"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b033",
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "위도 스케일 ¯φ",
+          "unit": "deg",
+          "value": "1"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b033",
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "단말 조건 고도 허용 오차 |h−hf|",
+          "unit": "m",
+          "value": "≤500"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b033",
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "단말 조건 경도 허용 오차 |θ−θf|",
+          "unit": "deg",
+          "value": "≤1"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b033",
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "단말 조건 위도 허용 오차 |φ−φf|",
+          "unit": "deg",
+          "value": "≤1"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b015",
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "종단 고도 hf",
+          "unit": "m",
+          "value": "24384 ± 1000"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b015",
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "종단 경도 θf",
+          "unit": "deg",
+          "value": "0 ± 1"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b015",
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "종단 위도 φf",
+          "unit": "deg",
+          "value": "50 ± 1"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b015",
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "초기 위치 분포",
+          "unit": "deg",
+          "value": "반경 50 ± 5 준원(종단 위치 주변)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b015",
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "초기 고도 h0",
+          "unit": "m",
+          "value": "79248 ± 2000"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b015",
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "초기 속도 v0",
+          "unit": "m/s",
+          "value": "7802 ± 100"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b015",
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "초기 비행 경로 각 γ",
+          "unit": "deg",
+          "value": "−1 ± 1"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b015",
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "초기 진행 방향 ψ0 오차",
+          "unit": "deg",
+          "value": "종단 지점을 향하도록 설정, ±5 오차"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b033",
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "오프라인 훈련 시간",
+          "unit": "시간",
+          "value": "약 16(노트북 하드웨어)"
+        },
+        {
+          "applies_to": "HLAS-Control",
+          "evidence_ids": [
+            "p013_b015",
+            "p013_b033",
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "장애물 교차 시 처리",
+          "unit": "",
+          "value": "조기 종료"
+        },
+        {
+          "applies_to": "NLP",
+          "evidence_ids": [
+            "p014_b030",
+            "p014_b039",
+            "image:page_014"
+          ],
+          "name": "해 풀이 순서",
+          "unit": "",
+          "value": "장애물 없음 → 장애물 있음(첫 해를 두 번째 풀기의 초기 추측으로 사용)"
+        },
+        {
+          "applies_to": "NLP",
+          "evidence_ids": [
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "수렴 민감도 요인",
+          "unit": "",
+          "value": "이산점 수(너무 크거나 작으면 수렴 실패)"
+        },
+        {
+          "applies_to": "NLP",
+          "evidence_ids": [
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "초기 조건 간 이산점 재사용 가능성",
+          "unit": "",
+          "value": "한 초기 조건에서 작동한 이산점이 다른 초기 조건에서 작동하지 않을 수 있음"
+        },
+        {
+          "applies_to": "NLP",
+          "evidence_ids": [
+            "p014_b038",
+            "image:page_014"
+          ],
+          "name": "해 탐색 소요 시간",
+          "unit": "분",
+          "value": "수 분 이상(솔버가 '덫'에 빠지면 더 오래)"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "HLAS-S001",
+        "HLAS-S002",
+        "HLAS-S003",
+        "HLAS-S004",
+        "HLAS-S005",
+        "HLAS-S006",
+        "HLAS-S007",
+        "HLAS-S008",
+        "HLAS-S009",
+        "HLAS-S010",
+        "HLAS-S011",
+        "HLAS-S012",
+        "HLAS-S013",
+        "HLAS-S014",
+        "HLAS-S015",
+        "HLAS-S016",
+        "HLAS-S017",
+        "HLAS-S075",
+        "HLAS-S076",
+        "HLAS-S077",
+        "HLAS-S078",
+        "HLAS-S079",
+        "HLAS-S080",
+        "HLAS-S081",
+        "HLAS-S082",
+        "HLAS-S083",
+        "HLAS-S084",
+        "HLAS-S085",
+        "HLAS-S086",
+        "HLAS-S087",
+        "HLAS-S088",
+        "HLAS-S089",
+        "HLAS-S090",
+        "HLAS-S091",
+        "HLAS-S093",
+        "HLAS-S094",
+        "HLAS-S095",
+        "HLAS-S096",
+        "HLAS-S097",
+        "HLAS-S098",
+        "HLAS-S099",
+        "HLAS-S100",
+        "HLAS-S101",
+        "HLAS-S102"
+      ]
+    },
+    {
+      "gold_id": null,
+      "prediction_id": "E004",
+      "status": "finished",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "name": "비교 대상",
+          "value": "HLAS DRL vs 표준 DRL(저수준 입력, 매 타임스텝 행동 결정)",
+          "unit": "",
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p015_b009"
+          ]
+        },
+        {
+          "name": "HLAS 행동 정의",
+          "value": "제약된 입력 시퀀스가 여러 타임스텝 동안 실행",
+          "unit": "",
+          "applies_to": "HLAS DRL",
+          "evidence_ids": [
+            "p015_b009"
+          ]
+        },
+        {
+          "name": "표준 DRL 행동 정의",
+          "value": "저수준 입력, 행동 결정을 매 타임스텝 수행",
+          "unit": "",
+          "applies_to": "표준 DRL",
+          "evidence_ids": [
+            "p015_b009"
+          ]
+        },
+        {
+          "name": "훈련 알고리즘",
+          "value": "PPO",
+          "unit": "",
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p001_b007"
+          ]
+        },
+        {
+          "name": "문제 설정",
+          "value": "문제 1(최대 위도 횡단, 우주왕복선 재진입)",
+          "unit": "",
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p001_b007"
+          ]
+        },
+        {
+          "name": "총 훈련 시간(장애물 회피 문제 기준)",
+          "value": "약 16시간(사용 하드웨어 기준)",
+          "unit": "시간",
+          "applies_to": "장애물 필드 문제(문제 2)",
+          "evidence_ids": [
+            "p015_b009"
+          ]
+        }
+      ],
+      "false_negative_setting_ids": []
+    },
+    {
+      "gold_id": null,
+      "prediction_id": "E005",
+      "status": "recheck_budget_exhausted",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b002",
+            "p007_b009",
+            "p007_b012",
+            "p007_b013",
+            "p007_b014",
+            "p007_b015",
+            "p007_b016",
+            "p007_b017",
+            "p007_b018",
+            "p007_b019",
+            "p007_b020",
+            "p007_b021",
+            "p007_b022"
+          ],
+          "name": "PPO 서로게이트 목적 함수 항",
+          "unit": "",
+          "value": "L_PPO(θ) = Ê_h[L_clip^h(θ) + C1 L_VF^h(θ) − C2 S[π_θ](s_h) + L_µθ(s_h)]"
+        },
+        {
+          "applies_to": "항i윈드업 항 포함",
+          "evidence_ids": [
+            "p007_b014",
+            "p007_b015",
+            "p007_b016",
+            "p007_b017",
+            "p007_b018",
+            "p007_b019",
+            "p007_b020",
+            "p007_b021",
+            "p007_b022"
+          ],
+          "name": "항i윈드업 손실 항 Lµθ",
+          "unit": "",
+          "value": "L_µθ(s_h) = Ê_h[Σ_{j=1}^{dim(a)} c_j max(|µ_{j,θ}(s_h)| − (1 − ϵ), 0)²]"
+        },
+        {
+          "applies_to": "항i윈드업 항 미포함",
+          "evidence_ids": [
+            "p012_b031"
+          ],
+          "name": "항i윈드업 손실 항 포함 여부",
+          "unit": "",
+          "value": "제거됨(HLAS-Output-NoAntiWindUp)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p008_b029",
+            "p008_b030",
+            "p008_b031",
+            "p008_b032",
+            "p008_b033",
+            "p008_b034",
+            "p008_b035"
+          ],
+          "name": "페널티 함수 P(µ)",
+          "unit": "",
+          "value": "P(µ) = max(|µ| − 1, 0)²"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p009_b008"
+          ],
+          "name": "페널티 계수 적응 상수 α",
+          "unit": "",
+          "value": "1.5"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p009_b008"
+          ],
+          "name": "페널티 계수 적응 상수 β",
+          "unit": "",
+          "value": "2"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p009_b000",
+            "p009_b001",
+            "p009_b002",
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006"
+          ],
+          "name": "목표 편차 dtar",
+          "unit": "",
+          "value": "ϵ², ϵ ≈ 0.1"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p009_b009",
+            "p009_b010",
+            "p009_b011",
+            "p009_b012",
+            "p009_b013",
+            "p009_b014",
+            "p009_b015",
+            "p009_b016",
+            "p009_b017",
+            "p009_b018",
+            "p009_b019",
+            "p009_b020",
+            "p009_b021",
+            "p009_b022",
+            "p009_b023",
+            "p009_b024",
+            "p009_b025",
+            "p009_b026",
+            "p009_b027",
+            "p009_b028"
+          ],
+          "name": "계수 c 적응 알고리즘",
+          "unit": "",
+          "value": "Algorithm 1: 각 그래디언트 스텝에서 d_j = Ê_h[max(|µ_{j,θ}(s_h)| − 1, 0)²] 계산 후 d_j < dtar/α이면 c_j ← c_j/β, d_j > dtar·α이면 c_j ← c_j·β"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p009_b033",
+            "p009_b034",
+            "p009_b035",
+            "p009_b036",
+            "p009_b037",
+            "p009_b038",
+            "p009_b039",
+            "p009_b040",
+            "p009_b041",
+            "p009_b042",
+            "p009_b043",
+            "p009_b044",
+            "p009_b045",
+            "p009_b046",
+            "p009_b047",
+            "p009_b048",
+            "p009_b049",
+            "p009_b050",
+            "p009_b051",
+            "p009_b052",
+            "p009_b053",
+            "p009_b054",
+            "p009_b055",
+            "p009_b056",
+            "p009_b057",
+            "p009_b058"
+          ],
+          "name": "구현 단순화: 단일 계수 c 및 (1−ϵ) 사용",
+          "unit": "",
+          "value": "모든 행동 차원에 대한 합을 경험 평균 내에 합산하여 단일 계수 c 적응; max 함수 내에 (1 − ϵ), ϵ ≈ 0.1 사용"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p009_b028"
+          ],
+          "name": "병렬 환경 인스턴스 수",
+          "unit": "",
+          "value": "6"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p009_b028"
+          ],
+          "name": "환경당 액션 스텝 수",
+          "unit": "",
+          "value": "4096"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p009_b028"
+          ],
+          "name": "최적화 단계 미니배치 크기",
+          "unit": "",
+          "value": "128 액션 스텝"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p009_b028"
+          ],
+          "name": "네트워크 은닉층 구조",
+          "unit": "",
+          "value": "공유 은닉층 2개(각각 256 유닛), 그 후 정책과 가치 함수 간 균등 분할 추가 은닉층 256 유닛"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p009_b028"
+          ],
+          "name": "활성화 함수",
+          "unit": "",
+          "value": "ReLU"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p009_b028"
+          ],
+          "name": "수치 적분 시간 단계 dt",
+          "unit": "s",
+          "value": "2"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p012_b028"
+          ],
+          "name": "할인 인자 γ",
+          "unit": "",
+          "value": "0.9999"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p012_b029",
+            "p012_b030"
+          ],
+          "name": "평가 초기 조건 수",
+          "unit": "",
+          "value": "1000개의 랜덤화된 초기 조건"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b000"
+          ],
+          "name": "추론 시 행동 선택",
+          "unit": "",
+          "value": "결정적 행동 평균만 사용, a = µ_θ(s)"
+        }
+      ],
+      "false_negative_setting_ids": []
+    }
+  ],
+  "paper_id": "hlas",
+  "scorecard_sha256": "f7943ad9def6296934f3491ad6cf505e1c16ec6bdf5696e373d902b69e0cec60",
+  "discovery": {
+    "paper_id": "hlas",
+    "status": "development_draft",
+    "metric_scope": "experiment_discovery_one_to_one",
+    "tp": 3,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.6,
+    "recall": 1.0,
+    "f1": 0.75,
+    "matches": [
+      {
+        "prediction_id": "E001",
+        "gold_id": "HLAS-E01"
+      },
+      {
+        "prediction_id": "E002",
+        "gold_id": "HLAS-E02"
+      },
+      {
+        "prediction_id": "E003",
+        "gold_id": "HLAS-E03"
+      }
+    ],
+    "false_positive_ids": [
+      "E004",
+      "E005"
+    ],
+    "false_negative_ids": [],
+    "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+    "reference_sha256": "efabf6e43dc6882a64d4f6fba77dfa8cab8c302182795c0fd4b5132e8e78439d",
+    "prediction_sha256": "084f313fd8869c8364fd2d7065827bac9ec7c3823ae012d3ac67443b39bd327d",
+    "pdf_sha256": "1d5a16ce4befc8cb6d8463dd43f167aff47765d1850638e4727e9fc1754e07ae",
+    "alignment_sha256": "b49bc2d1fd3ce08f6c649b88c82e1b7b499a728339703423240064d3424a56f3"
+  }
+}

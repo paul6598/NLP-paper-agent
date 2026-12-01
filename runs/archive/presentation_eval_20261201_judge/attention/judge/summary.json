@@ -1,0 +1,202 @@
+{
+  "version": "scorecard-judge-v1.1",
+  "judge_model": "particle-ai/particle-1:free",
+  "generator": "nvidia/nemotron-3.5-super-vl:free",
+  "paper_id": "attention",
+  "run": "/gpfs/home1/paul6598/NLP/team_project/runs/presentation_eval_20261201/attention",
+  "scorecard_sha256": "816b9893228df0a03099df84733ef21e5436cd8d178d8dc5620dc2c55c1008eb",
+  "discovery": {
+    "paper_id": "attention",
+    "status": "development_draft",
+    "metric_scope": "experiment_discovery_one_to_one",
+    "tp": 3,
+    "fp": 3,
+    "fn": 3,
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "matches": [
+      {
+        "prediction_id": "E001",
+        "gold_id": "ATTN-E01"
+      },
+      {
+        "prediction_id": "E002",
+        "gold_id": "ATTN-E02"
+      },
+      {
+        "prediction_id": "E004",
+        "gold_id": "ATTN-E06"
+      }
+    ],
+    "false_positive_ids": [
+      "E003",
+      "E005",
+      "E006"
+    ],
+    "false_negative_ids": [
+      "ATTN-E03",
+      "ATTN-E04",
+      "ATTN-E05"
+    ],
+    "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+    "reference_sha256": "ccef30b726a17831107f965d17a81037083c8a7e1da5d57dd00256b9c76f55bd",
+    "prediction_sha256": "424726c262025b150df1b97deb8a8d38845d2c31b6064db8f195a6f58f6b0653",
+    "pdf_sha256": "d87d482d5ae7960e2e43d7dd6d21377e60e73e8fce1bf2a01aff7aca8a08c537",
+    "alignment_sha256": "ee0ffad90101f083a058e01c1675719edac2be7675d9eaf9545e1c7ab8be6d98"
+  },
+  "rubric_revision": "2026-11-30",
+  "not_scored": {},
+  "scope": "whole_paper",
+  "case_status_counts": {
+    "scored": 3,
+    "missed_experiment": 3
+  },
+  "end_to_end": {
+    "analysis": {
+      "earned": 5,
+      "resolved_max": 10,
+      "eligible_max": 10,
+      "unresolved": 0
+    },
+    "settings": {
+      "earned": 0,
+      "resolved_max": 0,
+      "eligible_max": 0,
+      "unresolved": 0
+    },
+    "claim_link": {
+      "earned": 3,
+      "resolved_max": 6,
+      "eligible_max": 6,
+      "unresolved": 0
+    },
+    "role_0_to_2": {
+      "earned": 6,
+      "resolved_max": 12,
+      "eligible_max": 12,
+      "unresolved": 0
+    }
+  },
+  "experiment_macro": {
+    "analysis": {
+      "score": 0.5,
+      "lower": 0.5,
+      "upper": 0.5,
+      "experiments": 6,
+      "unresolved_experiments": 0
+    },
+    "settings": {
+      "score": null,
+      "lower": null,
+      "upper": null,
+      "experiments": 0,
+      "unresolved_experiments": 0
+    },
+    "role_0_to_2": {
+      "score": 1,
+      "lower": 1,
+      "upper": 1,
+      "experiments": 6,
+      "unresolved_experiments": 0
+    }
+  },
+  "available_agent_reports": {
+    "analysis": {
+      "earned": 5,
+      "resolved_max": 5,
+      "eligible_max": 5,
+      "unresolved": 0
+    },
+    "settings": {
+      "earned": 0,
+      "resolved_max": 0,
+      "eligible_max": 0,
+      "unresolved": 0
+    },
+    "claim_link": {
+      "earned": 3,
+      "resolved_max": 3,
+      "eligible_max": 3,
+      "unresolved": 0
+    },
+    "role_0_to_2": {
+      "earned": 6,
+      "resolved_max": 6,
+      "eligible_max": 6,
+      "unresolved": 0
+    }
+  },
+  "rows": [
+    {
+      "gold_id": "ATTN-E01",
+      "prediction_id": "E001",
+      "criterion_points": {
+        "ATTN-E01-R01-C01": 1,
+        "ATTN-E01-R02-C01": 1,
+        "ATTN-E01-R03-C01": 1,
+        "ATTN-E01-L01-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "ATTN-E01.json",
+      "analysis_sha256": "851c548a3eeba9d3d718b6492e688d77d1270eefd87e0c4b7f3be7785695377a"
+    },
+    {
+      "gold_id": "ATTN-E02",
+      "prediction_id": "E002",
+      "criterion_points": {
+        "ATTN-E02-R01-C01": 1,
+        "ATTN-E02-L01-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "ATTN-E02.json",
+      "analysis_sha256": "da4227442ff6e379a09b1e01715c07f0ce4f2b86f8ee9e8128fd5d1e32a0626b"
+    },
+    {
+      "gold_id": "ATTN-E03",
+      "prediction_id": null,
+      "criterion_points": {
+        "ATTN-E03-R01-C01": 0,
+        "ATTN-E03-L01-C01": 0
+      },
+      "role_points": 0,
+      "status": "missed_experiment"
+    },
+    {
+      "gold_id": "ATTN-E04",
+      "prediction_id": null,
+      "criterion_points": {
+        "ATTN-E04-R01-C01": 0,
+        "ATTN-E04-R02-C01": 0,
+        "ATTN-E04-L01-C01": 0
+      },
+      "role_points": 0,
+      "status": "missed_experiment"
+    },
+    {
+      "gold_id": "ATTN-E05",
+      "prediction_id": null,
+      "criterion_points": {
+        "ATTN-E05-R01-C01": 0,
+        "ATTN-E05-R02-C01": 0,
+        "ATTN-E05-L01-C01": 0
+      },
+      "role_points": 0,
+      "status": "missed_experiment"
+    },
+    {
+      "gold_id": "ATTN-E06",
+      "prediction_id": "E004",
+      "criterion_points": {
+        "ATTN-E06-R01-C01": 1,
+        "ATTN-E06-L01-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "ATTN-E06.json",
+      "analysis_sha256": "237fd1086b88bf5c26e3c368ff5a2471431b1916dbf6de3791fb5cf2a80bc371"
+    }
+  ]
+}

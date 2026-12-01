@@ -1,0 +1,122 @@
+{
+  "method": {
+    "reviewer": "Codex",
+    "target": "same stored outputs and scorecards for the 2026-12-01 presentation evaluation",
+    "scope": [
+      "result_explanation",
+      "claim_link"
+    ],
+    "cases": 50,
+    "unmatched_cases_zeroed": 8,
+    "aggregation": "Equal weight per reference experiment; fraction of result criteria passed, role out of 2",
+    "source_review": "Reviewed agent statements against PDF sources and cited blocks or figures. Particle judgments were not used to assign marks.",
+    "annotation_status": "assistant_review"
+  },
+  "overall": {
+    "experiments": 50,
+    "experiment_result_mean": 0.6997142857142857,
+    "role_mean_out_of_2": 1.48,
+    "criterion_verdicts": {
+      "pass": 88,
+      "missing": 23,
+      "missed_experiment": 18,
+      "contradicted": 4
+    },
+    "cases_with_output": 42
+  },
+  "by_paper": {
+    "attention": {
+      "experiments": 6,
+      "experiment_result_mean": 0.5,
+      "role_mean_out_of_2": 0.8333333333333334,
+      "criterion_verdicts": {
+        "pass": 7,
+        "missing": 1,
+        "missed_experiment": 8
+      },
+      "cases_with_output": 3
+    },
+    "audio": {
+      "experiments": 3,
+      "experiment_result_mean": 0.42857142857142855,
+      "role_mean_out_of_2": 1,
+      "criterion_verdicts": {
+        "missing": 6,
+        "pass": 4,
+        "missed_experiment": 2
+      },
+      "cases_with_output": 2
+    },
+    "callback_audit": {
+      "experiments": 6,
+      "experiment_result_mean": 1,
+      "role_mean_out_of_2": 2,
+      "criterion_verdicts": {
+        "pass": 14
+      },
+      "cases_with_output": 6
+    },
+    "calm": {
+      "experiments": 13,
+      "experiment_result_mean": 0.5384615384615384,
+      "role_mean_out_of_2": 1.2307692307692308,
+      "criterion_verdicts": {
+        "pass": 14,
+        "missing": 6,
+        "missed_experiment": 8
+      },
+      "cases_with_output": 9
+    },
+    "hlas": {
+      "experiments": 3,
+      "experiment_result_mean": 0.5666666666666667,
+      "role_mean_out_of_2": 1.3333333333333333,
+      "criterion_verdicts": {
+        "pass": 7,
+        "missing": 4,
+        "contradicted": 3
+      },
+      "cases_with_output": 3
+    },
+    "marl": {
+      "experiments": 5,
+      "experiment_result_mean": 0.6,
+      "role_mean_out_of_2": 1.6,
+      "criterion_verdicts": {
+        "missing": 3,
+        "pass": 6,
+        "contradicted": 1
+      },
+      "cases_with_output": 5
+    },
+    "novel_inner_life": {
+      "experiments": 3,
+      "experiment_result_mean": 0.6666666666666666,
+      "role_mean_out_of_2": 1.6666666666666667,
+      "criterion_verdicts": {
+        "missing": 2,
+        "pass": 4
+      },
+      "cases_with_output": 3
+    },
+    "pixels": {
+      "experiments": 5,
+      "experiment_result_mean": 1,
+      "role_mean_out_of_2": 1.8,
+      "criterion_verdicts": {
+        "pass": 15,
+        "missing": 1
+      },
+      "cases_with_output": 5
+    },
+    "rare": {
+      "experiments": 6,
+      "experiment_result_mean": 1,
+      "role_mean_out_of_2": 2,
+      "criterion_verdicts": {
+        "pass": 17
+      },
+      "cases_with_output": 6
+    }
+  }
+}

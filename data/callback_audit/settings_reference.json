@@ -1,0 +1,999 @@
+{
+  "schema_version": "reported-settings-v1",
+  "paper_id": "callback_audit",
+  "annotation_status": "assistant_draft",
+  "coverage_complete": true,
+  "scope": "PDF-explicit configurable settings and concrete protocol choices applied to the reference experiments. Measured outcomes, algebraic derivations, unspecified defaults and unrelated experiments are excluded.",
+  "pdf_sha256": "68959e235f277222d2f3101ac2465c1aecc3ecaa9baaa209228afdcb1ecee834",
+  "inventory_sha256": "93c1776308559109d2c922e1002d8d319bcfd5a67bd30b2d348aefe8e3b7dc05",
+  "reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "source_note": "Outcome values and realized sample sizes such as the number of sent resumes are separate from design inputs. Protocol aliases and additional callback design details were checked against the original field procedure in §II.",
+  "settings": [
+    {
+      "id": "ECON-S001",
+      "name": "resumes per advertisement",
+      "value": "4",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E01",
+        "ECON-E02",
+        "ECON-E03",
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§II.C, field procedure"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S002",
+      "name": "high-quality resumes per advertisement",
+      "value": "2",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E01",
+        "ECON-E02",
+        "ECON-E03",
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§II.C, field procedure"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S003",
+      "name": "low-quality resumes per advertisement",
+      "value": "2",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E01",
+        "ECON-E02",
+        "ECON-E03",
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§II.C, field procedure"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S004",
+      "name": "name assignment",
+      "value": "randomized within resume quality",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E01",
+        "ECON-E02",
+        "ECON-E03",
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§II.C, field procedure"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S005",
+      "name": "advertisement eligibility",
+      "value": "sales, administrative support, clerical and customer service",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E01",
+        "ECON-E02",
+        "ECON-E03",
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§II.C, field procedure"
+        }
+      ],
+      "aliases": [
+        "직종 범주"
+      ],
+      "equivalents": [
+        {
+          "value": "세일즈, 행정 지원, 사무, 고객 서비스",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "ECON-S006",
+      "name": "advertisement exclusion",
+      "value": "ads requiring a phone call or in-person application",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E01",
+        "ECON-E02",
+        "ECON-E03",
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§II.C, field procedure"
+        }
+      ],
+      "aliases": [
+        "광고 제외 기준"
+      ],
+      "equivalents": [
+        {
+          "value": "지원자가 전화하거나 직접 방문하도록 요구하는 광고 제외",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "ECON-S007",
+      "name": "employment advertisement sampling",
+      "value": "Sunday newspaper job advertisements",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E01",
+        "ECON-E02",
+        "ECON-E03",
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§II.C, field procedure"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S008",
+      "name": "resume submission",
+      "value": "fax or mail",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E01",
+        "ECON-E02",
+        "ECON-E03",
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§II.C, field procedure"
+        }
+      ],
+      "aliases": [
+        "발송 방식"
+      ],
+      "equivalents": [
+        {
+          "value": "팩스(일부 우편)",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "ECON-S009",
+      "name": "postal address assignment",
+      "value": "random within city",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E01",
+        "ECON-E02",
+        "ECON-E03",
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§II.C, field procedure"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S010",
+      "name": "resume formatting",
+      "value": "randomized fonts, layout and cover-letter style",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E01",
+        "ECON-E02",
+        "ECON-E03",
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§II.C, field procedure"
+        }
+      ],
+      "aliases": [
+        "서식 및 커버레터"
+      ],
+      "equivalents": [
+        {
+          "value": "글꼴, 레이아웃, 커버레터 스타일 무작위 선택",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "ECON-S011",
+      "name": "advertisement collection window",
+      "value": "July 2001 to January 2002",
+      "unit": "",
+      "applies_to": "Boston",
+      "experiment_ids": [
+        "ECON-E01",
+        "ECON-E02",
+        "ECON-E03",
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§II.C, Boston collection window"
+        }
+      ],
+      "aliases": [
+        "수집 기간"
+      ],
+      "equivalents": [
+        {
+          "value": "2001년 7월~2002년 1월",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "ECON-S012",
+      "name": "newspaper",
+      "value": "The Boston Globe",
+      "unit": "",
+      "applies_to": "Boston",
+      "experiment_ids": [
+        "ECON-E01",
+        "ECON-E02",
+        "ECON-E03",
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§II.C, Boston collection window"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S013",
+      "name": "advertisement collection window",
+      "value": "July 2001 to May 2002",
+      "unit": "",
+      "applies_to": "Chicago",
+      "experiment_ids": [
+        "ECON-E01",
+        "ECON-E02",
+        "ECON-E03",
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§II.C, Chicago collection window"
+        }
+      ],
+      "aliases": [
+        "수집 기간"
+      ],
+      "equivalents": [
+        {
+          "value": "2001년 7월~2002년 5월",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "ECON-S014",
+      "name": "newspaper",
+      "value": "The Chicago Tribune",
+      "unit": "",
+      "applies_to": "Chicago",
+      "experiment_ids": [
+        "ECON-E01",
+        "ECON-E02",
+        "ECON-E03",
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§II.C, Chicago collection window"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S015",
+      "name": "name gender",
+      "value": "male and female",
+      "unit": "",
+      "applies_to": "sales",
+      "experiment_ids": [
+        "ECON-E01",
+        "ECON-E02",
+        "ECON-E03",
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§II.C, gender of names"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S016",
+      "name": "name gender",
+      "value": "nearly exclusively female",
+      "unit": "",
+      "applies_to": "administrative and clerical",
+      "experiment_ids": [
+        "ECON-E01",
+        "ECON-E02",
+        "ECON-E03",
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§II.C, gender of names"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S017",
+      "name": "outcome recording",
+      "value": "callback for an interview",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E01",
+        "ECON-E02",
+        "ECON-E03",
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 7,
+          "locator": "§II.C, registering responses"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S018",
+      "name": "significance test",
+      "value": "test of proportions",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E01"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 9,
+          "locator": "Table 1, notes"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S019",
+      "name": "regression estimator",
+      "value": "probit",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§III.C and Table 6 notes"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S020",
+      "name": "standard error clustering",
+      "value": "employment advertisement",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§III.C and Table 6 notes"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S021",
+      "name": "fixed control",
+      "value": "city dummy",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§III.C and Table 6 notes"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S022",
+      "name": "neighborhood covariates",
+      "value": "fraction white, fraction college educated, median income",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§III.C and Table 6 notes"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S023",
+      "name": "race interaction",
+      "value": "ZIP characteristic × African-American name",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§III.C and Table 6 notes"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S024",
+      "name": "locality identifier",
+      "value": "ZIP code",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E02"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 13,
+          "locator": "§III.C and Table 6 notes"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S025",
+      "name": "regression estimator",
+      "value": "probit",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 14,
+          "locator": "Table 7, notes"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S026",
+      "name": "standard error clustering",
+      "value": "employment advertisement",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 14,
+          "locator": "Table 7, notes"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S027",
+      "name": "interaction specification",
+      "value": "African-American name × job requirement or employer characteristic",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 14,
+          "locator": "Table 7, notes"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S028",
+      "name": "estimation grouping",
+      "value": "separate regressions by job requirement or employer characteristic",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E03"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 14,
+          "locator": "Table 7, notes"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S029",
+      "name": "social background proxy",
+      "value": "fraction of mothers with a high school degree",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 18,
+          "locator": "§IV.C, Table 8 and footnote 46"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S030",
+      "name": "rank correlation method",
+      "value": "Spearman",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 18,
+          "locator": "§IV.C, Table 8 and footnote 46"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S031",
+      "name": "rank correlation grouping",
+      "value": "race-gender group",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 18,
+          "locator": "§IV.C, Table 8 and footnote 46"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S032",
+      "name": "suppression threshold",
+      "value": "10",
+      "unit": "births",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 18,
+          "locator": "§IV.C, Table 8 and footnote 46"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S033",
+      "name": "suppressed cell imputation",
+      "value": "5",
+      "unit": "births",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 18,
+          "locator": "§IV.C, Table 8 and footnote 46"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S034",
+      "name": "excluded low-count name",
+      "value": "Tremayne",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 18,
+          "locator": "§IV.C, Table 8 and footnote 46"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S035",
+      "name": "birth record years",
+      "value": "1970 to 1986",
+      "unit": "",
+      "applies_to": "Massachusetts",
+      "experiment_ids": [
+        "ECON-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 17,
+          "locator": "§IV.C, proxy data"
+        },
+        {
+          "pdf_page": 18,
+          "locator": "§IV.C, proxy data"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S036",
+      "name": "birth record years",
+      "value": "1989 to 2000",
+      "unit": "",
+      "applies_to": "California robustness check",
+      "experiment_ids": [
+        "ECON-E04"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 18,
+          "locator": "Footnote 46, alternative data"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S037",
+      "name": "respondents per name",
+      "value": "30",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§II.B, validation survey"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S038",
+      "name": "survey location",
+      "value": "public areas in Chicago",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§II.B, validation survey"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S039",
+      "name": "response categories",
+      "value": "White, African-American, Other, Cannot Tell",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§II.B, validation survey"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S040",
+      "name": "name selection",
+      "value": "highest ratio of name frequencies between racial groups",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§II.B, validation survey"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S041",
+      "name": "birth record years",
+      "value": "1974 to 1979",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E05"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "§II.B, validation survey"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S042",
+      "name": "quality prediction estimator",
+      "value": "probit",
+      "unit": "",
+      "applies_to": "alternative quality definition",
+      "experiment_ids": [
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "Table 4, Panel B notes"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S043",
+      "name": "quality prediction training fraction",
+      "value": "1/3",
+      "unit": "",
+      "applies_to": "alternative quality definition",
+      "experiment_ids": [
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "Table 4, Panel B notes"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S044",
+      "name": "quality assignment cutoff",
+      "value": "median predicted callback",
+      "unit": "",
+      "applies_to": "alternative quality definition",
+      "experiment_ids": [
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "Table 4, Panel B notes"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S045",
+      "name": "quality prediction scoring fraction",
+      "value": "2/3",
+      "unit": "",
+      "applies_to": "alternative quality definition",
+      "experiment_ids": [
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "Table 4, Panel B notes"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S046",
+      "name": "quality prediction controls",
+      "value": "sex and city dummies",
+      "unit": "",
+      "applies_to": "alternative quality definition",
+      "experiment_ids": [
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "Table 4, Panel B notes"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S047",
+      "name": "significance test",
+      "value": "test of proportions",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "Table 4, Panels A and B notes"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S048",
+      "name": "regression estimator",
+      "value": "race-specific probit",
+      "unit": "",
+      "applies_to": "resume characteristics",
+      "experiment_ids": [
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 11,
+          "locator": "§III.B / Table 5"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S049",
+      "name": "ZIP code digits",
+      "value": "5",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E01",
+        "ECON-E02",
+        "ECON-E03",
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§II.B postal address randomization"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S050",
+      "name": "maximum addresses per ZIP code",
+      "value": "3",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E01",
+        "ECON-E02",
+        "ECON-E03",
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§II.B postal address randomization"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S051",
+      "name": "number of email addresses per city",
+      "value": "4",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E01",
+        "ECON-E02",
+        "ECON-E03",
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§II.B resume contact details"
+        }
+      ]
+    },
+    {
+      "id": "ECON-S052",
+      "name": "postal reply attribution",
+      "value": "not measurable with fictitious addresses",
+      "unit": "",
+      "applies_to": "shared",
+      "experiment_ids": [
+        "ECON-E01",
+        "ECON-E02",
+        "ECON-E03",
+        "ECON-E06"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 6,
+          "locator": "§II.D measuring responses"
+        }
+      ],
+      "aliases": [
+        "측정 불가 결과"
+      ],
+      "equivalents": [
+        {
+          "value": "가상 주소로 인한 우편 연락은 측정 불가",
+          "unit": ""
+        }
+      ]
+    }
+  ]
+}

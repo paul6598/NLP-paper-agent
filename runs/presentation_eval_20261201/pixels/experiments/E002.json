@@ -1,0 +1,341 @@
+{
+  "experiment": {
+    "question": "동영상 백본 아키텍처(VideoMAE-B vs VideoMAEv2-B)와 학습 방식(고정 vs 미세조정)이 성능에 미치는 영향은 무엇인가?",
+    "comparison": "video_backbone_ablation",
+    "evidence_ids": [
+      "p006_b011",
+      "p006_b003",
+      "p006_b004",
+      "p006_b006"
+    ],
+    "design": {
+      "anchor_id": "p006_b011",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "VideoMAE-B 고정",
+        "VideoMAE-B 미세조정",
+        "VideoMAEv2-B 고정",
+        "VideoMAEv2-B 미세조정"
+      ],
+      "evaluation_units": [
+        "SoccerNet-GAR 검증/테스트 분할"
+      ],
+      "protocol": "Table 3 아블레이션. 동일 데이터 프로토콜, 두 백본 × 두 학습 체제. 균형 정확도와 매크로 F1 보고."
+    },
+    "result_evidence": [
+      {
+        "label": "VideoMAE-B 고정: 34.6% 균형 정확도, 20.6% 매크로 F1",
+        "role": "outcome",
+        "pages": [
+          6,
+          6
+        ]
+      },
+      {
+        "label": "VideoMAE-B 미세조정: 55.2% 균형 정확도, 49.4% 매크로 F1",
+        "role": "outcome",
+        "pages": [
+          6,
+          6
+        ]
+      },
+      {
+        "label": "VideoMAEv2-B 고정: 49.3% 균형 정확도, 30.7% 매크로 F1",
+        "role": "outcome",
+        "pages": [
+          6,
+          6
+        ]
+      },
+      {
+        "label": "VideoMAEv2-B 미세조정: 60.9% 균형 정확도, 50.1% 매크로 F1",
+        "role": "outcome",
+        "pages": [
+          6,
+          6
+        ]
+      },
+      {
+        "label": "미세조정 이득(VideoMAE-B +20.6 pp, VideoMAEv2-B +11.6 pp)",
+        "role": "outcome",
+        "pages": [
+          6,
+          6
+        ]
+      }
+    ],
+    "setup_pages": [
+      5,
+      6
+    ],
+    "visual_pages": [
+      6
+    ],
+    "source_questions": [
+      "동영상 백본 아키텍처(VideoMAE-B vs VideoMAEv2-B)와 학습 방식(고정 vs 미세조정)이 성능에 미치는 영향은 무엇인가?"
+    ],
+    "result_pages": [
+      6
+    ],
+    "experiment_id": "E002"
+  },
+  "status": "finished",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "Table 3 아블레이션에서 VideoMAEv2-B가 고정/미세조정 두 체제 모두에서 최고 성능을 달성하며, 미세조정이 두 백본 모두에 실질적 이득을 준다 (VideoMAE-B +20.6 pp, VideoMAEv2-B +11.6 pp).",
+        "evidence_ids": [
+          "p006_b003",
+          "p006_b004",
+          "p006_b006",
+          "p006_b011"
+        ],
+        "interpretation": "고정 상태에서 VideoMAEv2-B(49.3%)가 VideoMAE-B(34.6%)보다 우수하고, 미세조정 시 VideoMAEv2-B(60.9%)가 VideoMAE-B(55.2%)보다 높다. 미세조정 이득은 VideoMAE-B가 +20.6 pp, VideoMAEv2-B가 +11.6 pp로 더 큰 폭이다. 이는 저자의 주장과 일치하며, 표 3 수치로 직접 뒷받침된다.",
+        "result": "표 3의 네 조건 결과가 모두 명시적으로 보고됨."
+      }
+    ],
+    "conditions": "VideoMAE-B 고정, VideoMAE-B 미세조정, VideoMAEv2-B 고정, VideoMAEv2-B 미세조정",
+    "evidence_ids": [
+      "p006_b003",
+      "p006_b004",
+      "p006_b006",
+      "p006_b011"
+    ],
+    "experiment_id": "E002",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p006_b003",
+          "p006_b004",
+          "p006_b006",
+          "p006_b011"
+        ],
+        "interpretation": "표 3 결과는 단일 실행(single run)만 보고되며, 추적 모델과 달리 표준편차가 제공되지 않아 재현성/변동성 평가가 제한된다.",
+        "observation": "비디오 결과는 계산 제약으로 단일 실행에서 나온다고 명시됨."
+      }
+    ],
+    "key_results": "고정 백본 중 VideoMAEv2-B(49.3% 균형 정확도, 30.7% 매크로 F1)가 VideoMAE-B(34.6%, 20.6%)보다 우수하다. 미세조정 시 VideoMAE-B는 55.2%/49.4%로 +20.6 pp 향상, VideoMAEv2-B는 60.9%/50.1%로 +11.6 pp 향상하며, 전체 최고 성능은 VideoMAEv2-B 미세조정(60.9% 균형 정확도, 50.1% 매크로 F1)이다.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p006_b003"
+        ],
+        "metric": "균형 정확도",
+        "result": "34.6% (VideoMAE-B 고정), 55.2% (VideoMAE-B 미세조정), 49.3% (VideoMAEv2-B 고정), 60.9% (VideoMAEv2-B 미세조정)"
+      },
+      {
+        "evidence_ids": [
+          "p006_b004"
+        ],
+        "metric": "매크로 F1",
+        "result": "20.6% (VideoMAE-B 고정), 49.4% (VideoMAE-B 미세조정), 30.7% (VideoMAEv2-B 고정), 50.1% (VideoMAEv2-B 미세조정)"
+      }
+    ],
+    "metrics": [
+      "균형 정확도",
+      "매크로 F1"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        6
+      ],
+      "query": "표 3의 네 조건 결과와 미세조정 이득 수치를 이미 확보했으므로 추가 페이지 읽기가 필요 없음.",
+      "reason": "요청된 비교 설계와 모든 결과 수치가 페이지 6의 표 3 및 관련 본문에서 이미 명시적으로 제공됨.",
+      "tool": "finish"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b006",
+          "p006_b007",
+          "p006_b011"
+        ],
+        "name": "데이터셋 분할",
+        "unit": "",
+        "value": "SoccerNet-GAR 검증/테스트 분할"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b007"
+        ],
+        "name": "평가 지표",
+        "unit": "",
+        "value": "균형 정확도, 매크로 F1"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "클래스 가중치 랜덤 샘플링",
+        "unit": "샘플/클래스/에폭",
+        "value": "4,000"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b007"
+        ],
+        "name": "비디오 데이터 증강",
+        "unit": "",
+        "value": "수평 플립, 컬러 지터"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b007"
+        ],
+        "name": "그래디언트 클리핑",
+        "unit": "최대 노름",
+        "value": "1.0"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "옵티마이저",
+        "unit": "",
+        "value": "AdamW"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "가중치 감쇠",
+        "unit": "",
+        "value": "10^-4"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b000",
+          "p006_b003",
+          "p006_b004"
+        ],
+        "name": "클래서파이어",
+        "unit": "",
+        "value": "두 층 MLP (은닉 차원 512, 출력 차원 10)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b000"
+        ],
+        "name": "파라미터 수",
+        "unit": "M",
+        "value": "86.3M"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "GPU",
+        "unit": "",
+        "value": "단일 V100"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b007"
+        ],
+        "name": "실행 횟수",
+        "unit": "회",
+        "value": "단일 실행 (비디오 결과)"
+      },
+      {
+        "applies_to": "VideoMAE-B 고정",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "배치 크기",
+        "unit": "",
+        "value": "64"
+      },
+      {
+        "applies_to": "VideoMAE-B 고정",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "학습률",
+        "unit": "",
+        "value": "10^-4"
+      },
+      {
+        "applies_to": "VideoMAE-B 미세조정",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "배치 크기",
+        "unit": "",
+        "value": "16"
+      },
+      {
+        "applies_to": "VideoMAE-B 미세조정",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "학습률",
+        "unit": "",
+        "value": "10^-4"
+      },
+      {
+        "applies_to": "VideoMAEv2-B 고정",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "배치 크기",
+        "unit": "",
+        "value": "64"
+      },
+      {
+        "applies_to": "VideoMAEv2-B 고정",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "학습률",
+        "unit": "",
+        "value": "10^-4"
+      },
+      {
+        "applies_to": "VideoMAEv2-B 미세조정",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "배치 크기",
+        "unit": "",
+        "value": "8"
+      },
+      {
+        "applies_to": "VideoMAEv2-B 미세조정",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "학습률",
+        "unit": "",
+        "value": "5 × 10^-5"
+      }
+    ],
+    "summary": "표 3 아블레이션: VideoMAE-B vs VideoMAEv2-B × 고정 vs 미세조정. 미세조정이 두 백본 모두 성능을 크게 향상시키며, VideoMAEv2-B 미세조정이 전체 최고(60.9% 균형 정확도, 50.1% 매크로 F1).",
+    "unresolved": []
+  },
+  "text_coverage_pages": [
+    5,
+    6
+  ],
+  "image_ids": [
+    "image:page_006"
+  ],
+  "tool_history": []
+}

@@ -2,9 +2,11 @@
 import argparse
 import base64
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 import re
+import time
 from pathlib import Path
 from statistics import mean
 
@@ -14,7 +16,7 @@ from .agent import PROMPTS, obj as object_schema, schema_check
 from .pipeline import API, dump, key_from_file, post_completion, sha
 from .score_inventory import file_hash, score_files
 
-USABLE = {'finished', 'recheck_budget_exhausted', 'invalid_tool_request'}
+from .score_settings import USABLE
 REF_ID = re.compile(r'^(?:p\d{3,}_b\d{3,}|image:[A-Za-z0-9_-]+)$')
 
 VERSION = 'scorecard-judge-v1.1'
@@ -58,7 +60,7 @@ def decision_schema(payload):
     })
 
 
-REPORT_FIELDS = ('conditions', 'key_results', 'metric_results', 'findings', 'evidence_ids',
+REPORT_FIELDS = ('conditions', 'key_results', 'metric_results', 'claim_links', 'findings', 'evidence_ids',
                  'settings', 'summary', 'metrics', 'unresolved')
 
 
@@ -136,7 +138,9 @@ def grade(decision, payload):
 
 
 def prepare(exp, item, manifest, run, supports_images):
-    candidate = {k: item['analysis'][k] for k in REPORT_FIELDS if k in item['analysis']}
+    fields = REPORT_FIELDS if any(c['kind'] == 'settings' for c in exp['criteria']) else (
+        field for field in REPORT_FIELDS if field != 'settings')
+    candidate = {k: item['analysis'][k] for k in fields if k in item['analysis']}
     cited = set(citations(candidate))
     pages = {ref['pdf_page'] for criterion in exp['criteria'] for ref in criterion['reference_locations']}
     source = {}
@@ -193,7 +197,7 @@ def call_judge(payload, images, model, key):
               'image_sha256': {k: file_hash(p) for k, p in images.items()}}
     try:
         status, raw = post_completion({'Authorization': 'Bearer ' + key,
-                                       'Content-Type': 'application/json'}, body, deadline=100)
+                                       'Content-Type': 'application/json'}, body, deadline=150)
         record.update(http_status=status, response=raw)
         if status != 200:
             record['status'] = 'judge_api_error'
@@ -259,7 +263,11 @@ def main():
     parser.add_argument('--key-file', type=Path, default=Path('api.key'))
     parser.add_argument('--experiment-id', action='append')
     parser.add_argument('--allow-draft', action='store_true')
+    parser.add_argument('--workers', type=int, default=1)
+    parser.add_argument('--resume', action='store_true')
     args = parser.parse_args()
+    if args.workers < 1:
+        parser.error('--workers must be positive')
 
     manifest_path = args.run / 'document/manifest.json'
     aligned = score_files(args.reference, args.prediction or args.run / 'inventory.json',
@@ -288,13 +296,12 @@ def main():
         parser.error('Choose an available zero-price :free judge')
     key = os.environ.get('OPENROUTER_API_KEY') or key_from_file(args.key_file)
     try:
-        args.out.mkdir(parents=True, exist_ok=False)
+        args.out.mkdir(parents=True, exist_ok=args.resume)
     except FileExistsError:
         parser.error('Choose a new output directory to preserve earlier judgments')
     visual = 'image' in model['architecture']['input_modalities']
     matches = {m['gold_id']: m['prediction_id'] for m in aligned['matches']}
-    rows = []
-    for gid in ids:
+    def judge_case(gid):
         exp = cases[gid]
         pid = matches.get(gid)
         path = args.run / 'experiments' / f'{pid}.json'
@@ -307,14 +314,35 @@ def main():
                        status='missing_or_invalid_analysis' if pid else 'missed_experiment')
         else:
             payload, images = prepare(exp, item, manifest, args.run, visual)
-            record = call_judge(payload, images, model, key)
             name = f'{gid}.json'
-            dump(args.out / name, record)
+            target = args.out / name
+            record = read_json(target) if args.resume and target.is_file() else {}
+            system = (PROMPTS / 'scorecard_judge_system.txt').read_text()
+            if 'structured_outputs' not in model.get('supported_parameters', []):
+                system += '\nResponse schema: ' + json.dumps(decision_schema(payload))
+            cache_ok = (record.get('version') == VERSION and record.get('status') in {'scored', 'review'}
+                        and record.get('input') == payload and record.get('request', {}).get('model') == args.model
+                        and record.get('prompt_sha256') == sha(system.encode())
+                        and record.get('image_sha256') == {k: file_hash(p) for k, p in images.items()})
+            if not cache_ok:
+                record = call_judge(payload, images, model, key)
+                retryable = {'judge_transport_error', 'judge_invalid_output'}
+                if record.get('http_status') in {429, 502, 503, 504} or record['status'] in retryable:
+                    dump(args.out / f'{gid}.first_attempt.json', record)
+                    time.sleep(5)
+                    record = call_judge(payload, images, model, key)
+                dump(target, record)
             row.update(criterion_points=record.get('criterion_points', {}),
                        role_points=record.get('role_points'), status=record['status'],
                        judgment=name, analysis_sha256=file_hash(path))
-        rows.append(row)
         print(gid, row['status'], row['role_points'], flush=True)
+        return row
+
+    if args.workers == 1:
+        rows = [judge_case(gid) for gid in ids]
+    else:
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            rows = list(pool.map(judge_case, ids))
 
     summary = {'version': VERSION, 'judge_model': args.model, 'generator': generator,
                'paper_id': card['paper_id'], 'run': str(args.run.resolve()),

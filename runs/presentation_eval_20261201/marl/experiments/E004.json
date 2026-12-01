@@ -1,0 +1,291 @@
+{
+  "experiment": {
+    "question": "적응적 기술 선택 모듈의 필요성을 검증하기 위해 V-GEPF와 고정 VLM 기반 잠재 함수(공격/수비/드리블/형성 지시어 각각)를 레이더 차트로 비교한다.",
+    "comparison": "V-GEPF(적응적) vs 고정 잠재 함수(공격/수비/드리블/형성)",
+    "evidence_ids": [
+      "p006_b094",
+      "p007_b146",
+      "p007_b148"
+    ],
+    "design": {
+      "anchor_id": "p006_b094",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "V-GEPF(적응적 기술 선택)",
+        "고정 잠재 함수(공격)",
+        "고정 잠재 함수(수비)",
+        "고정 잠재 함수(드리블)",
+        "고정 잠재 함수(형성)"
+      ],
+      "evaluation_units": [
+        "GRF 11대11 (정책 스타일 지표)"
+      ],
+      "protocol": "V-GEPF와 각 고정 지시어 잠재 함수를 동일한 설정으로 학습 후 Figure 7 레이더 차트로 스타일 성향 비교. Appendix B.2의 상세 지시어 사용."
+    },
+    "result_evidence": [
+      {
+        "label": "고정 잠재 함수별 정책 스타일 레이더 차트(공격/수비/드리블/형성)",
+        "role": "outcome",
+        "pages": [
+          7
+        ]
+      }
+    ],
+    "setup_pages": [
+      6,
+      7,
+      14
+    ],
+    "visual_pages": [
+      7
+    ],
+    "source_questions": [
+      "적응적 기술 선택 모듈의 필요성을 검증하기 위해 V-GEPF와 고정 VLM 기반 잠재 함수(공격/수비/드리블/형성 지시어 각각)를 레이더 차트로 비교한다."
+    ],
+    "result_pages": [
+      7
+    ],
+    "experiment_id": "E004"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "적응적 기술 선택 모듈의 필요성을 검증하기 위해 V-GEPF와 고정 VLM 기반 잠재 함수를 레이더 차트로 비교한다.",
+        "evidence_ids": [
+          "p006_b094",
+          "p007_b146",
+          "p007_b148"
+        ],
+        "interpretation": "섹션 5.4에서 명시된 실험 목적과 일치하며, Figure 7의 네 고정 잠재 함수 레이더 차트가 직접적인 결과 증거이다.",
+        "result": "고정 잠재 함수는 해당 지시어에 강한 스타일 편향을 보이고, V-GEPF는 더 균형 잡힌 스타일을 보인다. 공격 지시어는 슈팅/슈팅 성공률이 높고, 드리블 지시어는 패스 수/패스 성공률이 높다. V-GEPF는 적응적 선택으로 더 균형 잡힌 정책 스타일을 보인다."
+      }
+    ],
+    "conditions": "V-GEPF(적응적 기술 선택), 고정 잠재 함수(공격), 고정 잠재 함수(수비), 고정 잠재 함수(드리블), 고정 잠재 함수(형성)",
+    "evidence_ids": [
+      "p006_b094",
+      "p007_b146",
+      "p007_b148"
+    ],
+    "experiment_id": "E004",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p007_b146",
+          "image:page_007"
+        ],
+        "interpretation": "Figure 7 레이더 차트의 실제 데이터 포인트(각 조건별 수치)는 텍스트나 이미지에서 정확히 판독할 수 없으며, 축 눈금 라벨만 반복적으로 추출된다.",
+        "observation": "공격/수비/드리블/형성 네 고정 잠재 함수 레이더 차트가 Figure 7에 제시되지만, 각 축별 수치 결과는 명시되지 않음."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p006_b094",
+          "p007_b148"
+        ],
+        "interpretation": "본문은 V-GEPF와 Figure 4(b)를 혼동하여 인용할 가능성이 있으며, 적응 모듈 결과의 정량적 비교 수치는 제공되지 않아 인과적 우월성을 수치로 입증하기 어렵다.",
+        "observation": "섹션 5.4 본문에서 'As shown in Figure 4(b)'라고 언급되지만 Figure 4는 MAPPO vs V-GEPF 비교이며, 적응 모듈 결과는 Figure 7에 해당함."
+      },
+      {
+        "category": "unknown",
+        "evidence_ids": [
+          "p006_b094",
+          "p007_b148"
+        ],
+        "interpretation": "고정 잠재 함수별 구체적 수치(공격/수비/드리블/형성 각각의 Total Passes, Pass Success Rate, Goal, Shot Success Rate, Total Shots, Total Possession 값)가 제공되지 않아 정량적 비교가 불가능함.",
+        "observation": "각 고정 잠재 함수 조건별 레이더 차트 데이터 포인트 수치가 누락됨."
+      }
+    ],
+    "key_results": "고정 VLM 기반 잠재 함수는 해당 지시어에 강한 스타일 편향을 보인다(공격: 슈팅/슈팅 성공률 높음; 드리블: 패스 수/패스 성공률 높음). V-GEPF(적응적 기술 선택)는 훈련 단계에 따라 적합한 잠재 함수를 선택하여 더 균형 잡힌 정책 스타일을 보이며, 이는 적응적 기술 선택 모듈의 필요성을 지지한다. 단, 정량적 수치는 제공되지 않음.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p006_b094",
+          "p007_b148"
+        ],
+        "metric": "공격 지시어 고정 잠재 함수 스타일",
+        "result": "슈팅 수와 슈팅 성공률이 높음(정성적 설명, 수치 미제공)"
+      },
+      {
+        "evidence_ids": [
+          "p006_b094",
+          "p007_b148"
+        ],
+        "metric": "드리블 지시어 고정 잠재 함수 스타일",
+        "result": "패스 수와 패스 성공률이 높음(정성적 설명, 수치 미제공)"
+      },
+      {
+        "evidence_ids": [
+          "p006_b094",
+          "p007_b148"
+        ],
+        "metric": "V-GEPF 적응적 기술 선택 스타일",
+        "result": "훈련 단계에 따라 적합한 잠재 함수 선택, 더 균형 잡힌 정책 스타일(정성적 설명, 수치 미제공)"
+      },
+      {
+        "evidence_ids": [
+          "p007_b146"
+        ],
+        "metric": "고정 잠재 함수별 레이더 차트 지표",
+        "result": "Total Passes, Pass Success Rate, Goal, Shot Success Rate, Total Shots, Total Possession 6개 차원(수치 미제공)"
+      }
+    ],
+    "metrics": [
+      "Total Passes",
+      "Pass Success Rate",
+      "Goal",
+      "Shot Success Rate",
+      "Total Shots",
+      "Total Possession"
+    ],
+    "next_action": {
+      "bbox": [
+        100,
+        300,
+        900,
+        650
+      ],
+      "pages": [
+        7
+      ],
+      "query": "Figure 7 레이더 차트 각 조건별 축 수치 데이터 포인트",
+      "reason": "고정 잠재 함수별 레이더 차트의 실제 수치 결과를 확인하여 정량적 비교를 보완하기 위해 Figure 7 영역을 확대 읽는다.",
+      "tool": "zoom"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b094",
+          "p007_b146"
+        ],
+        "name": "학습 환경 / 시나리오",
+        "unit": "",
+        "value": "GRF 11대11"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "잠재 함수 풀 유형",
+        "unit": "",
+        "value": "Macro level, Micro level state-based, Micro level agent-based, Micro level goal-based"
+      },
+      {
+        "applies_to": "공격",
+        "evidence_ids": [
+          "p014_b004",
+          "p007_b146"
+        ],
+        "name": "고정 잠재 함수 지시어",
+        "unit": "",
+        "value": "공격(offence) favoring instruction"
+      },
+      {
+        "applies_to": "수비",
+        "evidence_ids": [
+          "p014_b004",
+          "p007_b146"
+        ],
+        "name": "고정 잠재 함수 지시어",
+        "unit": "",
+        "value": "수비(defend) favoring instruction"
+      },
+      {
+        "applies_to": "드리블",
+        "evidence_ids": [
+          "p014_b004",
+          "p007_b146"
+        ],
+        "name": "고정 잠재 함수 지시어",
+        "unit": "",
+        "value": "드리블(dribble) favoring instruction"
+      },
+      {
+        "applies_to": "형성",
+        "evidence_ids": [
+          "p014_b004",
+          "p007_b146"
+        ],
+        "name": "고정 잠재 함수 지시어",
+        "unit": "",
+        "value": "형성(formation) favoring instruction"
+      },
+      {
+        "applies_to": "V-GEPF(적응적)",
+        "evidence_ids": [
+          "p006_b089",
+          "p006_b091",
+          "p007_b148"
+        ],
+        "name": "기술 선택 모듈",
+        "unit": "",
+        "value": "vLLM에 의한 적응적 VLM 기반 잠재 함수 선택"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b042"
+        ],
+        "name": "기대 위협(xT) 잠재 함수 사용 여부",
+        "unit": "",
+        "value": "비교 대상 MAPPO-xT에 사용, V-GEPF 실험에는 미사용"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p014_b005"
+        ],
+        "name": "VLM 인스턴스 수",
+        "unit": "",
+        "value": "모든 잠재 함수에 동일 VLM 사용, 프롬프트만 전환"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b094",
+          "p007_b146"
+        ],
+        "name": "평가 시각화 도구",
+        "unit": "",
+        "value": "레이더 차트(Figure 7)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b094",
+          "p007_b148"
+        ],
+        "name": "비교 목적",
+        "unit": "",
+        "value": "적응적 기술 선택 모듈 필요성 검증"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p014_b004"
+        ],
+        "name": "상세 지시어 출처",
+        "unit": "",
+        "value": "Appendix B.2"
+      }
+    ],
+    "summary": "섹션 5.4와 Figure 7에 기반한 적응적 기술 선택 모듈 필요성 검증 실험. 고정 잠재 함수(공격/수비/드리블/형성)는 해당 지시어에 강한 스타일 편향을 보이고, V-GEPF는 더 균형 잡힌 스타일을 보임. 정량적 수치는 제공되지 않음.",
+    "unresolved": [
+      "Figure 7 레이더 차트 각 조건별 6개 지표의 정확한 수치 데이터 포인트",
+      "섹션 5.4 본문의 'Figure 4(b)' 인용이 Figure 7의 오기인지 여부",
+      "고정 잠재 함수별 구체적 수치(Total Passes, Pass Success Rate, Goal, Shot Success Rate, Total Shots, Total Possession)"
+    ]
+  },
+  "text_coverage_pages": [
+    6,
+    7,
+    14
+  ],
+  "image_ids": [
+    "image:page_007"
+  ],
+  "tool_history": []
+}

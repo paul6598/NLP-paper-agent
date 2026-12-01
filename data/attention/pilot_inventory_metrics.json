@@ -1,0 +1,49 @@
+{
+  "paper_id": "attention",
+  "status": "development_draft",
+  "metric_scope": "experiment_discovery_one_to_one",
+  "tp": 6,
+  "fp": 4,
+  "fn": 0,
+  "precision": 0.6,
+  "recall": 1.0,
+  "f1": 0.75,
+  "matches": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "ATTN-E01"
+    },
+    {
+      "prediction_id": "E002",
+      "gold_id": "ATTN-E02"
+    },
+    {
+      "prediction_id": "E003",
+      "gold_id": "ATTN-E03"
+    },
+    {
+      "prediction_id": "E004",
+      "gold_id": "ATTN-E04"
+    },
+    {
+      "prediction_id": "E005",
+      "gold_id": "ATTN-E05"
+    },
+    {
+      "prediction_id": "E006",
+      "gold_id": "ATTN-E06"
+    }
+  ],
+  "false_positive_ids": [
+    "E007",
+    "E008",
+    "E009",
+    "E010"
+  ],
+  "false_negative_ids": [],
+  "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+  "reference_sha256": "ccef30b726a17831107f965d17a81037083c8a7e1da5d57dd00256b9c76f55bd",
+  "prediction_sha256": "26e8d2f67382bf6da03ea82adc187a2e34552fc31bba2209a796cfad450fc687",
+  "pdf_sha256": "d87d482d5ae7960e2e43d7dd6d21377e60e73e8fce1bf2a01aff7aca8a08c537",
+  "alignment_sha256": "ed74c0815137516bcc5a03dafdeb94e6930811fff092b7949eecea999c526798"
+}

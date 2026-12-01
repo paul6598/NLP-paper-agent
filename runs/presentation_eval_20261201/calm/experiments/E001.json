@@ -1,0 +1,296 @@
+{
+  "experiment": {
+    "question": "Does CALM's pre-trained encoder and low-level policy outperform ASE in encoder quality, diversity, and controllability?",
+    "comparison": "CALM vs ASE on pre-training quantitative metrics",
+    "evidence_ids": [
+      "p006_b012",
+      "p006_b001",
+      "p006_b002",
+      "p006_b003",
+      "p006_b004"
+    ],
+    "design": {
+      "anchor_id": "p006_b012",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "CALM",
+        "ASE"
+      ],
+      "evaluation_units": [
+        "motion classes / sub-motions",
+        "generated motions from random latents",
+        "human-rated generations"
+      ],
+      "protocol": "Train CALM and ASE low-level encoders/policies on the same 160-clip motion dataset; evaluate Fisher's concentration coefficient (encoder quality), Inception Score (diversity from random latents), and generation accuracy via human raters (40 references × 3 generations each). Report means and standard errors where applicable."
+    },
+    "result_evidence": [
+      {
+        "label": "Table 1 pre-training quantitative comparison",
+        "role": "outcome",
+        "pages": [
+          6
+        ]
+      }
+    ],
+    "setup_pages": [
+      6
+    ],
+    "visual_pages": [
+      6
+    ],
+    "source_questions": [
+      "Does CALM's pre-trained encoder and low-level policy outperform ASE in encoder quality, diversity, and controllability?"
+    ],
+    "result_pages": [
+      6
+    ],
+    "experiment_id": "E001"
+  },
+  "status": "no_new_evidence",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "CALM learns to encode motions into representations with much better separation (Fisher’s class separability metric).",
+        "evidence_ids": [
+          "p006_b015",
+          "p006_b004"
+        ],
+        "interpretation": "CALM 0.23 vs ASE 0.68 on Fisher’s concentration coefficient (lower is better), supporting the claim.",
+        "result": "CALM 0.23, ASE 0.68"
+      },
+      {
+        "claim": "CALM significantly improves the diversity of generated motion (Inception Score over randomly sampled latents).",
+        "evidence_ids": [
+          "p006_b017",
+          "p006_b004"
+        ],
+        "interpretation": "CALM 19.8±0.1 vs ASE 18.6±0.4, supporting the claim.",
+        "result": "CALM 19.8±0.1, ASE 18.6±0.4"
+      },
+      {
+        "claim": "CALM enables better control over generated motions compared to ASE, increasing accuracy of perceived generation from 35% to 78%.",
+        "evidence_ids": [
+          "p006_b020",
+          "p006_b004"
+        ],
+        "interpretation": "Human-rater generation accuracy: CALM 78% vs ASE 35%, directly supporting the claim.",
+        "result": "CALM 78%, ASE 35%"
+      }
+    ],
+    "conditions": "CALM vs ASE",
+    "evidence_ids": [
+      "p006_b004",
+      "p006_b015",
+      "p006_b017",
+      "p006_b020"
+    ],
+    "experiment_id": "E001",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p006_b004"
+        ],
+        "interpretation": "The design mentions a 160-clip motion dataset, but the supplied page 6 text does not explicitly state the dataset size or name; only Section 5 reference dataset is referenced.",
+        "observation": "Dataset size/count not verified in supplied text."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p006_b004",
+          "p006_b020"
+        ],
+        "interpretation": "Controllability is measured only via human raters on similarity classification; no automated controllability metric is reported.",
+        "observation": "Controllability relies solely on user study accuracy."
+      }
+    ],
+    "key_results": "CALM outperforms ASE on all three pre-training metrics: lower Fisher’s concentration coefficient (0.23 vs 0.68, lower better), higher Inception Score (19.8±0.1 vs 18.6±0.4), and higher human-rated generation accuracy (78% vs 35%).",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p006_b004",
+          "p006_b015"
+        ],
+        "metric": "Encoder quality (Fisher’s concentration coefficient)",
+        "result": "CALM 0.23; ASE 0.68"
+      },
+      {
+        "evidence_ids": [
+          "p006_b004",
+          "p006_b017"
+        ],
+        "metric": "Diversity (Inception Score)",
+        "result": "CALM 19.8±0.1; ASE 18.6±0.4"
+      },
+      {
+        "evidence_ids": [
+          "p006_b004",
+          "p006_b020"
+        ],
+        "metric": "Controllability (Generation accuracy, human raters)",
+        "result": "CALM 78%; ASE 35%"
+      }
+    ],
+    "metrics": [
+      "Encoder quality (Fisher’s concentration coefficient, ↓)",
+      "Diversity (Inception Score, ↑)",
+      "Controllability (Generation accuracy via human raters, ↑)"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        6
+      ],
+      "query": "Verify whether the 160-clip dataset size or Section 5 dataset details appear elsewhere on page 6 or in nearby text.",
+      "reason": "The design references a 160-clip motion dataset, but page 6 supplied text does not explicitly state it; checking the full page image may resolve this setting.",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b006"
+        ],
+        "name": "Encoder architecture",
+        "unit": "",
+        "value": "Standard MLP mapping E(M) ↦ z"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b006"
+        ],
+        "name": "Policy architecture",
+        "unit": "",
+        "value": "MLP π(s, H(z)) ↦ a, a∈R31"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b006"
+        ],
+        "name": "Conditional discriminator architecture",
+        "unit": "",
+        "value": "Additional input head H(z) for latent parsing, followed by MLP"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b017"
+        ],
+        "name": "Diversity latent sampling",
+        "unit": "",
+        "value": "Randomly sampled latents z ~ Z"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b020"
+        ],
+        "name": "Controllability user study references",
+        "unit": "",
+        "value": "40 reference motions"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b020"
+        ],
+        "name": "Controllability generations per reference",
+        "unit": "",
+        "value": "3 generations per reference"
+      },
+      {
+        "applies_to": "CALM",
+        "evidence_ids": [
+          "p006_b004"
+        ],
+        "name": "Encoder quality",
+        "unit": "",
+        "value": "0.23"
+      },
+      {
+        "applies_to": "ASE",
+        "evidence_ids": [
+          "p006_b004"
+        ],
+        "name": "Encoder quality",
+        "unit": "",
+        "value": "0.68"
+      },
+      {
+        "applies_to": "CALM",
+        "evidence_ids": [
+          "p006_b004"
+        ],
+        "name": "Diversity",
+        "unit": "",
+        "value": "19.8±0.1"
+      },
+      {
+        "applies_to": "ASE",
+        "evidence_ids": [
+          "p006_b004"
+        ],
+        "name": "Diversity",
+        "unit": "",
+        "value": "18.6±0.4"
+      },
+      {
+        "applies_to": "CALM",
+        "evidence_ids": [
+          "p006_b004"
+        ],
+        "name": "Controllability",
+        "unit": "%",
+        "value": "78"
+      },
+      {
+        "applies_to": "ASE",
+        "evidence_ids": [
+          "p006_b004"
+        ],
+        "name": "Controllability",
+        "unit": "%",
+        "value": "35"
+      }
+    ],
+    "summary": "CALM vs ASE pre-training comparison on encoder quality, diversity, and controllability. CALM outperforms ASE on all three metrics.",
+    "unresolved": [
+      "Dataset size (160-clip) not explicitly verified in supplied page 6 text; only Section 5 reference dataset is mentioned."
+    ]
+  },
+  "text_coverage_pages": [
+    6
+  ],
+  "image_ids": [
+    "image:page_006"
+  ],
+  "tool_history": [
+    {
+      "requested_action": {
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "pages": [
+          6
+        ],
+        "query": "Verify whether the 160-clip dataset size or Section 5 dataset details appear elsewhere on page 6 or in nearby text.",
+        "reason": "The design references a 160-clip motion dataset, but page 6 supplied text does not explicitly state it; checking the full page image may resolve this setting.",
+        "tool": "read_pages"
+      },
+      "result": {
+        "tool": "read_pages",
+        "pages": []
+      }
+    }
+  ]
+}

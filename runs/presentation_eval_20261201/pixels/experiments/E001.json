@@ -1,0 +1,641 @@
+{
+  "experiment": {
+    "question": "추적 기반 모델과 동영상 기반 모델의 그룹 활동 인식 성능 및 효율성을 동일한 프로토콜 하에서 비교할 때 어떤 차이가 있는가?",
+    "comparison": "tracking_vs_video_main",
+    "evidence_ids": [
+      "p006_b009",
+      "p006_b000",
+      "p006_b001",
+      "p006_b002",
+      "p006_b005",
+      "p006_b012"
+    ],
+    "design": {
+      "anchor_id": "p006_b009",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "추적(GIN + MaxPool + Positional edges)",
+        "동영상(VideoMAEv2-Base 미세조정)"
+      ],
+      "evaluation_units": [
+        "SoccerNet-GAR 테스트 매치 분할(10개 매치, 13,689 이벤트)"
+      ],
+      "protocol": "동일한 데이터 분할, 교차 엔트로피 손실, 클래스당 에포크당 4,000개 가중 랜덤 샘플링, 균형 정확도와 매크로 F1 보고. 추적 결과는 5개 랜덤 시드 평균±표준편차, 동영상 결과는 단일 실행."
+    },
+    "result_evidence": [
+      {
+        "label": "추적 모델 균형 정확도",
+        "role": "outcome",
+        "pages": [
+          6,
+          6
+        ]
+      },
+      {
+        "label": "추적 모델 매크로 F1",
+        "role": "outcome",
+        "pages": [
+          6,
+          6
+        ]
+      },
+      {
+        "label": "동영상 모델 균형 정확도",
+        "role": "outcome",
+        "pages": [
+          6,
+          6
+        ]
+      },
+      {
+        "label": "동영상 모델 매크로 F1",
+        "role": "outcome",
+        "pages": [
+          6,
+          6
+        ]
+      },
+      {
+        "label": "파라미터 수(180K vs 86.3M) 및 학습 시간(4 vs 28 GPU 시간)",
+        "role": "outcome",
+        "pages": [
+          6,
+          6
+        ]
+      },
+      {
+        "label": "클래스별 혼동 행렬 및 균형 정확도/매크로 F1(Figure 4)",
+        "role": "supporting_view",
+        "pages": [
+          7,
+          7
+        ]
+      },
+      {
+        "label": "파라미터 수 대비 균형 정확도 산점도(Figure 5)",
+        "role": "supporting_view",
+        "pages": [
+          8,
+          8
+        ]
+      }
+    ],
+    "setup_pages": [
+      5,
+      5,
+      6,
+      6
+    ],
+    "visual_pages": [
+      6,
+      7,
+      8
+    ],
+    "source_questions": [
+      "추적 기반 모델과 동영상 기반 모델의 그룹 활동 인식 성능 및 효율성을 동일한 프로토콜 하에서 비교할 때 어떤 차이가 있는가?"
+    ],
+    "result_pages": [
+      6,
+      7,
+      8
+    ],
+    "experiment_id": "E001"
+  },
+  "status": "finished",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "추적 모델(GIN + MaxPool + Positional edges)이 동영상 모델(VideoMAEv2-Base 미세조정)보다 균형 정확도와 매크로 F1에서 우수하며, 파라미터 수와 학습 시간도 훨씬 적다.",
+        "evidence_ids": [
+          "p006_b000",
+          "p006_b001",
+          "p006_b002",
+          "p006_b005",
+          "p006_b009",
+          "p006_b012"
+        ],
+        "interpretation": "Table 2와 본문 5.2절에서 추적 모델은 균형 정확도 77.8%, 매크로 F1 57.0%, 파라미터 180K, 학습 시간 4 GPU 시간을 기록한 반면, 동영상 모델은 균형 정확도 60.9%, 매크로 F1 50.1%, 파라미터 86.3M, 학습 시간 28 GPU 시간을 기록했다. 추적 모델이 균형 정확도 16.9pp, 매크로 F1 6.9pp 우세하며 파라미터는 479배 적고 학습 시간은 7배 짧다.",
+        "result": "추적 모델이 성능과 효율성 모두에서 동영상 모델을 앞섬."
+      },
+      {
+        "claim": "추적 모델이 10개 클래스 중 9개에서 동영상 모델보다 균형 정확도가 높으며, 특히 GOAL, HIGH PASS, OUT 등 희귀 클래스에서 격차가 크다.",
+        "evidence_ids": [
+          "p006_b009",
+          "p006_b012",
+          "p007_b000",
+          "p007_b001",
+          "p007_b002",
+          "p007_b003",
+          "p007_b004",
+          "p007_b005",
+          "p007_b006",
+          "p007_b007",
+          "p007_b008",
+          "p007_b009",
+          "p007_b010",
+          "p007_b011",
+          "p007_b012",
+          "p007_b013",
+          "p007_b014",
+          "p007_b015",
+          "p007_b016"
+        ],
+        "interpretation": "Figure 4와 본문 5.2절에서 추적 모델은 GOAL(73.3% vs 16.7%), HIGH PASS(83.3% vs 41.7%), OUT(94.2% vs 75.8%) 등에서 큰 차이로 우세하며, HEADER만 동영상 모델이 약간 우세(66.3% vs 65.2%)하다.",
+        "result": "추적 모델이 대부분의 클래스에서 우세하며, 특히 공간적으로 독특한 이벤트에서 강점을 보임."
+      },
+      {
+        "claim": "파라미터 수 대비 성능 효율성에서 추적 모델이 동영상 모델보다 월등하다.",
+        "evidence_ids": [
+          "p008_b000",
+          "p008_b001",
+          "p008_b002",
+          "p008_b003",
+          "p008_b004",
+          "p008_b005",
+          "p008_b006",
+          "p008_b007",
+          "p008_b008",
+          "p008_b009",
+          "p008_b010",
+          "p008_b011",
+          "p008_b012",
+          "p008_b013",
+          "p008_b014",
+          "p008_b015",
+          "p008_b016",
+          "p008_b017",
+          "p008_b018",
+          "p008_b019",
+          "p008_b020",
+          "p008_b021",
+          "p008_b022",
+          "p008_b023",
+          "p008_b024",
+          "p008_b025",
+          "p008_b026",
+          "p008_b027",
+          "p008_b028",
+          "p008_b029"
+        ],
+        "interpretation": "Figure 5와 6절에서 추적 모델(174K~421K 파라미터)은 동영상 모델(86.3M 파라미터)보다 200~479배 적은 파라미터로도 더 높은 균형 정확도를 달성함.",
+        "result": "추적 모델이 파라미터 효율성에서 현저히 우수함."
+      }
+    ],
+    "conditions": "추적(GIN + MaxPool + Positional edges), 동영상(VideoMAEv2-Base 미세조정)",
+    "evidence_ids": [
+      "p006_b000",
+      "p006_b001",
+      "p006_b002",
+      "p006_b005",
+      "p006_b009",
+      "p006_b012",
+      "p007_b000",
+      "p007_b001",
+      "p007_b002",
+      "p007_b003",
+      "p007_b004",
+      "p007_b005",
+      "p007_b006",
+      "p007_b007",
+      "p007_b008",
+      "p007_b009",
+      "p007_b010",
+      "p007_b011",
+      "p007_b012",
+      "p007_b013",
+      "p007_b014",
+      "p007_b015",
+      "p007_b016",
+      "p008_b000",
+      "p008_b001",
+      "p008_b002",
+      "p008_b003",
+      "p008_b004",
+      "p008_b005",
+      "p008_b006",
+      "p008_b007",
+      "p008_b008",
+      "p008_b009",
+      "p008_b010",
+      "p008_b011",
+      "p008_b012",
+      "p008_b013",
+      "p008_b014",
+      "p008_b015",
+      "p008_b016",
+      "p008_b017",
+      "p008_b018",
+      "p008_b019",
+      "p008_b020",
+      "p008_b021",
+      "p008_b022",
+      "p008_b023",
+      "p008_b024",
+      "p008_b025",
+      "p008_b026",
+      "p008_b027",
+      "p008_b028",
+      "p008_b029"
+    ],
+    "experiment_id": "E001",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p006_b009",
+          "p006_b012"
+        ],
+        "interpretation": "동영상 모델 결과는 단일 실행(single run)으로 보고되었으며, 추적 모델은 5개 랜덤 시드 평균±표준편차로 보고되어 통계적 유의성 비교에 제한이 있음.",
+        "observation": "동영상 모델 결과의 변동성 정보 부재."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p006_b009",
+          "p006_b012"
+        ],
+        "interpretation": "비교는 SoccerNet-GAR 데이터셋의 테스트 매치 분할(10개 매치, 13,689 이벤트)에 한정됨.",
+        "observation": "단일 데이터셋 및 분할에 국한된 평가."
+      }
+    ],
+    "key_results": "추적 기반 모델(GIN + MaxPool + Positional edges)은 동영상 기반 모델(VideoMAEv2-Base 미세조정)보다 균형 정확도 77.8% 대 60.9% (+16.9pp), 매크로 F1 57.0% 대 50.1% (+6.9pp)로 우수하며, 파라미터 수는 180K 대 86.3M(479배 적음), 학습 시간은 4 GPU 시간 대 28 GPU 시간(7배 빠름)이다. 추적 모델은 10개 클래스 중 9개에서 동영상 모델보다 균형 정확도가 높으며, 특히 GOAL, HIGH PASS, OUT 등 희귀 클래스에서 큰 격차를 보인다. HEADER 클래스만 동영상 모델이 약간 우세(66.3% 대 65.2%)하다. 파라미터 수 대비 성능 효율성에서도 추적 모델이 현저히 우수하다.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p006_b000",
+          "p006_b001",
+          "p006_b002",
+          "p006_b005",
+          "p006_b009",
+          "p006_b012"
+        ],
+        "metric": "Balanced Accuracy",
+        "result": "추적: 77.8% ± 0.7%, 동영상: 60.9% (단일 실행). 차이: +16.9pp (추적 우세)."
+      },
+      {
+        "evidence_ids": [
+          "p006_b000",
+          "p006_b001",
+          "p006_b002",
+          "p006_b005",
+          "p006_b009",
+          "p006_b012"
+        ],
+        "metric": "Macro F1",
+        "result": "추적: 57.0% ± 0.9%, 동영상: 50.1% (단일 실행). 차이: +6.9pp (추적 우세)."
+      },
+      {
+        "evidence_ids": [
+          "p006_b000",
+          "p006_b001",
+          "p006_b002",
+          "p006_b005",
+          "p006_b009",
+          "p006_b012"
+        ],
+        "metric": "Parameters",
+        "result": "추적: 180K, 동영상: 86.3M. 비율: 479× 적음."
+      },
+      {
+        "evidence_ids": [
+          "p006_b000",
+          "p006_b001",
+          "p006_b002",
+          "p006_b005",
+          "p006_b009",
+          "p006_b012"
+        ],
+        "metric": "Training Time",
+        "result": "추적: 4 GPU hours, 동영상: 28 GPU hours. 비율: 7× 빠름."
+      },
+      {
+        "evidence_ids": [
+          "p006_b009",
+          "p006_b012",
+          "p007_b000",
+          "p007_b001",
+          "p007_b002",
+          "p007_b003",
+          "p007_b004",
+          "p007_b005",
+          "p007_b006",
+          "p007_b007",
+          "p007_b008",
+          "p007_b009",
+          "p007_b010",
+          "p007_b011",
+          "p007_b012",
+          "p007_b013",
+          "p007_b014",
+          "p007_b015",
+          "p007_b016"
+        ],
+        "metric": "Per-class Balanced Accuracy",
+        "result": "추적 모델이 10개 클래스 중 9개에서 우세. GOAL(73.3% vs 16.7%), HIGH PASS(83.3% vs 41.7%), OUT(94.2% vs 75.8%) 등에서 큰 차이. HEADER만 동영상 우세(66.3% vs 65.2%)."
+      }
+    ],
+    "metrics": [
+      "Balanced Accuracy",
+      "Macro F1",
+      "Parameters",
+      "Training Time",
+      "Per-class Balanced Accuracy"
+    ],
+    "next_action": {
+      "bbox": [],
+      "pages": [],
+      "query": "",
+      "reason": "요청된 비교 실험의 모든 결과와 설정이 제공된 텍스트와 이미지에서 충분히 확인되었으므로 추가 도구 호출이 필요하지 않음.",
+      "tool": "finish"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b009",
+          "p006_b007",
+          "p006_b008"
+        ],
+        "name": "Loss function",
+        "unit": "",
+        "value": "Cross-entropy"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b013",
+          "p006_b007"
+        ],
+        "name": "Weighted random sampling per class per epoch",
+        "unit": "samples",
+        "value": "4,000"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b007"
+        ],
+        "name": "Data augmentation for tracking",
+        "unit": "",
+        "value": "team flip, spatial flips, temporal jittering"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b007"
+        ],
+        "name": "Data augmentation for video",
+        "unit": "",
+        "value": "horizontal flip, color jitter"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b007"
+        ],
+        "name": "Gradient clipping max norm",
+        "unit": "",
+        "value": "1.0"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b007"
+        ],
+        "name": "Primary metrics",
+        "unit": "",
+        "value": "balanced accuracy, macro F1"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p005_b013",
+          "p006_b009"
+        ],
+        "name": "Hardware",
+        "unit": "",
+        "value": "single V100 GPU"
+      },
+      {
+        "applies_to": "추적(GIN + MaxPool + Positional edges)",
+        "evidence_ids": [
+          "p005_b013",
+          "p006_b009"
+        ],
+        "name": "Backbone",
+        "unit": "",
+        "value": "20-layer DeepGCN with GIN layers"
+      },
+      {
+        "applies_to": "추적(GIN + MaxPool + Positional edges)",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "Node feature dimension",
+        "unit": "",
+        "value": "8"
+      },
+      {
+        "applies_to": "추적(GIN + MaxPool + Positional edges)",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "Node embedding dimension",
+        "unit": "",
+        "value": "128"
+      },
+      {
+        "applies_to": "추적(GIN + MaxPool + Positional edges)",
+        "evidence_ids": [
+          "p005_b013",
+          "p006_b009"
+        ],
+        "name": "Temporal aggregation",
+        "unit": "",
+        "value": "MaxPool"
+      },
+      {
+        "applies_to": "추적(GIN + MaxPool + Positional edges)",
+        "evidence_ids": [
+          "p005_b013",
+          "p006_b009"
+        ],
+        "name": "Edge connectivity",
+        "unit": "",
+        "value": "positional role-based"
+      },
+      {
+        "applies_to": "추적(GIN + MaxPool + Positional edges)",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "Classifier",
+        "unit": "",
+        "value": "two-layer MLP (hidden 256, output 10)"
+      },
+      {
+        "applies_to": "추적(GIN + MaxPool + Positional edges)",
+        "evidence_ids": [
+          "p006_b000",
+          "p006_b001",
+          "p006_b002"
+        ],
+        "name": "Parameters",
+        "unit": "",
+        "value": "180K"
+      },
+      {
+        "applies_to": "추적(GIN + MaxPool + Positional edges)",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "Optimizer",
+        "unit": "",
+        "value": "Adam"
+      },
+      {
+        "applies_to": "추적(GIN + MaxPool + Positional edges)",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "Learning rate",
+        "unit": "",
+        "value": "10^-3"
+      },
+      {
+        "applies_to": "추적(GIN + MaxPool + Positional edges)",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "Scheduler",
+        "unit": "",
+        "value": "ReduceLROnPlateau"
+      },
+      {
+        "applies_to": "추적(GIN + MaxPool + Positional edges)",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "Batch size",
+        "unit": "",
+        "value": "32"
+      },
+      {
+        "applies_to": "추적(GIN + MaxPool + Positional edges)",
+        "evidence_ids": [
+          "p006_b009",
+          "p006_b012"
+        ],
+        "name": "Random seeds",
+        "unit": "",
+        "value": "5 (mean ± std reported)"
+      },
+      {
+        "applies_to": "동영상(VideoMAEv2-Base 미세조정)",
+        "evidence_ids": [
+          "p005_b013",
+          "p006_b000",
+          "p006_b001",
+          "p006_b002"
+        ],
+        "name": "Backbone",
+        "unit": "",
+        "value": "VideoMAEv2-Base"
+      },
+      {
+        "applies_to": "동영상(VideoMAEv2-Base 미세조정)",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "Training regime",
+        "unit": "",
+        "value": "end-to-end finetuned"
+      },
+      {
+        "applies_to": "동영상(VideoMAEv2-Base 미세조정)",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "Classifier",
+        "unit": "",
+        "value": "two-layer MLP (hidden 512, output 10)"
+      },
+      {
+        "applies_to": "동영상(VideoMAEv2-Base 미세조정)",
+        "evidence_ids": [
+          "p006_b000",
+          "p006_b001",
+          "p006_b002"
+        ],
+        "name": "Parameters",
+        "unit": "",
+        "value": "86.3M"
+      },
+      {
+        "applies_to": "동영상(VideoMAEv2-Base 미세조정)",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "Optimizer",
+        "unit": "",
+        "value": "AdamW"
+      },
+      {
+        "applies_to": "동영상(VideoMAEv2-Base 미세조정)",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "Weight decay",
+        "unit": "",
+        "value": "10^-4"
+      },
+      {
+        "applies_to": "동영상(VideoMAEv2-Base 미세조정)",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "Batch size",
+        "unit": "",
+        "value": "8"
+      },
+      {
+        "applies_to": "동영상(VideoMAEv2-Base 미세조정)",
+        "evidence_ids": [
+          "p005_b013"
+        ],
+        "name": "Learning rate",
+        "unit": "",
+        "value": "5 × 10^-5"
+      },
+      {
+        "applies_to": "동영상(VideoMAEv2-Base 미세조정)",
+        "evidence_ids": [
+          "p006_b009",
+          "p006_b012"
+        ],
+        "name": "Random seeds",
+        "unit": "",
+        "value": "1 (single run)"
+      }
+    ],
+    "summary": "추적 기반 모델(GIN + MaxPool + Positional edges)은 동영상 기반 모델(VideoMAEv2-Base 미세조정)보다 균형 정확도 77.8% 대 60.9% (+16.9pp), 매크로 F1 57.0% 대 50.1% (+6.9pp)로 우수하며, 파라미터 수는 180K 대 86.3M(479배 적음), 학습 시간은 4 GPU 시간 대 28 GPU 시간(7배 빠름)이다. 추적 모델은 10개 클래스 중 9개에서 동영상 모델보다 균형 정확도가 높으며, 특히 GOAL, HIGH PASS, OUT 등 희귀 클래스에서 큰 격차를 보인다. HEADER 클래스만 동영상 모델이 약간 우세(66.3% 대 65.2%)하다. 파라미터 수 대비 성능 효율성에서도 추적 모델이 현저히 우수하다.",
+    "unresolved": []
+  },
+  "text_coverage_pages": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "image_ids": [
+    "image:page_006",
+    "image:page_007",
+    "image:page_008"
+  ],
+  "tool_history": [
+    {
+      "step": "E001_step_0",
+      "excluded_unsourced_findings": 1
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "initial_settings": {
+    "tp": 1,
+    "fp": 125,
+    "fn": 94,
+    "precision": 0.007936507936507936,
+    "recall": 0.010526315789473684,
+    "f1": 0.00904977375565611
+  },
+  "final_settings": {
+    "tp": 1,
+    "fp": 125,
+    "fn": 94,
+    "precision": 0.007936507936507936,
+    "recall": 0.010526315789473684,
+    "f1": 0.00904977375565611
+  },
+  "cases": [
+    {
+      "prediction_id": "E002",
+      "gold_id": "AUDIO-E01",
+      "tool_result": {
+        "tool": "read_pages",
+        "pages": [
+          5
+        ]
+      },
+      "settings_tp_before": 1,
+      "settings_tp_after": 1,
+      "metric_result_count_before": 6,
+      "metric_result_count_after": 6
+    },
+    {
+      "prediction_id": "E003",
+      "gold_id": null,
+      "tool_result": {
+        "tool": "read_pages",
+        "pages": [
+          6
+        ]
+      },
+      "settings_tp_before": 0,
+      "settings_tp_after": 0,
+      "metric_result_count_before": 3,
+      "metric_result_count_after": 3
+    }
+  ]
+}

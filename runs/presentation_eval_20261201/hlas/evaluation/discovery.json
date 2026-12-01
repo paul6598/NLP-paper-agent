@@ -1,0 +1,35 @@
+{
+  "paper_id": "hlas",
+  "status": "development_draft",
+  "metric_scope": "experiment_discovery_one_to_one",
+  "tp": 3,
+  "fp": 2,
+  "fn": 0,
+  "precision": 0.6,
+  "recall": 1.0,
+  "f1": 0.75,
+  "matches": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "HLAS-E01"
+    },
+    {
+      "prediction_id": "E002",
+      "gold_id": "HLAS-E02"
+    },
+    {
+      "prediction_id": "E003",
+      "gold_id": "HLAS-E03"
+    }
+  ],
+  "false_positive_ids": [
+    "E004",
+    "E005"
+  ],
+  "false_negative_ids": [],
+  "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+  "reference_sha256": "efabf6e43dc6882a64d4f6fba77dfa8cab8c302182795c0fd4b5132e8e78439d",
+  "prediction_sha256": "084f313fd8869c8364fd2d7065827bac9ec7c3823ae012d3ac67443b39bd327d",
+  "pdf_sha256": "1d5a16ce4befc8cb6d8463dd43f167aff47765d1850638e4727e9fc1754e07ae",
+  "alignment_sha256": "b49bc2d1fd3ce08f6c649b88c82e1b7b499a728339703423240064d3424a56f3"
+}

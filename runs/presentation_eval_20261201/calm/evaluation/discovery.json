@@ -1,0 +1,63 @@
+{
+  "paper_id": "calm",
+  "status": "development_draft",
+  "metric_scope": "experiment_discovery_one_to_one",
+  "tp": 9,
+  "fp": 1,
+  "fn": 4,
+  "precision": 0.9,
+  "recall": 0.6923076923076923,
+  "f1": 0.782608695652174,
+  "matches": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "CALM-E09"
+    },
+    {
+      "prediction_id": "E003",
+      "gold_id": "CALM-E01"
+    },
+    {
+      "prediction_id": "E004",
+      "gold_id": "CALM-E04"
+    },
+    {
+      "prediction_id": "E005",
+      "gold_id": "CALM-E05"
+    },
+    {
+      "prediction_id": "E006",
+      "gold_id": "CALM-E11"
+    },
+    {
+      "prediction_id": "E007",
+      "gold_id": "CALM-E08"
+    },
+    {
+      "prediction_id": "E008",
+      "gold_id": "CALM-E06"
+    },
+    {
+      "prediction_id": "E009",
+      "gold_id": "CALM-E03"
+    },
+    {
+      "prediction_id": "E010",
+      "gold_id": "CALM-E02"
+    }
+  ],
+  "false_positive_ids": [
+    "E002"
+  ],
+  "false_negative_ids": [
+    "CALM-E10",
+    "CALM-E12",
+    "CALM-E13",
+    "CALM-E14"
+  ],
+  "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+  "reference_sha256": "cfccb7f18e0c5abea11d89dc86742611c8ff73175093c36dc3c8feb3694f45e5",
+  "prediction_sha256": "33dde56f832b423e62b5d4b698ff54c1db6405488a0c6382f13518bdda72a8d7",
+  "pdf_sha256": "913d4ccaceda14a2ca39f7e080e679d948225894f5721aed8d3115551d78d285",
+  "alignment_sha256": "cd8072346c2647198941f2cd2e9cc44d12d7e163e445659810eb30c50af169cc"
+}

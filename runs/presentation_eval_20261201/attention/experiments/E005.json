@@ -1,0 +1,180 @@
+{
+  "experiment": {
+    "question": "Table 1의 층 유형별 복잡도/경로 길이 비교는 실측 실험인가?",
+    "comparison": "없음(이론적 복잡도 분석만, 실측 미수행)",
+    "evidence_ids": [
+      "p006_b000",
+      "p006_b001",
+      "p006_b013",
+      "p007_b000",
+      "p007_b001"
+    ],
+    "design": {
+      "anchor_id": "p006_b000",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "층 유형(self-attention, recurrent, convolutional, restricted self-attention)"
+      ],
+      "evaluation_units": [
+        "이론적 복잡도(O 표기), 순차 연산 수, 최대 경로 길이"
+      ],
+      "protocol": "실측 학습/평가 미수행. 수식 기반 복잡도 및 경로 길이 표만 제시(향후 연구로 제한적 어텐션 탐구 계획만 언급)."
+    },
+    "result_evidence": [
+      {
+        "label": "Table 1: 층 유형별 복잡도/순차 연산/최대 경로 길이(이론 표기)",
+        "role": "outcome",
+        "pages": [
+          6
+        ]
+      }
+    ],
+    "setup_pages": [
+      6,
+      7
+    ],
+    "visual_pages": [
+      6
+    ],
+    "source_questions": [
+      "Table 1의 층 유형별 복잡도/경로 길이 비교는 실측 실험인가?"
+    ],
+    "result_pages": [
+      6
+    ],
+    "experiment_id": "E005"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "Table 1의 층 유형별 복잡도/순차 연산/최대 경로 길이 비교는 실측 실험 결과이다",
+        "evidence_ids": [
+          "p006_b000",
+          "p006_b001",
+          "p006_b013",
+          "p007_b000",
+          "p007_b001"
+        ],
+        "interpretation": "반박됨. Table 1은 O 표기 기반 이론적 복잡도 분석이며, 실측 학습/평가나 런타임 벤치마크는 보고되지 않음. p007_b000에서 제한적 셀프 어텐션은 향후 연구로 미루고 있음.",
+        "result": "실측 미수행, 이론 표기만 제시됨."
+      }
+    ],
+    "conditions": "층 유형: Self-Attention, Recurrent, Convolutional, Self-Attention (restricted)",
+    "evidence_ids": [
+      "p006_b000",
+      "p006_b001",
+      "p006_b013",
+      "p007_b000",
+      "p007_b001"
+    ],
+    "experiment_id": "E005",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p006_b000",
+          "p006_b001",
+          "p006_b013",
+          "p007_b000",
+          "p007_b001"
+        ],
+        "interpretation": "Table 1은 실측 실험이 아닌 수식 기반 이론적 복잡도 분석만 포함하며, 해당 비교를 뒷받침하는 런타임 측정이나 학습/평가 결과는 본문에 보고되지 않음.",
+        "observation": "Table 1의 모든 셀은 O(n²·d), O(1), O(n) 등 빅-O 표기로만 채워져 있고, 실제 초/밀리초 측정값이나 샘플 수 등은 없음."
+      }
+    ],
+    "key_results": "Table 1은 네 층 유형(self-attention, recurrent, convolutional, restricted self-attention)에 대해 복잡도, 순차 연산 수, 최대 경로 길이를 빅-O 표기로만 비교한 이론 분석이며, 실측 실험 결과는 아님.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p006_b001"
+        ],
+        "metric": "Complexity per Layer",
+        "result": "Self-Attention: O(n² · d); Recurrent: O(n · d²); Convolutional: O(k · n · d²); Self-Attention (restricted): O(r · n · d)"
+      },
+      {
+        "evidence_ids": [
+          "p006_b001"
+        ],
+        "metric": "Sequential Operations",
+        "result": "Self-Attention: O(1); Recurrent: O(n); Convolutional: O(1); Self-Attention (restricted): O(1)"
+      },
+      {
+        "evidence_ids": [
+          "p006_b001"
+        ],
+        "metric": "Maximum Path Length",
+        "result": "Self-Attention: O(1); Recurrent: O(n); Convolutional: O(log_k(n)); Self-Attention (restricted): O(n/r)"
+      }
+    ],
+    "metrics": [
+      "Complexity per Layer (이론적 O 표기)",
+      "Sequential Operations (최소 순차 연산 수, 이론적 O 표기)",
+      "Maximum Path Length (이론적 O 표기)"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        6
+      ],
+      "query": "Table 1이 실측 실험인지 확인하기 위해 페이지 6 전체를 다시 검토",
+      "reason": "제공된 페이지 6 텍스트와 이미지가 이미 Table 1의 이론적 성격을 명시하고 있어 추가 확인이 불필요하지만, 남은 재확인 기회를 사용해 표기 누락을 배제함.",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "Table 1 이론 분석 (모든 층 유형 공통)",
+        "evidence_ids": [
+          "p006_b000"
+        ],
+        "name": "시퀀스 길이",
+        "unit": "",
+        "value": "n"
+      },
+      {
+        "applies_to": "Table 1 이론 분석 (모든 층 유형 공통)",
+        "evidence_ids": [
+          "p006_b000"
+        ],
+        "name": "표현 차원",
+        "unit": "",
+        "value": "d"
+      },
+      {
+        "applies_to": "Convolutional 층",
+        "evidence_ids": [
+          "p006_b000"
+        ],
+        "name": "컨볼루션 커널 크기",
+        "unit": "",
+        "value": "k"
+      },
+      {
+        "applies_to": "Self-Attention (restricted) 층",
+        "evidence_ids": [
+          "p006_b000"
+        ],
+        "name": "이웃 크기",
+        "unit": "",
+        "value": "r"
+      }
+    ],
+    "summary": "Table 1의 층 유형별 복잡도/경로 길이 비교는 실측 실험이 아니며, 빅-O 표기 기반 이론적 복잡도 분석만 제시됨. 실험적 학습/평가 설정이나 측정 결과는 없음.",
+    "unresolved": [
+      "Table 1의 이론적 비교를 검증하기 위한 별도 실측 실험이 본문에 보고되지 않음 (향후 연구 계획만 언급됨)."
+    ]
+  },
+  "text_coverage_pages": [
+    6,
+    7
+  ],
+  "image_ids": [
+    "image:page_006"
+  ],
+  "tool_history": []
+}

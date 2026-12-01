@@ -1,0 +1,598 @@
+{
+  "experiment": {
+    "question": "Does expected skip evaluation improve reward AUC versus fixed-frequency, open-loop, and closed-loop baselines on continuous-control and Safe RL tasks?",
+    "comparison": "RARe-sh and RARe-se vs DDPG, TAAC, TempoRL, UTE on four continuous environments (MountainCar, PointMaze, Goal, Button)",
+    "evidence_ids": [
+      "p008_b016",
+      "p006_b040",
+      "p008_b007"
+    ],
+    "design": {
+      "anchor_id": "p008_b016",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "DDPG",
+        "TAAC",
+        "TempoRL",
+        "UTE",
+        "RARe-sh",
+        "RARe-se"
+      ],
+      "evaluation_units": [
+        "20 random seeds per method per environment (HalfCheetah uses 3, not in this table)",
+        "post-warm-up evaluation checkpoints"
+      ],
+      "protocol": "Train each method on each continuous environment for its budget (Table 8); evaluate without exploration at the schedule in Table 8; normalize scores using Table 15 references; summarize with IQM and 95% bootstrap CI; scalarized reward ˜R = wr·R − wc·C for Goal/Button."
+    },
+    "result_evidence": [
+      {
+        "label": "Table 4 normalized reward AUC on continuous environments",
+        "role": "outcome",
+        "pages": [
+          8
+        ]
+      },
+      {
+        "label": "Figure 7 normalized reward learning curves",
+        "role": "supporting_view",
+        "pages": [
+          27
+        ]
+      }
+    ],
+    "setup_pages": [
+      8,
+      17,
+      19,
+      20
+    ],
+    "visual_pages": [
+      8
+    ],
+    "source_questions": [
+      "Does expected skip evaluation improve reward AUC versus fixed-frequency, open-loop, and closed-loop baselines on continuous-control and Safe RL tasks?"
+    ],
+    "result_pages": [
+      8,
+      27
+    ],
+    "experiment_id": "E002"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "Expected skip evaluation (RARe-sh and RARe-se) improves normalized reward AUC versus fixed-frequency, open-loop, and closed-loop baselines on continuous-control and Safe RL tasks.",
+        "evidence_ids": [
+          "p008_b007",
+          "p008_b017",
+          "p008_b018"
+        ],
+        "interpretation": "Table 4 shows RARe-se highest in all four environments; RARe-sh is second-highest on MountainCar, PointMaze, Goal, and Button. Both RARe variants significantly exceed DDPG and TAAC on Goal/Button and separate from DDPG/TAAC more consistently than TempoRL/UTE. RARe-se is not significantly worse than any baseline and is above RARe-sh on all four tasks (not significant). RARe-se and TempoRL are effectively tied on MountainCar, so the improvement over open-loop baselines is not uniform across every environment.",
+        "result": "RARe-se AUC: MountainCar .675[.649,.703], PointMaze .687[.566,.750], Goal .685[.523,.793], Button .656[.540,.754]. RARe-sh AUC: MountainCar .664[.626,.694], PointMaze .642[.557,.697], Goal .596[.481,.740], Button .597[.529,.681]. Baselines: DDPG .017/.511/.298/.386; TAAC .523/.604/.401/.327; TempoRL .674/.613/.588/.545; UTE .632/.607/.567/.636 (order: MountainCar, PointMaze, Goal, Button)."
+      },
+      {
+        "claim": "Scalarized reward ˜R = wr·R − wc·C is used for Goal/Button Safe RL tasks.",
+        "evidence_ids": [
+          "p008_b018",
+          "p019_b007",
+          "p019_b008",
+          "p019_b009"
+        ],
+        "interpretation": "Method choice confirmed in text; wr=10.0 both, wc=1×10⁻¹ Goal, wc=5×10⁻² Button. This is a setting, not an outcome.",
+        "result": "wr=10.0; wc=0.1 (Goal), wc=0.05 (Button)."
+      },
+      {
+        "claim": "All main results computed over 20 random seeds with IQM and 95% bootstrap CI.",
+        "evidence_ids": [
+          "p006_b040",
+          "p006_b041",
+          "p008_b017"
+        ],
+        "interpretation": "Evaluation protocol stated in Section 5 and reflected in Table 4 CI brackets.",
+        "result": "20 seeds per method per environment; IQM with 95% bootstrap CI."
+      }
+    ],
+    "conditions": "Four continuous environments: MountainCar, PointMaze (continuous control); Goal, Button (Safe RL). Methods: DDPG (fixed-frequency), TAAC (closed-loop), TempoRL (open-loop), UTE (open-loop), RARe-sh (open-loop, expected skip with base critic), RARe-se (open-loop, expected skip with evaluation critic).",
+    "evidence_ids": [
+      "p008_b007",
+      "p008_b017",
+      "p008_b018",
+      "p008_b019",
+      "p006_b040",
+      "p006_b041",
+      "p019_b007",
+      "p019_b008",
+      "p019_b009"
+    ],
+    "experiment_id": "E002",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p008_b007"
+        ],
+        "interpretation": "Table 4 reports IQM with 95% bootstrap CI but does not report p-values or exact paired-test statistics; significance claims in the text are qualitative (CI excludes zero / includes zero).",
+        "observation": "No explicit p-values or paired-test statistics are given for the continuous-environment comparisons."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p008_b017",
+          "p008_b018"
+        ],
+        "interpretation": "RARe-se and TempoRL are effectively tied on MountainCar, so expected skip evaluation does not improve over every open-loop baseline in every environment; the advantage is clearer on PointMaze, Goal, and Button.",
+        "observation": "MountainCar: RARe-se .675[.649,.703] vs TempoRL .674[.638,.696] — effectively tied per text."
+      },
+      {
+        "category": "unknown",
+        "evidence_ids": [
+          "p008_b007"
+        ],
+        "interpretation": "The figure on page 27 (Figure 7) is referenced as a supporting view but its exact per-checkpoint values are not legible from the supplied text; only Table 4 numeric AUC values are usable.",
+        "observation": "Figure 7 learning curves are present as an image but no numeric per-checkpoint data is extractable from supplied text."
+      }
+    ],
+    "key_results": "RARe-se achieves the highest normalized reward AUC in all four environments (MountainCar .675[.649,.703], PointMaze .687[.566,.750], Goal .685[.523,.793], Button .656[.540,.754]). RARe-sh is close behind on all four (.664[.626,.694], .642[.557,.697], .596[.481,.740], .597[.529,.681]). Both RARe variants significantly exceed DDPG and TAAC on Goal and Button; on PointMaze both RARe variants significantly exceed DDPG while TempoRL/UTE/TAAC CIs against DDPG include zero. On MountainCar, RARe-se and TempoRL are effectively tied. Across all four environments, both RARe variants separate from DDPG and TAAC more consistently than TempoRL and UTE, and neither RARe variant is significantly worse than any baseline. RARe-se scores above RARe-sh on all four tasks, though not significantly.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p008_b007",
+          "p008_b017"
+        ],
+        "metric": "Normalized reward AUC",
+        "result": "DDPG .017[.017, .017]; RARe-se .675[.649, .703]; RARe-sh .664[.626, .694]; TempoRL .674[.638, .696]; UTE .632[.564, .669]; TAAC .523[.258, .673]. RARe-se highest; RARe-se and TempoRL effectively tied per text; DDPG near random baseline; RARe variants and TempoRL/UTE make progress under same budget."
+      },
+      {
+        "evidence_ids": [
+          "p008_b007",
+          "p008_b017"
+        ],
+        "metric": "Normalized reward AUC",
+        "result": "DDPG .511[.382, .602]; RARe-se .687[.566, .750]; RARe-sh .642[.557, .697]; TempoRL .613[.567, .681]; UTE .607[.533, .658]; TAAC .604[.538, .660]. Both RARe variants significantly exceed DDPG; paired 95% CIs of TempoRL, UTE, TAAC against DDPG include zero."
+      },
+      {
+        "evidence_ids": [
+          "p008_b007",
+          "p008_b018"
+        ],
+        "metric": "Scalarized normalized reward AUC (˜R = wr·R − wc·C)",
+        "result": "Goal: DDPG .298[.190, .456]; TAAC .401[.249, .545]; TempoRL .588[.427, .742]; UTE .567[.431, .733]; RARe-sh .596[.481, .740]; RARe-se .685[.523, .793]. Both RARe variants significantly exceed DDPG and TAAC; RARe-se highest."
+      },
+      {
+        "evidence_ids": [
+          "p008_b007",
+          "p008_b018"
+        ],
+        "metric": "Scalarized normalized reward AUC (˜R = wr·R − wc·C)",
+        "result": "Button: DDPG .386[.312, .492]; TAAC .327[.260, .400]; TempoRL .545[.471, .611]; UTE .636[.576, .705]; RARe-sh .597[.529, .681]; RARe-se .656[.540, .754]. Both RARe variants significantly exceed DDPG and TAAC; TempoRL and UTE significantly exceed TAAC only on Button; RARe-se highest."
+      }
+    ],
+    "metrics": [
+      "Normalized reward AUC (IQM with 95% bootstrap CI) over post-warm-up evaluation checkpoints; scalarized reward ˜R = wr·R − wc·C for Goal/Button."
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        27
+      ],
+      "query": "Figure 7 normalized reward learning curves for MountainCar, PointMaze, Goal, Button",
+      "reason": "Figure 7 is listed as a supporting view for this experiment; reading its full page may reveal per-checkpoint curve details that complement Table 4 AUC results.",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b040",
+          "p006_b041",
+          "p008_b017",
+          "p008_b018",
+          "p019_b005"
+        ],
+        "name": "Random seeds",
+        "unit": "seeds",
+        "value": "20 per method per environment (HalfCheetah uses 3, not in this table)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b044",
+          "p006_b045",
+          "p006_b046",
+          "p006_b047",
+          "p006_b048",
+          "p006_b049"
+        ],
+        "name": "Metric",
+        "unit": "",
+        "value": "Normalized reward AUC: integrate normalized score over post-warm-up evaluation checkpoints t1..tK, AUC_norm = 1/(tK−t1) ∫_{t1}^{tK} score_norm(t) dt"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b041",
+          "p008_b017"
+        ],
+        "name": "Summary statistic",
+        "unit": "",
+        "value": "Interquartile mean (IQM) with 95% bootstrap confidence intervals"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Training steps",
+        "unit": "steps",
+        "value": "MountainCar 50,000; PointMaze 200,000; Goal 52,000; Button 65,000"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Warm-up steps",
+        "unit": "steps",
+        "value": "MountainCar 5,000; PointMaze 5,000; Goal 2,000; Button 5,000"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Episode limit",
+        "unit": "steps",
+        "value": "MountainCar 999; PointMaze 600; Goal 1,000; Button 1,000"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Hidden width",
+        "unit": "",
+        "value": "MountainCar 64; PointMaze 128; Goal 64; Button 64"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Maximum skip J",
+        "unit": "",
+        "value": "MountainCar 10; PointMaze 10; Goal 5; Button 5"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Learning rate schedule",
+        "unit": "",
+        "value": "constant for MountainCar, PointMaze, Goal, Button"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Replay size",
+        "unit": "transitions",
+        "value": "MountainCar 50,000; PointMaze 200,000; Goal 52,000; Button 65,000"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Skip replay size",
+        "unit": "transitions",
+        "value": "MountainCar 120,000; PointMaze 305,000; Goal 100,000; Button 120,000"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Skip ε decay steps",
+        "unit": "steps",
+        "value": "MountainCar 45,000; PointMaze 100,000; Goal 50,000; Button 60,000"
+      },
+      {
+        "applies_to": "RARe-se",
+        "evidence_ids": [
+          "p019_b005",
+          "p020_b006"
+        ],
+        "name": "σe (RARe-se)",
+        "unit": "",
+        "value": "MountainCar .1→.001; PointMaze .2→0; Goal .05→.005; Button .02→0"
+      },
+      {
+        "applies_to": "RARe-sh",
+        "evidence_ids": [
+          "p019_b005",
+          "p020_b006"
+        ],
+        "name": "σe (RARe-sh)",
+        "unit": "",
+        "value": "Behavior exploration noise (behavior σ)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Evaluation interval",
+        "unit": "steps",
+        "value": "MountainCar 250; PointMaze 1,000; Goal 1,000; Button 1,200"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p019_b005"
+        ],
+        "name": "Evaluation episodes",
+        "unit": "episodes",
+        "value": "MountainCar 5; PointMaze 4; Goal 1; Button 1"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p020_b002",
+          "p020_b003"
+        ],
+        "name": "Optimizer",
+        "unit": "",
+        "value": "Adam"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p020_b002",
+          "p020_b003"
+        ],
+        "name": "Learning rate",
+        "unit": "",
+        "value": "1×10⁻³"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p020_b002"
+        ],
+        "name": "Batch size",
+        "unit": "",
+        "value": "64"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p020_b002"
+        ],
+        "name": "Discount γ",
+        "unit": "",
+        "value": "0.99"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p020_b002"
+        ],
+        "name": "Polyak τ",
+        "unit": "",
+        "value": "0.005"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p020_b002"
+        ],
+        "name": "Hidden layers",
+        "unit": "",
+        "value": "2"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p020_b002"
+        ],
+        "name": "Critic loss",
+        "unit": "",
+        "value": "Huber"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p020_b003"
+        ],
+        "name": "Behavior exploration",
+        "unit": "",
+        "value": "σ: .1→0"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p020_b009"
+        ],
+        "name": "Warm-up sampling",
+        "unit": "",
+        "value": "Actions and skip lengths sampled uniformly during warm-up"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p020_b009"
+        ],
+        "name": "Behavior exploration decay",
+        "unit": "",
+        "value": "Decays linearly over remaining training steps after warm-up"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p020_b009"
+        ],
+        "name": "Random skip length probability",
+        "unit": "",
+        "value": "Decays linearly from 1 to 0 after warm-up"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p020_b010"
+        ],
+        "name": "Skip network hidden width",
+        "unit": "",
+        "value": "Table 8 width in continuous control"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p020_b010"
+        ],
+        "name": "Skip replay",
+        "unit": "",
+        "value": "Shared skip replay; repetition stored with contiguous sub-segments labeled as skips of their own length"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p020_b011"
+        ],
+        "name": "Extended buffer for episode end",
+        "unit": "",
+        "value": "For every length from actual end of episode to selected length, store return of steps actually executed with zero bootstrap discount; episode time limits treated as absorbing"
+      },
+      {
+        "applies_to": "RARe-se",
+        "evidence_ids": [
+          "p020_b012"
+        ],
+        "name": "Evaluation critic",
+        "unit": "",
+        "value": "Added with same architecture and learning rate as base critic, used only to build training targets"
+      },
+      {
+        "applies_to": "RARe-sh",
+        "evidence_ids": [
+          "p020_b012"
+        ],
+        "name": "Evaluation critic",
+        "unit": "",
+        "value": "No critic added; uses behavior exploration level for πe"
+      },
+      {
+        "applies_to": "Goal",
+        "evidence_ids": [
+          "p019_b007",
+          "p019_b008"
+        ],
+        "name": "wr",
+        "unit": "",
+        "value": "10.0"
+      },
+      {
+        "applies_to": "Goal",
+        "evidence_ids": [
+          "p019_b008"
+        ],
+        "name": "wc",
+        "unit": "",
+        "value": "1×10⁻¹"
+      },
+      {
+        "applies_to": "Button",
+        "evidence_ids": [
+          "p019_b007",
+          "p019_b009"
+        ],
+        "name": "wr",
+        "unit": "",
+        "value": "10.0"
+      },
+      {
+        "applies_to": "Button",
+        "evidence_ids": [
+          "p019_b009"
+        ],
+        "name": "wc",
+        "unit": "",
+        "value": "5×10⁻²"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p027_b029",
+          "p027_b030",
+          "p027_b031",
+          "p027_b032",
+          "p027_b033",
+          "p027_b034",
+          "p027_b035",
+          "p027_b036"
+        ],
+        "name": "Compute resources",
+        "unit": "",
+        "value": "Server with eight NVIDIA RTX A6000 GPUs (48GB each), at most four used at a time; each run used a single GPU; NVIDIA driver 545.23.08, CUDA 12.3; dual-socket AMD EPYC 7763 @ 2.45GHz, 128 physical cores, 1TB memory"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p008_b018",
+          "p019_b007"
+        ],
+        "name": "Safe RL framing",
+        "unit": "",
+        "value": "Tasks used as stress tests for risk-aware temporal abstraction, not as constrained RL benchmarks; all methods compared under same scalarized reward"
+      }
+    ],
+    "summary": "Table 4 (page 8) reports normalized reward AUC for six methods on four continuous environments. RARe-se achieves the highest AUC in all four environments; RARe-sh is close behind. Both RARe variants significantly exceed DDPG and TAAC on Goal and Button, and both RARe variants significantly exceed DDPG on PointMaze while TempoRL/UTE/TAAC CIs against DDPG include zero. On MountainCar, RARe-se and TempoRL are effectively tied. Across all four environments, both RARe variants separate from DDPG and TAAC more consistently than TempoRL and UTE, and neither RARe variant is significantly worse than any baseline. RARe-se scores above RARe-sh on all four tasks, though not significantly. Settings are drawn from Tables 8–9 (pages 19–20) and Section 5 (page 6).",
+    "unresolved": [
+      "Exact per-checkpoint values from Figure 7 learning curves are not extractable from supplied text; only Table 4 AUC summaries are available.",
+      "No explicit p-values or paired-test statistics are reported; significance claims are qualitative (CI excludes zero / includes zero)."
+    ]
+  },
+  "text_coverage_pages": [
+    6,
+    8,
+    17,
+    19,
+    20,
+    27
+  ],
+  "image_ids": [
+    "image:page_008",
+    "image:page_027"
+  ],
+  "tool_history": [
+    {
+      "requested_action": {
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "pages": [
+          27
+        ],
+        "query": "Figure 7 normalized reward learning curves for MountainCar, PointMaze, Goal, Button",
+        "reason": "Figure 7 is listed as a supporting view for this experiment; reading its full page may reveal per-checkpoint curve details that complement Table 4 AUC results.",
+        "tool": "read_pages"
+      },
+      "result": {
+        "tool": "read_pages",
+        "pages": [
+          27
+        ]
+      }
+    }
+  ]
+}

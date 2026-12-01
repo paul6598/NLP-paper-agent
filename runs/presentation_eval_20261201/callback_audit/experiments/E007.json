@@ -1,0 +1,352 @@
+{
+  "experiment": {
+    "question": "이름별 콜백률과 어머니 학력 간 상관(사회적 배경 혼동 변인 검정)",
+    "comparison": "이름 내 콜백 순위 vs 어머니 학력(고등학교 이상 비율) 순위 상관, 성별·인종 그룹별",
+    "evidence_ids": [
+      "p017_b006",
+      "p018_b001",
+      "p018_b012",
+      "p019_b001"
+    ],
+    "design": {
+      "anchor_id": "p017_b006",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "White female",
+        "African-American female",
+        "White male",
+        "African-American male"
+      ],
+      "evaluation_units": [
+        "실험에 사용된 개별 이름(여성 각 14개, 남성 각 14개; Tremayne 교육 데이터 부족으로 제외)"
+      ],
+      "protocol": "매사추세츠 출생 증명서 데이터(1970~1986)로 이름별 어머니 학력 비율 산출, Table 8에 이름별 콜백률과 함께 보고, 성별·인종 그룹 내 스어만 순위 상관과 독립성 검정 p-value."
+    },
+    "result_evidence": [
+      {
+        "label": "White female 상관 -0.318(p=0.404), AA female -0.383(p=0.309), White male -0.0251(p=0.949), AA male -0.595(p=0.120): 모든 그룹에서 사회적 배경 가설이 예측하는 양의 상관이 아님",
+        "role": "outcome",
+        "pages": [
+          18
+        ]
+      },
+      {
+        "label": "이름 간 콜백률 변동은 표본 크기 작음(여성 각 이름 약 200건, 남성 약 70건)으로 우연일 수 있음(이름 효과 동일성 영가설 기각 불가)",
+        "role": "supporting_view",
+        "pages": [
+          19
+        ]
+      }
+    ],
+    "setup_pages": [
+      17,
+      18
+    ],
+    "visual_pages": [
+      18
+    ],
+    "source_questions": [
+      "이름별 콜백률과 어머니 학력 간 상관(사회적 배경 혼동 변인 검정)"
+    ],
+    "result_pages": [
+      18,
+      19
+    ],
+    "experiment_id": "E007"
+  },
+  "status": "recheck_budget_exhausted",
+  "analysis": {
+    "claim_links": [
+      {
+        "claim": "사회적 배경 가설은 이름과 어머니 학력 간 양의 상관을 예측한다",
+        "evidence_ids": [
+          "p019_b006"
+        ],
+        "interpretation": "Table 8의 마지막 행에서 각 성별·인종 그룹별 콜백률과 어머니 학력의 스어만 순위 상관을 보고하며, 사회적 배경 가설은 양의 상관을 예측한다고 명시함.",
+        "result": "실측 상관은 모두 음수(White female -0.318, AA female -0.383, White male -0.0251, AA male -0.595)로 가설 예측과 반대 방향이며, p-values(0.404, 0.309, 0.949, 0.120)는 표준 유의수준에서 독립 기각이 어려움(AA 남성은 p=0.120로 10% 수준에서 거의 기각 가능). 따라서 사회적 배경만으로 인종 격차를 설명하기 어렵다는 주장에 부분적 지지."
+      },
+      {
+        "claim": "이름 간 콜백률 변동은 표본 크기 작음으로 우연일 수 있다",
+        "evidence_ids": [
+          "p019_b001",
+          "p019_b002"
+        ],
+        "interpretation": "이름별 셀당 관측 수가 여성 약 200건, 남성 약 70건으로 작아 우연에 의한 변동 가능성을 시사하며, 프로빗 회귀로 이름 효과 동일성 영가설을 기각할 수 없었다고 보충 설명함.",
+        "result": "Table 8의 상관 결과와 함께 이름 수준 효과의 통계적 불확실성을 뒷받침하는 보조적 관점."
+      }
+    ],
+    "conditions": "성별·인종 그룹별 네 조건: White female, African-American female, White male, African-American male. 단 Tremayne(아프리카계 미국인 남성)은 매사추세츠 출생 증명서 교육 데이터 부족으로 분석에서 제외됨.",
+    "evidence_ids": [
+      "p017_b006",
+      "p018_b001",
+      "p018_b012",
+      "p019_b001"
+    ],
+    "experiment_id": "E007",
+    "findings": [
+      {
+        "category": "reporting_gap",
+        "evidence_ids": [
+          "p018_b012"
+        ],
+        "interpretation": "Table 8에 개별 이름의 콜백률과 어머니 학력 수치는 보고되지만, 스어만 상관 계산에 사용된 정확한 이름별 순위(랭크)나 순위 차이는 명시되지 않아 재현 가능한 세부 순위 정보는 누락됨.",
+        "observation": "상관 계수와 p-value만 보고, 이름별 랭크 순서는 미제공."
+      },
+      {
+        "category": "scope_limitation",
+        "evidence_ids": [
+          "p018_b016",
+          "p019_b001"
+        ],
+        "interpretation": "Tremayne은 데이터 부족으로 제외되었고, Latonya·Rasheed·Hakim은 셀 관측 수 10 미반 시 5건 할당 규칙으로 보간됨. 여성 이름당 약 200건, 남성 이름당 약 70건의 작은 표본 크기로 이름 간 콜백률 차이의 통계적 검정력이 제한됨.",
+        "observation": "분석 단위 축소 및 보간 처리, 표본 크기 제약이 결과 해석에 한계를 줌."
+      },
+      {
+        "category": "unknown",
+        "evidence_ids": [
+          "p018_b017"
+        ],
+        "interpretation": "캘리포니아 출생 데이터(1989~2000)를 사용한 결과가 질적으로 유사하다고만 언급되며, 구체적 수치나 상관 계수는 보고되지 않음.",
+        "observation": "대체 데이터 세트 결과의 정량적 내용은 제공되지 않음."
+      }
+    ],
+    "key_results": "네 성별·인종 그룹 모두에서 이름별 콜백률과 어머니 학력(고등학교 이상 비율)의 스어만 순위 상관이 음수이며 통계적으로 유의하지 않음(White female r=-0.318, p=0.404; AA female r=-0.383, p=0.309; White male r=-0.0251, p=0.949; AA male r=-0.595, p=0.120). 사회적 배경 가설이 예측하는 양의 상관과 반대 방향이며, 이름 간 콜백률 차이는 작은 표본 크기로 우연일 수 있어 이름 효과 동일성 영가설을 기각하기 어려움.",
+    "metric_results": [
+      {
+        "evidence_ids": [
+          "p018_b006",
+          "p018_b011"
+        ],
+        "metric": "Spearman rank correlation between callback rate and mother education",
+        "result": "-0.318 (p = 0.404) for White female; -0.383 (p = 0.309) for African-American female; -0.0251 (p = 0.949) for White male; -0.595 (p = 0.120) for African-American male"
+      },
+      {
+        "evidence_ids": [
+          "p018_b005",
+          "p018_b010"
+        ],
+        "metric": "Average mother education (percent with at least high school) for experimental names vs overall population",
+        "result": "White female: Average 91.7 vs Overall 83.9; African-American female: Average 61.0 vs Overall 70.2; White male: Average 91.7 vs Overall 83.5; African-American male: Average 66.7 vs Overall 68.9"
+      },
+      {
+        "evidence_ids": [
+          "p019_b001"
+        ],
+        "metric": "Observations per name cell",
+        "result": "about 200 for female names and 70 for male names"
+      }
+    ],
+    "metrics": [
+      "Spearman rank correlation between callback rate and mother education",
+      "p-value for test of independence",
+      "Average mother education for experimental names",
+      "Overall average mother education in population",
+      "Observations per name cell"
+    ],
+    "next_action": {
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pages": [
+        18
+      ],
+      "query": "Table 8 전체 수치와 상관 계수, p-value, Notes를 이미지로 확인하여 텍스트 전사치와 일치하는지 검증",
+      "reason": "제공된 이미지(image:page_018)가 Table 8 전체를 포함하므로, 텍스트 전사치(상관 계수, p-value, 개별 이름 수치 등)와 이미지 간 불일치 여부를 최종 확인하기 위해 전체 페이지를 다시 읽는다.",
+      "tool": "read_pages"
+    },
+    "settings": [
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b006",
+          "p018_b013",
+          "p018_b014"
+        ],
+        "name": "Data source",
+        "unit": "",
+        "value": "Massachusetts birth certificate data"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p017_b006",
+          "p018_b013"
+        ],
+        "name": "Birth years",
+        "unit": "",
+        "value": "1970 to 1986"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p018_b012",
+          "p018_b014"
+        ],
+        "name": "Mother education definition",
+        "unit": "",
+        "value": "percent of babies born with that name whose mother had at least completed a high school degree"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p018_b016"
+        ],
+        "name": "Imputation rule for small education-name cells",
+        "unit": "",
+        "value": "when fewer than 10 births with education data are recorded in a particular education-name cell, impute five births"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p018_b016"
+        ],
+        "name": "Imputed names",
+        "unit": "",
+        "value": "Latonya (African-American female), Rasheed and Hakim (African-American male)"
+      },
+      {
+        "applies_to": "African-American male",
+        "evidence_ids": [
+          "p018_b016"
+        ],
+        "name": "Dropped name",
+        "unit": "",
+        "value": "Tremayne (too few births with available education data)"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p018_b012"
+        ],
+        "name": "Name ranking within group",
+        "unit": "",
+        "value": "ranked by increasing callback rate within each race-gender group"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p018_b012"
+        ],
+        "name": "Correlation statistic",
+        "unit": "",
+        "value": "Spearman rank order correlation between callback rate and mother education within each race-gender group"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p018_b012"
+        ],
+        "name": "Significance test",
+        "unit": "",
+        "value": "p-value for the test of independence"
+      },
+      {
+        "applies_to": "White female",
+        "evidence_ids": [
+          "p018_b006"
+        ],
+        "name": "Spearman correlation",
+        "unit": "",
+        "value": "-0.318"
+      },
+      {
+        "applies_to": "White female",
+        "evidence_ids": [
+          "p018_b006"
+        ],
+        "name": "p-value",
+        "unit": "",
+        "value": "0.404"
+      },
+      {
+        "applies_to": "African-American female",
+        "evidence_ids": [
+          "p018_b006"
+        ],
+        "name": "Spearman correlation",
+        "unit": "",
+        "value": "-0.383"
+      },
+      {
+        "applies_to": "African-American female",
+        "evidence_ids": [
+          "p018_b006"
+        ],
+        "name": "p-value",
+        "unit": "",
+        "value": "0.309"
+      },
+      {
+        "applies_to": "White male",
+        "evidence_ids": [
+          "p018_b011"
+        ],
+        "name": "Spearman correlation",
+        "unit": "",
+        "value": "-0.0251"
+      },
+      {
+        "applies_to": "White male",
+        "evidence_ids": [
+          "p018_b011"
+        ],
+        "name": "p-value",
+        "unit": "",
+        "value": "0.949"
+      },
+      {
+        "applies_to": "African-American male",
+        "evidence_ids": [
+          "p018_b011"
+        ],
+        "name": "Spearman correlation",
+        "unit": "",
+        "value": "-0.595"
+      },
+      {
+        "applies_to": "African-American male",
+        "evidence_ids": [
+          "p018_b011"
+        ],
+        "name": "p-value",
+        "unit": "",
+        "value": "0.120"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p019_b001"
+        ],
+        "name": "Observations per female name cell",
+        "unit": "",
+        "value": "about 200"
+      },
+      {
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p019_b001"
+        ],
+        "name": "Observations per male name cell",
+        "unit": "",
+        "value": "about 70"
+      }
+    ],
+    "summary": "Table 8을 바탕으로 이름별 콜백률과 어머니 학력 간 스어만 순위 상관을 성별·인종 그룹별로 검정한 결과, 모든 그룹에서 음수 상관이 나타나 사회적 배경 가설(양의 상관 예측)과 반대되며 통계적 유의성도 부족함. 이름 간 콜백률 변동은 작은 표본 크기(여성 약 200건, 남성 약 70건)로 우연일 수 있으며, 이름 효과 동일성 영가설을 기각하기 어려움.",
+    "unresolved": [
+      "Table 8에 사용된 개별 이름별 정확한 랭크 순서(콜백률 순위, 어머니 학력 순위)는 텍스트와 이미지에서 명시되지 않아 상관 계산의 중간 과정을 재현할 수 없음",
+      "캘리포니아 출생 데이터(1989~2000)를 사용한 재분석의 구체적 수치(상관 계수, p-value)는 보고되지 않음"
+    ]
+  },
+  "text_coverage_pages": [
+    17,
+    18,
+    19
+  ],
+  "image_ids": [
+    "image:page_018"
+  ],
+  "tool_history": []
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": "inventory-alignment-v1",
+  "paper_id": "novel_inner_life",
+  "review_status": "assistant_draft",
+  "reviewer": "assistant",
+  "human_reviewer": null,
+  "reference_sha256": "d76346bf002531f2d4c9ef4187f220d661c6f6aea268de8e0e190b5e3d3d6946",
+  "prediction_sha256": "7a81a4e8a62ec0752fcde76ec5ca907c2e2cdfa785fda8e52761ac5bbb7004a2",
+  "pdf_sha256": "949f8e9901c1230da2fe39adbf7db735447ce4eddbe83efd7bc103b64eefe3f6",
+  "reference_path": "data/novel_inner_life/inventory_reference.json",
+  "prediction_path": "runs/presentation_eval_20261201/novel_inner_life/inventory.json",
+  "scope_note": "The revised PDF-only output is matched one-to-one against the fixed development reference; distinguish experiments by intervention and procedure.",
+  "decisions": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "LIT-E01",
+      "reason": "Primary ELTeC trend and early/late distributions with the full per-novel prevalence method."
+    },
+    {
+      "prediction_id": "E002",
+      "gold_id": null,
+      "reason": "Breakdown by six lexical categories repeats the primary analysis on the same novels."
+    },
+    {
+      "prediction_id": "E003",
+      "gold_id": "LIT-E02",
+      "reason": "Metadata-based gender and canonicity group analysis."
+    },
+    {
+      "prediction_id": "E004",
+      "gold_id": "LIT-E03",
+      "reason": "Expanded-corpus analysis, represented by the French subsection and its explicit temporal protocol."
+    },
+    {
+      "prediction_id": "E005",
+      "gold_id": null,
+      "reason": "German data repeat the shared expanded-corpus design already assigned to E004."
+    },
+    {
+      "prediction_id": "E006",
+      "gold_id": null,
+      "reason": "Portuguese data repeat the shared expanded-corpus design already assigned to E004."
+    }
+  ],
+  "missed_gold": []
+}

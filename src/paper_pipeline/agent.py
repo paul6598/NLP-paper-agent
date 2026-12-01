@@ -1,11 +1,13 @@
 """Experiment-first 1+n+r pipeline; bounded local tools and no final synthesis call."""
 import argparse
 import base64
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
 import re
+from threading import Lock
 import time
 
 import pymupdf
@@ -14,7 +16,7 @@ import requests
 from .pipeline import API, extract, dump, sha, key_from_file, post_completion
 from .report import write_report
 
-VERSION = 'experiment-agent-v2'
+VERSION = 'experiment-agent-v3'
 PROMPTS = Path(__file__).resolve().parents[2] / 'prompts'
 MODEL = 'nvidia/nemotron-3.5-super-vl:free'
 SECTION_HEADING = re.compile(r'(?:[1-9]\d*|[A-Z])(?:\.[1-9]\d*)*[ \t]*\n[ \t]*[A-Z][^\n]{1,120}')
@@ -41,9 +43,9 @@ INVENTORY_SCHEMA = obj({'paper_summary': STR, 'experiments': arr(obj({
 ANALYSIS_SCHEMA = obj({'experiment_id': STR, 'summary': STR,
     'conditions': STR, 'metrics': REFS, 'key_results': STR, 'evidence_ids': REFS,
     'metric_results': arr(obj({'metric': STR, 'result': STR, 'evidence_ids': REFS})),
-    'settings': arr(obj({'name': STR, 'value': STR, 'status': {'type': 'string', 'enum': [
-        'confirmed', 'not_found_in_read_context', 'inaccessible', 'not_applicable']},
-        'applies_to': STR, 'evidence_ids': REFS})),
+    'settings': arr(obj({'name': STR, 'value': STR, 'unit': STR,
+                         'applies_to': STR, 'evidence_ids': REFS})),
+    'claim_links': arr(obj({'claim': STR, 'result': STR, 'interpretation': STR, 'evidence_ids': REFS})),
     'findings': arr(obj({'category': {'type': 'string', 'enum': ['reporting_gap', 'scope_limitation', 'unknown']},
                         'observation': STR, 'interpretation': STR, 'evidence_ids': REFS})),
     'unresolved': REFS, 'next_action': obj({'tool': {'type': 'string', 'enum': [
@@ -74,12 +76,19 @@ def schema_check(value, schema):
         raise ValueError('Value outside enum')
 
 
+def response_truncated(record):
+    choices = record.get('response', {}).get('choices') or []
+    return (record.get('status') == 'invalid_output' and bool(choices)
+            and choices[0].get('finish_reason') == 'length')
+
+
 class Client:
     def __init__(self, out, model, key, pdf_hash):
         self.out, self.model, self.key, self.pdf_hash = out, model, key, pdf_hash
         self.requests = self.cache_hits = 0
+        self.counter_lock = Lock()
 
-    def complete(self, stage, system, user, images, schema, *, max_tokens=6500, strict_schema=True):
+    def complete(self, stage, system, user, images, schema, *, max_tokens=10000, strict_schema=True):
         content = [{'type': 'text', 'text': user}]
         image_meta = []
         for entry in images:
@@ -99,10 +108,15 @@ class Client:
         if cache_path.exists():
             record = json.loads(cache_path.read_text())
             if record.get('status') == 'ok':
-                self.cache_hits += 1
+                with self.counter_lock:
+                    self.cache_hits += 1
                 schema_check(record['parsed'], schema)
                 dump(self.out / 'stages' / (stage + '.json'), record)
                 return record
+            if max_tokens < 16000 and response_truncated(record):
+                dump(self.out / 'stages' / (stage + '.truncated.json'), record)
+                return self.complete(stage, system, user, images, schema,
+                                     max_tokens=16000, strict_schema=strict_schema)
         record = {'stage': stage, 'version': VERSION, 'cache_key': cache_key, 'model': self.model,
                   'pdf_sha256': self.pdf_hash, 'created_utc': datetime.now(timezone.utc).isoformat(),
                   'prompt': {'system': system, 'user': user}, 'images': image_meta, 'schema': schema,
@@ -110,7 +124,8 @@ class Client:
         if not strict_schema:
             record['generation']['response_format'] = 'json_object'
         start = time.monotonic()
-        self.requests += 1
+        with self.counter_lock:
+            self.requests += 1
         try:
             status, payload = post_completion({'Authorization': 'Bearer ' + self.key,
                                                'Content-Type': 'application/json'}, body)
@@ -129,6 +144,10 @@ class Client:
         record['seconds'] = round(time.monotonic() - start, 3)
         dump(cache_path, record)
         dump(self.out / 'stages' / (stage + '.json'), record)
+        if max_tokens < 16000 and response_truncated(record):
+            dump(self.out / 'stages' / (stage + '.truncated.json'), record)
+            return self.complete(stage, system, user, images, schema,
+                                 max_tokens=16000, strict_schema=strict_schema)
         return record
 
 
@@ -151,6 +170,10 @@ def comparison_scope(exp):
     design = exp['design']
     return tuple(frozenset(' '.join(value.casefold().split()) for value in design[field] if value.strip())
                  for field in ('varied_conditions', 'evaluation_units'))
+
+
+def protocol(exp):
+    return ' '.join(exp['design']['protocol'].casefold().split())
 
 
 def section_by_block(manifest):
@@ -212,8 +235,8 @@ def validate_inventory(inventory, manifest):
             continue
         section = sections[exp['design']['anchor_id']]
         scope = comparison_scope(exp)
-        key = (section, scope)
-        if section and all(scope) and not exp['design']['separate_comparison'].strip():
+        key = (section, scope, protocol(exp))
+        if section and all(scope) and protocol(exp) and not exp['design']['separate_comparison'].strip():
             if key in by_section_scope:
                 merge_design_candidates(by_section_scope[key], exp)
                 continue
@@ -248,15 +271,21 @@ def validate_analysis(result, experiment_id, allowed):
     for metric_result in result['metric_results']:
         validate_refs(metric_result['evidence_ids'], allowed)
     for setting in result['settings']:
-        validate_refs(setting['evidence_ids'], allowed, setting['status']=='confirmed')
+        if not all(setting[key].strip() for key in ('name', 'value', 'applies_to')):
+            raise ValueError('A setting requires one named value and its condition')
+        validate_refs(setting['evidence_ids'], allowed)
+    for link in result['claim_links']:
+        validate_refs(link['evidence_ids'], allowed)
     for finding in result['findings']:
         validate_refs(finding['evidence_ids'], allowed)
 
 
-def search_paper(manifest, query, limit=3):
+def search_paper(manifest, query, limit=3, exclude_pages=()):
     terms = set(re.findall(r'[\w-]+', query.lower()))
     ranked = []
     for p in manifest['pages']:
+        if p['page'] in exclude_pages:
+            continue
         for b in p['blocks']:
             words = set(re.findall(r'[\w-]+', b['text'].lower()))
             score = len(terms & words)
@@ -277,12 +306,12 @@ def initial_context(exp, manifest, image_limit):
     return pages, images
 
 
-def execute_tool(action, manifest, out, seen_pages, step):
+def execute_tool(action, manifest, out, seen_pages, step, image_pages=()):
     tool = action['tool']
     if tool == 'search_paper':
         if not action['query'].strip():
             raise ValueError('Empty search query')
-        found = search_paper(manifest, action['query'])
+        found = search_paper(manifest, action['query'], exclude_pages=seen_pages)
         return found['matched_pages'], [], found
     if tool not in ['read_pages', 'zoom']:
         raise ValueError('Unknown tool')
@@ -290,23 +319,25 @@ def execute_tool(action, manifest, out, seen_pages, step):
     if not pages or len(pages)>3 or any(p<1 or p>manifest['page_count'] for p in pages):
         raise ValueError('Tool requires 1–3 valid pages')
     if tool == 'read_pages':
-        if all(p in seen_pages for p in pages):
-            raise ValueError('All requested pages already supplied; use zoom if needed')
+        pages = [p for p in pages if p not in seen_pages or p not in image_pages]
         images = [{'id': f'image:page_{p:03d}', 'page': p,
                    'path': str(Path(manifest['_root']) / manifest['pages'][p-1]['image_path'])} for p in pages]
         return pages, images, {'tool': tool, 'pages': pages}
     if len(pages)!=1 or len(action['bbox'])!=4:
         raise ValueError('Zoom requires one page and four coordinates')
-    p = manifest['pages'][pages[0]-1]
     x0,y0,x1,y1 = action['bbox']
-    if not (0<=x0<x1<=p['width'] and 0<=y0<y1<=p['height']):
-        raise ValueError('Zoom bbox outside page')
+    if not (0<=x0<x1<=1000 and 0<=y0<y1<=1000):
+        raise ValueError('Zoom bbox outside normalized page (0–1000)')
     path = out / 'images' / f'{step}.png'
     path.parent.mkdir(parents=True, exist_ok=True)
     with pymupdf.open(manifest['pdf_path']) as doc:
-        doc[pages[0]-1].get_pixmap(dpi=220, clip=pymupdf.Rect(action['bbox']), alpha=False).save(path)
+        page = doc[pages[0]-1]
+        width, height = page.rect.width, page.rect.height
+        rect = pymupdf.Rect(x0 * width / 1000, y0 * height / 1000,
+                            x1 * width / 1000, y1 * height / 1000)
+        page.get_pixmap(dpi=220, clip=rect, alpha=False).save(path)
     image = {'id': f'image:{step}', 'page': pages[0], 'bbox': action['bbox'], 'path': str(path)}
-    return pages, [image], {'tool': tool, 'page': pages[0], 'bbox': action['bbox']}
+    return pages, [image], {'tool': tool, 'page': pages[0], 'bbox': action['bbox'], 'image_id': image['id']}
 
 
 def coverage_audit(inventory, manifest):
@@ -340,7 +371,34 @@ def coverage_audit(inventory, manifest):
             'note': 'Page and normalized text checks are heuristic. Unattached supporting evidence stays in the inventory.'}
 
 
-def run_agent(manifest, out, client, max_rechecks=2, per_experiment_rechecks=1, image_limit=3, max_experiments=12):
+def analyze_step(client, step, exp, overview, manifest, seen, images, previous, trace, remaining):
+    allowed = source_ids(manifest, seen) | set(images)
+    user = json.dumps({'experiment': exp, 'paper_overview': overview,
+        'text_coverage_pages': sorted(seen), 'pdf_page_count': manifest['page_count'],
+        'unread_visual_pages': [p for p in exp['visual_pages'] if f'image:page_{p:03d}' not in images],
+        'available_image_ids': list(images), 'previous_analysis': previous,
+        'tool_history': trace, 'remaining_rechecks': remaining}, ensure_ascii=False)
+    user += '\nSUPPLIED TEXT:\n' + text_for(manifest, seen)
+    schema = json.loads(json.dumps(ANALYSIS_SCHEMA))
+
+    def restrict_refs(node):
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if key == 'evidence_ids':
+                    value['items']['enum'] = sorted(allowed)
+                else:
+                    restrict_refs(value)
+        elif isinstance(node, list):
+            for item in node:
+                restrict_refs(item)
+
+    restrict_refs(schema)
+    call = client.complete(step, (PROMPTS/'experiment_system.txt').read_text(), user, list(images.values()), schema)
+    return call, allowed
+
+
+def run_agent(manifest, out, client, max_rechecks=2, per_experiment_rechecks=1, image_limit=3,
+              max_experiments=24, analysis_workers=1):
     inventory_schema = json.loads(json.dumps(INVENTORY_SCHEMA))
     page_numbers = list(range(1, manifest['page_count'] + 1))
     experiment_fields = inventory_schema['properties']['experiments']['items']['properties']
@@ -365,66 +423,96 @@ def run_agent(manifest, out, client, max_rechecks=2, per_experiment_rechecks=1, 
         message = f"실험 {len(inventory['experiments'])}개를 찾았습니다. --max-experiments 현재 한도는 {max_experiments}개입니다."
         save_inspection(manifest, out, inventory, [], {'status': 'inventory_limit_exceeded', 'error': message})
         raise ValueError('Inventory exceeds --max-experiments; no experiments were silently dropped')
+    overview = inventory['paper_summary']
+    experiments = inventory['experiments']
+    pool = ThreadPoolExecutor(max_workers=analysis_workers) if analysis_workers > 1 else None
+    def first_analysis(exp):
+        pages, images = initial_context(exp, manifest, image_limit)
+        return analyze_step(client, exp['experiment_id'] + '_step_0', exp, overview, manifest,
+                            set(pages), {img['id']: img for img in images}, None, [],
+                            min(max_rechecks, per_experiment_rechecks))
+    jobs = {exp['experiment_id']: pool.submit(first_analysis, exp) for exp in experiments} if pool else {}
+    try:
+        return finish_experiments(inventory, manifest, out, client, jobs,
+                                  max_rechecks, per_experiment_rechecks, image_limit)
+    finally:
+        if pool:
+            pool.shutdown()
+
+
+def finish_experiments(inventory, manifest, out, client, jobs,
+                       max_rechecks, per_experiment_rechecks, image_limit):
     final = []
     r_used = 0
-    for exp in inventory['experiments']:
+    experiments = inventory['experiments']
+    for exp in experiments:
         eid = exp['experiment_id']
         pages, images = initial_context(exp, manifest, image_limit)
         seen = set(pages)
         images = {x['id']: x for x in images}
         previous = None
+        previous_context = None
         trace = []
         status, result = 'pending', None
         for iteration in range(per_experiment_rechecks+1):
             step = f'{eid}_step_{iteration}'
-            allowed = source_ids(manifest, seen) | set(images)
-            user = json.dumps({'experiment': exp, 'paper_overview': inventory['paper_summary'],
-                'text_coverage_pages': sorted(seen), 'pdf_page_count': manifest['page_count'],
-                'unread_visual_pages': [p for p in exp['visual_pages'] if f'image:page_{p:03d}' not in images],
-                'available_image_ids': list(images), 'previous_analysis': previous,
-                'tool_history': trace, 'remaining_rechecks': min(max_rechecks-r_used, per_experiment_rechecks-iteration)}, ensure_ascii=False)
-            user += '\nSUPPLIED TEXT:\n'+text_for(manifest, seen)
-            analysis_schema = json.loads(json.dumps(ANALYSIS_SCHEMA))
-            def restrict_refs(node):
-                if isinstance(node, dict):
-                    for k, value in node.items():
-                        if k == 'evidence_ids':
-                            value['items']['enum'] = sorted(allowed)
-                        else:
-                            restrict_refs(value)
-                elif isinstance(node, list):
-                    for item in node:
-                        restrict_refs(item)
-            restrict_refs(analysis_schema)
-            call = client.complete(step, (PROMPTS/'experiment_system.txt').read_text(), user, list(images.values()), analysis_schema)
+            if iteration == 0 and eid in jobs:
+                call, allowed = jobs[eid].result()
+            else:
+                remaining = min(max_rechecks-r_used, per_experiment_rechecks-iteration)
+                call, allowed = analyze_step(client, step, exp, inventory['paper_summary'], manifest, seen, images,
+                                             previous, trace, remaining)
             if call['status'] != 'ok':
-                status = call['status']
+                status = call['status'] if previous is None else 'recheck_failed'
+                if previous is not None:
+                    trace.append({'recheck_error': call['status']})
                 break
             result = call['parsed']
+            findings = [finding for finding in result['findings'] if finding['evidence_ids']]
+            excluded = len(result['findings']) - len(findings)
+            if excluded:
+                trace.append({'step': step, 'excluded_unsourced_findings': excluded})
+                result = {**result, 'findings': findings}
             try:
                 validate_analysis(result, eid, allowed)
             except ValueError as exc:
-                status = 'invalid_evidence'
+                status = 'invalid_evidence' if previous is None else 'recheck_failed'
                 trace.append({'validation_error': str(exc)})
                 break
             action = result['next_action']
             if action['tool'] == 'finish':
-                status = 'finished'
-                break
+                unread = [p for p in exp['visual_pages']
+                          if f'image:page_{p:03d}' not in images
+                          and ((not result['settings'] and p in exp['setup_pages'])
+                               or (not result['metric_results'] and p in exp['result_pages']))]
+                if not unread:
+                    status = 'finished'
+                    break
+                action = {'tool': 'read_pages', 'pages': unread[:3], 'query': '', 'bbox': [],
+                          'reason': 'Relevant visual evidence for an empty result or settings field is unread.'}
             if r_used>=max_rechecks or iteration>=per_experiment_rechecks:
                 status = 'recheck_budget_exhausted'
                 break
             try:
-                new_pages, new_images, tool_result = execute_tool(action, manifest, out, seen, step+'_tool')
+                full_images = {img['page'] for img in images.values() if 'bbox' not in img}
+                new_pages, new_images, tool_result = execute_tool(
+                    action, manifest, out, seen, step+'_tool', full_images)
             except ValueError as exc:
                 status = 'invalid_tool_request'
                 trace.append({'requested_action': action, 'error': str(exc)})
                 break
             trace.append({'requested_action': action, 'result': tool_result})
+            if not set(new_pages) - seen and not new_images:
+                status = 'no_new_evidence'
+                break
+            previous_context = (set(seen), dict(images))
             seen.update(new_pages)
             images.update({x['id']: x for x in new_images})
             previous = result
             r_used += 1
+        if status == 'recheck_failed':
+            result = previous
+            seen, images = previous_context
         item = {'experiment': exp, 'status': status, 'analysis': result, 'text_coverage_pages': sorted(seen),
                 'image_ids': list(images), 'tool_history': trace}
         dump(out/'experiments'/f'{eid}.json', item)
@@ -440,7 +528,7 @@ def save_report(manifest, out, inventory, results, rechecks, client, n):
         'inventory_provisional': True, 'n': n, 'analyzed_experiments': len(results), 'r': rechecks,
         'logical_calls_executed': 1+len(results)+rechecks, 'planned_base_calls': 1+n,
         'provider_requests': client.requests, 'cache_hits': client.cache_hits,
-        'note': 'One inventory + one initial call per experiment + bounded extra calls. No final LLM synthesis; no transport retries. Finished is workflow state, not scientific correctness.'}
+        'note': 'One inventory + one initial call per experiment + bounded extra calls. Truncated JSON may receive one larger token budget. Finished is workflow state, not scientific correctness.'}
     save_inspection(manifest, out, inventory, results, summary)
     return summary
 
@@ -457,20 +545,25 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pdf', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--paper-id', help='Display identifier for PDFs with a generic filename')
     parser.add_argument('--model', default=MODEL)
     parser.add_argument('--key-file', type=Path, default=Path('api.key'))
     parser.add_argument('--max-rechecks', type=int, default=2)
     parser.add_argument('--per-experiment-rechecks', type=int, default=1)
     parser.add_argument('--max-images', type=int, default=3)
-    parser.add_argument('--max-experiments', type=int, default=12)
+    parser.add_argument('--max-experiments', type=int, default=24)
+    parser.add_argument('--analysis-workers', type=int, default=1)
     args = parser.parse_args()
-    if min(args.max_rechecks, args.per_experiment_rechecks, args.max_images)<0 or args.max_experiments<1:
+    if min(args.max_rechecks, args.per_experiment_rechecks, args.max_images)<0 or min(args.max_experiments, args.analysis_workers)<1:
         parser.error('Limits must be nonnegative; max-experiments must be positive')
     existing_manifest = args.out / 'document/manifest.json'
     if existing_manifest.exists() and json.loads(existing_manifest.read_text())['pdf_sha256'] != sha(args.pdf.read_bytes()):
         parser.error('Output directory belongs to a different PDF; choose a new --out directory')
     args.out.mkdir(parents=True, exist_ok=True)
     manifest = extract(args.pdf, args.out)
+    if args.paper_id:
+        manifest['paper_id'] = args.paper_id
+        dump(existing_manifest, manifest)
     manifest['_root'] = str(args.out.resolve())
     response = requests.get(API+'/models', timeout=30)
     response.raise_for_status()
@@ -484,7 +577,7 @@ def main():
     report_path = (args.out / 'inspection.md').resolve()
     try:
         result = run_agent(manifest, args.out, client, args.max_rechecks, args.per_experiment_rechecks,
-                           args.max_images, args.max_experiments)
+                           args.max_images, args.max_experiments, args.analysis_workers)
     except ValueError as exc:
         raise SystemExit(f'{exc}\n보고서: {report_path}') from exc
     print(f'보고서: {report_path}', flush=True)

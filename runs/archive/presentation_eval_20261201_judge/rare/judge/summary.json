@@ -1,0 +1,215 @@
+{
+  "version": "scorecard-judge-v1.1",
+  "judge_model": "particle-ai/particle-1:free",
+  "generator": "nvidia/nemotron-3.5-super-vl:free",
+  "paper_id": "rare",
+  "run": "/gpfs/home1/paul6598/NLP/team_project/runs/presentation_eval_20261201/rare",
+  "scorecard_sha256": "0efa8be2e35aa08ce4bf790250639bab0e345b690092b95e53e4f0f3d699d3db",
+  "discovery": {
+    "paper_id": "rare",
+    "status": "development_draft",
+    "metric_scope": "experiment_discovery_one_to_one",
+    "tp": 6,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.75,
+    "recall": 1.0,
+    "f1": 0.8571428571428571,
+    "matches": [
+      {
+        "prediction_id": "E001",
+        "gold_id": "RARE-E01"
+      },
+      {
+        "prediction_id": "E002",
+        "gold_id": "RARE-E02"
+      },
+      {
+        "prediction_id": "E003",
+        "gold_id": "RARE-E03"
+      },
+      {
+        "prediction_id": "E004",
+        "gold_id": "RARE-E06"
+      },
+      {
+        "prediction_id": "E005",
+        "gold_id": "RARE-E05"
+      },
+      {
+        "prediction_id": "E006",
+        "gold_id": "RARE-E04"
+      }
+    ],
+    "false_positive_ids": [
+      "E007",
+      "E008"
+    ],
+    "false_negative_ids": [],
+    "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+    "reference_sha256": "88bbb7a76396721ff698f506529e0f0fec3b96859d4d6d226235733ef44148c4",
+    "prediction_sha256": "074d579f578962b639182f2a5369d0ca60e4bcd56e720365df1f178aaa63cb07",
+    "pdf_sha256": "cf95127cf01fce9766d179adf42dbf483a9ee714e7c67620042194fc54ebf556",
+    "alignment_sha256": "a531d1d25cb26abba1d3f82aa36abfec48f084fbc4234de4da9d4c0a5a8a1f13"
+  },
+  "rubric_revision": "2026-11-30",
+  "not_scored": {},
+  "scope": "whole_paper",
+  "case_status_counts": {
+    "scored": 6
+  },
+  "end_to_end": {
+    "analysis": {
+      "earned": 11,
+      "resolved_max": 11,
+      "eligible_max": 11,
+      "unresolved": 0
+    },
+    "settings": {
+      "earned": 0,
+      "resolved_max": 0,
+      "eligible_max": 0,
+      "unresolved": 0
+    },
+    "claim_link": {
+      "earned": 5,
+      "resolved_max": 6,
+      "eligible_max": 6,
+      "unresolved": 0
+    },
+    "role_0_to_2": {
+      "earned": 11,
+      "resolved_max": 12,
+      "eligible_max": 12,
+      "unresolved": 0
+    }
+  },
+  "experiment_macro": {
+    "analysis": {
+      "score": 1.0,
+      "lower": 1.0,
+      "upper": 1.0,
+      "experiments": 6,
+      "unresolved_experiments": 0
+    },
+    "settings": {
+      "score": null,
+      "lower": null,
+      "upper": null,
+      "experiments": 0,
+      "unresolved_experiments": 0
+    },
+    "role_0_to_2": {
+      "score": 1.8333333333333333,
+      "lower": 1.8333333333333333,
+      "upper": 1.8333333333333333,
+      "experiments": 6,
+      "unresolved_experiments": 0
+    }
+  },
+  "available_agent_reports": {
+    "analysis": {
+      "earned": 11,
+      "resolved_max": 11,
+      "eligible_max": 11,
+      "unresolved": 0
+    },
+    "settings": {
+      "earned": 0,
+      "resolved_max": 0,
+      "eligible_max": 0,
+      "unresolved": 0
+    },
+    "claim_link": {
+      "earned": 5,
+      "resolved_max": 6,
+      "eligible_max": 6,
+      "unresolved": 0
+    },
+    "role_0_to_2": {
+      "earned": 11,
+      "resolved_max": 12,
+      "eligible_max": 12,
+      "unresolved": 0
+    }
+  },
+  "rows": [
+    {
+      "gold_id": "RARE-E01",
+      "prediction_id": "E001",
+      "criterion_points": {
+        "RARE-E01-R01-C01": 1,
+        "RARE-E01-R02-C01": 1,
+        "RARE-E01-R03-C01": 1,
+        "RARE-E01-L01-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "RARE-E01.json",
+      "analysis_sha256": "0b60632ff9bb091371d6c64047e55275bc59a7f9b25388a86209596911201b8c"
+    },
+    {
+      "gold_id": "RARE-E02",
+      "prediction_id": "E002",
+      "criterion_points": {
+        "RARE-E02-R01-C01": 1,
+        "RARE-E02-R02-C01": 1,
+        "RARE-E02-L01-C01": 0
+      },
+      "role_points": 1,
+      "status": "scored",
+      "judgment": "RARE-E02.json",
+      "analysis_sha256": "a0289a7baa52c7d2d66d2be7d04ee40b2387552e1470a00ea80ae1fc351288a3"
+    },
+    {
+      "gold_id": "RARE-E03",
+      "prediction_id": "E003",
+      "criterion_points": {
+        "RARE-E03-R01-C01": 1,
+        "RARE-E03-R02-C01": 1,
+        "RARE-E03-L01-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "RARE-E03.json",
+      "analysis_sha256": "d48589ce7f2cd3fdd91d9bad4ed309e4a2c53b2515d26d9e7994017b183192da"
+    },
+    {
+      "gold_id": "RARE-E04",
+      "prediction_id": "E006",
+      "criterion_points": {
+        "RARE-E04-R01-C01": 1,
+        "RARE-E04-R02-C01": 1,
+        "RARE-E04-L01-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "RARE-E04.json",
+      "analysis_sha256": "4c89e910a7cd38e56d35619f16f92f99c8ff92d1f35ba5cac551c252195d299d"
+    },
+    {
+      "gold_id": "RARE-E05",
+      "prediction_id": "E005",
+      "criterion_points": {
+        "RARE-E05-R01-C01": 1,
+        "RARE-E05-L01-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "RARE-E05.json",
+      "analysis_sha256": "012750594a247fe10e32c093769fd25bfca37bebceb7fde4b968ddda6154f6f2"
+    },
+    {
+      "gold_id": "RARE-E06",
+      "prediction_id": "E004",
+      "criterion_points": {
+        "RARE-E06-R01-C01": 1,
+        "RARE-E06-L01-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "RARE-E06.json",
+      "analysis_sha256": "a0fc4fe48fbfc86eb94018c07d8153b50077fb79e8b48259a4bc78529278478a"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "inventory-alignment-v1",
+  "paper_id": "epv",
+  "review_status": "assistant_draft",
+  "reviewer": "assistant",
+  "human_reviewer": null,
+  "reference_sha256": "eba353d01fba99679550c699803357816d8d1bc246609bdf2d15c3311006b987",
+  "prediction_sha256": "10c36b665c30d8de132116073d2cceeca4992283be1a31c56a7fa78cd0cfd237",
+  "pdf_sha256": "b6c340b60e532a44825becbfa49b605571b2e7f31df571d02ffeb69c39643668",
+  "prediction_path": "runs/player_aware_epv_attached_20261129_retry/inventory.json",
+  "reference_path": "data/epv/inventory_reference.json",
+  "scope_note": "원문 대조를 반영한 채점표에 기존 출력의 실험 목록을 일대일로 대응한 개발 진단이다.",
+  "decisions": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "EPV-E01",
+      "reason": "비슛 EPV 상관, 전체 상관과 행동 선택 NLL을 같은 교차검증에서 아키텍처별 대조."
+    },
+    {
+      "prediction_id": "E002",
+      "gold_id": "EPV-E09",
+      "reason": "패스 CNN을 고정하고 5–25경기 학습 부분집합에서 scalar branch만 재학습."
+    },
+    {
+      "prediction_id": "E003",
+      "gold_id": "EPV-E03",
+      "reason": "팀·역할 중심화 전후 패스·드라이브·슛 선수 성향 신뢰도 비교."
+    },
+    {
+      "prediction_id": "E004",
+      "gold_id": "EPV-E04",
+      "reason": "Held-out 수신자 결정 값과 뒤따르는 xG 연관을 검증하고 팀·역할을 통제."
+    },
+    {
+      "prediction_id": "E005",
+      "gold_id": "EPV-E06",
+      "reason": "포지션별 행동 선택에 대응한다. 관측 압박별 패스 방향은 하나의 별도 항목으로 추출하지 않았다."
+    },
+    {
+      "prediction_id": "E006",
+      "gold_id": "EPV-E11",
+      "reason": "EPV-added와 공급자 OBV를 행동·선수 수준으로 대조."
+    }
+  ],
+  "missed_gold": [
+    {
+      "gold_id": "EPV-E02",
+      "reason": "pass-success CNN과 공급자 기준의 별도 평가가 목록에 없다."
+    },
+    {
+      "gold_id": "EPV-E07",
+      "reason": "압박에 따른 패스 방향을 행동 선택 분석과 합쳤다."
+    },
+    {
+      "gold_id": "EPV-E08",
+      "reason": "통합 선수 프로필과 기존 프로필의 비교가 별도 항목으로 없다."
+    },
+    {
+      "gold_id": "EPV-E10",
+      "reason": "prediction component와 상수 기준의 비교가 별도 항목으로 없다."
+    },
+    {
+      "gold_id": "EPV-E12",
+      "reason": "Fig. 4의 동일 상태에 다른 선수 정책을 적용하는 모형 실험이 없다."
+    }
+  ]
+}

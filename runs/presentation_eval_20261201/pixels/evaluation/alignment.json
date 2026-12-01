@@ -1,0 +1,41 @@
+{
+  "schema_version": "inventory-alignment-v1",
+  "paper_id": "pixels",
+  "review_status": "assistant_draft",
+  "reviewer": "assistant",
+  "human_reviewer": null,
+  "reference_sha256": "e510662fe34fb9fa7c556d8f569997035446fdbe586b868368337bbb372ea6fb",
+  "prediction_sha256": "a5901215051adf16d1fc8ed7402961ee6acb202f1d582e9f39b0a634ce7bc356",
+  "pdf_sha256": "1acc1663742b364fa782a4bca8326c13af9ce8696085443c01a27c6a46457d58",
+  "reference_path": "data/pixels/inventory_reference.json",
+  "prediction_path": "runs/presentation_eval_20261201/pixels/inventory.json",
+  "scope_note": "The revised PDF-only output is matched one-to-one against the fixed development reference; distinguish experiments by intervention and procedure.",
+  "decisions": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "PIXELS-E01",
+      "reason": "Tracking/video main benchmark and efficiency outcomes."
+    },
+    {
+      "prediction_id": "E002",
+      "gold_id": "PIXELS-E02",
+      "reason": "Video backbones crossed with frozen/fine-tuned training in Table 3."
+    },
+    {
+      "prediction_id": "E003",
+      "gold_id": "PIXELS-E03",
+      "reason": "Graph-convolution operator ablation in Table 4."
+    },
+    {
+      "prediction_id": "E004",
+      "gold_id": "PIXELS-E04",
+      "reason": "Edge construction ablation in Table 5."
+    },
+    {
+      "prediction_id": "E005",
+      "gold_id": "PIXELS-E05",
+      "reason": "Temporal aggregation ablation in Table 6."
+    }
+  ],
+  "missed_gold": []
+}

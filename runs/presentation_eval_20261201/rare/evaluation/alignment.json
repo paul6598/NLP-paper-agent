@@ -1,0 +1,56 @@
+{
+  "schema_version": "inventory-alignment-v1",
+  "paper_id": "rare",
+  "review_status": "assistant_draft",
+  "reviewer": "assistant",
+  "human_reviewer": null,
+  "reference_sha256": "88bbb7a76396721ff698f506529e0f0fec3b96859d4d6d226235733ef44148c4",
+  "prediction_sha256": "074d579f578962b639182f2a5369d0ca60e4bcd56e720365df1f178aaa63cb07",
+  "pdf_sha256": "cf95127cf01fce9766d179adf42dbf483a9ee714e7c67620042194fc54ebf556",
+  "reference_path": "data/rare/inventory_reference.json",
+  "prediction_path": "runs/presentation_eval_20261201/rare/inventory.json",
+  "scope_note": "The revised PDF-only output is matched one-to-one against the fixed development reference; distinguish experiments by intervention and procedure.",
+  "decisions": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "RARE-E01",
+      "reason": "Stationary grid main comparison groups reward, risk and decision quality."
+    },
+    {
+      "prediction_id": "E002",
+      "gold_id": "RARE-E02",
+      "reason": "Continuous-control and safety-task main comparison uses the four matching environments."
+    },
+    {
+      "prediction_id": "E003",
+      "gold_id": "RARE-E03",
+      "reason": "Factorial action/skip backup and critic ablation."
+    },
+    {
+      "prediction_id": "E004",
+      "gold_id": "RARE-E06",
+      "reason": "Change in wind dynamics across non-stationary grid environments."
+    },
+    {
+      "prediction_id": "E005",
+      "gold_id": "RARE-E05",
+      "reason": "Open-loop versus closed-loop comparison on Pendulum and HalfCheetah."
+    },
+    {
+      "prediction_id": "E006",
+      "gold_id": "RARE-E04",
+      "reason": "Distinct dummy-environment training and inference benchmark."
+    },
+    {
+      "prediction_id": "E007",
+      "gold_id": null,
+      "reason": "Counting parameters is a descriptive architecture calculation."
+    },
+    {
+      "prediction_id": "E008",
+      "gold_id": null,
+      "reason": "Static normalization references are not a distinct empirical comparison."
+    }
+  ],
+  "missed_gold": []
+}

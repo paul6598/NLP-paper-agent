@@ -1,0 +1,164 @@
+{
+  "version": "scorecard-judge-v1.1",
+  "judge_model": "particle-ai/particle-1:free",
+  "generator": "nvidia/nemotron-3.5-super-vl:free",
+  "paper_id": "novel_inner_life",
+  "run": "/gpfs/home1/paul6598/NLP/team_project/runs/presentation_eval_20261201/novel_inner_life",
+  "scorecard_sha256": "92e9cd42597a00fff2866a94919ef7e0b2e6fe0505fed1f8d478aaac0f2e3959",
+  "discovery": {
+    "paper_id": "novel_inner_life",
+    "status": "development_draft",
+    "metric_scope": "experiment_discovery_one_to_one",
+    "tp": 3,
+    "fp": 3,
+    "fn": 0,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666,
+    "matches": [
+      {
+        "prediction_id": "E001",
+        "gold_id": "LIT-E01"
+      },
+      {
+        "prediction_id": "E003",
+        "gold_id": "LIT-E02"
+      },
+      {
+        "prediction_id": "E004",
+        "gold_id": "LIT-E03"
+      }
+    ],
+    "false_positive_ids": [
+      "E002",
+      "E005",
+      "E006"
+    ],
+    "false_negative_ids": [],
+    "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+    "reference_sha256": "d76346bf002531f2d4c9ef4187f220d661c6f6aea268de8e0e190b5e3d3d6946",
+    "prediction_sha256": "7a81a4e8a62ec0752fcde76ec5ca907c2e2cdfa785fda8e52761ac5bbb7004a2",
+    "pdf_sha256": "949f8e9901c1230da2fe39adbf7db735447ce4eddbe83efd7bc103b64eefe3f6",
+    "alignment_sha256": "8f412c39ad8bf64f8e511b630caa6cb5130fddc84f3476ecd174367490e758be"
+  },
+  "rubric_revision": "2026-11-30-source-reviewed",
+  "not_scored": {},
+  "scope": "whole_paper",
+  "case_status_counts": {
+    "scored": 2,
+    "review": 1
+  },
+  "end_to_end": {
+    "analysis": {
+      "earned": 3,
+      "resolved_max": 3,
+      "eligible_max": 3,
+      "unresolved": 0
+    },
+    "settings": {
+      "earned": 0,
+      "resolved_max": 0,
+      "eligible_max": 0,
+      "unresolved": 0
+    },
+    "claim_link": {
+      "earned": 2,
+      "resolved_max": 2,
+      "eligible_max": 3,
+      "unresolved": 1
+    },
+    "role_0_to_2": {
+      "earned": 4,
+      "resolved_max": 4,
+      "eligible_max": 6,
+      "unresolved": 1
+    }
+  },
+  "experiment_macro": {
+    "analysis": {
+      "score": 1.0,
+      "lower": 1.0,
+      "upper": 1.0,
+      "experiments": 3,
+      "unresolved_experiments": 0
+    },
+    "settings": {
+      "score": null,
+      "lower": null,
+      "upper": null,
+      "experiments": 0,
+      "unresolved_experiments": 0
+    },
+    "role_0_to_2": {
+      "score": null,
+      "lower": 1.3333333333333333,
+      "upper": 2,
+      "experiments": 3,
+      "unresolved_experiments": 1
+    }
+  },
+  "available_agent_reports": {
+    "analysis": {
+      "earned": 3,
+      "resolved_max": 3,
+      "eligible_max": 3,
+      "unresolved": 0
+    },
+    "settings": {
+      "earned": 0,
+      "resolved_max": 0,
+      "eligible_max": 0,
+      "unresolved": 0
+    },
+    "claim_link": {
+      "earned": 2,
+      "resolved_max": 2,
+      "eligible_max": 3,
+      "unresolved": 1
+    },
+    "role_0_to_2": {
+      "earned": 4,
+      "resolved_max": 4,
+      "eligible_max": 6,
+      "unresolved": 1
+    }
+  },
+  "rows": [
+    {
+      "gold_id": "LIT-E01",
+      "prediction_id": "E001",
+      "criterion_points": {
+        "LIT-E01-R01-C01": 1,
+        "LIT-E01-L01-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "LIT-E01.json",
+      "analysis_sha256": "8f3b10229bf84772b7aaa6371faa202c2b23439d1286cce36bf40a9515315070"
+    },
+    {
+      "gold_id": "LIT-E02",
+      "prediction_id": "E003",
+      "criterion_points": {
+        "LIT-E02-R01-C01": 1,
+        "LIT-E02-L01-C01": 1
+      },
+      "role_points": 2,
+      "status": "scored",
+      "judgment": "LIT-E02.json",
+      "analysis_sha256": "0622e150b60b537c474fe559ce855e554ecccddf6759bafd27bdb1ac25d70f76"
+    },
+    {
+      "gold_id": "LIT-E03",
+      "prediction_id": "E004",
+      "criterion_points": {
+        "LIT-E03-R01-C01": 1,
+        "LIT-E03-L01-C01": null
+      },
+      "role_points": null,
+      "status": "review",
+      "judgment": "LIT-E03.json",
+      "analysis_sha256": "0e97b2416380b9390b4f2da2fda4756d436bfca1fd70b7b734e3cb2662759c72"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "initial_settings": {
+    "tp": 19,
+    "fp": 94,
+    "fn": 187,
+    "precision": 0.168141592920354,
+    "recall": 0.09223300970873786,
+    "f1": 0.11912225705329153
+  },
+  "final_settings": {
+    "tp": 19,
+    "fp": 94,
+    "fn": 187,
+    "precision": 0.168141592920354,
+    "recall": 0.09223300970873786,
+    "f1": 0.11912225705329153
+  },
+  "cases": [
+    {
+      "prediction_id": "E003",
+      "gold_id": "PIXELS-E03",
+      "tool_result": {
+        "tool": "read_pages",
+        "pages": [
+          5
+        ]
+      },
+      "settings_tp_before": 3,
+      "settings_tp_after": 3,
+      "metric_result_count_before": 6,
+      "metric_result_count_after": 6
+    }
+  ]
+}

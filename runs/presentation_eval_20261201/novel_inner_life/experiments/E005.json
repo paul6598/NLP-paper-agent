@@ -1,0 +1,175 @@
+{
+  "experiment": {
+    "question": "확장된 독일 코퍼스(1760–1920)에서 내면 생활 동사에 장기 추세가 있는가?",
+    "comparison": "독일 확장 코퍼스(1760–1920) 내 시간 경과에 따른 추세",
+    "evidence_ids": [
+      "p006_b005"
+    ],
+    "design": {
+      "anchor_id": "p006_b005",
+      "separate_comparison": "",
+      "varied_conditions": [
+        "독일 확장 코퍼스(1760–1920)"
+      ],
+      "evaluation_units": [
+        "독일 확장 코퍼스(1,147편)"
+      ],
+      "protocol": "독일 확장 코퍼스에 대해 동일한 분석을 수행하고, 추세 유무를 확인함."
+    },
+    "result_evidence": [
+      {
+        "label": "독일 확장 코퍼스에서 내면 생활 동사의 장기 추세 없음",
+        "role": "outcome",
+        "pages": [
+          6
+        ]
+      }
+    ],
+    "setup_pages": [
+      4,
+      6
+    ],
+    "visual_pages": [],
+    "source_questions": [
+      "확장된 독일 코퍼스(1760–1920)에서 내면 생활 동사에 장기 추세가 있는가?"
+    ],
+    "result_pages": [
+      6
+    ],
+    "experiment_id": "E005"
+  },
+  "status": "finished",
+  "analysis": {
+    "experiment_id": "E005",
+    "summary": "확장된 독일 코퍼스(ger_1760–1920, 1147편)에서 내면 생활 동사의 시간 경과 추세를 확인한 결과, 추세가 보이지 않음(프랑스의 유의한 하향 추세와 대조).",
+    "conditions": "단일 조건: 독일 확장 코퍼스(ger_1760–1920).",
+    "metrics": [
+      "내면 생활 동사 사용 비율의 시간 경과 추세(존재 여부)"
+    ],
+    "key_results": "독일 확장 코퍼스(1760–1920)에서는 내면 생활 동사의 장기 추세가 보이지 않음. 이는 1840–1920 기간의 주요 결과(내면 생활 동사 비율이 여러 언어/코퍼스에서 remarkably stable하며 상승 추세를 확인하지 못함)와 일치하며, 시간 범위를 넓혀도 독일어에서는 상승 추세가 나타나지 않음을 보여줌. 프랑스(1750–2000)에서 통계적으로 유의한 하향 추세가 발견된 것과 대조됨.",
+    "evidence_ids": [
+      "p004_b024",
+      "p006_b001",
+      "p006_b002",
+      "p006_b003",
+      "p006_b004",
+      "p006_b005",
+      "p006_b008"
+    ],
+    "metric_results": [
+      {
+        "metric": "내면 생활 동사 사용 비율의 시간 경과 추세",
+        "result": "추세 없음(no trend visible)",
+        "evidence_ids": [
+          "p006_b005"
+        ]
+      }
+    ],
+    "settings": [
+      {
+        "name": "코퍼스/데이터셋",
+        "value": "ger_1760-1920 (독일 확장/직통 코퍼스)",
+        "unit": "",
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p004_b024",
+          "p006_b005"
+        ]
+      },
+      {
+        "name": "분석 기간",
+        "value": "1760–1920",
+        "unit": "",
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p004_b024"
+        ]
+      },
+      {
+        "name": "작품 수",
+        "value": "1147",
+        "unit": "편",
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p004_b024"
+        ]
+      },
+      {
+        "name": "총 워드 수",
+        "value": "114,208,981",
+        "unit": "단어",
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p004_b024"
+        ]
+      },
+      {
+        "name": "단어 대비 내면 생활 동사 비율",
+        "value": "0.82",
+        "unit": "%",
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p004_b024"
+        ]
+      },
+      {
+        "name": "내면 생활 동사 절대 빈도",
+        "value": "933,488",
+        "unit": "회",
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p004_b024"
+        ]
+      },
+      {
+        "name": "분석 프로토콜",
+        "value": "메인 분석과 동일한 분석 수행(시간 경과에 따른 상대 빈도, 2차 다항 회귀선; Mann-Whitney U-test로 기간 간 분포 비교)",
+        "unit": "",
+        "applies_to": "shared",
+        "evidence_ids": [
+          "p006_b001",
+          "p006_b004",
+          "p006_b008"
+        ]
+      }
+    ],
+    "claim_links": [
+      {
+        "claim": "더 넓은 연대 범위의 데이터가 있는 언어(프랑스어, 독일어, 포르투갈어)에 대해 동일한 분석을 수행하여 추세 유무를 확인함.",
+        "result": "독일 확장 코퍼스(1760–1920)에서는 내면 생활 동사의 장기 추세가 보이지 않음.",
+        "interpretation": "이 결과는 '시간 창(80년)이 너무 짧아 추세가 안 보일 수 있다'는 가능성을 배제하려는 시도로, 독일어 데이터에서는 더 긴 기간에서도 상승 추세를 지지하지 않음을 보여줌. 프랑스의 유의한 하향 추세와 대조되며, 전체 논문의 '상승 추세 미확인' 결론을 부분적으로 뒷받침함.",
+        "evidence_ids": [
+          "p006_b004",
+          "p006_b005"
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "category": "scope_limitation",
+        "observation": "독일 확장 코퍼스에서 추세가 없음은 단일 코퍼스의 서술적 관찰이며, 통계적 유의성 검정 결과(독일어에 대한 Mann-Whitney U-test p-값 등)는 본문에 보고되지 않음.",
+        "interpretation": "추세 부재를 '추세가 없다'는 확정적 결론으로 단정하기 어려움. 부재의 증거가 무의미함(evidence of absence ≠ absence of evidence)을 시사.",
+        "evidence_ids": [
+          "p006_b005"
+        ]
+      }
+    ],
+    "unresolved": [
+      "독일 확장 코퍼스에 대한 Mann-Whitney U-test의 구체적 p-값/통계치 미보고",
+      "2차 다항 회귀선의 계수나 유의성 미보고"
+    ],
+    "next_action": {
+      "tool": "finish",
+      "query": "",
+      "pages": [],
+      "bbox": [],
+      "reason": "요청된 비교 설계(독일 확장 코퍼스 내 시간 경과 추세)에 대한 결과와 설정을 공급된 텍스트(p004_b024, p006_b005 등)로 충분히 확인할 수 있으며, 추가 페이지나 확대/검색이 필요하지 않음."
+    }
+  },
+  "text_coverage_pages": [
+    4,
+    6
+  ],
+  "image_ids": [],
+  "tool_history": []
+}

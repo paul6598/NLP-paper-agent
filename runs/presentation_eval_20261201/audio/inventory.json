@@ -1,0 +1,391 @@
+{
+  "paper_summary": "The paper proposes a movement-centric spatial audio QA framework with thinking mode and query-conditioned source separation, and evaluates accuracy across masking regimes (NoMask/AGM/GT) and thinking vs non-thinking, plus a human dataset evaluation.",
+  "experiments": [
+    {
+      "question": "인간 평가자가 합성된 공간 오디오 QA 데이터셋의 답변 정확성, 추론 품질, 접지도를 1~5 척도로 어떻게 평가하는가?",
+      "comparison": "인간 평가 (200개 무작위 샘플) 대 3가지 품질 척도",
+      "evidence_ids": [
+        "p004_b012",
+        "p004_b001"
+      ],
+      "design": {
+        "anchor_id": "p004_b012",
+        "separate_comparison": "인간 데이터셋 품질 평가",
+        "varied_conditions": [
+          "Answer Accuracy",
+          "Reasoning Quality",
+          "Groundedness"
+        ],
+        "evaluation_units": [
+          "200개 무작위 선별 샘플"
+        ],
+        "protocol": "200개 무작위 선별된 합성 공간 오디오 QA 샘플에 대해 인간 평가자가 1~5 척도로 답변 정확성, 추론 품질, 접지도를 채점함 (Table 1)."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 1 인간 평가 점수",
+          "role": "outcome",
+          "pages": [
+            4
+          ]
+        }
+      ],
+      "setup_pages": [
+        4
+      ],
+      "visual_pages": [
+        4
+      ],
+      "source_questions": [
+        "인간 평가자가 합성된 공간 오디오 QA 데이터셋의 답변 정확성, 추론 품질, 접지도를 1~5 척도로 어떻게 평가하는가?"
+      ],
+      "result_pages": [
+        4
+      ],
+      "experiment_id": "E001"
+    },
+    {
+      "question": "소스 마스킹 방식(NoMask/AGM/GT)과 사고 모드(Thinking/Non-Thinking)가 전체 정확도 및 사고 상호작용 효과에 미치는 영향은?",
+      "comparison": "마스킹 방식 × 사고 모드 (전체 정확도, ∆Interaction)",
+      "evidence_ids": [
+        "p006_b007",
+        "p007_b000"
+      ],
+      "design": {
+        "anchor_id": "p006_b007",
+        "separate_comparison": "전체 정확도 및 사고 상호작용",
+        "varied_conditions": [
+          "NoMask",
+          "AGM",
+          "GT"
+        ],
+        "evaluation_units": [
+          "모델 예측 답변 (키워드 매치 / GPT-5-mini 평가)"
+        ],
+        "protocol": "4개 A100 GPU에서 10 에폭 미세조정 후, 추론 시 소스 분리 전처리(NoMask/AGM/GT)와 사고 모드 유무를 교차 적용하여 정확도를 측정함. ∆Interaction = (Acc_method^T − Acc_method^N) − (Acc_NoMask^T − Acc_NoMask^N)."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 3 전체 정확도 및 ∆Interaction",
+          "role": "outcome",
+          "pages": [
+            7
+          ]
+        },
+        {
+          "label": "Table 7 전체 코어 메트릭 (정확도, 사고/근거 평균)",
+          "role": "outcome",
+          "pages": [
+            16
+          ]
+        },
+        {
+          "label": "Table 6 GT 마스킹 기준 사고/비사고 오류 카테고리 비교",
+          "role": "supporting_view",
+          "pages": [
+            8
+          ]
+        },
+        {
+          "label": "Table 10 질적 모델 응답 예시",
+          "role": "supporting_view",
+          "pages": [
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        }
+      ],
+      "setup_pages": [
+        5,
+        6
+      ],
+      "visual_pages": [
+        7
+      ],
+      "source_questions": [
+        "소스 마스킹 방식(NoMask/AGM/GT)과 사고 모드(Thinking/Non-Thinking)가 전체 정확도 및 사고 상호작용 효과에 미치는 영향은?"
+      ],
+      "result_pages": [
+        7,
+        8,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "experiment_id": "E002"
+    },
+    {
+      "question": "오디오 이벤트 중첩 여부(No overlap/Overlap)가 사고 모드 하에서 마스킹 방식별 정확도에 미치는 영향은?",
+      "comparison": "중첩 범주 × 마스킹 방식 (사고 모드 정확도)",
+      "evidence_ids": [
+        "p007_b019",
+        "p007_b008"
+      ],
+      "design": {
+        "anchor_id": "p007_b019",
+        "separate_comparison": "중첩 여부별 정확도",
+        "varied_conditions": [
+          "No overlap",
+          "Overlap"
+        ],
+        "evaluation_units": [
+          "중첩/비중첩 장면에 대한 모델 예측"
+        ],
+        "protocol": "Table 3와 동일한 사고 모드 실행 결과를 중첩 여부(No overlap / Overlap)로 나누어 정확도를 비교함."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 4 중첩 범주별 정확도",
+          "role": "outcome",
+          "pages": [
+            7
+          ]
+        }
+      ],
+      "setup_pages": [
+        6,
+        7
+      ],
+      "visual_pages": [
+        7
+      ],
+      "source_questions": [
+        "오디오 이벤트 중첩 여부(No overlap/Overlap)가 사고 모드 하에서 마스킹 방식별 정확도에 미치는 영향은?"
+      ],
+      "result_pages": [
+        7
+      ],
+      "experiment_id": "E003"
+    },
+    {
+      "question": "관련 오디오 이벤트 수(1개/2개/Complete match)가 사고 모드 하에서 마스킹 방식별 정확도에 미치는 영향은?",
+      "comparison": "오디오 이벤트 수 × 마스킹 방식 (사고 모드 정확도)",
+      "evidence_ids": [
+        "p007_b023",
+        "p007_b011"
+      ],
+      "design": {
+        "anchor_id": "p007_b023",
+        "separate_comparison": "이벤트 수별 정확도",
+        "varied_conditions": [
+          "1 Event",
+          "2 events",
+          "Complete match"
+        ],
+        "evaluation_units": [
+          "이벤트 수별 장면에 대한 모델 예측"
+        ],
+        "protocol": "Table 3와 동일한 사고 모드 실행 결과를 관련 오디오 이벤트 수(1개, 2개, 전체 일치)로 나누어 정확도를 비교함."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 5 오디오 이벤트 수별 정확도",
+          "role": "outcome",
+          "pages": [
+            7
+          ]
+        }
+      ],
+      "setup_pages": [
+        6,
+        7
+      ],
+      "visual_pages": [
+        7
+      ],
+      "source_questions": [
+        "관련 오디오 이벤트 수(1개/2개/Complete match)가 사고 모드 하에서 마스킹 방식별 정확도에 미치는 영향은?"
+      ],
+      "result_pages": [
+        7
+      ],
+      "experiment_id": "E004"
+    },
+    {
+      "question": "질문 유형(Yes/No, Multiple Choice, Open) × 오디오 이벤트 수 조합별로 마스킹 방식과 사고 모드의 정확도 및 ∆Interaction은 어떻게 다른가?",
+      "comparison": "질문 유형 × 오디오 이벤트 수 × 마스킹 방식 × 사고 모드",
+      "evidence_ids": [
+        "p016_b017",
+        "p016_b004"
+      ],
+      "design": {
+        "anchor_id": "p016_b017",
+        "separate_comparison": "질문 유형 × 오디오 이벤트 수 세부 분석",
+        "varied_conditions": [
+          "Yes/No",
+          "Multiple Choice",
+          "Open"
+        ],
+        "evaluation_units": [
+          "질문 유형 및 이벤트 수별 모델 예측"
+        ],
+        "protocol": "Table 3와 동일한 실행 결과를 질문 유형과 오디오 이벤트 수로 교차 분류하여 정확도와 ∆Interaction을 부록에 보고함."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 8 질문 유형 × 오디오 이벤트 수",
+          "role": "outcome",
+          "pages": [
+            16
+          ]
+        }
+      ],
+      "setup_pages": [
+        16
+      ],
+      "visual_pages": [
+        16
+      ],
+      "source_questions": [
+        "질문 유형(Yes/No, Multiple Choice, Open) × 오디오 이벤트 수 조합별로 마스킹 방식과 사고 모드의 정확도 및 ∆Interaction은 어떻게 다른가?"
+      ],
+      "result_pages": [
+        16
+      ],
+      "experiment_id": "E005"
+    },
+    {
+      "question": "질문 유형 × 중첩 여부 조합별로 마스킹 방식과 사고 모드의 정확도 및 ∆Interaction은 어떻게 다른가?",
+      "comparison": "질문 유형 × 중첩 여부 × 마스킹 방식 × 사고 모드",
+      "evidence_ids": [
+        "p017_b004",
+        "p017_b000"
+      ],
+      "design": {
+        "anchor_id": "p017_b004",
+        "separate_comparison": "질문 유형 × 중첩 세부 분석",
+        "varied_conditions": [
+          "Yes/No",
+          "Multiple Choice",
+          "Open"
+        ],
+        "evaluation_units": [
+          "질문 유형 및 중첩 여부별 모델 예측"
+        ],
+        "protocol": "Table 3와 동일한 실행 결과를 질문 유형과 중첩 여부로 교차 분류하여 정확도와 ∆Interaction을 부록에 보고함."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 9 질문 유형 × 중첩",
+          "role": "outcome",
+          "pages": [
+            17
+          ]
+        }
+      ],
+      "setup_pages": [
+        17
+      ],
+      "visual_pages": [
+        17
+      ],
+      "source_questions": [
+        "질문 유형 × 중첩 여부 조합별로 마스킹 방식과 사고 모드의 정확도 및 ∆Interaction은 어떻게 다른가?"
+      ],
+      "result_pages": [
+        17
+      ],
+      "experiment_id": "E006"
+    },
+    {
+      "question": "BAT 베이스라인과 제안 모델의 전체 정확도는 어떻게 다른가?",
+      "comparison": "BAT 대 제안 모델 (전체 정확도)",
+      "evidence_ids": [
+        "p002_b004",
+        "p006_b003"
+      ],
+      "design": {
+        "anchor_id": "p002_b004",
+        "separate_comparison": "BAT 베이스라인 비교",
+        "varied_conditions": [
+          "BAT",
+          "제안 모델 (NoMask/AGM/GT)"
+        ],
+        "evaluation_units": [
+          "전체 테스트 세트 예측"
+        ],
+        "protocol": "BAT 베이스라인을 정적 소스 기반 SAQA 모델로 설정하고, 제안 모델의 전체 정확도(Table 3 Overall 행)와 비교함."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 3 Overall 행 (BAT vs 제안 모델)",
+          "role": "outcome",
+          "pages": [
+            7
+          ]
+        }
+      ],
+      "setup_pages": [
+        2,
+        6
+      ],
+      "visual_pages": [
+        7
+      ],
+      "source_questions": [
+        "BAT 베이스라인과 제안 모델의 전체 정확도는 어떻게 다른가?"
+      ],
+      "result_pages": [
+        7
+      ],
+      "experiment_id": "E007"
+    },
+    {
+      "question": "사고 추론 단계, 근거, 개방형 답변의 품질을 GPT-5-mini가 1~5 척도로 어떻게 평가하는가?",
+      "comparison": "마스킹 방식 × 사고 모드 (사고 평균, 근거 평균, 1~5 척도)",
+      "evidence_ids": [
+        "p004_b008",
+        "p016_b000"
+      ],
+      "design": {
+        "anchor_id": "p004_b008",
+        "separate_comparison": "LLM-as-judge 추론/근거 품질 평가",
+        "varied_conditions": [
+          "NoMask",
+          "AGM",
+          "GT"
+        ],
+        "evaluation_units": [
+          "생성된 사고 단계, 근거, 개방형 답변"
+        ],
+        "protocol": "GPT-5-mini를 사용하여 사고 단계(논리적 일관성, 단계 완결성, 사실 정확성, 그라운드 트루스 정렬), 근거(간결성, 정확성, 명확성), 개방형 답변(사실 정확성, 의미 유사성)을 1~5 척도로 평가함. Table 7에 사고 평균과 근거 평균을 보고함."
+      },
+      "result_evidence": [
+        {
+          "label": "Table 7 사고 평균 및 근거 평균",
+          "role": "outcome",
+          "pages": [
+            16
+          ]
+        }
+      ],
+      "setup_pages": [
+        4,
+        12,
+        13,
+        14,
+        15
+      ],
+      "visual_pages": [
+        16
+      ],
+      "source_questions": [
+        "사고 추론 단계, 근거, 개방형 답변의 품질을 GPT-5-mini가 1~5 척도로 어떻게 평가하는가?"
+      ],
+      "result_pages": [
+        16
+      ],
+      "experiment_id": "E008"
+    }
+  ],
+  "limitations": [
+    "Table 7의 사고/근거 평균이 Table 3와 동일한 모델 실행 결과에서 파생되는지, 별도 LLM-as-judge 실행인지 텍스트에서 명시적으로 구분되지 않음. Table 6 오류 카테고리 분석의 생성 기준(어떤 샘플/실행 기반)도 불명확하여 별도 비교로 간주할지 보조 뷰로 간주할지 경계가 불분명함. 부록 Table 8/9는 Table 3와 동일한 실행 결과의 재분할이므로 별도 실험으로 간주하지 않음."
+  ],
+  "unattached_supporting_evidence": []
+}
