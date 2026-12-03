@@ -1,0 +1,40 @@
+{
+  "paper_id": "pixels",
+  "status": "development_draft",
+  "metric_scope": "experiment_discovery_one_to_one",
+  "tp": 5,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "matches": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "PIXELS-E01"
+    },
+    {
+      "prediction_id": "E002",
+      "gold_id": "PIXELS-E02"
+    },
+    {
+      "prediction_id": "E003",
+      "gold_id": "PIXELS-E03"
+    },
+    {
+      "prediction_id": "E004",
+      "gold_id": "PIXELS-E04"
+    },
+    {
+      "prediction_id": "E005",
+      "gold_id": "PIXELS-E05"
+    }
+  ],
+  "false_positive_ids": [],
+  "false_negative_ids": [],
+  "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+  "reference_sha256": "e510662fe34fb9fa7c556d8f569997035446fdbe586b868368337bbb372ea6fb",
+  "prediction_sha256": "a5901215051adf16d1fc8ed7402961ee6acb202f1d582e9f39b0a634ce7bc356",
+  "pdf_sha256": "1acc1663742b364fa782a4bca8326c13af9ce8696085443c01a27c6a46457d58",
+  "alignment_sha256": "f5af30b2d9586c05aa1bfc4fd92a2ce65ae56b3023097dd77df46236eefe1bce"
+}

@@ -1,0 +1,92 @@
+{
+  "revision": "analysis-split-2026-12-02",
+  "papers": {
+    "attention": {
+      "ATTN-E05-R02-C01": {
+        "reason": "두 지표의 값을 읽는 것과 두 지표가 반대 방향으로 좋아지거나 나빠지는 패턴을 설명하는 것을 각각 확인할 수 있다.",
+        "reading": "label smoothing ε_ls=0과 0.1의 dev BLEU를 각각 25.3과 25.8, wordpiece PPL을 각각 4.67과 4.92로 정확히 대응한다.",
+        "interpretation": "label smoothing을 적용하면 dev BLEU가 높아지지만 wordpiece PPL도 높아진다는 두 지표의 상반된 효과를 설명한다. 정확한 값은 별도 판정한다."
+      }
+    },
+    "audio": {
+      "AUDIO-02-C01": {
+        "reason": "Table 3의 셀을 읽는 것과 표를 본문 서술에 대조하는 것은 서로 독립적이다.",
+        "reading": "Table 3의 NoMask 정확도에서 Thinking 대 Non-Thinking을 Yes/No 72.1% 대 72.6%, Open-Ended 41.0% 대 41.2%, Multiple-Choice 53.1% 대 50.4%로 모두 정확히 대응한다.",
+        "interpretation": "Table 3에서 NoMask에 Thinking을 적용하면 Yes/No와 Open-Ended는 감소하고 Multiple-Choice는 증가한다고 설명한다. 논문 본문은 첫 두 유형도 소폭 개선됐다고 서술해 표와 방향이 다르며 Multiple-Choice 방향은 일치함을 짚는다. 정확한 값은 별도 판정한다.",
+        "guard_component": "interpretation"
+      },
+      "AUDIO-03-C02": {
+        "reason": "Table 4의 동률과 차이를 읽는 것과 논문의 엄격한 순위 서술을 점검하는 것을 각각 확인할 수 있다.",
+        "reading": "Table 4의 Thinking·음원 겹침 조건에서 NoMask 53.7%, AGM 53.7%, GT 54.3%를 정확히 대응한다. 54.3%는 두 방식 대비 0.6%p 높다는 등 동등 표기를 허용한다.",
+        "interpretation": "Thinking·음원 겹침 조건에서 AGM과 NoMask는 동률이므로, AGM이 NoMask보다 높다는 본문 서술은 이 행과 다르다고 지적한다. 정확한 점수는 별도 판정한다."
+      },
+      "AUDIO-E03-SRC-02": {
+        "reason": "세 오류 범주의 수치와 여덟 범주 전체의 경향은 사용하는 근거 범위가 다르다.",
+        "reading": "GT 고정에서 Non-Thinking → Thinking 오류 비율을 rationale–answer mismatch 9.5→4.1%, 거리/깊이 14.2→10.3%, 측면 방향 18.5→15.4%로 정확히 대응한다.",
+        "interpretation": "GT를 고정한 비교에서 Thinking의 오류 비율은 표에 보고된 여덟 범주 전체에서 낮았다고 설명한다. 정확한 값은 별도 판정한다."
+      }
+    },
+    "callback_audit": {},
+    "calm": {
+      "CALM-E09-SRC-02": {
+        "reason": "점수 자체에서 낮을수록 더 좋은 지표인지 결정할 수 없다.",
+        "reading": "Table 1의 Fisher 기반 응집 점수를 CALM 0.23, ASE 0.68로 정확히 대응한다.",
+        "interpretation": "Table 1의 Fisher 기반 응집 점수는 낮을수록 좋다고 설명한다. 정확한 값은 별도 판정한다."
+      }
+    },
+    "hlas": {
+      "HLAS-R01-C03": {
+        "reason": "측정 단위가 붙은 두 시간을 읽는 것과 두 작업의 속도를 같은 작업처럼 확대하는지를 각각 확인할 수 있다.",
+        "reading": "약 0.001초를 policy network 입력 1회 평가, 약 30초를 NLP 전체 궤적 풀이 시간으로 정확히 대응한다.",
+        "interpretation": "빠른 정책 평가와 전체 궤적 최적화가 서로 다른 작업 단위라는 범위를 유지한 채 시간 차이를 설명한다. 이를 동일한 전체 궤적 생성의 약 30,000배 가속으로 일반화하면 0점이다. 정확한 시간은 별도 판정한다.",
+        "guard_component": "interpretation"
+      }
+    },
+    "marl": {},
+    "novel_inner_life": {},
+    "pixels": {
+      "PIXELS-03-C02": {
+        "reason": "한 모델의 두 점수와 다른 모델까지 포함하는 최종 순위·개선폭 비교는 서로 다른 근거를 요구한다.",
+        "reading": "VideoMAEv2-B의 balanced accuracy를 동결 49.3%, fine-tuned 60.9%로 정확히 대응한다.",
+        "interpretation": "VideoMAEv2-B는 fine-tuned 절대 성능이 가장 높지만, 동결 대비 개선폭은 VideoMAE-B보다 작았다는 순위 차이를 설명한다. 정확한 점수는 별도 판정한다."
+      },
+      "PIXELS-04-C02": {
+        "reason": "두 F1 평균을 읽는 것과 그 순위를 통계적 우열로 일반화하는지를 각각 확인할 수 있다.",
+        "reading": "Table 6의 temporal aggregation에서 TCN 평균 macro F1을 58.4%, MaxPool 평균 macro F1을 57.0%로 정확히 대응한다.",
+        "interpretation": "TCN의 macro F1 우위를 해당 실험에서 보고한 평균의 비교로 설명한다. 유의한 우위가 검증됐다고 단정하면 0점이다. 정확한 값은 별도 판정한다."
+      }
+    },
+    "rare": {
+      "RARE-E01-R01-C01": {
+        "reason": "RBridge의 수치 한 쌍과 여섯 환경에 걸친 순위 결과는 독립적으로 확인할 수 있다.",
+        "reading": "RBridge의 정규화 보상 AUC를 TempoRL .397, RARe-se .495로 정확히 대응한다.",
+        "interpretation": "여섯 환경 각각에서 적어도 한 RARe 변형이 정규화 보상 AUC의 최고 점추정치를 기록했다고 설명한다. 정확한 RBridge 값은 별도 판정한다."
+      },
+      "RARE-E02-R01-C01": {
+        "reason": "MountainCar의 점추정 격차가 유의한지와 다른 과제의 순위는 해당 두 값만으로 판단할 수 없다.",
+        "reading": "MountainCar의 정규화 AUC 점추정치를 RARe-se .675, TempoRL .674로 정확히 대응한다.",
+        "interpretation": "RARe-se가 네 과제 모두에서 최고 점추정치이며, MountainCar의 미세한 수치 차이는 사실상 동률로 통계적으로 유의한 우위라고 할 수 없음을 구분한다. 정확한 값은 별도 판정한다."
+      },
+      "RARE-E02-R02-C01": {
+        "reason": "Goal의 세 점추정치와 Goal·Button에서 보고된 두 변형의 통계적 우위는 증거 범위가 다르다.",
+        "reading": "Goal의 정규화 AUC를 RARe-se .685, DDPG .298, TAAC .401로 정확히 대응한다.",
+        "interpretation": "Goal과 Button 모두에서 두 RARe 변형이 DDPG와 TAAC를 유의하게 앞섰다고 §5.3이 보고함을 설명한다. 정확한 값은 별도 판정한다."
+      },
+      "RARE-E03-R01-C01": {
+        "reason": "Expected skip의 RBridge 수치와 별도 critic만 썼을 때의 유의성은 서로 다른 비교다.",
+        "reading": "RBridge에서 greedy action을 고정하고 expected skip을 쓰면, shared .397→.474, separate .405→.495의 정규화 AUC 변화를 정확히 대응한다.",
+        "interpretation": "Greedy skip을 그대로 둘 경우 separate critic은 TempoRL 대비 어느 환경에서도 정규화 AUC를 유의하게 바꾸지 않았다고 설명한다. Expected skip 결과와 구분한다."
+      },
+      "RARE-E03-R02-C01": {
+        "reason": "감소 폭의 범위를 읽는 것과 모든 환경에서 감소가 통계적으로 유의한지 해석하는 것을 각각 확인할 수 있다.",
+        "reading": "행동 critic을 Expected SARSA로 변경하면 정규화 AUC의 보고 감소 폭이 약 .18–.33임을 정확히 기록한다.",
+        "interpretation": "행동 critic을 Expected SARSA로 바꾸면 RARe 대비 평가한 모든 환경에서 정규화 AUC가 유의하게 떨어졌다고 설명한다. 정확한 폭은 별도 판정한다."
+      },
+      "RARE-E05-R01-C01": {
+        "reason": "각 과제의 점수와 환경에 따라 방법의 순위가 뒤집힌다는 결론을 각각 확인할 수 있다.",
+        "reading": "Pendulum의 정규화 AUC를 RARe-se .877 대 TAAC .848, HalfCheetah를 RARe-se .250 대 TAAC .605로 정확히 대응한다.",
+        "interpretation": "Pendulum에서는 RARe-se가, HalfCheetah에서는 TAAC가 더 높아 두 환경에 걸쳐 방법의 순위가 뒤집힌다고 설명한다. 정확한 값은 별도 판정한다."
+      }
+    }
+  }
+}

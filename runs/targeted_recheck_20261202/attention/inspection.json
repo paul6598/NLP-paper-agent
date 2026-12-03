@@ -1,0 +1,3175 @@
+{
+  "paper_id": "attention",
+  "inventory": {
+    "paper_summary": "Transformer (Attention Is All You Need): 두 WMT 2014 기계 번역 작업(EN-DE, EN-FR)에서 순 어텐션 인코더-디코더를 평가. Table 2는 기존 모델과의 주 비교, Table 3는 Section 6.2 아키텍처 변형 비교(개발 세트 newstest2013). 부록 시각화나 별도 인간/학습 평가자 연구는 제공된 본문 텍스트에 없음.",
+    "experiments": [
+      {
+        "question": "Transformer가 기존 최신 기계 번역 모델(단일 모델 및 앙상블)보다 번역 품질(BLEU)과 학습 비용(FLOPs)에서 우수한가?",
+        "comparison": "Transformer(base, big) vs 기존 최신 모델(ByteNet, Deep-Att+PosUnk, GNMT+RL, ConvS2S, MoE 및 해당 앙상블)",
+        "evidence_ids": [
+          "p008_b000",
+          "p008_b001",
+          "p008_b002",
+          "p008_b003",
+          "p008_b004",
+          "p008_b005",
+          "p008_b006",
+          "p008_b007",
+          "p008_b008",
+          "p008_b009",
+          "p008_b010",
+          "p008_b011",
+          "p008_b012",
+          "p008_b013",
+          "p008_b014",
+          "p008_b015",
+          "p008_b016",
+          "p008_b017",
+          "p008_b018"
+        ],
+        "design": {
+          "anchor_id": "p008_b000",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "모델 아키텍처(기존 최신 모델 vs Transformer base/big)"
+          ],
+          "evaluation_units": [
+            "WMT 2014 newstest2014 EN-DE 테스트 세트",
+            "WMT 2014 newstest2014 EN-FR 테스트 세트"
+          ],
+          "protocol": "Table 2에 나열된 각 모델을 해당 테스트 세트에서 BLEU로 평가하고, 학습 시간 × GPU 수 × GPU 단정밀도 추산 성능으로 학습 비용(FLOPs)을 산정. Transformer는 빔 서치(빔 크기 4, 길이 패널티 α=0.6), 최대 출력 길이 입력 길이+50, 체크포인트 평균화(베이스 마지막 5개, 빅 마지막 20개) 적용. 개발 세트에서 하이퍼파라미터 선택."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 2 BLEU 및 학습 비용 비교(전체 모델 행)",
+            "role": "outcome",
+            "pages": [
+              8
+            ]
+          }
+        ],
+        "setup_pages": [
+          8
+        ],
+        "visual_pages": [
+          8
+        ],
+        "source_questions": [
+          "Transformer가 기존 최신 기계 번역 모델(단일 모델 및 앙상블)보다 번역 품질(BLEU)과 학습 비용(FLOPs)에서 우수한가?"
+        ],
+        "result_pages": [
+          8
+        ],
+        "experiment_id": "E001"
+      },
+      {
+        "question": "Transformer 구성 요소(어텐션 헤드 수/차원, 인코더-디코더 층 수 N, FFN 크기, 드롭아웃, 라벨 스무딩, 위치 인코딩 유형)가 EN-DE 개발 세트 BLEU에 미치는 개별 효과는?",
+        "comparison": "Table 3 아키텍처 변형 행들 vs 베이스 모델(동일 개발 세트 newstest2013, 빔 서치, 체크포인트 평균화 없음)",
+        "evidence_ids": [
+          "p008_b019",
+          "p008_b020",
+          "p008_b021",
+          "p009_b000",
+          "p009_b001",
+          "p009_b002",
+          "p009_b003",
+          "p009_b004",
+          "p009_b005",
+          "p009_b006",
+          "p009_b007",
+          "p009_b008",
+          "p009_b009",
+          "p009_b010"
+        ],
+        "design": {
+          "anchor_id": "p008_b019",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "Table 3 행 (A) 헤드 수 h 및 dk/dv(계산량 고정)",
+            "Table 3 행 (B) 어텐션 키 크기 dk",
+            "Table 3 행 (C) 인코더-디코더 층 수 N",
+            "Table 3 행 (D) 드롭아웃 Pdrop 및 라벨 스무딩 εls",
+            "Table 3 행 (E) 학습된 위치 임베딩 vs 사인usoidal 위치 인코딩"
+          ],
+          "evaluation_units": [
+            "WMT 2014 EN-DE 개발 세트 newstest2013(per-wordpiece PPL, BLEU)"
+          ],
+          "protocol": "베이스 모델에서 한 요인씩 변경하여 newstest2013에서 평가. 빔 서치 사용(6.1절과 동일)하되 체크포인트 평균화는 미적용. Table 3에 미기재 값은 베이스 모델과 동일."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 3 행 (A): 헤드 수/차원 변형 BLEU(24.9~25.8)",
+            "role": "outcome",
+            "pages": [
+              9
+            ]
+          },
+          {
+            "label": "Table 3 행 (B): dk 축소 시 BLEU 하락(25.8→25.1)",
+            "role": "outcome",
+            "pages": [
+              9
+            ]
+          },
+          {
+            "label": "Table 3 행 (C): 층 수 N 증가 시 BLEU 향상(25.3→26.0)",
+            "role": "outcome",
+            "pages": [
+              9
+            ]
+          },
+          {
+            "label": "Table 3 행 (D): 드롭아웃/라벨 스무딩 제거 시 BLEU 하락(25.8→24.6/25.3)",
+            "role": "outcome",
+            "pages": [
+              9
+            ]
+          },
+          {
+            "label": "Table 3 행 (E): 학습된 위치 인코딩 vs 사인usoidal, 거의 동일한 BLEU(25.7 vs 25.8)",
+            "role": "outcome",
+            "pages": [
+              9
+            ]
+          },
+          {
+            "label": "Table 3 base 및 big 모델 BLEU(25.8, 26.4)와 params/학습 스텝",
+            "role": "supporting_view",
+            "pages": [
+              9
+            ]
+          }
+        ],
+        "setup_pages": [
+          8,
+          9
+        ],
+        "visual_pages": [
+          9
+        ],
+        "source_questions": [
+          "Transformer 구성 요소(어텐션 헤드 수/차원, 인코더-디코더 층 수 N, FFN 크기, 드롭아웃, 라벨 스무딩, 위치 인코딩 유형)가 EN-DE 개발 세트 BLEU에 미치는 개별 효과는?"
+        ],
+        "result_pages": [
+          9
+        ],
+        "experiment_id": "E002"
+      },
+      {
+        "question": "Transformer가 기존 모델보다 병렬화 가능하고 학습 시간이 짧은가(실측 학습 시간/비용)?",
+        "comparison": "Transformer(base, big) vs 기존 모델의 학습 시간 및 GPU 일수(실측 프로토콜)",
+        "evidence_ids": [
+          "p007_b007",
+          "p007_b008",
+          "p008_b014",
+          "p008_b015",
+          "p008_b016",
+          "p008_b017",
+          "p008_b018"
+        ],
+        "design": {
+          "anchor_id": "p007_b007",
+          "separate_comparison": "실측 학습 시간/비용 비교(Table 2의 FLOPs 추정과는 별도 설계)",
+          "varied_conditions": [
+            "모델 크기(base vs big)"
+          ],
+          "evaluation_units": [
+            "8 NVIDIA P100 GPU 한 대 머신"
+          ],
+          "protocol": "베이스 모델: 100,000 스텝(약 12시간), 스텝당 약 0.4초. 빅 모델: 300,000 스텝(3.5일), 스텝당 1.0초. Table 2의 FLOPs는 학습 시간 × GPU 수 × GPU 지속 단정밀도 성능(K80 2.8, K40 3.7, M40 6.0, P100 9.5 TFLOPS)으로 추정(별도 계산이 아닌 실측 기반 설계)."
+        },
+        "result_evidence": [
+          {
+            "label": "베이스 12시간/8 P100, 빅 3.5일/8 P100; 스텝 시간 0.4초 vs 1.0초",
+            "role": "outcome",
+            "pages": [
+              7
+            ]
+          },
+          {
+            "label": "Table 2 학습 비용(FLOPs) 열과 본문 '훈련 비용의 극히 일부' 주장",
+            "role": "supporting_view",
+            "pages": [
+              8
+            ]
+          }
+        ],
+        "setup_pages": [
+          7,
+          8
+        ],
+        "visual_pages": [
+          8
+        ],
+        "source_questions": [
+          "Transformer가 기존 모델보다 병렬화 가능하고 학습 시간이 짧은가(실측 학습 시간/비용)?"
+        ],
+        "result_pages": [
+          7,
+          8
+        ],
+        "experiment_id": "E003"
+      },
+      {
+        "question": "사인usoidal 위치 인코딩이 학습된 위치 임베딩과 거의 동일한 결과를 내는가?",
+        "comparison": "사인usoidal 위치 인코딩 vs 학습된 위치 임베딩[8](Table 3 행 E)",
+        "evidence_ids": [
+          "p006_b007",
+          "p009_b009",
+          "p009_b010"
+        ],
+        "design": {
+          "anchor_id": "p006_b007",
+          "separate_comparison": "위치 인코딩 유형만 다름(나머지 설정은 베이스와 동일)",
+          "varied_conditions": [
+            "위치 인코딩: 사인usoidal vs 학습된 임베딩"
+          ],
+          "evaluation_units": [
+            "WMT 2014 EN-DE 개발 세트 newstest2013(BLEU, PPL)"
+          ],
+          "protocol": "Table 3 행 (E)에서 위치 인코딩만 교체하고 나머지는 베이스 모델과 동일하게 유지하여 평가."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 3 행 (E): 학습된 위치 임베딩 BLEU 25.7, 사인usoidal 베이스 25.8(거의 동일)",
+            "role": "outcome",
+            "pages": [
+              9
+            ]
+          }
+        ],
+        "setup_pages": [
+          6,
+          9
+        ],
+        "visual_pages": [
+          9
+        ],
+        "source_questions": [
+          "사인usoidal 위치 인코딩이 학습된 위치 임베딩과 거의 동일한 결과를 내는가?"
+        ],
+        "result_pages": [
+          9
+        ],
+        "experiment_id": "E004"
+      },
+      {
+        "question": "Table 1의 층 유형별 복잡도/경로 길이 비교는 실측 실험인가?",
+        "comparison": "없음(이론적 복잡도 분석만, 실측 미수행)",
+        "evidence_ids": [
+          "p006_b000",
+          "p006_b001",
+          "p006_b013",
+          "p007_b000",
+          "p007_b001"
+        ],
+        "design": {
+          "anchor_id": "p006_b000",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "층 유형(self-attention, recurrent, convolutional, restricted self-attention)"
+          ],
+          "evaluation_units": [
+            "이론적 복잡도(O 표기), 순차 연산 수, 최대 경로 길이"
+          ],
+          "protocol": "실측 학습/평가 미수행. 수식 기반 복잡도 및 경로 길이 표만 제시(향후 연구로 제한적 어텐션 탐구 계획만 언급)."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 1: 층 유형별 복잡도/순차 연산/최대 경로 길이(이론 표기)",
+            "role": "outcome",
+            "pages": [
+              6
+            ]
+          }
+        ],
+        "setup_pages": [
+          6,
+          7
+        ],
+        "visual_pages": [
+          6
+        ],
+        "source_questions": [
+          "Table 1의 층 유형별 복잡도/경로 길이 비교는 실측 실험인가?"
+        ],
+        "result_pages": [
+          6
+        ],
+        "experiment_id": "E005"
+      },
+      {
+        "question": "어텐션 분포의 해석 가능성 예시는 부록에 제시되는가?",
+        "comparison": "없음(제공된 본문 텍스트에 부록 시각화/실측 결과 미포함)",
+        "evidence_ids": [
+          "p007_b002"
+        ],
+        "design": {
+          "anchor_id": "p007_b002",
+          "separate_comparison": "",
+          "varied_conditions": [],
+          "evaluation_units": [],
+          "protocol": "본문에서 '부록에 예시 제시'라고만 언급할 뿐, 제공된 페이지(1~11)에는 부록 어텐션 시각화나 독립 실측 비교가 포함되지 않음."
+        },
+        "result_evidence": [],
+        "setup_pages": [
+          7
+        ],
+        "visual_pages": [],
+        "source_questions": [
+          "어텐션 분포의 해석 가능성 예시는 부록에 제시되는가?"
+        ],
+        "result_pages": [],
+        "experiment_id": "E006"
+      }
+    ],
+    "limitations": [
+      "제공된 텍스트는 본문과 참조문헌까지만 포함하고 실제 부록(어텐션 시각화 등)은 누락되어 부록 내 독립 실측 비교 여부를 확인할 수 없음. Table 3의 행/열 정렬이 텍스트에서 일부 모호하여 개별 변형 행의 정확한 N/dmodel/dff 값은 이미지 확인이 필요할 수 있음. 인간 평가, 학습된 평가자 비교, 직접 표현 분석, 별도 타이밍 벤치마크는 제공된 텍스트에 없음."
+    ],
+    "unattached_supporting_evidence": []
+  },
+  "experiments": [
+    {
+      "experiment": {
+        "question": "Transformer가 기존 최신 기계 번역 모델(단일 모델 및 앙상블)보다 번역 품질(BLEU)과 학습 비용(FLOPs)에서 우수한가?",
+        "comparison": "Transformer(base, big) vs 기존 최신 모델(ByteNet, Deep-Att+PosUnk, GNMT+RL, ConvS2S, MoE 및 해당 앙상블)",
+        "evidence_ids": [
+          "p008_b000",
+          "p008_b001",
+          "p008_b002",
+          "p008_b003",
+          "p008_b004",
+          "p008_b005",
+          "p008_b006",
+          "p008_b007",
+          "p008_b008",
+          "p008_b009",
+          "p008_b010",
+          "p008_b011",
+          "p008_b012",
+          "p008_b013",
+          "p008_b014",
+          "p008_b015",
+          "p008_b016",
+          "p008_b017",
+          "p008_b018"
+        ],
+        "design": {
+          "anchor_id": "p008_b000",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "모델 아키텍처(기존 최신 모델 vs Transformer base/big)"
+          ],
+          "evaluation_units": [
+            "WMT 2014 newstest2014 EN-DE 테스트 세트",
+            "WMT 2014 newstest2014 EN-FR 테스트 세트"
+          ],
+          "protocol": "Table 2에 나열된 각 모델을 해당 테스트 세트에서 BLEU로 평가하고, 학습 시간 × GPU 수 × GPU 단정밀도 추산 성능으로 학습 비용(FLOPs)을 산정. Transformer는 빔 서치(빔 크기 4, 길이 패널티 α=0.6), 최대 출력 길이 입력 길이+50, 체크포인트 평균화(베이스 마지막 5개, 빅 마지막 20개) 적용. 개발 세트에서 하이퍼파라미터 선택."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 2 BLEU 및 학습 비용 비교(전체 모델 행)",
+            "role": "outcome",
+            "pages": [
+              8
+            ]
+          }
+        ],
+        "setup_pages": [
+          8
+        ],
+        "visual_pages": [
+          8
+        ],
+        "source_questions": [
+          "Transformer가 기존 최신 기계 번역 모델(단일 모델 및 앙상블)보다 번역 품질(BLEU)과 학습 비용(FLOPs)에서 우수한가?"
+        ],
+        "result_pages": [
+          8
+        ],
+        "experiment_id": "E001"
+      },
+      "status": "finished",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "Table 2 캡션: Transformer가 이전 최신 모델보다 BLEU 점수가 더 좋으며 학습 비용은 그 일부에 불과함",
+            "evidence_ids": [
+              "p008_b000",
+              "p008_b010",
+              "p008_b011",
+              "p008_b003",
+              "p008_b004",
+              "p008_b005",
+              "p008_b006",
+              "p008_b007",
+              "p008_b008",
+              "p008_b009"
+            ],
+            "interpretation": "Table 2 수치로 직접 뒷받침됨. EN-DE에서 base(27.3)와 big(28.4)이 모든 단일 모델 및 앙상블을 상회하며, EN-FR에서 big(41.0)은 모든 단일 모델을 상회하고 앙상블(41.29)과 유사함. 학습 비용도 base(3.3·10^18)와 big(2.3·10^19)이 경쟁 모델보다 현저히 낮음.",
+            "result": "Table 2의 모든 모델 행에 대한 BLEU 및 FLOPs 수치."
+          },
+          {
+            "claim": "섹션 6.1: EN-DE에서 big Transformer가 이전 최신 모델(앙상블 포함)보다 2.0 BLEU 이상 우수하며 28.4 BLEU로 신기술 달성",
+            "evidence_ids": [
+              "p008_b015",
+              "p008_b011",
+              "p008_b008",
+              "p008_b009"
+            ],
+            "interpretation": "직접 뒷받침됨. big(28.4) > GNMT+RL 앙상블(26.30), ConvS2S 앙상블(26.36). 학습 시간 3.5일, 8 P100 GPU도 명시됨.",
+            "result": "EN-DE big Transformer BLEU 28.4, 이전 앙상블 대비 +2.0 이상."
+          },
+          {
+            "claim": "섹션 6.1: EN-FR에서 big Transformer가 모든 이전에 발표된 단일 모델을 능가하며 이전 최신 단일 모델 학습 비용의 1/4 미만",
+            "evidence_ids": [
+              "p008_b016",
+              "p008_b011",
+              "p008_b006"
+            ],
+            "interpretation": "직접 뒷받침됨. big(41.0) > MoE 단일(40.56), 비용 2.3·10^19 < MoE 1.2·10^20(약 1/5 이하). 앙상블 ConvS2S(41.29)보다는 낮음.",
+            "result": "EN-FR big Transformer BLEU 41.0, 단일 모델 중 최고, 비용 1/4 미만."
+          },
+          {
+            "claim": "섹션 6.1: base 모델도 모든 이전에 발표된 모델과 앙상블을 경쟁 모델 학습 비용의 일부로 능가함",
+            "evidence_ids": [
+              "p008_b015",
+              "p008_b010",
+              "p008_b003",
+              "p008_b004",
+              "p008_b005",
+              "p008_b006",
+              "p008_b007",
+              "p008_b008",
+              "p008_b009"
+            ],
+            "interpretation": "부분적/혼합. EN-DE base(27.3)는 모든 경쟁 모델(단일 및 앙상블)보다 높고 비용 3.3·10^18은 훨씬 낮음. EN-FR base(38.1)는 단일 모델 중 일부(ByteNet 23.75는 EN-DE만, Deep-Att 39.2는 EN-FR만 있으나 비용 없음)보다 높지만 ConvS2S 단일(40.46), MoE 단일(40.56), 앙상블들보다는 낮음. 따라서 \"모든 모델을 능가\"는 EN-DE에 한정되고 EN-FR에서는 단일 모델 중 일부에만 적용됨.",
+            "result": "EN-DE base가 모든 경쟁 모델 BLEU 상회 및 비용 현저히 낮음; EN-FR base는 일부 단일 모델보다 낮음."
+          },
+          {
+            "claim": "섹션 6.1: EN-FR big 모델 학습 시 dropout rate P_drop = 0.1 사용(0.3 대신)",
+            "evidence_ids": [
+              "p008_b016"
+            ],
+            "interpretation": "방법 선택의 직접 명시. 결과 수치와는 별개의 실험 설정 설명.",
+            "result": "EN-FR big 모델에 dropout 0.1 적용."
+          },
+          {
+            "claim": "섹션 6.1: 추론 시 빔 서치(빔 크기 4, 길이 패널티 α=0.6), 최대 출력 길이 입력 길이+50, 체크포인트 평균화(베이스 마지막 5개, 빅 마지막 20개)",
+            "evidence_ids": [
+              "p008_b017"
+            ],
+            "interpretation": "평가 프로토콜의 직접 명시. Table 2 결과 생성에 사용된 측정 조건.",
+            "result": "추론 설정 명시됨."
+          }
+        ],
+        "conditions": "모델 아키텍처(기존 최신 모델 vs Transformer base/big)",
+        "evidence_ids": [
+          "p008_b000",
+          "p008_b001",
+          "p008_b002",
+          "p008_b003",
+          "p008_b004",
+          "p008_b005",
+          "p008_b006",
+          "p008_b007",
+          "p008_b008",
+          "p008_b009",
+          "p008_b010",
+          "p008_b011",
+          "p008_b012",
+          "p008_b013",
+          "p008_b014",
+          "p008_b015",
+          "p008_b016",
+          "p008_b017",
+          "p008_b018"
+        ],
+        "experiment_id": "E001",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p008_b003",
+              "p008_b004",
+              "image:E001_step_1_tool"
+            ],
+            "interpretation": "ByteNet과 Deep-Att+PosUnk의 공백 셀은 원문 Table 2에서 실제로 비어 있으므로 해당 방향의 BLEU/비용 값은 제공된 텍스트에서 확인할 수 없음. 이는 데이터 누락이 아니라 표상 공백임.",
+            "observation": "ByteNet은 EN-DE BLEU 23.75만, Deep-Att+PosUnk는 EN-FR BLEU 39.2와 EN-FR 비용 1.0·10^20만 명시; 나머지 EN-FR/EN-DE BLEU 및 비용 셀은 표에서 비어 있음(확인된 공백, 누락된 수치 아님)."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p008_b018",
+              "p008_b022"
+            ],
+            "interpretation": "학습 비용은 학습 시간 × GPU 수 × GPU 단정밀도 추산 성능으로 산정된 추정치이며, 실제 측정된 FLOPs가 아님.",
+            "observation": "비용 산정 방식이 명시되지만 모델별 실제 GPU 종류/시간 세부치는 표에 제공되지 않음."
+          },
+          {
+            "category": "unknown",
+            "evidence_ids": [
+              "p008_b003",
+              "p008_b004",
+              "image:E001_step_1_tool"
+            ],
+            "interpretation": "ByteNet과 Deep-Att+PosUnk의 누락된 BLEU/비용 셀 값은 원문 Table 2에서 공백으로 확인되어 제공된 텍스트에서 얻을 수 없으며, 이는 표상 상의 공백임.",
+            "observation": "Table 2에서 ByteNet EN-FR BLEU/비용 및 Deep-Att+PosUnk EN-DE BLEU/비용 셀이 공백으로 표시됨을 확대 이미지로 직접 확인함(숨겨진 수치 없음)."
+          }
+        ],
+        "key_results": "EN-DE: Transformer big(28.4 BLEU)이 모든 이전 단일 모델 및 앙상블을 2.0 BLEU 이상 상회하며 신기술 달성; base(27.3)도 모든 경쟁 모델 상회. 학습 비용: big(2.3·10^19 FLOPs), base(3.3·10^18 FLOPs)로 경쟁 모델(최대 1.1·10^21)보다 현저히 낮음. EN-FR: Transformer big(41.0 BLEU)이 모든 이전 단일 모델을 상회하며 이전 최신 단일 모델 비용의 1/4 미만; 앙상블 ConvS2S(41.29)보다는 약간 낮음. base(38.1)는 일부 단일 모델보다 낮음. 추론: 빔 크기 4, 길이 패널티 0.6, 최대 출력 길이 입력+50, 체크포인트 평균화(베이스 5개, 빅 20개), 라벨 스무딩 0.1.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p008_b003",
+              "image:E001_step_1_tool"
+            ],
+            "metric": "BLEU",
+            "result": "ByteNet [15]: EN-DE BLEU 23.75, EN-FR BLEU 공백, EN-DE 비용 공백, EN-FR 비용 공백 (표에서 해당 셀 비어 있음, 숨겨진 수치 없음)"
+          },
+          {
+            "evidence_ids": [
+              "p008_b004",
+              "image:E001_step_1_tool"
+            ],
+            "metric": "BLEU",
+            "result": "Deep-Att + PosUnk [32]: EN-DE BLEU 공백, EN-FR BLEU 39.2, EN-DE 비용 공백, EN-FR 비용 1.0·10^20"
+          },
+          {
+            "evidence_ids": [
+              "p008_b005"
+            ],
+            "metric": "BLEU",
+            "result": "EN-DE 24.6, EN-FR 39.92"
+          },
+          {
+            "evidence_ids": [
+              "p008_b005"
+            ],
+            "metric": "Training Cost (FLOPs)",
+            "result": "EN-DE 2.3·10^19, EN-FR 1.4·10^20"
+          },
+          {
+            "evidence_ids": [
+              "p008_b006"
+            ],
+            "metric": "BLEU",
+            "result": "EN-DE 25.16, EN-FR 40.46"
+          },
+          {
+            "evidence_ids": [
+              "p008_b006"
+            ],
+            "metric": "Training Cost (FLOPs)",
+            "result": "EN-DE 9.6·10^18, EN-FR 1.5·10^20"
+          },
+          {
+            "evidence_ids": [
+              "p008_b007"
+            ],
+            "metric": "BLEU",
+            "result": "EN-DE 26.03, EN-FR 40.56"
+          },
+          {
+            "evidence_ids": [
+              "p008_b007"
+            ],
+            "metric": "Training Cost (FLOPs)",
+            "result": "EN-DE 2.0·10^19, EN-FR 1.2·10^20"
+          },
+          {
+            "evidence_ids": [
+              "p008_b008"
+            ],
+            "metric": "BLEU",
+            "result": "EN-FR 40.4 (앙상블, EN-DE 셀 공백)"
+          },
+          {
+            "evidence_ids": [
+              "p008_b008"
+            ],
+            "metric": "Training Cost (FLOPs)",
+            "result": "EN-FR 8.0·10^20"
+          },
+          {
+            "evidence_ids": [
+              "p008_b009"
+            ],
+            "metric": "BLEU",
+            "result": "EN-DE 26.30, EN-FR 41.16"
+          },
+          {
+            "evidence_ids": [
+              "p008_b009"
+            ],
+            "metric": "Training Cost (FLOPs)",
+            "result": "EN-DE 1.8·10^20, EN-FR 1.1·10^21"
+          },
+          {
+            "evidence_ids": [
+              "p008_b010"
+            ],
+            "metric": "BLEU",
+            "result": "EN-DE 26.36, EN-FR 41.29"
+          },
+          {
+            "evidence_ids": [
+              "p008_b010"
+            ],
+            "metric": "Training Cost (FLOPs)",
+            "result": "EN-DE 7.7·10^19, EN-FR 1.2·10^21"
+          },
+          {
+            "evidence_ids": [
+              "p008_b011"
+            ],
+            "metric": "BLEU",
+            "result": "EN-DE 27.3, EN-FR 38.1"
+          },
+          {
+            "evidence_ids": [
+              "p008_b011"
+            ],
+            "metric": "Training Cost (FLOPs)",
+            "result": "EN-DE/EN-FR 통합 3.3·10^18 (열 구분 없음)"
+          },
+          {
+            "evidence_ids": [
+              "p008_b012"
+            ],
+            "metric": "BLEU",
+            "result": "EN-DE 28.4, EN-FR 41.0"
+          },
+          {
+            "evidence_ids": [
+              "p008_b012"
+            ],
+            "metric": "Training Cost (FLOPs)",
+            "result": "EN-DE/EN-FR 통합 2.3·10^19 (열 구분 없음)"
+          }
+        ],
+        "metrics": [
+          "BLEU (newstest2014 테스트 세트)",
+          "Training Cost (FLOPs, 학습 시간 × GPU 수 × GPU 단정밀도 추산 성능)"
+        ],
+        "next_action": {
+          "bbox": [
+            200,
+            130,
+            800,
+            300
+          ],
+          "pages": [
+            8
+          ],
+          "query": "Table 2의 빈 셀(ByteNet EN-FR/비용, Deep-Att+PosUnk EN-DE/비용 등)을 확대하여 누락된 수치 여부 확인",
+          "reason": "Table 2에서 일부 모델의 BLEU 및 학습 비용 셀이 공백으로 보여 정확한 비교를 위해 누락 여부를 확인해야 함.",
+          "tool": "zoom"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b017"
+            ],
+            "name": "beam size",
+            "unit": "",
+            "value": "4"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b017"
+            ],
+            "name": "length penalty α",
+            "unit": "",
+            "value": "0.6"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b017"
+            ],
+            "name": "maximum output length during inference",
+            "unit": "tokens",
+            "value": "input length + 50"
+          },
+          {
+            "applies_to": "Transformer base",
+            "evidence_ids": [
+              "p008_b017"
+            ],
+            "name": "checkpoint averaging count",
+            "unit": "checkpoints",
+            "value": "last 5"
+          },
+          {
+            "applies_to": "Transformer big",
+            "evidence_ids": [
+              "p008_b017"
+            ],
+            "name": "checkpoint averaging count",
+            "unit": "checkpoints",
+            "value": "last 20"
+          },
+          {
+            "applies_to": "Transformer base",
+            "evidence_ids": [
+              "p008_b017"
+            ],
+            "name": "checkpoint write interval",
+            "unit": "minutes",
+            "value": "10"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b012"
+            ],
+            "name": "label smoothing ε_ls",
+            "unit": "",
+            "value": "0.1"
+          },
+          {
+            "applies_to": "Transformer big (EN-FR)",
+            "evidence_ids": [
+              "p008_b016"
+            ],
+            "name": "dropout rate P_drop",
+            "unit": "",
+            "value": "0.1"
+          },
+          {
+            "applies_to": "Transformer big (EN-DE, 기본값)",
+            "evidence_ids": [
+              "p008_b016"
+            ],
+            "name": "dropout rate P_drop",
+            "unit": "",
+            "value": "0.3"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b018",
+              "p008_b022"
+            ],
+            "name": "training cost estimation",
+            "unit": "FLOPs",
+            "value": "training time × number of GPUs × sustained single-precision capacity of each GPU"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b022"
+            ],
+            "name": "GPU sustained single-precision capacity (K80)",
+            "unit": "TFLOPS",
+            "value": "2.8"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b022"
+            ],
+            "name": "GPU sustained single-precision capacity (K40)",
+            "unit": "TFLOPS",
+            "value": "3.7"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b022"
+            ],
+            "name": "GPU sustained single-precision capacity (M40)",
+            "unit": "TFLOPS",
+            "value": "6.0"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b022"
+            ],
+            "name": "GPU sustained single-precision capacity (P100)",
+            "unit": "TFLOPS",
+            "value": "9.5"
+          },
+          {
+            "applies_to": "Transformer big (EN-DE)",
+            "evidence_ids": [
+              "p008_b015"
+            ],
+            "name": "training time",
+            "unit": "days",
+            "value": "3.5"
+          },
+          {
+            "applies_to": "Transformer big (EN-DE)",
+            "evidence_ids": [
+              "p008_b015"
+            ],
+            "name": "number of GPUs",
+            "unit": "GPUs",
+            "value": "8"
+          },
+          {
+            "applies_to": "Transformer big (EN-DE)",
+            "evidence_ids": [
+              "p008_b015"
+            ],
+            "name": "GPU type",
+            "unit": "",
+            "value": "P100"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b017"
+            ],
+            "name": "development set for hyperparameter selection",
+            "unit": "",
+            "value": "newstest2013"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b000",
+              "p008_b001",
+              "p008_b002"
+            ],
+            "name": "evaluation test set",
+            "unit": "",
+            "value": "WMT 2014 newstest2014 EN-DE and EN-FR"
+          }
+        ],
+        "summary": "Transformer(base, big)이 WMT 2014 EN-DE 및 EN-FR에서 기존 최신 단일 모델 및 앙상블보다 BLEU가 높고 학습 비용(FLOPs)이 낮은지 Table 2로 비교. EN-DE에서 big(28.4)과 base(27.3)이 모든 경쟁 모델을 상회하며 비용도 현저히 낮음. EN-FR에서 big(41.0)이 모든 단일 모델을 상회하고 앙상블과 유사하며 비용은 1/4 미만. base(38.1)는 일부 단일 모델보다 낮음. 추론 프로토콜(빔 4, α=0.6, 최대 길이 입력+50, 체크포인트 평균화)과 라벨 스무딩 0.1이 적용됨.",
+        "unresolved": [
+          "ByteNet과 Deep-Att+PosUnk의 Table 2에서 일부 BLEU/비용 셀이 공백으로 보고되어 정확한 값 확인 불가",
+          "Table 2의 Transformer 비용 열이 언어 방향별로 구분되지 않아 EN-DE/EN-FR 개별 비용 할당 불명확"
+        ]
+      },
+      "text_coverage_pages": [
+        8
+      ],
+      "image_ids": [
+        "image:page_008",
+        "image:E001_step_1_tool"
+      ],
+      "tool_history": [
+        {
+          "requested_action": {
+            "bbox": [
+              200,
+              130,
+              800,
+              300
+            ],
+            "pages": [
+              8
+            ],
+            "query": "Table 2의 빈 셀(ByteNet EN-FR/비용, Deep-Att+PosUnk EN-DE/비용 등)을 확대하여 누락된 수치 여부 확인",
+            "reason": "Table 2에서 일부 모델의 BLEU 및 학습 비용 셀이 공백으로 보여 정확한 비교를 위해 누락 여부를 확인해야 함.",
+            "tool": "zoom"
+          },
+          "selected_target": {
+            "action": {
+              "bbox": [
+                200,
+                130,
+                800,
+                300
+              ],
+              "pages": [
+                8
+              ],
+              "query": "Table 2의 빈 셀(ByteNet EN-FR/비용, Deep-Att+PosUnk EN-DE/비용 등)을 확대하여 누락된 수치 여부 확인",
+              "reason": "Table 2에서 일부 모델의 BLEU 및 학습 비용 셀이 공백으로 보여 정확한 비교를 위해 누락 여부를 확인해야 함.",
+              "tool": "zoom"
+            },
+            "scope": "result",
+            "priority": 1,
+            "visual_labels": [
+              [
+                "table",
+                "2"
+              ]
+            ]
+          },
+          "result": {
+            "tool": "zoom",
+            "page": 8,
+            "bbox": [
+              200,
+              130,
+              800,
+              300
+            ],
+            "image_id": "image:E001_step_1_tool"
+          },
+          "focused_review": {
+            "assessment": "확대된 Table 2(PDF 페이지 8, image:E001_step_1_tool)를 직접 읽은 결과, ByteNet 행은 EN-DE BLEU 23.75만 있고 EN-FR BLEU, EN-DE/EN-FR 비용 셀은 모두 공백이며, Deep-Att + PosUnk 행은 EN-DE BLEU/비용 셀이 공백이고 EN-FR BLEU 39.2, EN-FR 비용 1.0·10^20만 기재되어 있음. 해당 셀에 숨겨진 숫자는 없으며 표 정렬 오류도 아님. 기존 existing_rows[0]의 '1.0·10^20은 EN-FR에 해당할 수 있으나 표 정렬 불명확'이라는 추측은 잘못된 것이므로 수정하고, findings[0]/findings[2]의 해석을 '확인된 공백'으로 명확히 함. 요약·주요 결과·claim_links의 핵심 수치(Transformer base/big BLEU 및 비용, 경쟁 모델 비교)는 이미 정확하므로 건드리지 않음.",
+            "edits": 6,
+            "additions": 0,
+            "resolved": 0
+          }
+        }
+      ]
+    },
+    {
+      "experiment": {
+        "question": "Transformer 구성 요소(어텐션 헤드 수/차원, 인코더-디코더 층 수 N, FFN 크기, 드롭아웃, 라벨 스무딩, 위치 인코딩 유형)가 EN-DE 개발 세트 BLEU에 미치는 개별 효과는?",
+        "comparison": "Table 3 아키텍처 변형 행들 vs 베이스 모델(동일 개발 세트 newstest2013, 빔 서치, 체크포인트 평균화 없음)",
+        "evidence_ids": [
+          "p008_b019",
+          "p008_b020",
+          "p008_b021",
+          "p009_b000",
+          "p009_b001",
+          "p009_b002",
+          "p009_b003",
+          "p009_b004",
+          "p009_b005",
+          "p009_b006",
+          "p009_b007",
+          "p009_b008",
+          "p009_b009",
+          "p009_b010"
+        ],
+        "design": {
+          "anchor_id": "p008_b019",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "Table 3 행 (A) 헤드 수 h 및 dk/dv(계산량 고정)",
+            "Table 3 행 (B) 어텐션 키 크기 dk",
+            "Table 3 행 (C) 인코더-디코더 층 수 N",
+            "Table 3 행 (D) 드롭아웃 Pdrop 및 라벨 스무딩 εls",
+            "Table 3 행 (E) 학습된 위치 임베딩 vs 사인usoidal 위치 인코딩"
+          ],
+          "evaluation_units": [
+            "WMT 2014 EN-DE 개발 세트 newstest2013(per-wordpiece PPL, BLEU)"
+          ],
+          "protocol": "베이스 모델에서 한 요인씩 변경하여 newstest2013에서 평가. 빔 서치 사용(6.1절과 동일)하되 체크포인트 평균화는 미적용. Table 3에 미기재 값은 베이스 모델과 동일."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 3 행 (A): 헤드 수/차원 변형 BLEU(24.9~25.8)",
+            "role": "outcome",
+            "pages": [
+              9
+            ]
+          },
+          {
+            "label": "Table 3 행 (B): dk 축소 시 BLEU 하락(25.8→25.1)",
+            "role": "outcome",
+            "pages": [
+              9
+            ]
+          },
+          {
+            "label": "Table 3 행 (C): 층 수 N 증가 시 BLEU 향상(25.3→26.0)",
+            "role": "outcome",
+            "pages": [
+              9
+            ]
+          },
+          {
+            "label": "Table 3 행 (D): 드롭아웃/라벨 스무딩 제거 시 BLEU 하락(25.8→24.6/25.3)",
+            "role": "outcome",
+            "pages": [
+              9
+            ]
+          },
+          {
+            "label": "Table 3 행 (E): 학습된 위치 인코딩 vs 사인usoidal, 거의 동일한 BLEU(25.7 vs 25.8)",
+            "role": "outcome",
+            "pages": [
+              9
+            ]
+          },
+          {
+            "label": "Table 3 base 및 big 모델 BLEU(25.8, 26.4)와 params/학습 스텝",
+            "role": "supporting_view",
+            "pages": [
+              9
+            ]
+          }
+        ],
+        "setup_pages": [
+          8,
+          9
+        ],
+        "visual_pages": [
+          9
+        ],
+        "source_questions": [
+          "Transformer 구성 요소(어텐션 헤드 수/차원, 인코더-디코더 층 수 N, FFN 크기, 드롭아웃, 라벨 스무딩, 위치 인코딩 유형)가 EN-DE 개발 세트 BLEU에 미치는 개별 효과는?"
+        ],
+        "result_pages": [
+          9
+        ],
+        "experiment_id": "E002"
+      },
+      "status": "no_new_evidence",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "Table 3 rows (A): 단일 헤드 어텐션은 최적 설정보다 0.9 BLEU 낮으며, 헤드 수가 너무 많아도 품질이 저하된다 (p008_b021).",
+            "evidence_ids": [
+              "p008_b021",
+              "p009_b003",
+              "p009_b004"
+            ],
+            "interpretation": "실험 결과 h=1일 때 BLEU 24.9(베이스 25.8 대비 0.9 하락), h=16일 때 25.8로 동등, h=32일 때 25.4로 소폭 하락하여 주장과 일치한다.",
+            "result": "지원함"
+          },
+          {
+            "claim": "Table 3 rows (B): 어텐션 키 크기 dk 축소가 모델 품질을 해친다 (p009_b010).",
+            "evidence_ids": [
+              "p009_b005",
+              "p009_b010"
+            ],
+            "interpretation": "dk=16일 때 BLEU 25.1, dk=32일 때 25.4로 베이스(dk=64, 25.8)보다 낮아 주장과 일치한다.",
+            "result": "지원함"
+          },
+          {
+            "claim": "Table 3 rows (C)와 (D): 더 큰 모델이 더 좋으며, 드롭아웃은 오버피팅 방지에 매우 유용하다 (p009_b010).",
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007",
+              "p009_b008",
+              "p009_b009",
+              "p009_b010"
+            ],
+            "interpretation": "N 증가 시 BLEU 23.7→25.5 향상, dff 증가 시 24.5→26.2 향상, 드롭아웃 제거 시 25.8→24.6 하락, 라벨 스무딩 제거 시 25.8→25.3 하락하여 주장과 일치한다.",
+            "result": "지원함"
+          },
+          {
+            "claim": "Table 3 row (E): 학습된 위치 임베딩은 사인usoidal 위치 인코딩과 거의 동일한 결과를 보인다 (p009_b010).",
+            "evidence_ids": [
+              "p009_b009",
+              "p009_b010"
+            ],
+            "interpretation": "BLEU 25.7 vs 25.8로 거의 동일하여 주장과 일치한다.",
+            "result": "지원함"
+          }
+        ],
+        "conditions": "베이스 모델에서 한 요인씩 변경, unlisted values identical to base model, newstest2013 dev set, beam search, no checkpoint averaging",
+        "evidence_ids": [
+          "p008_b019",
+          "p008_b020",
+          "p009_b000",
+          "p009_b001",
+          "p009_b002",
+          "p009_b003",
+          "p009_b004",
+          "p009_b005",
+          "p009_b006",
+          "p009_b007",
+          "p009_b008",
+          "p009_b009",
+          "p009_b010"
+        ],
+        "experiment_id": "E002",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "interpretation": "Table 3 행 (C)의 FFN 크기(dff) 변형 행들이 어떤 N, dmodel, h, dk, dv 설정에서 수행되었는지 명시되지 않아 개별 효과를 정확히 분리하기 어렵다.",
+            "observation": "행 (C)에서 dff=256, 1024, 4096 변형이 여러 행에 혼재되어 있으며, 각 행의 고정되지 않은 하이퍼파라미터가 명시되지 않음."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p009_b000",
+              "p009_b001",
+              "p009_b002"
+            ],
+            "interpretation": "Table 3 결과는 모두 개발 세트 newstest2013에 국한되며, 테스트 세트 newstest2014 성능과는 다를 수 있다.",
+            "observation": "Table 3 캡션: All metrics are on the English-to-German translation development set, newstest2013."
+          }
+        ],
+        "key_results": "베이스 모델(BLEU 25.8, PPL 4.92) 대비: (A) h=1일 때 BLEU 24.9(0.9 하락), h=4일 때 25.5, h=16일 때 25.8(동등), h=32일 때 25.4; (B) dk=16일 때 25.1, dk=32일 때 25.4; (C) N=2일 때 23.7, N=4일 때 25.3, N=8일 때 25.5, dff=1024·dk128·dv128일 때 26.0, dff=4096일 때 26.2; (D) Pdrop=0.0일 때 24.6, Pdrop=0.2일 때 25.5, εls=0.0일 때 25.3, εls=0.2일 때 25.7; (E) 학습된 위치 임베딩 BLEU 25.7(베이스 25.8과 거의 동일). big 모델은 BLEU 26.4, params 213M, steps 300K.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p009_b002"
+            ],
+            "metric": "BLEU (dev)",
+            "result": "25.8"
+          },
+          {
+            "evidence_ids": [
+              "p009_b002"
+            ],
+            "metric": "PPL (dev)",
+            "result": "4.92"
+          },
+          {
+            "evidence_ids": [
+              "p009_b002"
+            ],
+            "metric": "params ×10^6",
+            "result": "65"
+          },
+          {
+            "evidence_ids": [
+              "p009_b002"
+            ],
+            "metric": "train steps",
+            "result": "100K"
+          },
+          {
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "metric": "BLEU (dev) h=1, dk=512, dv=512",
+            "result": "24.9"
+          },
+          {
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "metric": "PPL (dev) h=1, dk=512, dv=512",
+            "result": "5.29"
+          },
+          {
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "metric": "BLEU (dev) h=4, dk=128, dv=128",
+            "result": "25.5"
+          },
+          {
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "metric": "PPL (dev) h=4, dk=128, dv=128",
+            "result": "5.00"
+          },
+          {
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "metric": "BLEU (dev) h=16, dk=32, dv=32",
+            "result": "25.8"
+          },
+          {
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "metric": "PPL (dev) h=16, dk=32, dv=32",
+            "result": "4.91"
+          },
+          {
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "metric": "BLEU (dev) h=32, dk=16, dv=16",
+            "result": "25.4"
+          },
+          {
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "metric": "PPL (dev) h=32, dk=16, dv=16",
+            "result": "5.01"
+          },
+          {
+            "evidence_ids": [
+              "p009_b005"
+            ],
+            "metric": "BLEU (dev) dk=16",
+            "result": "25.1"
+          },
+          {
+            "evidence_ids": [
+              "p009_b005"
+            ],
+            "metric": "PPL (dev) dk=16",
+            "result": "5.16"
+          },
+          {
+            "evidence_ids": [
+              "p009_b005"
+            ],
+            "metric": "params ×10^6 dk=16",
+            "result": "58"
+          },
+          {
+            "evidence_ids": [
+              "p009_b005"
+            ],
+            "metric": "BLEU (dev) dk=32",
+            "result": "25.4"
+          },
+          {
+            "evidence_ids": [
+              "p009_b005"
+            ],
+            "metric": "PPL (dev) dk=32",
+            "result": "5.01"
+          },
+          {
+            "evidence_ids": [
+              "p009_b005"
+            ],
+            "metric": "params ×10^6 dk=32",
+            "result": "60"
+          },
+          {
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "metric": "BLEU (dev) N=2",
+            "result": "23.7"
+          },
+          {
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "metric": "PPL (dev) N=2",
+            "result": "6.11"
+          },
+          {
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "metric": "params ×10^6 N=2",
+            "result": "36"
+          },
+          {
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "metric": "BLEU (dev) N=4",
+            "result": "25.3"
+          },
+          {
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "metric": "PPL (dev) N=4",
+            "result": "5.19"
+          },
+          {
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "metric": "params ×10^6 N=4",
+            "result": "50"
+          },
+          {
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "metric": "BLEU (dev) N=8",
+            "result": "25.5"
+          },
+          {
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "metric": "PPL (dev) N=8",
+            "result": "4.88"
+          },
+          {
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "metric": "params ×10^6 N=8",
+            "result": "80"
+          },
+          {
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "metric": "BLEU (dev) dff=256",
+            "result": "24.5"
+          },
+          {
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "metric": "PPL (dev) dff=256",
+            "result": "5.75"
+          },
+          {
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "metric": "params ×10^6 dff=256",
+            "result": "28"
+          },
+          {
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "metric": "BLEU (dev) dff=1024, dk=128, dv=128",
+            "result": "26.0"
+          },
+          {
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "metric": "PPL (dev) dff=1024, dk=128, dv=128",
+            "result": "4.66"
+          },
+          {
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "metric": "params ×10^6 dff=1024, dk=128, dv=128",
+            "result": "168"
+          },
+          {
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "metric": "BLEU (dev) dff=4096",
+            "result": "25.4"
+          },
+          {
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "metric": "PPL (dev) dff=4096",
+            "result": "5.12"
+          },
+          {
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "metric": "params ×10^6 dff=4096",
+            "result": "53"
+          },
+          {
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "metric": "BLEU (dev) dff=4096 (second row)",
+            "result": "26.2"
+          },
+          {
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "metric": "PPL (dev) dff=4096 (second row)",
+            "result": "4.75"
+          },
+          {
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "metric": "params ×10^6 dff=4096 (second row)",
+            "result": "90"
+          },
+          {
+            "evidence_ids": [
+              "p009_b008",
+              "p009_b009"
+            ],
+            "metric": "BLEU (dev) Pdrop=0.0",
+            "result": "24.6"
+          },
+          {
+            "evidence_ids": [
+              "p009_b008",
+              "p009_b009"
+            ],
+            "metric": "PPL (dev) Pdrop=0.0",
+            "result": "5.77"
+          },
+          {
+            "evidence_ids": [
+              "p009_b008",
+              "p009_b009"
+            ],
+            "metric": "BLEU (dev) Pdrop=0.2",
+            "result": "25.5"
+          },
+          {
+            "evidence_ids": [
+              "p009_b008",
+              "p009_b009"
+            ],
+            "metric": "PPL (dev) Pdrop=0.2",
+            "result": "4.95"
+          },
+          {
+            "evidence_ids": [
+              "p009_b008",
+              "p009_b009"
+            ],
+            "metric": "BLEU (dev) εls=0.0",
+            "result": "25.3"
+          },
+          {
+            "evidence_ids": [
+              "p009_b008",
+              "p009_b009"
+            ],
+            "metric": "PPL (dev) εls=0.0",
+            "result": "4.67"
+          },
+          {
+            "evidence_ids": [
+              "p009_b008",
+              "p009_b009"
+            ],
+            "metric": "BLEU (dev) εls=0.2",
+            "result": "25.7"
+          },
+          {
+            "evidence_ids": [
+              "p009_b008",
+              "p009_b009"
+            ],
+            "metric": "PPL (dev) εls=0.2",
+            "result": "5.47"
+          },
+          {
+            "evidence_ids": [
+              "p009_b009"
+            ],
+            "metric": "BLEU (dev) positional embedding instead of sinusoids",
+            "result": "25.7"
+          },
+          {
+            "evidence_ids": [
+              "p009_b009"
+            ],
+            "metric": "PPL (dev) positional embedding instead of sinusoids",
+            "result": "4.92"
+          },
+          {
+            "evidence_ids": [
+              "p009_b009"
+            ],
+            "metric": "BLEU (dev) big",
+            "result": "26.4"
+          },
+          {
+            "evidence_ids": [
+              "p009_b009"
+            ],
+            "metric": "PPL (dev) big",
+            "result": "4.33"
+          },
+          {
+            "evidence_ids": [
+              "p009_b009"
+            ],
+            "metric": "params ×10^6 big",
+            "result": "213"
+          },
+          {
+            "evidence_ids": [
+              "p009_b009"
+            ],
+            "metric": "train steps big",
+            "result": "300K"
+          }
+        ],
+        "metrics": [
+          "BLEU (dev)",
+          "PPL (dev)",
+          "params ×10^6",
+          "train steps"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [
+            9
+          ],
+          "query": "Table 3 행 (C)의 각 변형에서 고정된 하이퍼파라미터(N, dmodel, h, dk, dv 등) 확인",
+          "reason": "행 (C)의 FFN 크기(dff) 변형들이 어떤 고정 설정에서 수행되었는지 불분명하여 개별 효과 해석에 불확실성이 남아 있음.",
+          "tool": "read_pages"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b020",
+              "p009_b000"
+            ],
+            "name": "평가 데이터셋",
+            "unit": "",
+            "value": "WMT 2014 EN-DE 개발 세트 newstest2013"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b020"
+            ],
+            "name": "디코딩 알고리즘",
+            "unit": "",
+            "value": "beam search"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b020"
+            ],
+            "name": "체크포인트 평균화",
+            "unit": "",
+            "value": "미적용"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p009_b000"
+            ],
+            "name": "unlisted values",
+            "unit": "",
+            "value": "베이스 모델과 동일"
+          },
+          {
+            "applies_to": "base",
+            "evidence_ids": [
+              "p009_b001",
+              "p009_b002"
+            ],
+            "name": "N",
+            "unit": "",
+            "value": "6"
+          },
+          {
+            "applies_to": "base",
+            "evidence_ids": [
+              "p009_b001",
+              "p009_b002"
+            ],
+            "name": "dmodel",
+            "unit": "",
+            "value": "512"
+          },
+          {
+            "applies_to": "base",
+            "evidence_ids": [
+              "p009_b001",
+              "p009_b002"
+            ],
+            "name": "dff",
+            "unit": "",
+            "value": "2048"
+          },
+          {
+            "applies_to": "base",
+            "evidence_ids": [
+              "p009_b001",
+              "p009_b002"
+            ],
+            "name": "h",
+            "unit": "",
+            "value": "8"
+          },
+          {
+            "applies_to": "base",
+            "evidence_ids": [
+              "p009_b001",
+              "p009_b002"
+            ],
+            "name": "dk",
+            "unit": "",
+            "value": "64"
+          },
+          {
+            "applies_to": "base",
+            "evidence_ids": [
+              "p009_b001",
+              "p009_b002"
+            ],
+            "name": "dv",
+            "unit": "",
+            "value": "64"
+          },
+          {
+            "applies_to": "base",
+            "evidence_ids": [
+              "p009_b001",
+              "p009_b002"
+            ],
+            "name": "Pdrop",
+            "unit": "",
+            "value": "0.1"
+          },
+          {
+            "applies_to": "base",
+            "evidence_ids": [
+              "p009_b001",
+              "p009_b002"
+            ],
+            "name": "εls",
+            "unit": "",
+            "value": "0.1"
+          },
+          {
+            "applies_to": "base",
+            "evidence_ids": [
+              "p009_b001",
+              "p009_b002"
+            ],
+            "name": "train steps",
+            "unit": "",
+            "value": "100K"
+          },
+          {
+            "applies_to": "row (A) h=1",
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "name": "h",
+            "unit": "",
+            "value": "1"
+          },
+          {
+            "applies_to": "row (A) h=1",
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "name": "dk",
+            "unit": "",
+            "value": "512"
+          },
+          {
+            "applies_to": "row (A) h=1",
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "name": "dv",
+            "unit": "",
+            "value": "512"
+          },
+          {
+            "applies_to": "row (A) h=4",
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "name": "h",
+            "unit": "",
+            "value": "4"
+          },
+          {
+            "applies_to": "row (A) h=4",
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "name": "dk",
+            "unit": "",
+            "value": "128"
+          },
+          {
+            "applies_to": "row (A) h=4",
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "name": "dv",
+            "unit": "",
+            "value": "128"
+          },
+          {
+            "applies_to": "row (A) h=16",
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "name": "h",
+            "unit": "",
+            "value": "16"
+          },
+          {
+            "applies_to": "row (A) h=16",
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "name": "dk",
+            "unit": "",
+            "value": "32"
+          },
+          {
+            "applies_to": "row (A) h=16",
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "name": "dv",
+            "unit": "",
+            "value": "32"
+          },
+          {
+            "applies_to": "row (A) h=32",
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "name": "h",
+            "unit": "",
+            "value": "32"
+          },
+          {
+            "applies_to": "row (A) h=32",
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "name": "dk",
+            "unit": "",
+            "value": "16"
+          },
+          {
+            "applies_to": "row (A) h=32",
+            "evidence_ids": [
+              "p009_b003",
+              "p009_b004"
+            ],
+            "name": "dv",
+            "unit": "",
+            "value": "16"
+          },
+          {
+            "applies_to": "row (B) dk=16",
+            "evidence_ids": [
+              "p009_b005"
+            ],
+            "name": "dk",
+            "unit": "",
+            "value": "16"
+          },
+          {
+            "applies_to": "row (B) dk=32",
+            "evidence_ids": [
+              "p009_b005"
+            ],
+            "name": "dk",
+            "unit": "",
+            "value": "32"
+          },
+          {
+            "applies_to": "row (C) N=2",
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "name": "N",
+            "unit": "",
+            "value": "2"
+          },
+          {
+            "applies_to": "row (C) N=4",
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "name": "N",
+            "unit": "",
+            "value": "4"
+          },
+          {
+            "applies_to": "row (C) N=8",
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "name": "N",
+            "unit": "",
+            "value": "8"
+          },
+          {
+            "applies_to": "row (C) dff=256",
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "name": "dff",
+            "unit": "",
+            "value": "256"
+          },
+          {
+            "applies_to": "row (C) dff=1024, dk=128, dv=128",
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "name": "dff",
+            "unit": "",
+            "value": "1024"
+          },
+          {
+            "applies_to": "row (C) dff=1024, dk=128, dv=128",
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "name": "dk",
+            "unit": "",
+            "value": "128"
+          },
+          {
+            "applies_to": "row (C) dff=1024, dk=128, dv=128",
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "name": "dv",
+            "unit": "",
+            "value": "128"
+          },
+          {
+            "applies_to": "row (C) dff=4096",
+            "evidence_ids": [
+              "p009_b006",
+              "p009_b007"
+            ],
+            "name": "dff",
+            "unit": "",
+            "value": "4096"
+          },
+          {
+            "applies_to": "row (D) Pdrop=0.0",
+            "evidence_ids": [
+              "p009_b008",
+              "p009_b009"
+            ],
+            "name": "Pdrop",
+            "unit": "",
+            "value": "0.0"
+          },
+          {
+            "applies_to": "row (D) Pdrop=0.2",
+            "evidence_ids": [
+              "p009_b008",
+              "p009_b009"
+            ],
+            "name": "Pdrop",
+            "unit": "",
+            "value": "0.2"
+          },
+          {
+            "applies_to": "row (D) εls=0.0",
+            "evidence_ids": [
+              "p009_b008",
+              "p009_b009"
+            ],
+            "name": "εls",
+            "unit": "",
+            "value": "0.0"
+          },
+          {
+            "applies_to": "row (D) εls=0.2",
+            "evidence_ids": [
+              "p009_b008",
+              "p009_b009"
+            ],
+            "name": "εls",
+            "unit": "",
+            "value": "0.2"
+          },
+          {
+            "applies_to": "row (E)",
+            "evidence_ids": [
+              "p009_b009"
+            ],
+            "name": "위치 인코딩 유형",
+            "unit": "",
+            "value": "learned positional embeddings instead of sinusoids"
+          },
+          {
+            "applies_to": "big",
+            "evidence_ids": [
+              "p009_b009"
+            ],
+            "name": "N",
+            "unit": "",
+            "value": "6"
+          },
+          {
+            "applies_to": "big",
+            "evidence_ids": [
+              "p009_b009"
+            ],
+            "name": "dmodel",
+            "unit": "",
+            "value": "1024"
+          },
+          {
+            "applies_to": "big",
+            "evidence_ids": [
+              "p009_b009"
+            ],
+            "name": "dff",
+            "unit": "",
+            "value": "4096"
+          },
+          {
+            "applies_to": "big",
+            "evidence_ids": [
+              "p009_b009"
+            ],
+            "name": "h",
+            "unit": "",
+            "value": "16"
+          },
+          {
+            "applies_to": "big",
+            "evidence_ids": [
+              "p009_b009"
+            ],
+            "name": "Pdrop",
+            "unit": "",
+            "value": "0.3"
+          },
+          {
+            "applies_to": "big",
+            "evidence_ids": [
+              "p009_b009"
+            ],
+            "name": "train steps",
+            "unit": "",
+            "value": "300K"
+          }
+        ],
+        "summary": "Table 3 아키텍처 변형 실험은 베이스 모델(EN-DE newstest2013 dev, BLEU 25.8)에서 한 요인씩 변경하여 개별 효과를 측정했다. 헤드 수 h는 h=16일 때 베이스와 동등(25.8), h=1일 때 0.9 하락(24.9), h=32일 때 소폭 하락(25.4). dk 축소는 품질 저하(25.1, 25.4). 층 수 N과 FFN 크기 dff 증가는 BLEU 향상(최대 26.2). 드롭아웃 제거 시 24.6, 라벨 스무딩 제거 시 25.3으로 하락. 학습된 위치 임베딩은 사인usoidal과 거의 동일(25.7 vs 25.8). big 모델은 BLEU 26.4.",
+        "unresolved": [
+          "행 (C)의 dff=256, 1024, 4096 변형에서 고정된 N, dmodel, h, dk, dv 값이 명시되지 않음",
+          "행 (C)의 여러 dff 변형 간 어떤 설정이 고정되고 어떤 것이 변경되는지 불분명"
+        ]
+      },
+      "text_coverage_pages": [
+        8,
+        9
+      ],
+      "image_ids": [
+        "image:page_009"
+      ],
+      "tool_history": [
+        {
+          "requested_action": {
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "pages": [
+              9
+            ],
+            "query": "Table 3 행 (C)의 각 변형에서 고정된 하이퍼파라미터(N, dmodel, h, dk, dv 등) 확인",
+            "reason": "행 (C)의 FFN 크기(dff) 변형들이 어떤 고정 설정에서 수행되었는지 불분명하여 개별 효과 해석에 불확실성이 남아 있음.",
+            "tool": "read_pages"
+          },
+          "decision": "no_specific_new_evidence"
+        }
+      ]
+    },
+    {
+      "experiment": {
+        "question": "Transformer가 기존 모델보다 병렬화 가능하고 학습 시간이 짧은가(실측 학습 시간/비용)?",
+        "comparison": "Transformer(base, big) vs 기존 모델의 학습 시간 및 GPU 일수(실측 프로토콜)",
+        "evidence_ids": [
+          "p007_b007",
+          "p007_b008",
+          "p008_b014",
+          "p008_b015",
+          "p008_b016",
+          "p008_b017",
+          "p008_b018"
+        ],
+        "design": {
+          "anchor_id": "p007_b007",
+          "separate_comparison": "실측 학습 시간/비용 비교(Table 2의 FLOPs 추정과는 별도 설계)",
+          "varied_conditions": [
+            "모델 크기(base vs big)"
+          ],
+          "evaluation_units": [
+            "8 NVIDIA P100 GPU 한 대 머신"
+          ],
+          "protocol": "베이스 모델: 100,000 스텝(약 12시간), 스텝당 약 0.4초. 빅 모델: 300,000 스텝(3.5일), 스텝당 1.0초. Table 2의 FLOPs는 학습 시간 × GPU 수 × GPU 지속 단정밀도 성능(K80 2.8, K40 3.7, M40 6.0, P100 9.5 TFLOPS)으로 추정(별도 계산이 아닌 실측 기반 설계)."
+        },
+        "result_evidence": [
+          {
+            "label": "베이스 12시간/8 P100, 빅 3.5일/8 P100; 스텝 시간 0.4초 vs 1.0초",
+            "role": "outcome",
+            "pages": [
+              7
+            ]
+          },
+          {
+            "label": "Table 2 학습 비용(FLOPs) 열과 본문 '훈련 비용의 극히 일부' 주장",
+            "role": "supporting_view",
+            "pages": [
+              8
+            ]
+          }
+        ],
+        "setup_pages": [
+          7,
+          8
+        ],
+        "visual_pages": [
+          8
+        ],
+        "source_questions": [
+          "Transformer가 기존 모델보다 병렬화 가능하고 학습 시간이 짧은가(실측 학습 시간/비용)?"
+        ],
+        "result_pages": [
+          7,
+          8
+        ],
+        "experiment_id": "E003"
+      },
+      "status": "recheck_budget_exhausted",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "Transformer는 기존 모델보다 학습 비용이 극히 적다(Table 2 'fraction of the training cost')",
+            "evidence_ids": [
+              "p008_b000",
+              "p008_b015",
+              "p008_b016",
+              "p008_b018"
+            ],
+            "interpretation": "실측 학습 시간(베이스 12시간, 빅 3.5일, 8 P100)과 Table 2 FLOPs 추정(베이스 EN-DE 3.3·10^18, 빅 EN-DE 2.3·10^19)이 기존 모델(예: GNMT+RL Ensemble EN-DE 1.8·10^20, ConvS2S Ensemble EN-DE 7.7·10^19 등)보다 작다는 본문 주장과 일치한다. 단, FLOPs는 GPU 지속 성능 상수에 기반한 추정치이며, 기존 모델의 실측 학습 시간은 논문에 보고되지 않아 직접 시간 비교는 불가능하다.",
+            "result": "Transformer base/big의 실측 학습 시간과 Table 2 FLOPs 추정치가 보고됨; 기존 모델과의 직접 실측 시간 비교는 부재함."
+          },
+          {
+            "claim": "Transformer는 병렬화 가능하고 학습 시간이 짧다",
+            "evidence_ids": [
+              "p007_b008",
+              "p008_b015",
+              "p008_b016"
+            ],
+            "interpretation": "실측 프로토콜(8 P100, 베이스 100k 스텝/12시간/스텝 0.4초, 빅 300k 스텝/3.5일/스텝 1.0초)은 Transformer 자체의 학습 시간만 제공한다. 기존 모델의 실측 학습 시간/GPU 일수가 보고되지 않아 '기존 모델보다 짧다'는 직접 비교는 지원되지 않으며, Table 2 FLOPs 추정만 간접적 증거를 제공한다.",
+            "result": "Transformer의 실측 학습 시간/비용만 보고됨; 기존 모델과의 실측 시간 비교 데이터 부재."
+          }
+        ],
+        "conditions": "모델 크기(base vs big)",
+        "evidence_ids": [
+          "p007_b007",
+          "p007_b008",
+          "p008_b014",
+          "p008_b015",
+          "p008_b016",
+          "p008_b017",
+          "p008_b018"
+        ],
+        "experiment_id": "E003",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p007_b008",
+              "p008_b015",
+              "p008_b016",
+              "p008_b018"
+            ],
+            "interpretation": "Transformer의 실측 학습 시간(베이스 12시간, 빅 3.5일, 8 P100)과 Table 2 FLOPs 추정치는 보고되었으나, 기존 모델(ByteNet, Deep-Att+PosUnk, GNMT+RL, ConvS2S, MoE 등)의 실측 학습 시간이나 GPU 일수는 논문에 보고되지 않아 직접 시간 비교는 불가능함.",
+            "observation": "기존 모델과의 실측 학습 시간 비교 데이터 부재."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p008_b018",
+              "p008_b022"
+            ],
+            "interpretation": "Table 2의 Training Cost(FLOPs)는 학습 시간 × GPU 수 × GPU 지속 단정밀도 성능(K80 2.8, K40 3.7, M40 6.0, P100 9.5 TFLOPS)으로 추정한 값이며, 실제 측정된 FLOPs가 아님. 기존 모델의 FLOPs도 동일한 추정 프로토콜로 산출된 것인지 명확하지 않음.",
+            "observation": "학습 비용 비교는 실측이 아닌 FLOPs 추정치에 의존함."
+          },
+          {
+            "category": "unknown",
+            "evidence_ids": [
+              "p007_b008",
+              "p008_b015",
+              "p008_b016"
+            ],
+            "interpretation": "Transformer가 기존 모델보다 병렬화 가능하다는 직접적 병렬화 효율성 측정 결과는 보고되지 않음. 실측 학습 시간만 존재할 뿐, 병렬화 가능성이나 속도 향상 비율에 대한 정량적 비교 데이터는 부재함.",
+            "observation": "병렬화 가능성 및 기존 모델 대비 학습 시간 단축 비율에 대한 직접 측정 결과 부재."
+          },
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p007_b008",
+              "p008_b015",
+              "p008_b016"
+            ],
+            "interpretation": "베이스 모델은 EN-DE와 EN-FR 두 작업 모두 100,000 스텝(약 12시간)으로 학습된 것으로 보이나, 빅 모델의 3.5일이 EN-DE와 EN-FR 중 어느 작업에 해당하는지, 또는 두 작업에 공통으로 적용되는지 명확히 구분되지 않음.",
+            "observation": "빅 모델 3.5일의 작업별(EN-DE/EN-FR) 할당 여부가 불명확함."
+          }
+        ],
+        "key_results": "Transformer base 모델: 8 NVIDIA P100 GPU 1대 머신에서 100,000 스텝, 약 12시간, 스텝당 약 0.4초. Transformer big 모델: 8 NVIDIA P100 GPU 1대 머신에서 300,000 스텝, 3.5일, 스텝당 1.0초. Table 2 FLOPs 추정(베이스 EN-DE 3.3·10^18, 빅 EN-DE 2.3·10^19)은 기존 모델(예: GNMT+RL Ensemble EN-DE 1.8·10^20, ConvS2S Ensemble EN-DE 7.7·10^19)보다 작다는 본문 주장('fraction of the training cost')을 부분적으로 지지하나, 기존 모델의 실측 학습 시간/GPU 일수가 보고되지 않아 직접 실측 시간 비교는 불가능함. 병렬화 가능성에 대한 직접 측정 결과도 부재함.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p007_b008"
+            ],
+            "metric": "학습 시간(베이스)",
+            "result": "약 12시간(100,000 스텝), 스텝당 약 0.4초, 8 NVIDIA P100 GPU 1대 머신"
+          },
+          {
+            "evidence_ids": [
+              "p007_b008",
+              "p008_b015"
+            ],
+            "metric": "학습 시간(빅)",
+            "result": "3.5일(300,000 스텝), 스텝당 1.0초, 8 NVIDIA P100 GPU 1대 머신"
+          },
+          {
+            "evidence_ids": [
+              "p008_b010",
+              "p008_b011"
+            ],
+            "metric": "Table 2 Training Cost FLOPs(추정)",
+            "result": "Transformer(base) EN-DE 3.3·10^18; Transformer(big) EN-DE 2.3·10^19"
+          },
+          {
+            "evidence_ids": [
+              "p008_b003",
+              "p008_b004",
+              "p008_b005",
+              "p008_b006",
+              "p008_b007",
+              "p008_b008",
+              "p008_b009"
+            ],
+            "metric": "Table 2 기존 모델 Training Cost FLOPs(추정, 비교 대상)",
+            "result": "Deep-Att+PosUnk EN-FR 1.0·10^20; GNMT+RL EN-DE 2.3·10^19, EN-FR 1.4·10^20; ConvS2S EN-DE 9.6·10^18, EN-FR 1.5·10^20; MoE EN-DE 2.0·10^19, EN-FR 1.2·10^20; Deep-Att+PosUnk Ensemble 8.0·10^20; GNMT+RL Ensemble EN-DE 1.8·10^20, EN-FR 1.1·10^21; ConvS2S Ensemble EN-DE 7.7·10^19, EN-FR 1.2·10^21"
+          },
+          {
+            "evidence_ids": [
+              "p008_b015",
+              "p008_b016"
+            ],
+            "metric": "본문 주장",
+            "result": "베이스 모델이 모든 경쟁 모델보다 학습 비용이 극히 적음; 빅 모델 EN-FR이 이전 최신 단일 모델보다 1/4 미만의 학습 비용"
+          },
+          {
+            "evidence_ids": [
+              "p008_b018",
+              "p008_b022"
+            ],
+            "metric": "FLOPs 추정 공식 및 GPU 성능 상수",
+            "result": "학습 시간 × GPU 수 × 지속 단정밀도 성능(K80 2.8, K40 3.7, M40 6.0, P100 9.5 TFLOPS)"
+          }
+        ],
+        "metrics": [
+          "학습 시간(시간/일)",
+          "스텝당 시간(초)",
+          "Table 2 Training Cost(FLOPs, 추정)",
+          "GPU 일수(8 P100 기준)"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [
+            7
+          ],
+          "query": "p007_b008의 빅 모델 3.5일이 EN-DE와 EN-FR 중 어느 작업에 해당하는지, 또는 두 작업에 공통인지 확인",
+          "reason": "빅 모델 학습 시간 3.5일의 작업별 할당 여부가 불명확하여, EN-DE와 EN-FR 각각의 실측 학습 시간을 정확히 구분할 수 없음.",
+          "tool": "read_pages"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p007_b008"
+            ],
+            "name": "학습 머신",
+            "unit": "",
+            "value": "한 대 머신에 8 NVIDIA P100 GPU"
+          },
+          {
+            "applies_to": "base",
+            "evidence_ids": [
+              "p007_b008"
+            ],
+            "name": "총 학습 스텝",
+            "unit": "스텝",
+            "value": "100,000"
+          },
+          {
+            "applies_to": "base",
+            "evidence_ids": [
+              "p007_b008"
+            ],
+            "name": "총 학습 시간",
+            "unit": "시간",
+            "value": "12"
+          },
+          {
+            "applies_to": "base",
+            "evidence_ids": [
+              "p007_b008"
+            ],
+            "name": "스텝당 시간",
+            "unit": "초",
+            "value": "0.4"
+          },
+          {
+            "applies_to": "big",
+            "evidence_ids": [
+              "p007_b008"
+            ],
+            "name": "총 학습 스텝",
+            "unit": "스텝",
+            "value": "300,000"
+          },
+          {
+            "applies_to": "big",
+            "evidence_ids": [
+              "p007_b008"
+            ],
+            "name": "총 학습 시간",
+            "unit": "일",
+            "value": "3.5"
+          },
+          {
+            "applies_to": "big",
+            "evidence_ids": [
+              "p007_b008"
+            ],
+            "name": "스텝당 시간",
+            "unit": "초",
+            "value": "1.0"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p007_b006"
+            ],
+            "name": "학습 데이터(EN-DE)",
+            "unit": "문장 쌍",
+            "value": "약 4.5 million"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p007_b006"
+            ],
+            "name": "학습 데이터(EN-FR)",
+            "unit": "문장",
+            "value": "36M"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p007_b006"
+            ],
+            "name": "어휘 크기(EN-DE, 공유 소스-타겟)",
+            "unit": "토큰",
+            "value": "약 37000"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p007_b006"
+            ],
+            "name": "어휘 크기(EN-FR, word-piece)",
+            "unit": "단어",
+            "value": "32000"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p007_b006"
+            ],
+            "name": "배치 구성",
+            "unit": "소스 토큰 / 타겟 토큰",
+            "value": "약 25000 소스 토큰과 약 25000 타겟 토큰"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p007_b010"
+            ],
+            "name": "옵티마이저",
+            "unit": "",
+            "value": "Adam"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p007_b010"
+            ],
+            "name": "Adam β1",
+            "unit": "",
+            "value": "0.9"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p007_b010"
+            ],
+            "name": "Adam β2",
+            "unit": "",
+            "value": "0.98"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p007_b010"
+            ],
+            "name": "Adam ε",
+            "unit": "",
+            "value": "10^-9"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p007_b013"
+            ],
+            "name": "warmup_steps",
+            "unit": "스텝",
+            "value": "4000"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b012"
+            ],
+            "name": "라벨 스무딩 ε_ls",
+            "unit": "",
+            "value": "0.1"
+          },
+          {
+            "applies_to": "big(EN-FR)",
+            "evidence_ids": [
+              "p008_b016"
+            ],
+            "name": "드롭아웃 P_drop",
+            "unit": "",
+            "value": "0.1"
+          },
+          {
+            "applies_to": "base",
+            "evidence_ids": [
+              "p007_b016"
+            ],
+            "name": "드롭아웃 P_drop",
+            "unit": "",
+            "value": "0.1"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b017"
+            ],
+            "name": "체크포인트 평균(베이스)",
+            "unit": "개",
+            "value": "마지막 5개(10분 간격)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b017"
+            ],
+            "name": "체크포인트 평균(빅)",
+            "unit": "개",
+            "value": "마지막 20개"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b017"
+            ],
+            "name": "빔 서치 빔 크기",
+            "unit": "",
+            "value": "4"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b017"
+            ],
+            "name": "길이 패널티 α",
+            "unit": "",
+            "value": "0.6"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b017"
+            ],
+            "name": "최대 출력 길이",
+            "unit": "",
+            "value": "입력 길이 + 50"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b018",
+              "p008_b022"
+            ],
+            "name": "FLOPs 추정 공식",
+            "unit": "",
+            "value": "학습 시간 × GPU 수 × GPU 지속 단정밀도 성능"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b022"
+            ],
+            "name": "GPU 지속 단정밀도 성능(K80)",
+            "unit": "TFLOPS",
+            "value": "2.8"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b022"
+            ],
+            "name": "GPU 지속 단정밀도 성능(K40)",
+            "unit": "TFLOPS",
+            "value": "3.7"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b022"
+            ],
+            "name": "GPU 지속 단정밀도 성능(M40)",
+            "unit": "TFLOPS",
+            "value": "6.0"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b022"
+            ],
+            "name": "GPU 지속 단정밀도 성능(P100)",
+            "unit": "TFLOPS",
+            "value": "9.5"
+          }
+        ],
+        "summary": "Transformer(base, big)의 실측 학습 시간/비용은 8 NVIDIA P100 GPU 1대 머신에서 베이스 100,000 스텝(약 12시간, 스텝 0.4초), 빅 300,000 스텝(3.5일, 스텝 1.0초)로 보고됨. Table 2 FLOPs 추정(베이스 EN-DE 3.3·10^18, 빅 EN-DE 2.3·10^19)은 기존 모델보다 작다는 본문 주장을 부분적으로 지지하나, 기존 모델의 실측 학습 시간/GPU 일수가 보고되지 않아 직접 실측 시간 비교는 불가능함. 병렬화 가능성에 대한 직접 측정 결과도 부재함.",
+        "unresolved": [
+          "빅 모델 3.5일이 EN-DE와 EN-FR 중 어느 작업에 해당하는지, 또는 두 작업에 공통인지 불명확",
+          "기존 모델(ByteNet, Deep-Att+PosUnk, GNMT+RL, ConvS2S, MoE 등)의 실측 학습 시간/GPU 일수 미보고",
+          "Transformer의 병렬화 가능성 또는 기존 모델 대비 학습 시간 단축 비율에 대한 직접 측정 결과 미보고",
+          "Table 2 FLOPs가 기존 모델에도 동일한 추정 프로토콜로 산출되었는지 명확하지 않음"
+        ]
+      },
+      "text_coverage_pages": [
+        7,
+        8
+      ],
+      "image_ids": [
+        "image:page_008"
+      ],
+      "tool_history": [
+        {
+          "requested_action": {
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "pages": [
+              7
+            ],
+            "query": "p007_b008의 빅 모델 3.5일이 EN-DE와 EN-FR 중 어느 작업에 해당하는지, 또는 두 작업에 공통인지 확인",
+            "reason": "빅 모델 학습 시간 3.5일의 작업별 할당 여부가 불명확하여, EN-DE와 EN-FR 각각의 실측 학습 시간을 정확히 구분할 수 없음.",
+            "tool": "read_pages"
+          },
+          "selected_target": {
+            "action": {
+              "bbox": [
+                0,
+                0,
+                1000,
+                1000
+              ],
+              "pages": [
+                7
+              ],
+              "query": "p007_b008의 빅 모델 3.5일이 EN-DE와 EN-FR 중 어느 작업에 해당하는지, 또는 두 작업에 공통인지 확인",
+              "reason": "빅 모델 학습 시간 3.5일의 작업별 할당 여부가 불명확하여, EN-DE와 EN-FR 각각의 실측 학습 시간을 정확히 구분할 수 없음.",
+              "tool": "read_pages"
+            },
+            "scope": "result",
+            "priority": 2,
+            "visual_labels": []
+          },
+          "decision": "lower_priority_after_budget"
+        }
+      ]
+    },
+    {
+      "experiment": {
+        "question": "사인usoidal 위치 인코딩이 학습된 위치 임베딩과 거의 동일한 결과를 내는가?",
+        "comparison": "사인usoidal 위치 인코딩 vs 학습된 위치 임베딩[8](Table 3 행 E)",
+        "evidence_ids": [
+          "p006_b007",
+          "p009_b009",
+          "p009_b010"
+        ],
+        "design": {
+          "anchor_id": "p006_b007",
+          "separate_comparison": "위치 인코딩 유형만 다름(나머지 설정은 베이스와 동일)",
+          "varied_conditions": [
+            "위치 인코딩: 사인usoidal vs 학습된 임베딩"
+          ],
+          "evaluation_units": [
+            "WMT 2014 EN-DE 개발 세트 newstest2013(BLEU, PPL)"
+          ],
+          "protocol": "Table 3 행 (E)에서 위치 인코딩만 교체하고 나머지는 베이스 모델과 동일하게 유지하여 평가."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 3 행 (E): 학습된 위치 임베딩 BLEU 25.7, 사인usoidal 베이스 25.8(거의 동일)",
+            "role": "outcome",
+            "pages": [
+              9
+            ]
+          }
+        ],
+        "setup_pages": [
+          6,
+          9
+        ],
+        "visual_pages": [
+          9
+        ],
+        "source_questions": [
+          "사인usoidal 위치 인코딩이 학습된 위치 임베딩과 거의 동일한 결과를 내는가?"
+        ],
+        "result_pages": [
+          9
+        ],
+        "experiment_id": "E004"
+      },
+      "status": "no_new_evidence",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "사인usoidal 위치 인코딩 대신 학습된 위치 임베딩을 사용해도 결과가 거의 동일하다 (Table 3 행 E, Section 6.2 본문)",
+            "evidence_ids": [
+              "p006_b007",
+              "p009_b009",
+              "p009_b010"
+            ],
+            "interpretation": "본문은 행 (E)에서 사인usoidal을 학습된 위치 임베딩으로 교체했을 때 base 모델과 'nearly identical results'를 얻었다고 명시함. 수치상 BLEU 25.8 vs 25.7, PPL 4.92 vs 4.92로 차이가 미미하여 claim을 지지함.",
+            "result": "학습된 위치 임베딩: PPL 4.92, BLEU 25.7; 사인usoidal 베이스: PPL 4.92, BLEU 25.8. 두 결과가 거의 동일함."
+          }
+        ],
+        "conditions": "위치 인코딩 유형만 다름(나머지 설정은 베이스 모델과 동일): (1) 사인usoidal 위치 인코딩(base), (2) 학습된 위치 임베딩(Table 3 행 E).",
+        "evidence_ids": [
+          "p006_b007",
+          "p009_b009",
+          "p009_b010"
+        ],
+        "experiment_id": "E004",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p009_b009"
+            ],
+            "interpretation": "Table 3 행 (E)의 params 열이 비어 있어 학습된 위치 임베딩의 파라미터 수 변화는 보고되지 않음.",
+            "observation": "행 (E)의 params 값 누락."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p009_b009",
+              "p009_b010"
+            ],
+            "interpretation": "결과는 WMT 2014 EN-DE 개발 세트 newstest2013에서만 측정되었으며, 테스트 세트나 더 긴 시퀀스 외삽 성능은 이 행에서 직접 보고되지 않음.",
+            "observation": "평가 단위가 개발 세트 newstest2013에 한정됨."
+          },
+          {
+            "category": "unknown",
+            "evidence_ids": [
+              "p006_b007"
+            ],
+            "interpretation": "저자는 외삽 가능성을 이유로 사인usoidal을 선택했지만, 행 (E)에서는 외삽 성능 비교 결과가 보고되지 않음.",
+            "observation": "학습된 임베딩의 긴 시퀀스 외삽 결과 부재."
+          }
+        ],
+        "key_results": "사인usoidal 위치 인코딩(base: BLEU 25.8, PPL 4.92)과 학습된 위치 임베딩(행 E: BLEU 25.7, PPL 4.92)이 WMT 2014 EN-DE 개발 세트 newstest2013에서 거의 동일한 성능을 보임. BLEU 차이는 0.1점, PPL은 동일함.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p009_b002"
+            ],
+            "metric": "BLEU (dev)",
+            "result": "25.8"
+          },
+          {
+            "evidence_ids": [
+              "p009_b002"
+            ],
+            "metric": "PPL (dev)",
+            "result": "4.92"
+          },
+          {
+            "evidence_ids": [
+              "p009_b009"
+            ],
+            "metric": "BLEU (dev)",
+            "result": "25.7"
+          },
+          {
+            "evidence_ids": [
+              "p009_b009"
+            ],
+            "metric": "PPL (dev)",
+            "result": "4.92"
+          }
+        ],
+        "metrics": [
+          "PPL (dev, per-wordpiece)",
+          "BLEU (dev)"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [
+            9
+          ],
+          "query": "Table 3 행 (E)와 base 모델의 모든 열 값, 특히 params 및 학습된 위치 임베딩 관련 추가 설정을 확인",
+          "reason": "Table 3 행 (E)의 params 셀이 비어 있고, 학습된 위치 임베딩 사용 시 다른 하이퍼파라미터 변경 여부를 완전히 확인하기 위해 이미지 전체를 다시 검토해야 함.",
+          "tool": "read_pages"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p009_b000",
+              "p009_b002"
+            ],
+            "name": "평가 데이터셋",
+            "unit": "",
+            "value": "WMT 2014 English-to-German development set, newstest2013"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p009_b000"
+            ],
+            "name": "PPL 측정 단위",
+            "unit": "",
+            "value": "per-wordpiece (byte-pair encoding 기준)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p009_b002"
+            ],
+            "name": "N (인코더/디코더 레이어 수)",
+            "unit": "",
+            "value": "6"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p009_b002"
+            ],
+            "name": "d_model",
+            "unit": "",
+            "value": "512"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p009_b002"
+            ],
+            "name": "d_ff",
+            "unit": "",
+            "value": "2048"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p009_b002"
+            ],
+            "name": "h (멀티헤드 수)",
+            "unit": "",
+            "value": "8"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p009_b002"
+            ],
+            "name": "d_k",
+            "unit": "",
+            "value": "64"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p009_b002"
+            ],
+            "name": "d_v",
+            "unit": "",
+            "value": "64"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p009_b002"
+            ],
+            "name": "P_drop",
+            "unit": "",
+            "value": "0.1"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p009_b002"
+            ],
+            "name": "ε_ls (label smoothing)",
+            "unit": "",
+            "value": "0.1"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p009_b002"
+            ],
+            "name": "train steps",
+            "unit": "",
+            "value": "100K"
+          },
+          {
+            "applies_to": "base (사인usoidal)",
+            "evidence_ids": [
+              "p006_b004",
+              "p006_b005",
+              "p009_b002"
+            ],
+            "name": "위치 인코딩 유형",
+            "unit": "",
+            "value": "사인usoidal (sinusoidal), PE(pos,2i)=sin(pos/10000^(2i/d_model)), PE(pos,2i+1)=cos(pos/10000^(2i/d_model))"
+          },
+          {
+            "applies_to": "Table 3 행 (E) (학습된 임베딩)",
+            "evidence_ids": [
+              "p009_b009",
+              "p009_b010"
+            ],
+            "name": "위치 인코딩 유형",
+            "unit": "",
+            "value": "학습된 위치 임베딩 (learned positional embeddings) [8], sinusoidal 대신 사용"
+          },
+          {
+            "applies_to": "Table 3 행 (E)",
+            "evidence_ids": [
+              "p009_b000"
+            ],
+            "name": "나열되지 않은 값",
+            "unit": "",
+            "value": "base 모델과 동일 (Table 3 캡션: Unlisted values are identical to those of the base model)"
+          }
+        ],
+        "summary": "Table 3 행 (E)에서 사인usoidal 위치 인코딩을 학습된 위치 임베딩으로 교체했을 때 BLEU 25.8→25.7, PPL 4.92→4.92로 거의 동일한 결과를 보임. 나머지 모든 설정은 base 모델과 동일하며, 평가 지표는 WMT 2014 EN-DE 개발 세트 newstest2013의 BLEU와 per-wordpiece PPL임.",
+        "unresolved": [
+          "행 (E)의 params 값이 Table 3에서 비어 있어 학습된 위치 임베딩의 파라미터 수 변화량 불명",
+          "학습된 위치 임베딩의 구체적인 초기화 방법이나 임베딩 크기 등 세부 설정은 본문에서 명시되지 않음"
+        ]
+      },
+      "text_coverage_pages": [
+        6,
+        9
+      ],
+      "image_ids": [
+        "image:page_009"
+      ],
+      "tool_history": [
+        {
+          "requested_action": {
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "pages": [
+              9
+            ],
+            "query": "Table 3 행 (E)와 base 모델의 모든 열 값, 특히 params 및 학습된 위치 임베딩 관련 추가 설정을 확인",
+            "reason": "Table 3 행 (E)의 params 셀이 비어 있고, 학습된 위치 임베딩 사용 시 다른 하이퍼파라미터 변경 여부를 완전히 확인하기 위해 이미지 전체를 다시 검토해야 함.",
+            "tool": "read_pages"
+          },
+          "decision": "no_specific_new_evidence"
+        }
+      ]
+    },
+    {
+      "experiment": {
+        "question": "Table 1의 층 유형별 복잡도/경로 길이 비교는 실측 실험인가?",
+        "comparison": "없음(이론적 복잡도 분석만, 실측 미수행)",
+        "evidence_ids": [
+          "p006_b000",
+          "p006_b001",
+          "p006_b013",
+          "p007_b000",
+          "p007_b001"
+        ],
+        "design": {
+          "anchor_id": "p006_b000",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "층 유형(self-attention, recurrent, convolutional, restricted self-attention)"
+          ],
+          "evaluation_units": [
+            "이론적 복잡도(O 표기), 순차 연산 수, 최대 경로 길이"
+          ],
+          "protocol": "실측 학습/평가 미수행. 수식 기반 복잡도 및 경로 길이 표만 제시(향후 연구로 제한적 어텐션 탐구 계획만 언급)."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 1: 층 유형별 복잡도/순차 연산/최대 경로 길이(이론 표기)",
+            "role": "outcome",
+            "pages": [
+              6
+            ]
+          }
+        ],
+        "setup_pages": [
+          6,
+          7
+        ],
+        "visual_pages": [
+          6
+        ],
+        "source_questions": [
+          "Table 1의 층 유형별 복잡도/경로 길이 비교는 실측 실험인가?"
+        ],
+        "result_pages": [
+          6
+        ],
+        "experiment_id": "E005"
+      },
+      "status": "recheck_failed",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "Table 1의 층 유형별 복잡도/순차 연산/최대 경로 길이 비교는 실측 실험 결과이다",
+            "evidence_ids": [
+              "p006_b000",
+              "p006_b001",
+              "p006_b013",
+              "p007_b000",
+              "p007_b001"
+            ],
+            "interpretation": "반박됨. Table 1은 O 표기 기반 이론적 복잡도 분석이며, 실측 학습/평가나 런타임 벤치마크는 보고되지 않음. p007_b000에서 제한적 셀프 어텐션은 향후 연구로 미루고 있음.",
+            "result": "실측 미수행, 이론 표기만 제시됨."
+          }
+        ],
+        "conditions": "층 유형: Self-Attention, Recurrent, Convolutional, Self-Attention (restricted)",
+        "evidence_ids": [
+          "p006_b000",
+          "p006_b001",
+          "p006_b013",
+          "p007_b000",
+          "p007_b001"
+        ],
+        "experiment_id": "E005",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p006_b000",
+              "p006_b001",
+              "p006_b013",
+              "p007_b000",
+              "p007_b001"
+            ],
+            "interpretation": "Table 1은 실측 실험이 아닌 수식 기반 이론적 복잡도 분석만 포함하며, 해당 비교를 뒷받침하는 런타임 측정이나 학습/평가 결과는 본문에 보고되지 않음.",
+            "observation": "Table 1의 모든 셀은 O(n²·d), O(1), O(n) 등 빅-O 표기로만 채워져 있고, 실제 초/밀리초 측정값이나 샘플 수 등은 없음."
+          }
+        ],
+        "key_results": "Table 1은 네 층 유형(self-attention, recurrent, convolutional, restricted self-attention)에 대해 복잡도, 순차 연산 수, 최대 경로 길이를 빅-O 표기로만 비교한 이론 분석이며, 실측 실험 결과는 아님.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p006_b001"
+            ],
+            "metric": "Complexity per Layer",
+            "result": "Self-Attention: O(n² · d); Recurrent: O(n · d²); Convolutional: O(k · n · d²); Self-Attention (restricted): O(r · n · d)"
+          },
+          {
+            "evidence_ids": [
+              "p006_b001"
+            ],
+            "metric": "Sequential Operations",
+            "result": "Self-Attention: O(1); Recurrent: O(n); Convolutional: O(1); Self-Attention (restricted): O(1)"
+          },
+          {
+            "evidence_ids": [
+              "p006_b001"
+            ],
+            "metric": "Maximum Path Length",
+            "result": "Self-Attention: O(1); Recurrent: O(n); Convolutional: O(log_k(n)); Self-Attention (restricted): O(n/r)"
+          }
+        ],
+        "metrics": [
+          "Complexity per Layer (이론적 O 표기)",
+          "Sequential Operations (최소 순차 연산 수, 이론적 O 표기)",
+          "Maximum Path Length (이론적 O 표기)"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [
+            6
+          ],
+          "query": "Table 1이 실측 실험인지 확인하기 위해 페이지 6 전체를 다시 검토",
+          "reason": "제공된 페이지 6 텍스트와 이미지가 이미 Table 1의 이론적 성격을 명시하고 있어 추가 확인이 불필요하지만, 남은 재확인 기회를 사용해 표기 누락을 배제함.",
+          "tool": "read_pages"
+        },
+        "settings": [
+          {
+            "applies_to": "Table 1 이론 분석 (모든 층 유형 공통)",
+            "evidence_ids": [
+              "p006_b000"
+            ],
+            "name": "시퀀스 길이",
+            "unit": "",
+            "value": "n"
+          },
+          {
+            "applies_to": "Table 1 이론 분석 (모든 층 유형 공통)",
+            "evidence_ids": [
+              "p006_b000"
+            ],
+            "name": "표현 차원",
+            "unit": "",
+            "value": "d"
+          },
+          {
+            "applies_to": "Convolutional 층",
+            "evidence_ids": [
+              "p006_b000"
+            ],
+            "name": "컨볼루션 커널 크기",
+            "unit": "",
+            "value": "k"
+          },
+          {
+            "applies_to": "Self-Attention (restricted) 층",
+            "evidence_ids": [
+              "p006_b000"
+            ],
+            "name": "이웃 크기",
+            "unit": "",
+            "value": "r"
+          }
+        ],
+        "summary": "Table 1의 층 유형별 복잡도/경로 길이 비교는 실측 실험이 아니며, 빅-O 표기 기반 이론적 복잡도 분석만 제시됨. 실험적 학습/평가 설정이나 측정 결과는 없음.",
+        "unresolved": [
+          "Table 1의 이론적 비교를 검증하기 위한 별도 실측 실험이 본문에 보고되지 않음 (향후 연구 계획만 언급됨)."
+        ]
+      },
+      "text_coverage_pages": [
+        6,
+        7
+      ],
+      "image_ids": [
+        "image:page_006"
+      ],
+      "tool_history": [
+        {
+          "requested_action": {
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "pages": [
+              6
+            ],
+            "query": "Table 1이 실측 실험인지 확인하기 위해 페이지 6 전체를 다시 검토",
+            "reason": "제공된 페이지 6 텍스트와 이미지가 이미 Table 1의 이론적 성격을 명시하고 있어 추가 확인이 불필요하지만, 남은 재확인 기회를 사용해 표기 누락을 배제함.",
+            "tool": "read_pages"
+          },
+          "selected_target": {
+            "action": {
+              "bbox": [
+                163,
+                79,
+                836,
+                242
+              ],
+              "pages": [
+                6
+              ],
+              "query": "Table 1이 실측 실험인지 확인하기 위해 페이지 6 전체를 다시 검토",
+              "reason": "제공된 페이지 6 텍스트와 이미지가 이미 Table 1의 이론적 성격을 명시하고 있어 추가 확인이 불필요하지만, 남은 재확인 기회를 사용해 표기 누락을 배제함.",
+              "tool": "zoom"
+            },
+            "scope": "result",
+            "priority": 1,
+            "visual_labels": [
+              [
+                "table",
+                "1"
+              ]
+            ]
+          },
+          "result": {
+            "tool": "zoom",
+            "page": 6,
+            "bbox": [
+              163,
+              79,
+              836,
+              242
+            ],
+            "image_id": "image:E005_step_1_tool"
+          },
+          "recheck_error": "Resolving an issue requires a source-backed correction"
+        }
+      ]
+    },
+    {
+      "experiment": {
+        "question": "어텐션 분포의 해석 가능성 예시는 부록에 제시되는가?",
+        "comparison": "없음(제공된 본문 텍스트에 부록 시각화/실측 결과 미포함)",
+        "evidence_ids": [
+          "p007_b002"
+        ],
+        "design": {
+          "anchor_id": "p007_b002",
+          "separate_comparison": "",
+          "varied_conditions": [],
+          "evaluation_units": [],
+          "protocol": "본문에서 '부록에 예시 제시'라고만 언급할 뿐, 제공된 페이지(1~11)에는 부록 어텐션 시각화나 독립 실측 비교가 포함되지 않음."
+        },
+        "result_evidence": [],
+        "setup_pages": [
+          7
+        ],
+        "visual_pages": [],
+        "source_questions": [
+          "어텐션 분포의 해석 가능성 예시는 부록에 제시되는가?"
+        ],
+        "result_pages": [],
+        "experiment_id": "E006"
+      },
+      "status": "finished",
+      "analysis": {
+        "experiment_id": "E006",
+        "summary": "제공된 본문(7쪽 p007_b002)은 셀프 어텐션이 더 해석 가능한 모델을 제공할 수 있는 부수적 이점이라며, 모델의 어텐션 분포를 검토하고 예시를 부록에서 제시·논의한다고 명시한다. 개별 어텐션 헤드가 서로 다른 작업을 학습하며 다수가 구문·의미 구조와 관련된 행동을 보인다고도 서술한다. 그러나 부록 자체는 제공된 페이지(1~11, 실제 텍스트는 7쪽만 제공)에 포함되어 있지 않아 어텐션 분포 시각화나 독립 실측 비교 결과를 직접 확인할 수 없다. 따라서 '부록에 예시가 제시된다'는 주장은 본문에서 진술되었을 뿐, 제공 자료 내에서는 실제 예시 존재 여부와 내용을 검증할 수 없다.",
+        "conditions": "비교 조건 없음(비교 설계 '없음', varied_conditions 비어 있음). 이는 조건 간 비교 실험이 아니라 부록 포함 여부를 확인하는 검증 질문이다.",
+        "metrics": [
+          "부록 내 어텐션 분포 해석 가능성 예시(시각화/실측)의 존재 여부"
+        ],
+        "key_results": "본문 서술만 존재: p007_b002에서 '어텐션 분포 예시를 부록에서 제시·논의'한다고 명시. 제공 페이지에 부록이 없어 실제 예시/시각화/실측 결과는 미확인. 불확실성 유지.",
+        "evidence_ids": [
+          "p007_b002"
+        ],
+        "metric_results": [],
+        "settings": [],
+        "claim_links": [
+          {
+            "claim": "셀프 어텐션은 더 해석 가능한 모델을 제공할 수 있으며, 어텐션 분포 예시는 부록에서 제시·논의된다; 개별 헤드는 서로 다른 작업을 학습하고 다수가 구문·의미 구조와 관련된 행동을 보인다.",
+            "result": "제공된 본문(7쪽 p007_b002)에서 해당 서술만 확인됨. 부록 내용은 제공 페이지에 포함되지 않아 실제 예시·시각화·실측 결과를 검증할 수 없음.",
+            "interpretation": "주장은 본문에서 진술되었으나, 증거가 될 부록이 제공 자료에 없어 지지 정도를 판단할 수 없음(미확인).",
+            "evidence_ids": [
+              "p007_b002"
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "observation": "어텐션 분포 해석 가능성 예시가 부록에 있다고 본문(p007_b002)에서만 언급될 뿐, 제공된 페이지(1~11 중 실제 텍스트 7쪽)에 부록 시각화나 독립 실측 비교 결과가 포함되지 않음.",
+            "interpretation": "부록 예시 존재 여부를 제공 자료로 확인할 수 없으며, 불확실성이 남음.",
+            "evidence_ids": [
+              "p007_b002"
+            ]
+          }
+        ],
+        "unresolved": [
+          "부록 페이지가 제공되지 않아 어텐션 분포 시각화/실측 예시의 실제 존재 여부와 내용을 확인할 수 없음."
+        ],
+        "next_action": {
+          "tool": "finish",
+          "query": "",
+          "pages": [],
+          "bbox": [],
+          "reason": "질문에 답할 수 있는 범위는 본문 서술(p007_b002)의 존재 확인에 한정되며, 부록 자체는 제공되지 않아 추가 도구 호출로 해결할 수 있는 구체적 누락 설정이나 결과가 없음."
+        }
+      },
+      "text_coverage_pages": [
+        7
+      ],
+      "image_ids": [],
+      "tool_history": []
+    }
+  ],
+  "run_status": {
+    "version": "experiment-agent-v3",
+    "status": "finished",
+    "pdf_sha256": "d87d482d5ae7960e2e43d7dd6d21377e60e73e8fce1bf2a01aff7aca8a08c537",
+    "inventory_provisional": true,
+    "recheck_policy": "focused-evidence-v3",
+    "n": 6,
+    "analyzed_experiments": 6,
+    "r": 2,
+    "logical_calls_executed": 9,
+    "planned_base_calls": 7,
+    "provider_requests": 2,
+    "cache_hits": 7,
+    "note": "One inventory + one initial call per experiment + bounded extra calls. Truncated JSON may receive one larger token budget. Finished is workflow state, not scientific correctness."
+  }
+}

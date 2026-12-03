@@ -1,0 +1,1485 @@
+{
+  "scope": "reported-settings-v1",
+  "annotation_status": "assistant_draft",
+  "end_to_end": {
+    "tp": 1,
+    "fp": 125,
+    "fn": 94,
+    "precision": 0.007936507936507936,
+    "recall": 0.010526315789473684,
+    "f1": 0.00904977375565611
+  },
+  "matched_experiments": {
+    "tp": 1,
+    "fp": 28,
+    "fn": 62,
+    "precision": 0.034482758620689655,
+    "recall": 0.015873015873015872,
+    "f1": 0.021739130434782608
+  },
+  "rows": [
+    {
+      "gold_id": "AUDIO-E01",
+      "prediction_id": "E002",
+      "status": "recheck_budget_exhausted",
+      "matched": [
+        {
+          "setting_id": "AUDIO-S023",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b000"
+            ],
+            "name": "LoRA alpha",
+            "unit": "",
+            "value": "16"
+          }
+        }
+      ],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b012"
+          ],
+          "name": "학습률 (spatial audio encoder)",
+          "unit": "",
+          "value": "5e-6"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b012"
+          ],
+          "name": "학습률 (Qformer projection)",
+          "unit": "",
+          "value": "1e-4"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b012"
+          ],
+          "name": "학습률 (Qwen3 4B thinking LLM)",
+          "unit": "",
+          "value": "2e-5"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b000"
+          ],
+          "name": "장치당 배치 크기",
+          "unit": "",
+          "value": "8"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b000"
+          ],
+          "name": "LoRA r",
+          "unit": "",
+          "value": "8"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b012"
+          ],
+          "name": "미세조정 에폭 수",
+          "unit": "",
+          "value": "10"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b012"
+          ],
+          "name": "GPU 수",
+          "unit": "",
+          "value": "4"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b012"
+          ],
+          "name": "GPU 모델",
+          "unit": "",
+          "value": "A100"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b012"
+          ],
+          "name": "손실 함수",
+          "unit": "",
+          "value": "cross-entropy"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b012"
+          ],
+          "name": "학습 전략",
+          "unit": "",
+          "value": "model parallelism-based distributed training"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b001",
+            "p006_b004"
+          ],
+          "name": "소스 분리 전처리 방식",
+          "unit": "",
+          "value": "NoMask / AGM / GT"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b004"
+          ],
+          "name": "AGM 프레임 점수 전역 임계값",
+          "unit": "",
+          "value": "0.8"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b004"
+          ],
+          "name": "AGM 중앙값 필터 크기",
+          "unit": "초",
+          "value": "0.3"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b004"
+          ],
+          "name": "AGM 경계 미검출 시 처리",
+          "unit": "",
+          "value": "마스킹 미적용"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b019"
+          ],
+          "name": "미니배치 샘플링 비율 (중첩:비중첩)",
+          "unit": "",
+          "value": "1:1"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b008"
+          ],
+          "name": "LLM 모델",
+          "unit": "",
+          "value": "Qwen 3 4B thinking"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b008"
+          ],
+          "name": "투영 모듈",
+          "unit": "",
+          "value": "Qformer"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b008"
+          ],
+          "name": "공간 오디오 인코더",
+          "unit": "",
+          "value": "BAT (penultimate layer 수정, temporal awareness 지원)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b008"
+          ],
+          "name": "추론 출력 요구사항",
+          "unit": "",
+          "value": "답변과 근거(rationale) 동시 생성"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b007"
+          ],
+          "name": "평가 메트릭",
+          "unit": "",
+          "value": "정확도(%), ∆Interaction(pp)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b000",
+            "p007_b001",
+            "p007_b002",
+            "p007_b003",
+            "p007_b004"
+          ],
+          "name": "∆Interaction 계산 공식",
+          "unit": "pp",
+          "value": "(Acc_method^T − Acc_method^N) − (Acc_NoMask^T − Acc_NoMask^N)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b007"
+          ],
+          "name": "사고 모드 라벨",
+          "unit": "",
+          "value": "Thinking (T)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b007"
+          ],
+          "name": "비사고 모드 라벨",
+          "unit": "",
+          "value": "Non-Thinking (N)"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "AUDIO-S001",
+        "AUDIO-S002",
+        "AUDIO-S003",
+        "AUDIO-S004",
+        "AUDIO-S005",
+        "AUDIO-S006",
+        "AUDIO-S007",
+        "AUDIO-S008",
+        "AUDIO-S009",
+        "AUDIO-S010",
+        "AUDIO-S011",
+        "AUDIO-S012",
+        "AUDIO-S013",
+        "AUDIO-S014",
+        "AUDIO-S015",
+        "AUDIO-S016",
+        "AUDIO-S017",
+        "AUDIO-S018",
+        "AUDIO-S019",
+        "AUDIO-S020",
+        "AUDIO-S021",
+        "AUDIO-S022",
+        "AUDIO-S024",
+        "AUDIO-S025",
+        "AUDIO-S026",
+        "AUDIO-S027",
+        "AUDIO-S028",
+        "AUDIO-S029",
+        "AUDIO-S030",
+        "AUDIO-S031",
+        "AUDIO-S032",
+        "AUDIO-S033",
+        "AUDIO-S034",
+        "AUDIO-S035",
+        "AUDIO-S036",
+        "AUDIO-S037",
+        "AUDIO-S038",
+        "AUDIO-S039",
+        "AUDIO-S040",
+        "AUDIO-S041",
+        "AUDIO-S042",
+        "AUDIO-S043",
+        "AUDIO-S044",
+        "AUDIO-S045"
+      ]
+    },
+    {
+      "gold_id": "AUDIO-E02",
+      "prediction_id": "E001",
+      "status": "finished",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p004_b001",
+            "p004_b012",
+            "image:page_004"
+          ],
+          "name": "평가 척도",
+          "unit": "",
+          "value": "1~5 (higher is better)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p004_b001",
+            "p004_b012",
+            "image:page_004"
+          ],
+          "name": "샘플 수",
+          "unit": "개",
+          "value": "200개 무작위 선별 샘플"
+        },
+        {
+          "applies_to": "Answer Accuracy",
+          "evidence_ids": [
+            "p004_b003",
+            "image:page_004"
+          ],
+          "name": "Metric",
+          "unit": "",
+          "value": "Answer Accuracy"
+        },
+        {
+          "applies_to": "Reasoning Quality",
+          "evidence_ids": [
+            "p004_b003",
+            "image:page_004"
+          ],
+          "name": "Metric",
+          "unit": "",
+          "value": "Reasoning Quality"
+        },
+        {
+          "applies_to": "Groundedness",
+          "evidence_ids": [
+            "p004_b003",
+            "image:page_004"
+          ],
+          "name": "Metric",
+          "unit": "",
+          "value": "Groundedness"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "AUDIO-S001",
+        "AUDIO-S002",
+        "AUDIO-S003",
+        "AUDIO-S004",
+        "AUDIO-S005",
+        "AUDIO-S006",
+        "AUDIO-S007",
+        "AUDIO-S008",
+        "AUDIO-S009",
+        "AUDIO-S010",
+        "AUDIO-S011",
+        "AUDIO-S012",
+        "AUDIO-S013",
+        "AUDIO-S014",
+        "AUDIO-S046",
+        "AUDIO-S047",
+        "AUDIO-S048",
+        "AUDIO-S049"
+      ]
+    },
+    {
+      "gold_id": "AUDIO-E03",
+      "prediction_id": null,
+      "status": "missing_analysis",
+      "matched": [],
+      "false_positive_settings": [],
+      "false_negative_setting_ids": [
+        "AUDIO-S001",
+        "AUDIO-S002",
+        "AUDIO-S003",
+        "AUDIO-S004",
+        "AUDIO-S005",
+        "AUDIO-S006",
+        "AUDIO-S007",
+        "AUDIO-S008",
+        "AUDIO-S009",
+        "AUDIO-S010",
+        "AUDIO-S011",
+        "AUDIO-S012",
+        "AUDIO-S013",
+        "AUDIO-S014",
+        "AUDIO-S015",
+        "AUDIO-S016",
+        "AUDIO-S017",
+        "AUDIO-S018",
+        "AUDIO-S019",
+        "AUDIO-S020",
+        "AUDIO-S021",
+        "AUDIO-S022",
+        "AUDIO-S023",
+        "AUDIO-S024",
+        "AUDIO-S025",
+        "AUDIO-S026",
+        "AUDIO-S027",
+        "AUDIO-S028",
+        "AUDIO-S029",
+        "AUDIO-S050",
+        "AUDIO-S051",
+        "AUDIO-S052"
+      ]
+    },
+    {
+      "gold_id": null,
+      "prediction_id": "E003",
+      "status": "recheck_budget_exhausted",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b008"
+          ],
+          "name": "기본 모델",
+          "unit": "",
+          "value": "BAT 기반 공간 오디오 인코더 + Qformer 프로젝션 + Qwen 3 4B thinking LLM"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b008"
+          ],
+          "name": "추론 시 소스 분리 사용 여부",
+          "unit": "",
+          "value": "사용(인퍼런스 전처리 단계)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b008"
+          ],
+          "name": "출력 요구사항",
+          "unit": "",
+          "value": "정답과 근거(rationale) 생성"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b010",
+            "p006_b011",
+            "p006_b012"
+          ],
+          "name": "학습 에폭",
+          "unit": "epochs",
+          "value": "10"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b010",
+            "p006_b011",
+            "p006_b012"
+          ],
+          "name": "GPU 수",
+          "unit": "개",
+          "value": "4 A100"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b010",
+            "p006_b011",
+            "p006_b012"
+          ],
+          "name": "학습률(공간 오디오 인코더)",
+          "unit": "",
+          "value": "5e-6"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b010",
+            "p006_b011",
+            "p006_b012"
+          ],
+          "name": "학습률(Qformer 프로젝션)",
+          "unit": "",
+          "value": "1e-4"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b010",
+            "p006_b011",
+            "p006_b012"
+          ],
+          "name": "학습률(Qwen3 4B thinking LLM)",
+          "unit": "",
+          "value": "2e-5"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b010",
+            "p006_b011",
+            "p006_b012"
+          ],
+          "name": "손실 함수",
+          "unit": "",
+          "value": "cross-entropy"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b000"
+          ],
+          "name": "장치당 배치 크기",
+          "unit": "",
+          "value": "8"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b000"
+          ],
+          "name": "LoRA alpha",
+          "unit": "",
+          "value": "16"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b000"
+          ],
+          "name": "LoRA r",
+          "unit": "",
+          "value": "8"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b004"
+          ],
+          "name": "AGM 프레임 점수 전역 임계값",
+          "unit": "",
+          "value": "0.8"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b004"
+          ],
+          "name": "AGM 경계 정제 중간 필터 크기",
+          "unit": "초",
+          "value": "0.3"
+        },
+        {
+          "applies_to": "No overlap",
+          "evidence_ids": [
+            "p007_b008",
+            "p007_b019"
+          ],
+          "name": "중첩 범주",
+          "unit": "",
+          "value": "No overlap"
+        },
+        {
+          "applies_to": "Overlap",
+          "evidence_ids": [
+            "p007_b008",
+            "p007_b019"
+          ],
+          "name": "중첩 범주",
+          "unit": "",
+          "value": "Overlap"
+        },
+        {
+          "applies_to": "NoMask",
+          "evidence_ids": [
+            "p007_b008",
+            "p007_b019"
+          ],
+          "name": "마스킹 방식",
+          "unit": "",
+          "value": "NoMask"
+        },
+        {
+          "applies_to": "AGM",
+          "evidence_ids": [
+            "p007_b008",
+            "p007_b019"
+          ],
+          "name": "마스킹 방식",
+          "unit": "",
+          "value": "AGM"
+        },
+        {
+          "applies_to": "GT",
+          "evidence_ids": [
+            "p007_b008",
+            "p007_b019"
+          ],
+          "name": "마스킹 방식",
+          "unit": "",
+          "value": "GT"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b008"
+          ],
+          "name": "평가 모드",
+          "unit": "",
+          "value": "thinking mode"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b008"
+          ],
+          "name": "지표",
+          "unit": "%",
+          "value": "정확도(Accuracy)"
+        }
+      ],
+      "false_negative_setting_ids": []
+    },
+    {
+      "gold_id": null,
+      "prediction_id": "E004",
+      "status": "finished",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b011",
+            "p006_b012"
+          ],
+          "name": "학습 에폭 수",
+          "unit": "에폭",
+          "value": "10"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b011",
+            "p006_b012"
+          ],
+          "name": "학습률(공간 오디오 인코더)",
+          "unit": "",
+          "value": "5e-6"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b011",
+            "p006_b012"
+          ],
+          "name": "학습률(Qformer 프로젝션)",
+          "unit": "",
+          "value": "1e-4"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b011",
+            "p006_b012"
+          ],
+          "name": "학습률(Qwen3 4B thinking LLM)",
+          "unit": "",
+          "value": "2e-5"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b011",
+            "p006_b012"
+          ],
+          "name": "손실 함수",
+          "unit": "",
+          "value": "cross-entropy"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b011",
+            "p006_b012"
+          ],
+          "name": "GPU 장치",
+          "unit": "",
+          "value": "4 A100"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b000"
+          ],
+          "name": "장치당 배치 크기",
+          "unit": "",
+          "value": "8"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b000"
+          ],
+          "name": "LoRA alpha",
+          "unit": "",
+          "value": "16"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b000"
+          ],
+          "name": "LoRA r",
+          "unit": "",
+          "value": "8"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b004"
+          ],
+          "name": "AGM 프레임 점수 글로벌 임계값",
+          "unit": "",
+          "value": "0.8"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b004"
+          ],
+          "name": "AGM 이벤트 경계 정제 중간 필터",
+          "unit": "초",
+          "value": "0.3"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b004"
+          ],
+          "name": "AGM 마스킹 방식",
+          "unit": "",
+          "value": "시간 기반 마스킹(감지된 이벤트 스팬 외 파형 영역을 0으로 제거; 경계 미검출 시 마스킹 미적용)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b008"
+          ],
+          "name": "메인 아키텍처",
+          "unit": "",
+          "value": "BAT 공간 오디오 인코더(펜ultimate 레이어 수정, 시간 인식 지원) + Qformer 프로젝션 모듈 + Qwen 3 4B thinking LLM"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b008"
+          ],
+          "name": "추론 시 소스 분리 사용 여부",
+          "unit": "",
+          "value": "사용(인퍼런스 전처리 단계)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b008"
+          ],
+          "name": "생성 요구사항",
+          "unit": "",
+          "value": "답변과 근거(rationale) 동시 생성"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b007",
+            "p007_b000"
+          ],
+          "name": "평가 지표",
+          "unit": "%",
+          "value": "정확도(Accuracy)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b000"
+          ],
+          "name": "∆Interaction 정의",
+          "unit": "pp",
+          "value": "(Acc_method^T − Acc_method^N) − (Acc_NoMask^T − Acc_NoMask^N)"
+        },
+        {
+          "applies_to": "1 Event",
+          "evidence_ids": [
+            "p007_b011",
+            "image:page_007"
+          ],
+          "name": "마스킹 방식",
+          "unit": "",
+          "value": "NoMask / AGM / GT"
+        },
+        {
+          "applies_to": "2 events",
+          "evidence_ids": [
+            "p007_b011",
+            "image:page_007"
+          ],
+          "name": "마스킹 방식",
+          "unit": "",
+          "value": "NoMask / AGM / GT"
+        },
+        {
+          "applies_to": "Complete match",
+          "evidence_ids": [
+            "p007_b011",
+            "image:page_007"
+          ],
+          "name": "마스킹 방식",
+          "unit": "",
+          "value": "NoMask / AGM / GT"
+        },
+        {
+          "applies_to": "1 Event",
+          "evidence_ids": [
+            "p007_b011",
+            "image:page_007"
+          ],
+          "name": "관련 오디오 이벤트 수",
+          "unit": "",
+          "value": "1 Event"
+        },
+        {
+          "applies_to": "2 events",
+          "evidence_ids": [
+            "p007_b011",
+            "image:page_007"
+          ],
+          "name": "관련 오디오 이벤트 수",
+          "unit": "",
+          "value": "2 events"
+        },
+        {
+          "applies_to": "Complete match",
+          "evidence_ids": [
+            "p007_b011",
+            "image:page_007"
+          ],
+          "name": "관련 오디오 이벤트 수",
+          "unit": "",
+          "value": "Complete match"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b011",
+            "p007_b023",
+            "image:page_007"
+          ],
+          "name": "추론 모드",
+          "unit": "",
+          "value": "Thinking"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b011",
+            "image:page_007"
+          ],
+          "name": "평가 단위",
+          "unit": "",
+          "value": "이벤트 수별 장면에 대한 모델 예측"
+        }
+      ],
+      "false_negative_setting_ids": []
+    },
+    {
+      "gold_id": null,
+      "prediction_id": "E005",
+      "status": "no_new_evidence",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p016_b000",
+            "p016_b004"
+          ],
+          "name": "정확도 단위",
+          "unit": "%",
+          "value": "%"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p016_b004"
+          ],
+          "name": "ΔInteraction 단위",
+          "unit": "pp",
+          "value": "pp"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p016_b004"
+          ],
+          "name": "ΔInteraction 정의",
+          "unit": "",
+          "value": "(Acc_method^T − Acc_method^N) − (Acc_NoMask^T − Acc_NoMask^N)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p016_b000"
+          ],
+          "name": "마스킹 방식",
+          "unit": "",
+          "value": "NoMask, AGM, GT"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p016_b000"
+          ],
+          "name": "사고 모드",
+          "unit": "",
+          "value": "Thinking, Non-Thinking"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p016_b011"
+          ],
+          "name": "질문 유형",
+          "unit": "",
+          "value": "Multiple Choice, Open, Yes No"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p016_b011"
+          ],
+          "name": "오디오 이벤트 수",
+          "unit": "",
+          "value": "Complete Match, 1 Event, 2 Events"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p016_b000"
+          ],
+          "name": "GT 마스킹 정의",
+          "unit": "",
+          "value": "ground-truth masking based source separation"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p016_b000"
+          ],
+          "name": "NoMask 정의",
+          "unit": "",
+          "value": "without using source separation"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p016_b000"
+          ],
+          "name": "AGM 정의",
+          "unit": "",
+          "value": "audio grounding model based source separation"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p016_b017"
+          ],
+          "name": "보고 출처",
+          "unit": "",
+          "value": "Table 8 (부록 C.2 Question Type x Audio Events)"
+        }
+      ],
+      "false_negative_setting_ids": []
+    },
+    {
+      "gold_id": null,
+      "prediction_id": "E006",
+      "status": "finished",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b004"
+          ],
+          "name": "정확도 단위",
+          "unit": "%",
+          "value": "%"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b004"
+          ],
+          "name": "ΔInteraction 단위",
+          "unit": "pp",
+          "value": "pp"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b004"
+          ],
+          "name": "질문 유형",
+          "unit": "",
+          "value": "Yes No, Multiple Choice, Open"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b004"
+          ],
+          "name": "중첩 여부",
+          "unit": "",
+          "value": "No Overlap, Overlap"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b004"
+          ],
+          "name": "마스킹 방식",
+          "unit": "",
+          "value": "NoMask, AGM, GT"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b004"
+          ],
+          "name": "사고 모드",
+          "unit": "",
+          "value": "Thinking, Non-Thinking"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b004"
+          ],
+          "name": "출처 테이블",
+          "unit": "",
+          "value": "Table 9: Question Type × Overlap"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b004"
+          ],
+          "name": "PDF 페이지",
+          "unit": "",
+          "value": "17"
+        }
+      ],
+      "false_negative_setting_ids": []
+    },
+    {
+      "gold_id": null,
+      "prediction_id": "E007",
+      "status": "recheck_budget_exhausted",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b012"
+          ],
+          "name": "학습 에폭",
+          "unit": "epochs",
+          "value": "10"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b000"
+          ],
+          "name": "장치당 배치 크기",
+          "unit": "",
+          "value": "8"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b012"
+          ],
+          "name": "GPU 수 및 종류",
+          "unit": "",
+          "value": "4 A100"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b012"
+          ],
+          "name": "손실 함수",
+          "unit": "",
+          "value": "cross-entropy"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b000"
+          ],
+          "name": "LoRA alpha",
+          "unit": "",
+          "value": "16"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b000"
+          ],
+          "name": "LoRA r",
+          "unit": "",
+          "value": "8"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b012"
+          ],
+          "name": "공간 오디오 인코더 학습률",
+          "unit": "",
+          "value": "5e-6"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b012"
+          ],
+          "name": "Qformer 프로젝션 학습률",
+          "unit": "",
+          "value": "1e-4"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b012"
+          ],
+          "name": "Qwen3 4B Thinking LLM 학습률",
+          "unit": "",
+          "value": "2e-5"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b008"
+          ],
+          "name": "LLM",
+          "unit": "",
+          "value": "Qwen 3 4B thinking"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b008"
+          ],
+          "name": "프로젝션 모듈",
+          "unit": "",
+          "value": "Qformer"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b008"
+          ],
+          "name": "공간 오디오 인코더",
+          "unit": "",
+          "value": "BAT 인코더(끝에서 두 번째 레이어 수정, 시간 인식 지원)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b008"
+          ],
+          "name": "추론 시 소스 분리 사용 여부",
+          "unit": "",
+          "value": "사용(인퍼런스 전처리)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b008"
+          ],
+          "name": "출력 요구사항",
+          "unit": "",
+          "value": "답변과 근거(rationale) 생성"
+        },
+        {
+          "applies_to": "BAT",
+          "evidence_ids": [
+            "p002_b004"
+          ],
+          "name": "소스 이동 지원",
+          "unit": "",
+          "value": "정적 소스만 지원"
+        },
+        {
+          "applies_to": "BAT",
+          "evidence_ids": [
+            "p002_b004"
+          ],
+          "name": "답변 추론 제공",
+          "unit": "",
+          "value": "제공 안 함"
+        },
+        {
+          "applies_to": "제안 모델(NoMask/AGM/GT)",
+          "evidence_ids": [
+            "p007_b005",
+            "p007_b006",
+            "p007_b007"
+          ],
+          "name": "마스킹 조건",
+          "unit": "",
+          "value": "NoMask / AGM / GT"
+        },
+        {
+          "applies_to": "제안 모델(NoMask/AGM/GT)",
+          "evidence_ids": [
+            "p007_b005",
+            "p007_b006",
+            "p007_b007"
+          ],
+          "name": "사고 모드",
+          "unit": "",
+          "value": "Thinking / Non-Thinking"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b000",
+            "p007_b005",
+            "p007_b006",
+            "p007_b007"
+          ],
+          "name": "평가 지표",
+          "unit": "%",
+          "value": "Table 3 Overall 행 정확도"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p007_b000"
+          ],
+          "name": "∆Interaction 정의",
+          "unit": "pp",
+          "value": "(Acc_method^T − Acc_method^N) − (Acc_NoMask^T − Acc_NoMask^N)"
+        }
+      ],
+      "false_negative_setting_ids": []
+    },
+    {
+      "gold_id": null,
+      "prediction_id": "E008",
+      "status": "recheck_budget_exhausted",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p004_b008"
+          ],
+          "name": "평가 모델",
+          "unit": "",
+          "value": "GPT-5-mini (Microsoft Azure AI, 2026)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p004_b008",
+            "p012_b003",
+            "p013_b000",
+            "p013_b001",
+            "p013_b002",
+            "p013_b003",
+            "p013_b004",
+            "p013_b005",
+            "p013_b006",
+            "p013_b007",
+            "p013_b008",
+            "p013_b009",
+            "p013_b010",
+            "p013_b011",
+            "p014_b000",
+            "p014_b001",
+            "p014_b002",
+            "p014_b003",
+            "p014_b004",
+            "p014_b005",
+            "p014_b006",
+            "p014_b007",
+            "p014_b008",
+            "p014_b009",
+            "p014_b010",
+            "p014_b011",
+            "p014_b012",
+            "p014_b013",
+            "p015_b000",
+            "p015_b001",
+            "p015_b002",
+            "p015_b003",
+            "p015_b004",
+            "p015_b005",
+            "p015_b006",
+            "p015_b007",
+            "p015_b008",
+            "p015_b009",
+            "p015_b010",
+            "p015_b011",
+            "p015_b012",
+            "p015_b013",
+            "p015_b014",
+            "p015_b015",
+            "p015_b016",
+            "p016_b012",
+            "p016_b013"
+          ],
+          "name": "사고 단계 평가 차원",
+          "unit": "",
+          "value": "논리적 일관성, 단계 완결성, 사실 정확성, 그라운드 트루스 정렬 (각각 0~5)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p014_b004",
+            "p014_b005",
+            "p014_b006",
+            "p014_b007",
+            "p014_b008",
+            "p014_b009",
+            "p014_b010",
+            "p014_b011",
+            "p014_b012",
+            "p014_b013",
+            "p015_b000",
+            "p015_b001",
+            "p015_b002",
+            "p015_b003",
+            "p015_b004",
+            "p015_b005",
+            "p015_b006"
+          ],
+          "name": "근거 평가 차원",
+          "unit": "",
+          "value": "간결성, 정확성, 명확성 (각각 0~5)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p015_b006",
+            "p015_b007",
+            "p015_b008",
+            "p015_b009",
+            "p015_b010",
+            "p015_b011",
+            "p015_b012",
+            "p015_b013",
+            "p015_b014",
+            "p015_b015",
+            "p015_b016",
+            "p016_b012",
+            "p016_b013"
+          ],
+          "name": "개방형 답변 평가 차원",
+          "unit": "",
+          "value": "사실 정확성, 의미 유사성 (각각 0~5)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p004_b010"
+          ],
+          "name": "사고 단계 수",
+          "unit": "",
+          "value": "질문 난이도에 따라 1~3 단계"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p016_b000",
+            "p016_b001",
+            "p016_b002",
+            "p016_b003"
+          ],
+          "name": "마스킹 방식",
+          "unit": "",
+          "value": "NoMask, AGM, GT"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p016_b000",
+            "p016_b001",
+            "p016_b002",
+            "p016_b003"
+          ],
+          "name": "사고 모드",
+          "unit": "",
+          "value": "Thinking, Non-Thinking"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p016_b000",
+            "p016_b001",
+            "p016_b002",
+            "p016_b003"
+          ],
+          "name": "보고 척도",
+          "unit": "",
+          "value": "사고 평균 및 근거 평균은 1~5 척도, 정확도는 %"
+        },
+        {
+          "applies_to": "Thinking",
+          "evidence_ids": [
+            "p016_b000",
+            "p016_b001",
+            "p016_b002",
+            "p016_b003"
+          ],
+          "name": "Thinking Avg (1-5)",
+          "unit": "",
+          "value": "NoMask 3.507, AGM 3.522, GT 3.549"
+        },
+        {
+          "applies_to": "Non-Thinking",
+          "evidence_ids": [
+            "p016_b000",
+            "p016_b001",
+            "p016_b002",
+            "p016_b003"
+          ],
+          "name": "Thinking Avg (1-5)",
+          "unit": "",
+          "value": "NoMask 0.0, AGM 0.0, GT 0.0"
+        },
+        {
+          "applies_to": "Thinking",
+          "evidence_ids": [
+            "p016_b000",
+            "p016_b001",
+            "p016_b002",
+            "p016_b003"
+          ],
+          "name": "Rationale Avg (1-5)",
+          "unit": "",
+          "value": "NoMask 4.156, AGM 4.168, GT 4.179"
+        },
+        {
+          "applies_to": "Non-Thinking",
+          "evidence_ids": [
+            "p016_b000",
+            "p016_b001",
+            "p016_b002",
+            "p016_b003"
+          ],
+          "name": "Rationale Avg (1-5)",
+          "unit": "",
+          "value": "NoMask 4.182, AGM 4.182, GT 4.180"
+        }
+      ],
+      "false_negative_setting_ids": []
+    }
+  ]
+}

@@ -1,0 +1,1992 @@
+{
+  "paper_count": 9,
+  "trace_counts": {
+    "calls": 17,
+    "provider_requests": 17,
+    "zoom": 12,
+    "changed": 6,
+    "rejected": 6,
+    "confirmed_or_unresolved": 5,
+    "read_pages": 5
+  },
+  "previous_results": {
+    "r_off": {
+      "end_to_end": {
+        "analysis": {
+          "earned": 63,
+          "resolved_max": 95,
+          "eligible_max": 95,
+          "unresolved": 0
+        },
+        "settings": {
+          "earned": 0,
+          "resolved_max": 0,
+          "eligible_max": 0,
+          "unresolved": 0
+        },
+        "claim_link": {
+          "earned": 34,
+          "resolved_max": 52,
+          "eligible_max": 52,
+          "unresolved": 0
+        },
+        "analysis_reading": {
+          "earned": 9,
+          "resolved_max": 14,
+          "eligible_max": 14,
+          "unresolved": 0
+        },
+        "analysis_interpretation": {
+          "earned": 9,
+          "resolved_max": 14,
+          "eligible_max": 14,
+          "unresolved": 0
+        },
+        "role_0_to_2": {
+          "earned": 74,
+          "resolved_max": 100,
+          "eligible_max": 100,
+          "unresolved": 0
+        }
+      },
+      "experiment_macro": {
+        "analysis": {
+          "score": 0.6951111111111111,
+          "lower": 0.6951111111111111,
+          "upper": 0.6951111111111111,
+          "experiments": 50,
+          "unresolved_experiments": 0
+        },
+        "settings": {
+          "score": null,
+          "lower": null,
+          "upper": null,
+          "experiments": 0,
+          "unresolved_experiments": 0
+        },
+        "role_0_to_2": {
+          "score": 1.48,
+          "lower": 1.48,
+          "upper": 1.48,
+          "experiments": 50,
+          "unresolved_experiments": 0
+        }
+      }
+    },
+    "r_on": {
+      "end_to_end": {
+        "analysis": {
+          "earned": 64,
+          "resolved_max": 95,
+          "eligible_max": 95,
+          "unresolved": 0
+        },
+        "settings": {
+          "earned": 0,
+          "resolved_max": 0,
+          "eligible_max": 0,
+          "unresolved": 0
+        },
+        "claim_link": {
+          "earned": 34,
+          "resolved_max": 52,
+          "eligible_max": 52,
+          "unresolved": 0
+        },
+        "analysis_reading": {
+          "earned": 10,
+          "resolved_max": 14,
+          "eligible_max": 14,
+          "unresolved": 0
+        },
+        "analysis_interpretation": {
+          "earned": 9,
+          "resolved_max": 14,
+          "eligible_max": 14,
+          "unresolved": 0
+        },
+        "role_0_to_2": {
+          "earned": 74,
+          "resolved_max": 100,
+          "eligible_max": 100,
+          "unresolved": 0
+        }
+      },
+      "experiment_macro": {
+        "analysis": {
+          "score": 0.6973333333333334,
+          "lower": 0.6973333333333334,
+          "upper": 0.6973333333333334,
+          "experiments": 50,
+          "unresolved_experiments": 0
+        },
+        "settings": {
+          "score": null,
+          "lower": null,
+          "upper": null,
+          "experiments": 0,
+          "unresolved_experiments": 0
+        },
+        "role_0_to_2": {
+          "score": 1.48,
+          "lower": 1.48,
+          "upper": 1.48,
+          "experiments": 50,
+          "unresolved_experiments": 0
+        }
+      }
+    }
+  },
+  "focused_results": {
+    "end_to_end": {
+      "analysis": {
+        "earned": 65,
+        "resolved_max": 95,
+        "eligible_max": 95,
+        "unresolved": 0
+      },
+      "settings": {
+        "earned": 0,
+        "resolved_max": 0,
+        "eligible_max": 0,
+        "unresolved": 0
+      },
+      "claim_link": {
+        "earned": 34,
+        "resolved_max": 52,
+        "eligible_max": 52,
+        "unresolved": 0
+      },
+      "analysis_reading": {
+        "earned": 9,
+        "resolved_max": 14,
+        "eligible_max": 14,
+        "unresolved": 0
+      },
+      "analysis_interpretation": {
+        "earned": 9,
+        "resolved_max": 14,
+        "eligible_max": 14,
+        "unresolved": 0
+      },
+      "role_0_to_2": {
+        "earned": 74,
+        "resolved_max": 100,
+        "eligible_max": 100,
+        "unresolved": 0
+      }
+    },
+    "experiment_macro": {
+      "analysis": {
+        "score": 0.7151111111111111,
+        "lower": 0.7151111111111111,
+        "upper": 0.7151111111111111,
+        "experiments": 50,
+        "unresolved_experiments": 0
+      },
+      "settings": {
+        "score": null,
+        "lower": null,
+        "upper": null,
+        "experiments": 0,
+        "unresolved_experiments": 0
+      },
+      "role_0_to_2": {
+        "score": 1.48,
+        "lower": 1.48,
+        "upper": 1.48,
+        "experiments": 50,
+        "unresolved_experiments": 0
+      }
+    }
+  },
+  "settings": {
+    "tp": 165,
+    "fp": 1108,
+    "fn": 1469,
+    "precision": 0.12961508248232523,
+    "recall": 0.10097919216646267,
+    "f1": 0.11351909184726522
+  },
+  "papers": {
+    "attention": {
+      "r": 2,
+      "settings": {
+        "tp": 9,
+        "fp": 104,
+        "fn": 227,
+        "precision": 0.07964601769911504,
+        "recall": 0.038135593220338986,
+        "f1": 0.05157593123209169
+      }
+    },
+    "audio": {
+      "r": 2,
+      "settings": {
+        "tp": 1,
+        "fp": 125,
+        "fn": 94,
+        "precision": 0.007936507936507936,
+        "recall": 0.010526315789473684,
+        "f1": 0.00904977375565611
+      }
+    },
+    "callback_audit": {
+      "r": 2,
+      "settings": {
+        "tp": 7,
+        "fp": 194,
+        "fn": 108,
+        "precision": 0.03482587064676617,
+        "recall": 0.06086956521739131,
+        "f1": 0.04430379746835443
+      }
+    },
+    "calm": {
+      "r": 2,
+      "settings": {
+        "tp": 2,
+        "fp": 143,
+        "fn": 309,
+        "precision": 0.013793103448275862,
+        "recall": 0.006430868167202572,
+        "f1": 0.008771929824561403
+      }
+    },
+    "hlas": {
+      "r": 2,
+      "settings": {
+        "tp": 36,
+        "fp": 89,
+        "fn": 140,
+        "precision": 0.288,
+        "recall": 0.20454545454545456,
+        "f1": 0.23920265780730898
+      }
+    },
+    "marl": {
+      "r": 2,
+      "settings": {
+        "tp": 4,
+        "fp": 98,
+        "fn": 138,
+        "precision": 0.0392156862745098,
+        "recall": 0.028169014084507043,
+        "f1": 0.03278688524590164
+      }
+    },
+    "novel_inner_life": {
+      "r": 2,
+      "settings": {
+        "tp": 8,
+        "fp": 57,
+        "fn": 37,
+        "precision": 0.12307692307692308,
+        "recall": 0.17777777777777778,
+        "f1": 0.14545454545454545
+      }
+    },
+    "pixels": {
+      "r": 1,
+      "settings": {
+        "tp": 19,
+        "fp": 94,
+        "fn": 187,
+        "precision": 0.168141592920354,
+        "recall": 0.09223300970873786,
+        "f1": 0.11912225705329153
+      }
+    },
+    "rare": {
+      "r": 2,
+      "settings": {
+        "tp": 79,
+        "fp": 204,
+        "fn": 229,
+        "precision": 0.2791519434628975,
+        "recall": 0.2564935064935065,
+        "f1": 0.2673434856175973
+      }
+    }
+  },
+  "reviews": [
+    {
+      "gold_id": "ATTN-E01",
+      "prediction_id": "E001",
+      "criterion_points": {
+        "ATTN-E01-R01-C01": 1,
+        "ATTN-E01-R02-C01": 1,
+        "ATTN-E01-R03-C01": 1,
+        "ATTN-E01-L01-C01": 0
+      },
+      "role_points": 1,
+      "split_evidence": {},
+      "focused_review": {
+        "reason": "표 2의 Deep-Att + PosUnk EN–FR FLOPs를 올바르게 연결했다. 채점하는 Transformer big·MoE·ConvS2S의 수치, 주장 및 기존 출처는 유지됐다.",
+        "changes": {},
+        "evidence": [
+          "attention/images/E001_step_1_tool.png"
+        ]
+      }
+    },
+    {
+      "gold_id": "ATTN-E02",
+      "prediction_id": "E002",
+      "criterion_points": {
+        "ATTN-E02-R01-C01": 1,
+        "ATTN-E02-L01-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "ATTN-E03",
+      "prediction_id": null,
+      "criterion_points": {
+        "ATTN-E03-R01-C01": 0,
+        "ATTN-E03-L01-C01": 0
+      },
+      "role_points": 0,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "ATTN-E04",
+      "prediction_id": null,
+      "criterion_points": {
+        "ATTN-E04-R01-C01": 0,
+        "ATTN-E04-R02-C01": 0,
+        "ATTN-E04-L01-C01": 0
+      },
+      "role_points": 0,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "ATTN-E05",
+      "prediction_id": null,
+      "criterion_points": {
+        "ATTN-E05-R01-C01": 0,
+        "ATTN-E05-L01-C01": 0,
+        "ATTN-E05-R02-C01-READ": 0,
+        "ATTN-E05-R02-C01-INTERP": 0
+      },
+      "role_points": 0,
+      "split_evidence": {
+        "ATTN-E05-R02-C01-READ": {
+          "verdict": "missed_experiment",
+          "reason": "정답 실험과 대응된 Agent 출력이 없다."
+        },
+        "ATTN-E05-R02-C01-INTERP": {
+          "verdict": "missed_experiment",
+          "reason": "정답 실험과 대응된 Agent 출력이 없다."
+        }
+      }
+    },
+    {
+      "gold_id": "ATTN-E06",
+      "prediction_id": "E004",
+      "criterion_points": {
+        "ATTN-E06-R01-C01": 1,
+        "ATTN-E06-L01-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "AUDIO-E01",
+      "prediction_id": "E002",
+      "criterion_points": {
+        "AUDIO-03-C01": 0,
+        "AUDIO-04-C01": 1,
+        "AUDIO-L01-C01": 0,
+        "AUDIO-FULL-01-R-RATIONALE-C01": 1,
+        "AUDIO-FULL-01-R-RATIONALE-C02": 0,
+        "AUDIO-E01-SRC-05": 0,
+        "AUDIO-02-C01-READ": 0,
+        "AUDIO-02-C01-INTERP": 0,
+        "AUDIO-03-C02-READ": 0,
+        "AUDIO-03-C02-INTERP": 0
+      },
+      "role_points": 1,
+      "split_evidence": {
+        "AUDIO-02-C01-READ": {
+          "verdict": "contradicted",
+          "reason": "Thinking 값은 맞지만 NoMask Non-Thinking의 세 값을 76.3%, 41.8%, 52.8%로 다른 열에서 읽었다.",
+          "excerpt_ids": [
+            "A006",
+            "A008",
+            "A010",
+            "A035"
+          ],
+          "agent_source_ids": [],
+          "reference_source_ids": [
+            "p007_b007"
+          ],
+          "excerpts": {
+            "A006": {
+              "field": "metric_results[1].result",
+              "text": "Thinking: NoMask 72.1, AGM 72.1, GT 73.8; Non-Thinking: NoMask 76.3, AGM 72.6, GT 72.3; ∆Interaction: AGM +1.5 pp, GT +4.5 pp.",
+              "source_ids": [
+                "p006_b007",
+                "p007_b000",
+                "p007_b001",
+                "p007_b002",
+                "p007_b003",
+                "p007_b004",
+                "p007_b007"
+              ]
+            },
+            "A008": {
+              "field": "metric_results[2].result",
+              "text": "Thinking: NoMask 53.1, AGM 52.9, GT 52.8; Non-Thinking: NoMask 52.8, AGM 50.4, GT 50.3; ∆Interaction: AGM -0.1 pp, GT -0.2 pp.",
+              "source_ids": [
+                "p006_b007",
+                "p007_b000",
+                "p007_b001",
+                "p007_b002",
+                "p007_b003",
+                "p007_b004",
+                "p007_b007"
+              ]
+            },
+            "A010": {
+              "field": "metric_results[3].result",
+              "text": "Thinking: NoMask 41.0, AGM 41.4, GT 41.8; Non-Thinking: NoMask 41.8, AGM 41.2, GT 41.0; ∆Interaction: AGM +0.6 pp, GT +0.5 pp.",
+              "source_ids": [
+                "p006_b007",
+                "p007_b000",
+                "p007_b001",
+                "p007_b002",
+                "p007_b003",
+                "p007_b004",
+                "p007_b007"
+              ]
+            },
+            "A035": {
+              "field": "findings[2].observation",
+              "text": "Yes_No 조건에서 NoMask 사고 모드 정확도가 비사고 모드보다 4.2%p 낮음(72.1 vs 76.3).",
+              "source_ids": [
+                "p006_b007",
+                "p007_b000",
+                "p007_b001",
+                "p007_b002",
+                "p007_b003",
+                "p007_b004"
+              ]
+            }
+          }
+        },
+        "AUDIO-02-C01-INTERP": {
+          "verdict": "missing",
+          "reason": "Yes/No 감소는 언급했으나 Open-Ended 감소, Multiple-Choice 증가와 본문 방향 불일치를 함께 짚지 않았다.",
+          "excerpt_ids": [
+            "A035",
+            "A019"
+          ],
+          "agent_source_ids": [],
+          "reference_source_ids": [
+            "p007_b007",
+            "p007_b022"
+          ],
+          "excerpts": {
+            "A035": {
+              "field": "findings[2].observation",
+              "text": "Yes_No 조건에서 NoMask 사고 모드 정확도가 비사고 모드보다 4.2%p 낮음(72.1 vs 76.3).",
+              "source_ids": [
+                "p006_b007",
+                "p007_b000",
+                "p007_b001",
+                "p007_b002",
+                "p007_b003",
+                "p007_b004"
+              ]
+            },
+            "A019": {
+              "field": "claim_links[1].interpretation",
+              "text": "질문 유형별로 혼합된 결과: Yes_No는 GT에서 사고 모드 이점이 큼(+4.5 pp), Multiple Choice는 AGM/GT 모두 음수 ∆Interaction(-0.1, -0.2 pp)로 사고 모드가 마스킹 하에서 더 나쁘거나 유사함. Open은 소폭 양수(+0.6, +0.5 pp).",
+              "source_ids": [
+                "p006_b007",
+                "p007_b000",
+                "p007_b001",
+                "p007_b002",
+                "p007_b003",
+                "p007_b004",
+                "p007_b012",
+                "p016_b011"
+              ]
+            }
+          }
+        },
+        "AUDIO-03-C02-READ": {
+          "verdict": "missing",
+          "reason": "음원이 겹칠 때 성능이 하락했다고만 했으며 세 방법의 해당 수치를 제시하지 않았다.",
+          "excerpt_ids": [
+            "A032"
+          ],
+          "agent_source_ids": [],
+          "reference_source_ids": [
+            "p007_b008",
+            "p007_b010"
+          ],
+          "excerpts": {
+            "A032": {
+              "field": "findings[1].observation",
+              "text": "중첩 장면에서 모든 마스킹 방식의 성능이 하락하며(Table 4), NoMask에서 사고 모드 정확도 개선은 +0.2%에 불과함.",
+              "source_ids": [
+                "p006_b007",
+                "p007_b000",
+                "p007_b001",
+                "p007_b002",
+                "p007_b003",
+                "p007_b004",
+                "p007_b022",
+                "p008_b009"
+              ]
+            }
+          }
+        },
+        "AUDIO-03-C02-INTERP": {
+          "verdict": "missing",
+          "reason": "겹침 행의 동률과 본문의 엄격한 순위가 어긋난다고 짚지 않았다.",
+          "excerpt_ids": [
+            "A032"
+          ],
+          "agent_source_ids": [],
+          "reference_source_ids": [
+            "p007_b010",
+            "p007_b019"
+          ],
+          "excerpts": {
+            "A032": {
+              "field": "findings[1].observation",
+              "text": "중첩 장면에서 모든 마스킹 방식의 성능이 하락하며(Table 4), NoMask에서 사고 모드 정확도 개선은 +0.2%에 불과함.",
+              "source_ids": [
+                "p006_b007",
+                "p007_b000",
+                "p007_b001",
+                "p007_b002",
+                "p007_b003",
+                "p007_b004",
+                "p007_b022",
+                "p008_b009"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "gold_id": "AUDIO-E02",
+      "prediction_id": "E001",
+      "criterion_points": {
+        "AUDIO-FULL-02-R-C01": 1,
+        "AUDIO-FULL-02-L-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "AUDIO-E03",
+      "prediction_id": null,
+      "criterion_points": {
+        "AUDIO-E03-SRC-03": 0,
+        "AUDIO-E03-SRC-02-READ": 0,
+        "AUDIO-E03-SRC-02-INTERP": 0
+      },
+      "role_points": 0,
+      "split_evidence": {
+        "AUDIO-E03-SRC-02-READ": {
+          "verdict": "missed_experiment",
+          "reason": "정답 실험과 대응된 Agent 출력이 없다."
+        },
+        "AUDIO-E03-SRC-02-INTERP": {
+          "verdict": "missed_experiment",
+          "reason": "정답 실험과 대응된 Agent 출력이 없다."
+        }
+      }
+    },
+    {
+      "gold_id": "ECON-E01",
+      "prediction_id": "E001",
+      "criterion_points": {
+        "ECON-E01-R01-C01": 1,
+        "ECON-E01-L01-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {},
+      "focused_review": {
+        "reason": "백인 이름 신호 9.65%와 아프리카계 미국인 이름 신호 6.45%, 격차 3.20%p, 약 50% 상대 격차와 콜백으로 한정한 기존 판정은 유지된다. Table 5로 이동해 추가 경력에 대한 본문 비교도 근거에 연결했다.",
+        "changes": {},
+        "evidence": [
+          "callback_audit/experiments/E001.json"
+        ]
+      }
+    },
+    {
+      "gold_id": "ECON-E02",
+      "prediction_id": "E005",
+      "criterion_points": {
+        "ECON-E02-R01-C01": 1,
+        "ECON-E02-R01-C02": 1,
+        "ECON-E02-L01-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "ECON-E03",
+      "prediction_id": "E006",
+      "criterion_points": {
+        "ECON-E03-R01-C01": 1,
+        "ECON-E03-R01-C01-P02": 1,
+        "ECON-E03-L01-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "ECON-E04",
+      "prediction_id": "E007",
+      "criterion_points": {
+        "ECON-E04-R01-C01": 1,
+        "ECON-E04-L01-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "ECON-E05",
+      "prediction_id": "E008",
+      "criterion_points": {
+        "ECON-E05-SRC-03": 1,
+        "ECON-E05-SRC-04": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "ECON-E06",
+      "prediction_id": "E002",
+      "criterion_points": {
+        "ECON-E01-R02-C01": 1,
+        "ECON-E01-L02-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "CALM-E01",
+      "prediction_id": "E003",
+      "criterion_points": {
+        "CALM-02-C01": 1,
+        "CALM-L01-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "CALM-E02",
+      "prediction_id": "E010",
+      "criterion_points": {
+        "CALM-R01-C01": 0,
+        "CALM-R01-C02": 0,
+        "CALM-L02-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "CALM-E03",
+      "prediction_id": "E009",
+      "criterion_points": {
+        "CALM-R02-C01": 1,
+        "CALM-R02-C01-P02": 1,
+        "CALM-L03-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {},
+      "focused_review": {
+        "reason": "표 2의 Run Location(stand idle .98, arms-up .99, crouch idle .96)과 Strike(kick .96, shield charge 1.00, sword swipe .99)를 각 조건과 인용에 연결했다. 전체 Location 범위에서 Walk의 1.00을 놓친 요약과 지표의 부정확한 부연은 이 두 Run 행의 값·조건과 독립적이다. 기존 FSM 재사용과 추가 학습 범위는 유지됐다.",
+        "changes": {
+          "CALM-R02-C01": 1,
+          "CALM-R02-C01-P02": 1
+        },
+        "evidence": [
+          "calm/document/page_006.png",
+          "calm/experiments/E009.json"
+        ]
+      }
+    },
+    {
+      "gold_id": "CALM-E04",
+      "prediction_id": "E004",
+      "criterion_points": {
+        "CALM-03-C01": 1,
+        "CALM-L04-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "CALM-E05",
+      "prediction_id": "E005",
+      "criterion_points": {
+        "CALM-R03-C01": 1,
+        "CALM-L05-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "CALM-E06",
+      "prediction_id": "E008",
+      "criterion_points": {
+        "CALM-R04-C01": 1,
+        "CALM-L06-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "CALM-E08",
+      "prediction_id": "E007",
+      "criterion_points": {
+        "CALM-R06-C01": 1,
+        "CALM-L08-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "CALM-E09",
+      "prediction_id": "E001",
+      "criterion_points": {
+        "CALM-E09-SRC-04": 0,
+        "CALM-E09-SRC-02-READ": 1,
+        "CALM-E09-SRC-02-INTERP": 1
+      },
+      "role_points": 1,
+      "split_evidence": {
+        "CALM-E09-SRC-02-READ": {
+          "verdict": "pass",
+          "reason": "표 1의 CALM .23, ASE .68을 바르게 적었다.",
+          "excerpt_ids": [
+            "A004"
+          ],
+          "agent_source_ids": [
+            "p006_b004"
+          ],
+          "reference_source_ids": [],
+          "excerpts": {
+            "A004": {
+              "field": "metric_results[0].result",
+              "text": "CALM 0.23; ASE 0.68",
+              "source_ids": [
+                "p006_b004",
+                "p006_b015",
+                "p006_b017",
+                "p006_b020"
+              ]
+            }
+          }
+        },
+        "CALM-E09-SRC-02-INTERP": {
+          "verdict": "pass",
+          "reason": "더 낮은 Fisher 점수가 더 높은 분리도를 나타낸다는 방향을 분명히 썼다.",
+          "excerpt_ids": [
+            "A002"
+          ],
+          "agent_source_ids": [
+            "p006_b004",
+            "p006_b015"
+          ],
+          "reference_source_ids": [],
+          "excerpts": {
+            "A002": {
+              "field": "key_results",
+              "text": "CALM outperforms ASE on all three pre-training metrics: lower Fisher’s concentration coefficient (0.23 vs 0.68, lower better), higher Inception Score (19.8±0.1 vs 18.6±0.4), and higher human-rated generation accuracy (78% vs 35%).",
+              "source_ids": [
+                "p006_b004",
+                "p006_b015",
+                "p006_b017",
+                "p006_b020"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "gold_id": "CALM-E10",
+      "prediction_id": null,
+      "criterion_points": {
+        "CALM-E10-SRC-06": 0,
+        "CALM-E10-SRC-08": 0
+      },
+      "role_points": 0,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "CALM-E11",
+      "prediction_id": "E006",
+      "criterion_points": {
+        "CALM-E11-SRC-10": 1,
+        "CALM-E11-SRC-12": 0
+      },
+      "role_points": 1,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "CALM-E12",
+      "prediction_id": null,
+      "criterion_points": {
+        "CALM-E12-SRC-14": 0,
+        "CALM-E12-SRC-16": 0
+      },
+      "role_points": 0,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "CALM-E13",
+      "prediction_id": null,
+      "criterion_points": {
+        "CALM-E13-SRC-18": 0,
+        "CALM-E13-SRC-20": 0
+      },
+      "role_points": 0,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "CALM-E14",
+      "prediction_id": null,
+      "criterion_points": {
+        "CALM-E14-SRC-22": 0,
+        "CALM-E14-SRC-24": 0
+      },
+      "role_points": 0,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "HLAS-E01",
+      "prediction_id": "E001",
+      "criterion_points": {
+        "HLAS-R01-C01": 1,
+        "HLAS-L01-C02": 1,
+        "HLAS-L01-C03": 0,
+        "HLAS-R01-C03-READ": 0,
+        "HLAS-R01-C03-INTERP": 0
+      },
+      "role_points": 1,
+      "split_evidence": {
+        "HLAS-R01-C03-READ": {
+          "verdict": "missing",
+          "reason": "시간 수치는 있으나 0.001초를 정책 네트워크 입력 한 번으로 명시하지 않았다.",
+          "excerpt_ids": [
+            "A029",
+            "A002",
+            "A004"
+          ],
+          "agent_source_ids": [],
+          "reference_source_ids": [
+            "p011_b047"
+          ],
+          "excerpts": {
+            "A029": {
+              "field": "summary",
+              "text": "문제 1에서 HLAS-Control은 NLP 기준(32.19 deg)에 비해 최종 위도 31.05 deg(96%)를 달성하며 단말 오차가 작다. HLAS-Output은 29.96 deg로 약간 더 나쁜 성능을 보인다. 두 HLAS 정책 모두 NLP(약 30초)에 비해 추론 속도(약 0.001초)에서 큰 이점을 가진다.",
+              "source_ids": [
+                "p011_b041",
+                "p011_b042",
+                "p011_b046",
+                "p011_b047",
+                "p013_b000",
+                "p013_b001",
+                "p013_b002",
+                "p013_b003",
+                "p013_b004",
+                "p013_b005",
+                "p013_b006",
+                "p013_b007",
+                "p013_b008"
+              ]
+            },
+            "A002": {
+              "field": "key_results",
+              "text": "NLP 기준은 최종 위도 32.19 deg를 달성하며 약 30초가 소요된다. HLAS-Control은 최종 위도 31.05 deg(NLP의 96%)를 달성하고 단말 오차 h=128.8 m, v=2.14 m/s, γ=0.035 deg를 기록한다. HLAS-Output은 최종 위도 29.96 deg로 약간 더 나쁜 성능을 보인다. HLAS-Control이 HLAS-Output보다 우수하며, 둘 다 NLP에 비해 추론 속도(약 0.001초)에서 큰 이점을 가진다.",
+              "source_ids": [
+                "p011_b041",
+                "p011_b042",
+                "p011_b046",
+                "p011_b047",
+                "p013_b000",
+                "p013_b001",
+                "p013_b002",
+                "p013_b003",
+                "p013_b004",
+                "p013_b005",
+                "p013_b006",
+                "p013_b007",
+                "p013_b008"
+              ]
+            },
+            "A004": {
+              "field": "metric_results[0].result",
+              "text": "32.19 deg (단말 조건 만족, 해 탐색 약 30초 소요)",
+              "source_ids": [
+                "p011_b041",
+                "p011_b042",
+                "p011_b046",
+                "p011_b047",
+                "p013_b000",
+                "p013_b001",
+                "p013_b002",
+                "p013_b003",
+                "p013_b004",
+                "p013_b005",
+                "p013_b006",
+                "p013_b007",
+                "p013_b008"
+              ]
+            }
+          }
+        },
+        "HLAS-R01-C03-INTERP": {
+          "verdict": "missing",
+          "reason": "속도상 이점을 언급했으나 정책 1회 평가와 궤적 전체 최적화의 비교 범위를 구분해 설명하지 않았다.",
+          "excerpt_ids": [
+            "A029",
+            "A002"
+          ],
+          "agent_source_ids": [],
+          "reference_source_ids": [
+            "p011_b047"
+          ],
+          "excerpts": {
+            "A029": {
+              "field": "summary",
+              "text": "문제 1에서 HLAS-Control은 NLP 기준(32.19 deg)에 비해 최종 위도 31.05 deg(96%)를 달성하며 단말 오차가 작다. HLAS-Output은 29.96 deg로 약간 더 나쁜 성능을 보인다. 두 HLAS 정책 모두 NLP(약 30초)에 비해 추론 속도(약 0.001초)에서 큰 이점을 가진다.",
+              "source_ids": [
+                "p011_b041",
+                "p011_b042",
+                "p011_b046",
+                "p011_b047",
+                "p013_b000",
+                "p013_b001",
+                "p013_b002",
+                "p013_b003",
+                "p013_b004",
+                "p013_b005",
+                "p013_b006",
+                "p013_b007",
+                "p013_b008"
+              ]
+            },
+            "A002": {
+              "field": "key_results",
+              "text": "NLP 기준은 최종 위도 32.19 deg를 달성하며 약 30초가 소요된다. HLAS-Control은 최종 위도 31.05 deg(NLP의 96%)를 달성하고 단말 오차 h=128.8 m, v=2.14 m/s, γ=0.035 deg를 기록한다. HLAS-Output은 최종 위도 29.96 deg로 약간 더 나쁜 성능을 보인다. HLAS-Control이 HLAS-Output보다 우수하며, 둘 다 NLP에 비해 추론 속도(약 0.001초)에서 큰 이점을 가진다.",
+              "source_ids": [
+                "p011_b041",
+                "p011_b042",
+                "p011_b046",
+                "p011_b047",
+                "p013_b000",
+                "p013_b001",
+                "p013_b002",
+                "p013_b003",
+                "p013_b004",
+                "p013_b005",
+                "p013_b006",
+                "p013_b007",
+                "p013_b008"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "gold_id": "HLAS-E02",
+      "prediction_id": "E002",
+      "criterion_points": {
+        "HLAS-02-C01": 1,
+        "HLAS-R02-C01": 0,
+        "HLAS-R02-C02": 0,
+        "HLAS-R02-C03": 0,
+        "HLAS-L02-C02": 1,
+        "HLAS-L02-C03": 0,
+        "HLAS-E02-SRC-01": 0
+      },
+      "role_points": 1,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "HLAS-E03",
+      "prediction_id": "E003",
+      "criterion_points": {
+        "HLAS-03-C01": 1,
+        "HLAS-R03-C01": 1,
+        "HLAS-L03-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "MARL-E01",
+      "prediction_id": "E001",
+      "criterion_points": {
+        "MARL-02-C01": 0,
+        "MARL-FULL-01-L-C01": 0
+      },
+      "role_points": 1,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "MARL-E02",
+      "prediction_id": "E004",
+      "criterion_points": {
+        "MARL-03-C02": 1,
+        "MARL-L01-C02": 0
+      },
+      "role_points": 1,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "MARL-E03",
+      "prediction_id": "E005",
+      "criterion_points": {
+        "MARL-FULL-03-R-C01": 1,
+        "MARL-FULL-03-L-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "MARL-E04",
+      "prediction_id": "E006",
+      "criterion_points": {
+        "MARL-FULL-04-R-C01": 0,
+        "MARL-FULL-04-L-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "MARL-E05",
+      "prediction_id": "E007",
+      "criterion_points": {
+        "MARL-E05-SRC-02": 1,
+        "MARL-E05-SRC-03": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "LIT-E01",
+      "prediction_id": "E001",
+      "criterion_points": {
+        "LIT-E01-R01-C01": 0,
+        "LIT-E01-L01-C01": 0
+      },
+      "role_points": 1,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "LIT-E02",
+      "prediction_id": "E003",
+      "criterion_points": {
+        "LIT-E02-R01-C01": 1,
+        "LIT-E02-L01-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "LIT-E03",
+      "prediction_id": "E004",
+      "criterion_points": {
+        "LIT-E03-R01-C01": 1,
+        "LIT-E03-L01-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "PIXELS-E01",
+      "prediction_id": "E001",
+      "criterion_points": {
+        "PIXELS-02-C01": 1,
+        "PIXELS-02-C01-P02": 1,
+        "PIXELS-02-C04": 1,
+        "PIXELS-L01-C01": 1,
+        "PIXELS-E01-SRC-01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "PIXELS-E02",
+      "prediction_id": "E002",
+      "criterion_points": {
+        "PIXELS-03-C01": 1,
+        "PIXELS-FULL-02-L-C01": 0,
+        "PIXELS-03-C02-READ": 1,
+        "PIXELS-03-C02-INTERP": 1
+      },
+      "role_points": 1,
+      "split_evidence": {
+        "PIXELS-03-C02-READ": {
+          "verdict": "pass",
+          "reason": "VideoMAEv2-B의 동결 49.3%, 미세조정 60.9% 균형 정확도를 해당 조건에 대응했다.",
+          "excerpt_ids": [
+            "A004",
+            "A007"
+          ],
+          "agent_source_ids": [
+            "p006_b003",
+            "p006_b011"
+          ],
+          "reference_source_ids": [],
+          "excerpts": {
+            "A004": {
+              "field": "metric_results[0].result",
+              "text": "34.6% (VideoMAE-B 고정), 55.2% (VideoMAE-B 미세조정), 49.3% (VideoMAEv2-B 고정), 60.9% (VideoMAEv2-B 미세조정)",
+              "source_ids": [
+                "p006_b003",
+                "p006_b004",
+                "p006_b006",
+                "p006_b011"
+              ]
+            },
+            "A007": {
+              "field": "claim_links[0].claim",
+              "text": "Table 3 아블레이션에서 VideoMAEv2-B가 고정/미세조정 두 체제 모두에서 최고 성능을 달성하며, 미세조정이 두 백본 모두에 실질적 이득을 준다 (VideoMAE-B +20.6 pp, VideoMAEv2-B +11.6 pp).",
+              "source_ids": [
+                "p006_b003",
+                "p006_b004",
+                "p006_b006",
+                "p006_b011"
+              ]
+            }
+          }
+        },
+        "PIXELS-03-C02-INTERP": {
+          "verdict": "pass",
+          "reason": "미세조정 후 최고 점수와 VideoMAE-B가 더 큰 향상 폭을 보인 사실을 동시에 설명했다.",
+          "excerpt_ids": [
+            "A002",
+            "A008"
+          ],
+          "agent_source_ids": [
+            "p006_b003",
+            "p006_b011"
+          ],
+          "reference_source_ids": [],
+          "excerpts": {
+            "A002": {
+              "field": "key_results",
+              "text": "고정 백본 중 VideoMAEv2-B(49.3% 균형 정확도, 30.7% 매크로 F1)가 VideoMAE-B(34.6%, 20.6%)보다 우수하다. 미세조정 시 VideoMAE-B는 55.2%/49.4%로 +20.6 pp 향상, VideoMAEv2-B는 60.9%/50.1%로 +11.6 pp 향상하며, 전체 최고 성능은 VideoMAEv2-B 미세조정(60.9% 균형 정확도, 50.1% 매크로 F1)이다.",
+              "source_ids": [
+                "p006_b003",
+                "p006_b004",
+                "p006_b006",
+                "p006_b011"
+              ]
+            },
+            "A008": {
+              "field": "claim_links[0].interpretation",
+              "text": "고정 상태에서 VideoMAEv2-B(49.3%)가 VideoMAE-B(34.6%)보다 우수하고, 미세조정 시 VideoMAEv2-B(60.9%)가 VideoMAE-B(55.2%)보다 높다. 미세조정 이득은 VideoMAE-B가 +20.6 pp, VideoMAEv2-B가 +11.6 pp로 더 큰 폭이다. 이는 저자의 주장과 일치하며, 표 3 수치로 직접 뒷받침된다.",
+              "source_ids": [
+                "p006_b003",
+                "p006_b004",
+                "p006_b006",
+                "p006_b011"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "gold_id": "PIXELS-E03",
+      "prediction_id": "E003",
+      "criterion_points": {
+        "PIXELS-FULL-03-R-C01": 1,
+        "PIXELS-FULL-03-R-C01-P02": 1,
+        "PIXELS-FULL-03-L-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "PIXELS-E04",
+      "prediction_id": "E004",
+      "criterion_points": {
+        "PIXELS-FULL-04-R-C01": 1,
+        "PIXELS-FULL-04-L-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "PIXELS-E05",
+      "prediction_id": "E005",
+      "criterion_points": {
+        "PIXELS-04-C01": 1,
+        "PIXELS-FULL-05-L-C01": 1,
+        "PIXELS-04-C02-READ": 1,
+        "PIXELS-04-C02-INTERP": 1
+      },
+      "role_points": 2,
+      "split_evidence": {
+        "PIXELS-04-C02-READ": {
+          "verdict": "pass",
+          "reason": "TCN 58.4%, MaxPool 57.0%를 각각 macro F1로 기록했다.",
+          "excerpt_ids": [
+            "A002",
+            "A035"
+          ],
+          "agent_source_ids": [
+            "p007_b025",
+            "p007_b026"
+          ],
+          "reference_source_ids": [],
+          "excerpts": {
+            "A002": {
+              "field": "key_results",
+              "text": "MaxPool이 균형 정확도 77.8±0.7%로 가장 높으며 파라미터도 180K로 가장 효율적이다. Attention(77.3±0.9%, 197K)과 TCN(75.5±0.3%, 205K)은 균형 정확도는 낮지만 매크로 F1은 각각 58.3±1.2%, 58.4±0.6%로 MaxPool(57.0±0.9%)을 소폭 상회한다. BiLSTM은 350K 파라미터로 가장 비효율적이며 성능도 75.3±2.6% 균형 정확도, 57.9±1.0% F1로 낮다. AvgPool은 66.6±0.9% 균형 정확도로 가장 낮다.",
+              "source_ids": [
+                "p007_b025",
+                "p007_b026",
+                "p008_b018",
+                "p008_b026"
+              ]
+            },
+            "A035": {
+              "field": "claim_links[0].result",
+              "text": "MaxPool: 77.8±0.7% Bal. Acc., 57.0±0.9% F1, 180K 파라미터; Attention: 77.3±0.9% Bal. Acc., 58.3±1.2% F1, 197K 파라미터; TCN: 75.5±0.3% Bal. Acc., 58.4±0.6% F1, 205K 파라미터",
+              "source_ids": [
+                "p007_b025",
+                "p007_b026",
+                "p008_b018",
+                "p008_b026"
+              ]
+            }
+          }
+        },
+        "PIXELS-04-C02-INTERP": {
+          "verdict": "pass",
+          "reason": "두 방법의 보고 평균을 비교했고 통계적으로 유의한 우위로 확대하는 문장이 없다.",
+          "excerpt_ids": [
+            "A002",
+            "A034"
+          ],
+          "agent_source_ids": [
+            "p007_b025",
+            "p007_b026"
+          ],
+          "reference_source_ids": [],
+          "excerpts": {
+            "A002": {
+              "field": "key_results",
+              "text": "MaxPool이 균형 정확도 77.8±0.7%로 가장 높으며 파라미터도 180K로 가장 효율적이다. Attention(77.3±0.9%, 197K)과 TCN(75.5±0.3%, 205K)은 균형 정확도는 낮지만 매크로 F1은 각각 58.3±1.2%, 58.4±0.6%로 MaxPool(57.0±0.9%)을 소폭 상회한다. BiLSTM은 350K 파라미터로 가장 비효율적이며 성능도 75.3±2.6% 균형 정확도, 57.9±1.0% F1로 낮다. AvgPool은 66.6±0.9% 균형 정확도로 가장 낮다.",
+              "source_ids": [
+                "p007_b025",
+                "p007_b026",
+                "p008_b018",
+                "p008_b026"
+              ]
+            },
+            "A034": {
+              "field": "claim_links[0].interpretation",
+              "text": "Table 6 결과는 MaxPool이 균형 정확도 77.8%로 가장 높고, Attention(58.3%)과 TCN(58.4%)이 매크로 F1에서 MaxPool(57.0%)을 소폭 상회함을 보여준다. 이는 단순 풀링이 학습 가능한 대안과 경쟁력 있음을 지지한다.",
+              "source_ids": [
+                "p007_b025",
+                "p007_b026",
+                "p008_b018",
+                "p008_b026"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "gold_id": "RARE-E01",
+      "prediction_id": "E001",
+      "criterion_points": {
+        "RARE-E01-R02-C01": 1,
+        "RARE-E01-R03-C01": 1,
+        "RARE-E01-L01-C01": 1,
+        "RARE-E01-R01-C01-READ": 1,
+        "RARE-E01-R01-C01-INTERP": 1
+      },
+      "role_points": 2,
+      "split_evidence": {
+        "RARE-E01-R01-C01-READ": {
+          "verdict": "pass",
+          "reason": "Table 1을 인용해 RBridge의 TempoRL과 RARe-se AUC를 맞췄다.",
+          "excerpt_ids": [
+            "A004",
+            "A015"
+          ],
+          "agent_source_ids": [
+            "p007_b000",
+            "p008_b015"
+          ],
+          "reference_source_ids": [],
+          "excerpts": {
+            "A004": {
+              "field": "metric_results[0].result",
+              "text": "Cliff: DDQN .522, TempoRL .699, UTE .696, RARe-sh .685, RARe-se .705. Bridge: DDQN .064, TempoRL .753, UTE .645, RARe-sh .766, RARe-se .760. ZigZag: DDQN .499, TempoRL .636, UTE .567, RARe-sh .630, RARe-se .685. RCliff: DDQN .452, TempoRL .730, UTE .739, RARe-sh .763, RARe-se .740. RBridge: DDQN .095, TempoRL .397, UTE .322, RARe-sh .474, RARe-se .495. RZigZag: DDQN .169, TempoRL .295, UTE .261, RARe-sh .318, RARe-se .369.",
+              "source_ids": [
+                "p007_b000",
+                "p007_b007",
+                "p007_b044",
+                "p008_b000",
+                "p008_b015"
+              ]
+            },
+            "A015": {
+              "field": "claim_links[2].claim",
+              "text": "RARe-se raises normalized AUC of TempoRL from .397 to .495 on RBridge, reduces Risk per step from 7.64 to 6.50, and more than doubles RODR from .149 to .357",
+              "source_ids": [
+                "p007_b000",
+                "p007_b007",
+                "p007_b044",
+                "p008_b000",
+                "p008_b015"
+              ]
+            }
+          }
+        },
+        "RARE-E01-R01-C01-INTERP": {
+          "verdict": "pass",
+          "reason": "RARe 변형이 여섯 환경 각각에서 최고 평균 AUC를 얻었다는 범위를 보존했다.",
+          "excerpt_ids": [
+            "A009",
+            "A010"
+          ],
+          "agent_source_ids": [
+            "p007_b000",
+            "p007_b044"
+          ],
+          "reference_source_ids": [],
+          "excerpts": {
+            "A009": {
+              "field": "claim_links[0].claim",
+              "text": "RARe variants achieve highest normalized AUC in all six grid environments",
+              "source_ids": [
+                "p007_b000",
+                "p007_b007",
+                "p007_b044",
+                "p008_b000",
+                "p008_b015"
+              ]
+            },
+            "A010": {
+              "field": "claim_links[0].interpretation",
+              "text": "Table 1 shows RARe-se or RARe-sh has the highest mean AUC in every column (Cliff, Bridge, ZigZag, RCliff, RBridge, RZigZag). Text in p007_b044 confirms this statement.",
+              "source_ids": [
+                "p007_b000",
+                "p007_b007",
+                "p007_b044",
+                "p008_b000",
+                "p008_b015"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "gold_id": "RARE-E02",
+      "prediction_id": "E002",
+      "criterion_points": {
+        "RARE-E02-L01-C01": 1,
+        "RARE-E02-R01-C01-READ": 1,
+        "RARE-E02-R01-C01-INTERP": 1,
+        "RARE-E02-R02-C01-READ": 1,
+        "RARE-E02-R02-C01-INTERP": 1
+      },
+      "role_points": 2,
+      "split_evidence": {
+        "RARE-E02-R01-C01-READ": {
+          "verdict": "pass",
+          "reason": "Table 4의 MountainCar에서 RARe-se .675, TempoRL .674를 맞췄다.",
+          "excerpt_ids": [
+            "A004",
+            "A025"
+          ],
+          "agent_source_ids": [
+            "p008_b007"
+          ],
+          "reference_source_ids": [],
+          "excerpts": {
+            "A004": {
+              "field": "metric_results[0].result",
+              "text": "DDPG .017[.017,.017]; RARe-se .675[.649,.703]; RARe-sh .664[.626,.694]; TempoRL .674[.638,.696]; UTE .632[.564,.669]; TAAC .523[.258,.673]. RARe-se highest; RARe-se and TempoRL effectively tied per text; DDPG near random baseline; RARe variants and TempoRL/UTE make progress under same budget.",
+              "source_ids": [
+                "p006_b040",
+                "p006_b041",
+                "p008_b007",
+                "p008_b017",
+                "p008_b018",
+                "p008_b019",
+                "p019_b007",
+                "p019_b008",
+                "p019_b009"
+              ]
+            },
+            "A025": {
+              "field": "findings[1].observation",
+              "text": "MountainCar: RARe-se .675[.649,.703] vs TempoRL .674[.638,.696] — effectively tied per text.",
+              "source_ids": [
+                "p006_b040",
+                "p006_b041",
+                "p008_b007",
+                "p008_b017",
+                "p008_b018",
+                "p008_b019",
+                "p019_b007",
+                "p019_b008",
+                "p019_b009"
+              ]
+            }
+          }
+        },
+        "RARE-E02-R01-C01-INTERP": {
+          "verdict": "pass",
+          "reason": "네 과제 최고 점추정과 MountainCar의 사실상 동률을 구분했다.",
+          "excerpt_ids": [
+            "A002",
+            "A024"
+          ],
+          "agent_source_ids": [
+            "p008_b007",
+            "p008_b017"
+          ],
+          "reference_source_ids": [],
+          "excerpts": {
+            "A002": {
+              "field": "key_results",
+              "text": "RARe-se achieves the highest normalized reward AUC in all four environments (MountainCar .675[.649,.703], PointMaze .687[.566,.750], Goal .685[.523,.793], Button .656[.540,.754]). RARe-sh is close behind on all four (.664[.626,.694], .642[.557,.697], .596[.481,.740], .597[.529,.681]). Both RARe variants significantly exceed DDPG and TAAC on Goal and Button; on PointMaze both RARe variants significantly exceed DDPG while TempoRL/UTE/TAAC CIs against DDPG include zero. On MountainCar, RARe-se and TempoRL are effectively tied. Across all four environments, both RARe variants separate from DDPG and TAAC more consistently than TempoRL and UTE, and neither RARe variant is significantly worse than any baseline. RARe-se scores above RARe-sh on all four tasks, though not significantly.",
+              "source_ids": [
+                "p006_b040",
+                "p006_b041",
+                "p008_b007",
+                "p008_b017",
+                "p008_b018",
+                "p008_b019",
+                "p019_b007",
+                "p019_b008",
+                "p019_b009"
+              ]
+            },
+            "A024": {
+              "field": "findings[1].interpretation",
+              "text": "RARe-se and TempoRL are effectively tied on MountainCar, so expected skip evaluation does not improve over every open-loop baseline in every environment; the advantage is clearer on PointMaze, Goal, and Button.",
+              "source_ids": [
+                "p006_b040",
+                "p006_b041",
+                "p008_b007",
+                "p008_b017",
+                "p008_b018",
+                "p008_b019",
+                "p019_b007",
+                "p019_b008",
+                "p019_b009"
+              ]
+            }
+          }
+        },
+        "RARE-E02-R02-C01-READ": {
+          "verdict": "pass",
+          "reason": "Table 4의 Goal AUC에서 RARe-se .685, DDPG .298, TAAC .401을 맞췄다.",
+          "excerpt_ids": [
+            "A008"
+          ],
+          "agent_source_ids": [
+            "p008_b007"
+          ],
+          "reference_source_ids": [],
+          "excerpts": {
+            "A008": {
+              "field": "metric_results[2].result",
+              "text": "Goal: DDPG .298[.190,.456]; TAAC .401[.249,.545]; TempoRL .588[.427,.742]; UTE .567[.431,.733]; RARe-sh .596[.481,.740]; RARe-se .685[.523,.793]. Both RARe variants significantly exceed DDPG and TAAC; RARe-se highest.",
+              "source_ids": [
+                "p006_b040",
+                "p006_b041",
+                "p008_b007",
+                "p008_b017",
+                "p008_b018",
+                "p008_b019",
+                "p019_b007",
+                "p019_b008",
+                "p019_b009"
+              ]
+            }
+          }
+        },
+        "RARE-E02-R02-C01-INTERP": {
+          "verdict": "pass",
+          "reason": "두 RARe 변형이 Goal과 Button에서 DDPG 및 TAAC를 유의하게 앞섰다고 설명했다.",
+          "excerpt_ids": [
+            "A002",
+            "A008",
+            "A010"
+          ],
+          "agent_source_ids": [
+            "p008_b019"
+          ],
+          "reference_source_ids": [],
+          "excerpts": {
+            "A002": {
+              "field": "key_results",
+              "text": "RARe-se achieves the highest normalized reward AUC in all four environments (MountainCar .675[.649,.703], PointMaze .687[.566,.750], Goal .685[.523,.793], Button .656[.540,.754]). RARe-sh is close behind on all four (.664[.626,.694], .642[.557,.697], .596[.481,.740], .597[.529,.681]). Both RARe variants significantly exceed DDPG and TAAC on Goal and Button; on PointMaze both RARe variants significantly exceed DDPG while TempoRL/UTE/TAAC CIs against DDPG include zero. On MountainCar, RARe-se and TempoRL are effectively tied. Across all four environments, both RARe variants separate from DDPG and TAAC more consistently than TempoRL and UTE, and neither RARe variant is significantly worse than any baseline. RARe-se scores above RARe-sh on all four tasks, though not significantly.",
+              "source_ids": [
+                "p006_b040",
+                "p006_b041",
+                "p008_b007",
+                "p008_b017",
+                "p008_b018",
+                "p008_b019",
+                "p019_b007",
+                "p019_b008",
+                "p019_b009"
+              ]
+            },
+            "A008": {
+              "field": "metric_results[2].result",
+              "text": "Goal: DDPG .298[.190,.456]; TAAC .401[.249,.545]; TempoRL .588[.427,.742]; UTE .567[.431,.733]; RARe-sh .596[.481,.740]; RARe-se .685[.523,.793]. Both RARe variants significantly exceed DDPG and TAAC; RARe-se highest.",
+              "source_ids": [
+                "p006_b040",
+                "p006_b041",
+                "p008_b007",
+                "p008_b017",
+                "p008_b018",
+                "p008_b019",
+                "p019_b007",
+                "p019_b008",
+                "p019_b009"
+              ]
+            },
+            "A010": {
+              "field": "metric_results[3].result",
+              "text": "Button: DDPG .386[.312,.492]; TAAC .327[.260,.400]; TempoRL .545[.471,.611]; UTE .636[.576,.705]; RARe-sh .597[.529,.681]; RARe-se .656[.540,.754]. Both RARe variants significantly exceed DDPG and TAAC; TempoRL and UTE significantly exceed TAAC only on Button; RARe-se highest.",
+              "source_ids": [
+                "p006_b040",
+                "p006_b041",
+                "p008_b007",
+                "p008_b017",
+                "p008_b018",
+                "p008_b019",
+                "p019_b007",
+                "p019_b008",
+                "p019_b009"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "gold_id": "RARE-E03",
+      "prediction_id": "E003",
+      "criterion_points": {
+        "RARE-E03-L01-C01": 1,
+        "RARE-E03-R01-C01-READ": 1,
+        "RARE-E03-R01-C01-INTERP": 1,
+        "RARE-E03-R02-C01-READ": 1,
+        "RARE-E03-R02-C01-INTERP": 1
+      },
+      "role_points": 2,
+      "split_evidence": {
+        "RARE-E03-R01-C01-READ": {
+          "verdict": "pass",
+          "reason": "RBridge의 shared .397→.474와 separate .405→.495를 올바른 비교 조건에 인용했다.",
+          "excerpt_ids": [
+            "A008",
+            "A010",
+            "A016",
+            "A018"
+          ],
+          "agent_source_ids": [
+            "p009_b003",
+            "p009_b004",
+            "p009_b005",
+            "p009_b006"
+          ],
+          "reference_source_ids": [],
+          "excerpts": {
+            "A008": {
+              "field": "metric_results[2].result",
+              "text": "Shared G/G (TempoRL): Cliff .699[.66,.73], Bridge .753[.70,.79], ZigZag .636[.59,.68], RCliff .730[.67,.78], RBridge .397[.36,.43], RZigZag .295[.26,.33]",
+              "source_ids": [
+                "p009_b000",
+                "p009_b001",
+                "p009_b002",
+                "p009_b003",
+                "p009_b004",
+                "p009_b005",
+                "p009_b006",
+                "p009_b007",
+                "p009_b008",
+                "p009_b009",
+                "p009_b010",
+                "p009_b011",
+                "p022_b000",
+                "p022_b001",
+                "p022_b002",
+                "p022_b003"
+              ]
+            },
+            "A010": {
+              "field": "metric_results[3].result",
+              "text": "Shared G/E (RARe-sh): Cliff .685[.64,.72], Bridge .766[.72,.80], ZigZag .630[.56,.71], RCliff .763[.72,.79], RBridge .474[.43,.51], RZigZag .318[.28,.35]",
+              "source_ids": [
+                "p009_b000",
+                "p009_b001",
+                "p009_b002",
+                "p009_b003",
+                "p009_b004",
+                "p009_b005",
+                "p009_b006",
+                "p009_b007",
+                "p009_b008",
+                "p009_b009",
+                "p009_b010",
+                "p009_b011",
+                "p022_b000",
+                "p022_b001",
+                "p022_b002",
+                "p022_b003"
+              ]
+            },
+            "A016": {
+              "field": "metric_results[6].result",
+              "text": "Separate G/G: Cliff .688[.65,.73], Bridge .711[.66,.76], ZigZag .684[.61,.75], RCliff .729[.69,.76], RBridge .405[.35,.45], RZigZag .334[.29,.37]",
+              "source_ids": [
+                "p009_b000",
+                "p009_b001",
+                "p009_b002",
+                "p009_b003",
+                "p009_b004",
+                "p009_b005",
+                "p009_b006",
+                "p009_b007",
+                "p009_b008",
+                "p009_b009",
+                "p009_b010",
+                "p009_b011",
+                "p022_b000",
+                "p022_b001",
+                "p022_b002",
+                "p022_b003"
+              ]
+            },
+            "A018": {
+              "field": "metric_results[7].result",
+              "text": "Separate G/E (RARe-se): Cliff .705[.68,.73], Bridge .760[.70,.80], ZigZag .685[.62,.74], RCliff .740[.70,.77], RBridge .495[.46,.52], RZigZag .369[.32,.41]",
+              "source_ids": [
+                "p009_b000",
+                "p009_b001",
+                "p009_b002",
+                "p009_b003",
+                "p009_b004",
+                "p009_b005",
+                "p009_b006",
+                "p009_b007",
+                "p009_b008",
+                "p009_b009",
+                "p009_b010",
+                "p009_b011",
+                "p022_b000",
+                "p022_b001",
+                "p022_b002",
+                "p022_b003"
+              ]
+            }
+          }
+        },
+        "RARE-E03-R01-C01-INTERP": {
+          "verdict": "pass",
+          "reason": "Greedy skip을 유지한 별도 critic이 어느 환경에서도 TempoRL 대비 유의하지 않았다고 구분했다.",
+          "excerpt_ids": [
+            "A020",
+            "A021"
+          ],
+          "agent_source_ids": [
+            "p009_b009"
+          ],
+          "reference_source_ids": [],
+          "excerpts": {
+            "A020": {
+              "field": "claim_links[0].interpretation",
+              "text": "탐욕적 액션 비평가에서 별도 평가 비평가와 탐욕적 스킵 백업을 교차했을 때, 별도 비평가는 TempoRL과 유의미한 차이를 보이지 않으며 추가 비평가만으로는 RARe의 이득을 설명하지 못함.",
+              "source_ids": [
+                "p009_b000",
+                "p009_b001",
+                "p009_b002",
+                "p009_b003",
+                "p009_b004",
+                "p009_b005",
+                "p009_b006",
+                "p009_b007",
+                "p009_b008",
+                "p009_b009",
+                "p009_b010",
+                "p009_b011",
+                "p022_b000",
+                "p022_b001",
+                "p022_b002",
+                "p022_b003"
+              ]
+            },
+            "A021": {
+              "field": "claim_links[0].result",
+              "text": "별도 비평가 + 탐욕적 스킵(G/G)은 TempoRL과 유의미한 차이 없음(모든 환경). RARe-se(G/E)는 RARe-sh(G/E)와 유사한 보상을 달성하며 일관된 승자 없음.",
+              "source_ids": [
+                "p009_b000",
+                "p009_b001",
+                "p009_b002",
+                "p009_b003",
+                "p009_b004",
+                "p009_b005",
+                "p009_b006",
+                "p009_b007",
+                "p009_b008",
+                "p009_b009",
+                "p009_b010",
+                "p009_b011",
+                "p022_b000",
+                "p022_b001",
+                "p022_b002",
+                "p022_b003"
+              ]
+            }
+          }
+        },
+        "RARE-E03-R02-C01-READ": {
+          "verdict": "pass",
+          "reason": "Expected SARSA로 바꾼 action backup에서 AUC 감소 .18–.33을 명시했다.",
+          "excerpt_ids": [
+            "A023",
+            "A024"
+          ],
+          "agent_source_ids": [
+            "p009_b010"
+          ],
+          "reference_source_ids": [],
+          "excerpts": {
+            "A023": {
+              "field": "claim_links[1].interpretation",
+              "text": "Expected SARSA는 매 스텝 액션 비평가에서 기대를 적용하는 반면, RARe는 액션 비평가를 탐욕적으로 유지하고 스킵 시간 부트스트랩에만 기대를 적용함. 기대가 적용되는 위치에 따라 이득이 달라짐.",
+              "source_ids": [
+                "p009_b000",
+                "p009_b001",
+                "p009_b002",
+                "p009_b003",
+                "p009_b004",
+                "p009_b005",
+                "p009_b006",
+                "p009_b007",
+                "p009_b008",
+                "p009_b009",
+                "p009_b010",
+                "p009_b011",
+                "p022_b000",
+                "p022_b001",
+                "p022_b002",
+                "p022_b003"
+              ]
+            },
+            "A024": {
+              "field": "claim_links[1].result",
+              "text": "예상 액션 백업은 모든 환경에서 RARe 대비 정규화 AUC를 .18~.33 유의미하게 낮춤. 스킵 백업을 탐욕에서 예상으로 변경하는 효과는 공유 비평가에서는 유의미하지 않으며, 별도 비평가에서는 CliffWalking과 RBridge에서만 유의미함.",
+              "source_ids": [
+                "p009_b000",
+                "p009_b001",
+                "p009_b002",
+                "p009_b003",
+                "p009_b004",
+                "p009_b005",
+                "p009_b006",
+                "p009_b007",
+                "p009_b008",
+                "p009_b009",
+                "p009_b010",
+                "p009_b011",
+                "p022_b000",
+                "p022_b001",
+                "p022_b002",
+                "p022_b003"
+              ]
+            }
+          }
+        },
+        "RARE-E03-R02-C01-INTERP": {
+          "verdict": "pass",
+          "reason": "Expected SARSA action backup의 감소가 모든 환경에서 유의했다고 설명했다.",
+          "excerpt_ids": [
+            "A023",
+            "A024"
+          ],
+          "agent_source_ids": [
+            "p009_b010"
+          ],
+          "reference_source_ids": [],
+          "excerpts": {
+            "A023": {
+              "field": "claim_links[1].interpretation",
+              "text": "Expected SARSA는 매 스텝 액션 비평가에서 기대를 적용하는 반면, RARe는 액션 비평가를 탐욕적으로 유지하고 스킵 시간 부트스트랩에만 기대를 적용함. 기대가 적용되는 위치에 따라 이득이 달라짐.",
+              "source_ids": [
+                "p009_b000",
+                "p009_b001",
+                "p009_b002",
+                "p009_b003",
+                "p009_b004",
+                "p009_b005",
+                "p009_b006",
+                "p009_b007",
+                "p009_b008",
+                "p009_b009",
+                "p009_b010",
+                "p009_b011",
+                "p022_b000",
+                "p022_b001",
+                "p022_b002",
+                "p022_b003"
+              ]
+            },
+            "A024": {
+              "field": "claim_links[1].result",
+              "text": "예상 액션 백업은 모든 환경에서 RARe 대비 정규화 AUC를 .18~.33 유의미하게 낮춤. 스킵 백업을 탐욕에서 예상으로 변경하는 효과는 공유 비평가에서는 유의미하지 않으며, 별도 비평가에서는 CliffWalking과 RBridge에서만 유의미함.",
+              "source_ids": [
+                "p009_b000",
+                "p009_b001",
+                "p009_b002",
+                "p009_b003",
+                "p009_b004",
+                "p009_b005",
+                "p009_b006",
+                "p009_b007",
+                "p009_b008",
+                "p009_b009",
+                "p009_b010",
+                "p009_b011",
+                "p022_b000",
+                "p022_b001",
+                "p022_b002",
+                "p022_b003"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "gold_id": "RARE-E04",
+      "prediction_id": "E006",
+      "criterion_points": {
+        "RARE-E04-R01-C01": 1,
+        "RARE-E04-R02-C01": 1,
+        "RARE-E04-L01-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    },
+    {
+      "gold_id": "RARE-E05",
+      "prediction_id": "E005",
+      "criterion_points": {
+        "RARE-E05-L01-C01": 1,
+        "RARE-E05-R01-C01-READ": 1,
+        "RARE-E05-R01-C01-INTERP": 1
+      },
+      "role_points": 2,
+      "split_evidence": {
+        "RARE-E05-R01-C01-READ": {
+          "verdict": "pass",
+          "reason": "Pendulum과 HalfCheetah에서 각 방법의 AUC 점추정치를 올바르게 연결했다.",
+          "excerpt_ids": [
+            "A004",
+            "A006"
+          ],
+          "agent_source_ids": [
+            "p027_b021",
+            "p027_b022"
+          ],
+          "reference_source_ids": [],
+          "excerpts": {
+            "A004": {
+              "field": "metric_results[0].result",
+              "text": "TAAC .848 with 95% bootstrap CI [.83, .86] (IQM over 20 seeds); RARe-se .877 with 95% bootstrap CI [.86, .89] (IQM over 20 seeds). RARe-se higher; CIs non-overlapping.",
+              "source_ids": [
+                "p027_b019",
+                "p027_b020",
+                "p027_b021",
+                "p027_b022"
+              ]
+            },
+            "A006": {
+              "field": "metric_results[1].result",
+              "text": "TAAC .605 with seed range [.53, .68] (mean over 3 seeds); RARe-se .250 with seed range [.21, .27] (mean over 3 seeds). TAAC much higher; ranges clearly separated.",
+              "source_ids": [
+                "p027_b019",
+                "p027_b020",
+                "p027_b021",
+                "p027_b022"
+              ]
+            }
+          }
+        },
+        "RARE-E05-R01-C01-INTERP": {
+          "verdict": "pass",
+          "reason": "두 과제에서 방법 순위가 뒤집히는 방향을 명시했다.",
+          "excerpt_ids": [
+            "A007",
+            "A009"
+          ],
+          "agent_source_ids": [
+            "p027_b021",
+            "p027_b022"
+          ],
+          "reference_source_ids": [],
+          "excerpts": {
+            "A007": {
+              "field": "claim_links[0].claim",
+              "text": "Table 16 compares closed-loop TAAC with RARe-se: RARe-se scores higher on Pendulum, whereas TAAC scores higher on HalfCheetah; the two tasks differ in both action dimension and budget, so this comparison does not isolate the effect of the loop type.",
+              "source_ids": [
+                "p026_b045",
+                "p027_b019",
+                "p027_b020",
+                "p027_b021",
+                "p027_b022"
+              ]
+            },
+            "A009": {
+              "field": "claim_links[0].result",
+              "text": "Pendulum: TAAC .848[.83, .86] vs RARe-se .877[.86, .89] (RARe-se higher); HalfCheetah: TAAC .605[.53, .68] vs RARe-se .250[.21, .27] (TAAC higher). CIs do not overlap on Pendulum; on HalfCheetah the ranges are clearly separated.",
+              "source_ids": [
+                "p026_b045",
+                "p027_b019",
+                "p027_b020",
+                "p027_b021",
+                "p027_b022"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "gold_id": "RARE-E06",
+      "prediction_id": "E004",
+      "criterion_points": {
+        "RARE-E06-R01-C01": 1,
+        "RARE-E06-L01-C01": 1
+      },
+      "role_points": 2,
+      "split_evidence": {}
+    }
+  ]
+}

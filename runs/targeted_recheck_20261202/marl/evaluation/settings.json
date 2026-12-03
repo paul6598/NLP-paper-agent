@@ -1,0 +1,1195 @@
+{
+  "scope": "reported-settings-v1",
+  "annotation_status": "assistant_draft",
+  "end_to_end": {
+    "tp": 4,
+    "fp": 98,
+    "fn": 138,
+    "precision": 0.0392156862745098,
+    "recall": 0.028169014084507043,
+    "f1": 0.03278688524590164
+  },
+  "matched_experiments": {
+    "tp": 4,
+    "fp": 68,
+    "fn": 138,
+    "precision": 0.05555555555555555,
+    "recall": 0.028169014084507043,
+    "f1": 0.037383177570093455
+  },
+  "rows": [
+    {
+      "gold_id": "MARL-E01",
+      "prediction_id": "E001",
+      "status": "no_new_evidence",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "워커 수",
+          "unit": "개",
+          "value": "32"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "워커당 에포크 스텝",
+          "unit": "스텝",
+          "value": "3000"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "총 에포크",
+          "unit": "에포크",
+          "value": "300"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "총 학습 스텝(약)",
+          "unit": "스텝",
+          "value": "2800만"
+        },
+        {
+          "applies_to": "V-GEPF",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "기술 선택 주기",
+          "unit": "에포크",
+          "value": "50"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "VLM 모델",
+          "unit": "",
+          "value": "CLIP-RN50"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "vLLM 모델",
+          "unit": "",
+          "value": "MiniCPM-Llama3-V2.5"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b008"
+          ],
+          "name": "보상 유형",
+          "unit": "",
+          "value": "희소 골 보상(골당 +1)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b008"
+          ],
+          "name": "에피소드 최대 길이",
+          "unit": "스텝",
+          "value": "3000"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "하이퍼파라미터 참조",
+          "unit": "",
+          "value": "Appendix C.2와 동일"
+        },
+        {
+          "applies_to": "V-GEPF",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "기반 알고리즘",
+          "unit": "",
+          "value": "MAPPO"
+        },
+        {
+          "applies_to": "비교 대상",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "베이스라인 알고리즘",
+          "unit": "",
+          "value": "MAPPO, IPPO, HAPPO, MAPPO-xT"
+        },
+        {
+          "applies_to": "MAPPO-xT",
+          "evidence_ids": [
+            "p006_b042"
+          ],
+          "name": "잠재 함수",
+          "unit": "",
+          "value": "FIFA World Cup 2018 기반 xT(expected threat) 값"
+        },
+        {
+          "applies_to": "GRF 11_vs_11 easy",
+          "evidence_ids": [
+            "p006_b067",
+            "image:page_006"
+          ],
+          "name": "태스크 난이도",
+          "unit": "",
+          "value": "easy (0.05)"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "MARL-S001",
+        "MARL-S002",
+        "MARL-S003",
+        "MARL-S004",
+        "MARL-S005",
+        "MARL-S006",
+        "MARL-S007",
+        "MARL-S008",
+        "MARL-S009",
+        "MARL-S010",
+        "MARL-S011",
+        "MARL-S012",
+        "MARL-S013",
+        "MARL-S014",
+        "MARL-S015",
+        "MARL-S016",
+        "MARL-S017",
+        "MARL-S018",
+        "MARL-S019",
+        "MARL-S020",
+        "MARL-S021",
+        "MARL-S022",
+        "MARL-S023",
+        "MARL-S024",
+        "MARL-S025",
+        "MARL-S026",
+        "MARL-S027",
+        "MARL-S028",
+        "MARL-S029",
+        "MARL-S030"
+      ]
+    },
+    {
+      "gold_id": "MARL-E02",
+      "prediction_id": "E004",
+      "status": "recheck_budget_exhausted",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b094",
+            "p007_b146"
+          ],
+          "name": "학습 환경 / 시나리오",
+          "unit": "",
+          "value": "GRF 11대11"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "잠재 함수 풀 유형",
+          "unit": "",
+          "value": "Macro level, Micro level state-based, Micro level agent-based, Micro level goal-based"
+        },
+        {
+          "applies_to": "공격",
+          "evidence_ids": [
+            "p014_b004",
+            "p007_b146"
+          ],
+          "name": "고정 잠재 함수 지시어",
+          "unit": "",
+          "value": "공격(offence) favoring instruction"
+        },
+        {
+          "applies_to": "수비",
+          "evidence_ids": [
+            "p014_b004",
+            "p007_b146"
+          ],
+          "name": "고정 잠재 함수 지시어",
+          "unit": "",
+          "value": "수비(defend) favoring instruction"
+        },
+        {
+          "applies_to": "드리블",
+          "evidence_ids": [
+            "p014_b004",
+            "p007_b146"
+          ],
+          "name": "고정 잠재 함수 지시어",
+          "unit": "",
+          "value": "드리블(dribble) favoring instruction"
+        },
+        {
+          "applies_to": "형성",
+          "evidence_ids": [
+            "p014_b004",
+            "p007_b146"
+          ],
+          "name": "고정 잠재 함수 지시어",
+          "unit": "",
+          "value": "형성(formation) favoring instruction"
+        },
+        {
+          "applies_to": "V-GEPF(적응적)",
+          "evidence_ids": [
+            "p006_b089",
+            "p006_b091",
+            "p007_b148"
+          ],
+          "name": "기술 선택 모듈",
+          "unit": "",
+          "value": "vLLM에 의한 적응적 VLM 기반 잠재 함수 선택"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b042"
+          ],
+          "name": "기대 위협(xT) 잠재 함수 사용 여부",
+          "unit": "",
+          "value": "비교 대상 MAPPO-xT에 사용, V-GEPF 실험에는 미사용"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p014_b005"
+          ],
+          "name": "VLM 인스턴스 수",
+          "unit": "",
+          "value": "모든 잠재 함수에 동일 VLM 사용, 프롬프트만 전환"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b094",
+            "p007_b146"
+          ],
+          "name": "평가 시각화 도구",
+          "unit": "",
+          "value": "레이더 차트(Figure 7)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b094",
+            "p007_b148"
+          ],
+          "name": "비교 목적",
+          "unit": "",
+          "value": "적응적 기술 선택 모듈 필요성 검증"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "상세 지시어 출처",
+          "unit": "",
+          "value": "Appendix B.2"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "MARL-S001",
+        "MARL-S002",
+        "MARL-S003",
+        "MARL-S004",
+        "MARL-S005",
+        "MARL-S006",
+        "MARL-S007",
+        "MARL-S008",
+        "MARL-S009",
+        "MARL-S010",
+        "MARL-S011",
+        "MARL-S012",
+        "MARL-S013",
+        "MARL-S014",
+        "MARL-S015",
+        "MARL-S016",
+        "MARL-S017",
+        "MARL-S018",
+        "MARL-S019",
+        "MARL-S020",
+        "MARL-S021",
+        "MARL-S022",
+        "MARL-S023",
+        "MARL-S024",
+        "MARL-S025",
+        "MARL-S026",
+        "MARL-S027",
+        "MARL-S028",
+        "MARL-S029"
+      ]
+    },
+    {
+      "gold_id": "MARL-E03",
+      "prediction_id": "E005",
+      "status": "finished",
+      "matched": [
+        {
+          "setting_id": "MARL-S011",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b005"
+            ],
+            "name": "Batch size",
+            "unit": "",
+            "value": "32"
+          }
+        },
+        {
+          "setting_id": "MARL-S014",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b005"
+            ],
+            "name": "GAE lambda",
+            "unit": "",
+            "value": "0.95"
+          }
+        },
+        {
+          "setting_id": "MARL-S015",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p017_b005"
+            ],
+            "name": "PPO clip",
+            "unit": "",
+            "value": "0.2"
+          }
+        }
+      ],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b000",
+            "p017_b001",
+            "p017_b002",
+            "p017_b003",
+            "p017_b004",
+            "p017_b005"
+          ],
+          "name": "네트워크 아키텍처",
+          "unit": "",
+          "value": "MLP"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b001",
+            "p017_b002"
+          ],
+          "name": "Actor Network 은닉층 차원",
+          "unit": "",
+          "value": "[256, 128, 64]"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b001",
+            "p017_b002"
+          ],
+          "name": "Actor 활성화 함수",
+          "unit": "",
+          "value": "ReLU"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b001",
+            "p017_b002"
+          ],
+          "name": "Actor 옵티마이저",
+          "unit": "",
+          "value": "Adam"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b001",
+            "p017_b002"
+          ],
+          "name": "Actor 학습률",
+          "unit": "",
+          "value": "5e-4"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b003"
+          ],
+          "name": "Critic Network 은닉층 차원",
+          "unit": "",
+          "value": "[256, 128, 64]"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b003"
+          ],
+          "name": "Critic 활성화 함수",
+          "unit": "",
+          "value": "ReLU"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b003"
+          ],
+          "name": "Critic 옵티마이저",
+          "unit": "",
+          "value": "Adam"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b003"
+          ],
+          "name": "Critic 학습률",
+          "unit": "",
+          "value": "5e-4"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b004"
+          ],
+          "name": "Rollout length",
+          "unit": "",
+          "value": "3001"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b005"
+          ],
+          "name": "Number of workers",
+          "unit": "",
+          "value": "32"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b005"
+          ],
+          "name": "할인 인자",
+          "unit": "",
+          "value": "0.995"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b005"
+          ],
+          "name": "PPO epoch",
+          "unit": "",
+          "value": "10"
+        },
+        {
+          "applies_to": "ρ=1",
+          "evidence_ids": [
+            "p017_b024",
+            "image:page_018"
+          ],
+          "name": "보상 계수 ρ",
+          "unit": "",
+          "value": "1"
+        },
+        {
+          "applies_to": "ρ=0.5",
+          "evidence_ids": [
+            "p017_b024",
+            "image:page_018"
+          ],
+          "name": "보상 계수 ρ",
+          "unit": "",
+          "value": "0.5"
+        },
+        {
+          "applies_to": "ρ=0.1",
+          "evidence_ids": [
+            "p017_b024",
+            "image:page_018"
+          ],
+          "name": "보상 계수 ρ",
+          "unit": "",
+          "value": "0.1"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b024"
+          ],
+          "name": "평가 시나리오",
+          "unit": "",
+          "value": "GRF 11vs11 hard"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b024"
+          ],
+          "name": "평가 지표",
+          "unit": "%",
+          "value": "평균 승률"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "image:page_018"
+          ],
+          "name": "학습 단계(x축) 범위",
+          "unit": "Million Steps",
+          "value": "0 ~ 20"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b024"
+          ],
+          "name": "골 보상 값",
+          "unit": "",
+          "value": "1"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b024"
+          ],
+          "name": "잠재 함수 보상 특성",
+          "unit": "",
+          "value": "dense"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b024"
+          ],
+          "name": "ρ 탐색 후보 값",
+          "unit": "",
+          "value": "[1, 0.5, 0.1]"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "MARL-S001",
+        "MARL-S002",
+        "MARL-S003",
+        "MARL-S004",
+        "MARL-S005",
+        "MARL-S006",
+        "MARL-S007",
+        "MARL-S008",
+        "MARL-S009",
+        "MARL-S010",
+        "MARL-S012",
+        "MARL-S013",
+        "MARL-S016",
+        "MARL-S017",
+        "MARL-S018",
+        "MARL-S019",
+        "MARL-S020",
+        "MARL-S021",
+        "MARL-S022",
+        "MARL-S023",
+        "MARL-S024",
+        "MARL-S025",
+        "MARL-S026",
+        "MARL-S027",
+        "MARL-S028",
+        "MARL-S031",
+        "MARL-S032",
+        "MARL-S033"
+      ]
+    },
+    {
+      "gold_id": "MARL-E04",
+      "prediction_id": "E006",
+      "status": "finished",
+      "matched": [
+        {
+          "setting_id": "MARL-S034",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p018_b012"
+            ],
+            "name": "rollout workers",
+            "unit": "",
+            "value": "80"
+          }
+        }
+      ],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p018_b011"
+          ],
+          "name": "시나리오",
+          "unit": "",
+          "value": "academy counterattack (easy, hard)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p018_b011"
+          ],
+          "name": "RL 제어 선수 수",
+          "unit": "명",
+          "value": "4 (총 11명 중)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p018_b011"
+          ],
+          "name": "빌트인 스크립트 제어 선수 수",
+          "unit": "명",
+          "value": "7"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p018_b012"
+          ],
+          "name": "rollout length",
+          "unit": "",
+          "value": "400"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p018_b012"
+          ],
+          "name": "train epochs",
+          "unit": "",
+          "value": "200"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p018_b012"
+          ],
+          "name": "총 탐색 스텝",
+          "unit": "million steps",
+          "value": "6.4"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p018_b012"
+          ],
+          "name": "보상 계수 ρ",
+          "unit": "",
+          "value": "1"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p018_b012"
+          ],
+          "name": "랜덤 시드",
+          "unit": "",
+          "value": "모든 곡선에 동일 시드 사용(값 미제공)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p018_b013",
+            "p018_b035",
+            "p018_b036"
+          ],
+          "name": "비교 알고리즘",
+          "unit": "",
+          "value": "V-GEPF vs MAPPO"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p018_b029",
+            "p018_b030",
+            "p018_b033",
+            "p018_b034"
+          ],
+          "name": "평가 지표",
+          "unit": "%",
+          "value": "Average Win Rate"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p018_b033",
+            "p018_b034"
+          ],
+          "name": "x축 범위",
+          "unit": "Steps (Million)",
+          "value": "0 ~ 6"
+        },
+        {
+          "applies_to": "academy counterattack easy",
+          "evidence_ids": [
+            "p018_b035"
+          ],
+          "name": "서브시나리오",
+          "unit": "",
+          "value": "easy"
+        },
+        {
+          "applies_to": "academy counterattack hard",
+          "evidence_ids": [
+            "p018_b036"
+          ],
+          "name": "서브시나리오",
+          "unit": "",
+          "value": "hard"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "MARL-S001",
+        "MARL-S002",
+        "MARL-S003",
+        "MARL-S004",
+        "MARL-S005",
+        "MARL-S006",
+        "MARL-S007",
+        "MARL-S008",
+        "MARL-S009",
+        "MARL-S010",
+        "MARL-S011",
+        "MARL-S012",
+        "MARL-S013",
+        "MARL-S014",
+        "MARL-S015",
+        "MARL-S035",
+        "MARL-S036",
+        "MARL-S037",
+        "MARL-S038",
+        "MARL-S039"
+      ]
+    },
+    {
+      "gold_id": "MARL-E05",
+      "prediction_id": "E007",
+      "status": "recheck_failed",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "V-GEPF 단일 런",
+          "evidence_ids": [
+            "p006_b088"
+          ],
+          "name": "선택된 런 수",
+          "unit": "회",
+          "value": "1"
+        },
+        {
+          "applies_to": "V-GEPF 단일 런",
+          "evidence_ids": [
+            "p006_b088"
+          ],
+          "name": "기록 단위",
+          "unit": "에포크",
+          "value": "에포크당 평균 잠재 함수 값"
+        },
+        {
+          "applies_to": "V-GEPF 단일 런",
+          "evidence_ids": [
+            "p006_b088"
+          ],
+          "name": "정규화 기준",
+          "unit": "",
+          "value": "각 스킬 선택 후 첫 에포크의 평균과 표준편차로 정규화, 시작점은 항상 0"
+        },
+        {
+          "applies_to": "V-GEPF 단일 런",
+          "evidence_ids": [
+            "p006_b088",
+            "p006_b091"
+          ],
+          "name": "스킬 선택 주체",
+          "unit": "",
+          "value": "vLLM이 재생된 비디오에 따라 순차 선택"
+        },
+        {
+          "applies_to": "V-GEPF 단일 런",
+          "evidence_ids": [
+            "p006_b090",
+            "p006_b091"
+          ],
+          "name": "선택된 잠재 함수(스킬) 순서",
+          "unit": "",
+          "value": "Attack, Defend, Dribble, Attack, Formation, Dribble"
+        },
+        {
+          "applies_to": "V-GEPF 단일 런",
+          "evidence_ids": [
+            "p006_b088"
+          ],
+          "name": "평가 환경",
+          "unit": "",
+          "value": "GRF 11 vs 11"
+        },
+        {
+          "applies_to": "V-GEPF 단일 런",
+          "evidence_ids": [
+            "p006_b091"
+          ],
+          "name": "훈련 단계 범위",
+          "unit": "Million Steps",
+          "value": "0~24(그림 x축)"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "MARL-S001",
+        "MARL-S002",
+        "MARL-S003",
+        "MARL-S004",
+        "MARL-S005",
+        "MARL-S006",
+        "MARL-S007",
+        "MARL-S008",
+        "MARL-S009",
+        "MARL-S010",
+        "MARL-S011",
+        "MARL-S012",
+        "MARL-S013",
+        "MARL-S014",
+        "MARL-S015",
+        "MARL-S016",
+        "MARL-S017",
+        "MARL-S018",
+        "MARL-S019",
+        "MARL-S020",
+        "MARL-S021",
+        "MARL-S022",
+        "MARL-S023",
+        "MARL-S024",
+        "MARL-S025",
+        "MARL-S026",
+        "MARL-S027",
+        "MARL-S028",
+        "MARL-S029",
+        "MARL-S040",
+        "MARL-S041"
+      ]
+    },
+    {
+      "gold_id": null,
+      "prediction_id": "E002",
+      "status": "no_new_evidence",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "워커 수",
+          "unit": "개",
+          "value": "32"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "워커당 에포크 스텝",
+          "unit": "스텝",
+          "value": "3000"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "총 에포크",
+          "unit": "에포크",
+          "value": "300"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "총 학습 스텝(약)",
+          "unit": "스텝",
+          "value": "2800만"
+        },
+        {
+          "applies_to": "V-GEPF",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "기술 선택 주기",
+          "unit": "에포크",
+          "value": "50"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "VLM 모델",
+          "unit": "",
+          "value": "CLIP-RN50"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "vLLM 모델",
+          "unit": "",
+          "value": "MiniCPM-Llama3-V2.5"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b008"
+          ],
+          "name": "보상 조건",
+          "unit": "",
+          "value": "골 득점 시에만 보상(희소 보상)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b008"
+          ],
+          "name": "에피소드 최대 길이",
+          "unit": "스텝",
+          "value": "3000"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b067"
+          ],
+          "name": "하이퍼파라미터 출처",
+          "unit": "",
+          "value": "Appendix C.2와 동일"
+        },
+        {
+          "applies_to": "V-GEPF",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "보상 계수 ρ",
+          "unit": "",
+          "value": "0.5"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b008"
+          ],
+          "name": "태스크",
+          "unit": "",
+          "value": "GRF academy 11_vs_11 hard (난이도 0.95)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b008"
+          ],
+          "name": "제어 주체",
+          "unit": "",
+          "value": "홈팀 11명 RL 정책, 상대팀 11명 내장 스크립트"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "비교 알고리즘",
+          "unit": "",
+          "value": "V-GEPF, MAPPO-xT, MAPPO, HAPPO, IPPO"
+        },
+        {
+          "applies_to": "MAPPO-xT",
+          "evidence_ids": [
+            "p005_b010",
+            "p006_b042"
+          ],
+          "name": "잠재 함수",
+          "unit": "",
+          "value": "FIFA World Cup 2018 기반 xT(예상 위협) 위치 매핑"
+        },
+        {
+          "applies_to": "V-GEPF",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "기반 알고리즘",
+          "unit": "",
+          "value": "MAPPO"
+        }
+      ],
+      "false_negative_setting_ids": []
+    },
+    {
+      "gold_id": null,
+      "prediction_id": "E003",
+      "status": "recheck_budget_exhausted",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b008",
+            "p005_b010"
+          ],
+          "name": "benchmark / task",
+          "unit": "",
+          "value": "Google Research Football (GRF) full-field 11 vs 11"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b008"
+          ],
+          "name": "episode max steps",
+          "unit": "steps",
+          "value": "3000"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b008"
+          ],
+          "name": "reward condition",
+          "unit": "",
+          "value": "goal only (sparse reward)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "workers",
+          "unit": "",
+          "value": "32"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "steps per worker per epoch",
+          "unit": "steps",
+          "value": "3000"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "training epochs",
+          "unit": "",
+          "value": "300"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "total training steps",
+          "unit": "steps",
+          "value": "approximately 28 million"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "skill selection interval",
+          "unit": "epochs",
+          "value": "50"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "VLM",
+          "unit": "",
+          "value": "CLIP-RN50"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b010"
+          ],
+          "name": "vLLM",
+          "unit": "",
+          "value": "MiniCPM-Llama3-V2.5"
+        },
+        {
+          "applies_to": "MAPPO",
+          "evidence_ids": [
+            "p005_b010",
+            "p006_b063"
+          ],
+          "name": "algorithm",
+          "unit": "",
+          "value": "MAPPO"
+        },
+        {
+          "applies_to": "V-GEPF",
+          "evidence_ids": [
+            "p005_b010",
+            "p006_b064"
+          ],
+          "name": "algorithm",
+          "unit": "",
+          "value": "MAPPO enhanced by V-GEPF"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b065"
+          ],
+          "name": "figure",
+          "unit": "",
+          "value": "Figure 4: Comparison of policy styles trained with MAPPO and MAPPO enhanced by V-GEPF"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b063",
+            "p006_b064"
+          ],
+          "name": "radar chart dimensions",
+          "unit": "",
+          "value": "Total Passes, Goal, Pass Success Rate, Total Shots, Total Possession, Shot Success Rate"
+        }
+      ],
+      "false_negative_setting_ids": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": "experiment-agent-v3",
+  "status": "finished",
+  "pdf_sha256": "913d4ccaceda14a2ca39f7e080e679d948225894f5721aed8d3115551d78d285",
+  "inventory_provisional": true,
+  "recheck_policy": "focused-evidence-v3",
+  "n": 10,
+  "analyzed_experiments": 10,
+  "r": 2,
+  "logical_calls_executed": 13,
+  "planned_base_calls": 11,
+  "provider_requests": 2,
+  "cache_hits": 11,
+  "note": "One inventory + one initial call per experiment + bounded extra calls. Truncated JSON may receive one larger token budget. Finished is workflow state, not scientific correctness."
+}

@@ -32,6 +32,45 @@ REJECT = {
     'claim_link': 'Reject a result without an explicit link to the relevant claim, results from a different design, and omitted qualifiers in the pass condition.',
 }
 
+ANALYSIS_PARTS = {
+    'reading': 'Reject a wrong or missing value, metric, unit, condition, denominator, or source for this reading. Judge only the required observations.',
+    'interpretation': 'Reject a missing or reversed required interpretation, or an unsupported expansion of scope. Exact values are evaluated separately.',
+}
+
+
+def split_analysis(card, definitions, revision, source_sha256):
+    parents = {c['id']: c for exp in card['experiments'] for c in exp['criteria']}
+    unknown = definitions.keys() - parents.keys()
+    if unknown:
+        raise ValueError(f"{card['paper_id']}: unknown criteria to split: {sorted(unknown)}")
+    replacements = {}
+    for cid, definition in definitions.items():
+        parent = parents[cid]
+        guard = parent.get('automatic_zero_if_judge_confirms')
+        target = definition.get('guard_component')
+        if (parent['kind'] != 'analysis' or not definition.get('reason')
+                or bool(guard) != bool(target) or (target and target not in ANALYSIS_PARTS)):
+            raise ValueError(f'Invalid split or guard mapping: {cid}')
+        parts = []
+        for component, suffix in (('reading', 'READ'), ('interpretation', 'INTERP')):
+            requirement = definition.get(component)
+            part_id = f'{cid}-{suffix}'
+            if not isinstance(requirement, str) or not requirement.strip() or part_id in parents:
+                raise ValueError(f'Invalid component: {part_id}')
+            part = {k: v for k, v in parent.items() if k != 'automatic_zero_if_judge_confirms'}
+            part.update(id=part_id, pass_if=requirement, zero_if=ANALYSIS_PARTS[component],
+                        analysis_component=component, split_from=cid)
+            if component == target:
+                part['automatic_zero_if_judge_confirms'] = guard
+            parts.append(part)
+        replacements[cid] = parts
+    experiments = [{**exp, 'criteria': [part for c in exp['criteria']
+                                        for part in replacements.get(c['id'], (c,))]}
+                   for exp in card['experiments']]
+    return {**card, 'rubric_revision': f"{card['rubric_revision']}+{revision}",
+            'analysis_splits_sha256': source_sha256,
+            'distinct_criteria': card['distinct_criteria'] + len(replacements), 'experiments': experiments}
+
 
 def build(folder):
     ref = folder / 'inventory_reference.json'
@@ -98,15 +137,27 @@ def build(folder):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', type=Path, default=Path('data'))
+    parser.add_argument('--split-analysis', action='store_true', help='Build the presentation scorecards with two-part result scoring')
+    parser.add_argument('--out-dir', type=Path, help='Output directory with one subdirectory per paper')
     args = parser.parse_args()
+    if args.split_analysis and args.out_dir is None:
+        parser.error('--split-analysis requires --out-dir to preserve earlier scorecards')
     cards = [(ref.parent, build(ref.parent))
              for ref in sorted(args.data.glob('*/inventory_reference.json'))]
     applied = {c['id'] for _, card in cards for e in card['experiments']
                for c in e['criteria'] if 'automatic_zero_if_judge_confirms' in c}
     if set(GUARDS) != applied:
         parser.error(f'Unmapped guards: {sorted(set(GUARDS) - applied)}')
+    if args.split_analysis:
+        source = args.data / 'analysis_score_splits.json'
+        splits = json.loads(source.read_text())
+        if splits['papers'].keys() - {folder.name for folder, _ in cards}:
+            parser.error('Split definitions refer to unknown papers')
+        cards = [(folder, split_analysis(card, splits['papers'][folder.name], splits['revision'], file_hash(source)))
+                 for folder, card in cards if folder.name in splits['papers']]
     for folder, card in cards:
-        dump(folder / 'scorecard.json', card)
+        destination = args.out_dir / folder.name if args.out_dir else folder
+        dump(destination / 'scorecard.json', card)
         print(folder.name, len(card['experiments']), card['distinct_criteria'],
               sum(len(exp['criteria']) for exp in card['experiments']))
 

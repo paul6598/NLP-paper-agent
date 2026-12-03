@@ -224,6 +224,11 @@ def totals(rows, cases):
     result = {kind: aggregate([row['criterion_points'].get(c['id'])
                               for row in rows for c in cases[row['gold_id']]['criteria']
                               if c['kind'] == kind], 1) for kind in KINDS}
+    for component in ('reading', 'interpretation'):
+        values = [row['criterion_points'].get(c['id']) for row in rows
+                  for c in cases[row['gold_id']]['criteria'] if c.get('analysis_component') == component]
+        if values:
+            result[f'analysis_{component}'] = aggregate(values, 1)
     result['role_0_to_2'] = aggregate([row['role_points'] for row in rows], 2)
     return result
 

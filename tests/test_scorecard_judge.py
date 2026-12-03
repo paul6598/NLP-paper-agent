@@ -40,6 +40,31 @@ class ScorecardJudgeTest(unittest.TestCase):
                                           'excerpt_ids': ['A002'], 'reference_source_ids': ['p011_b047']}
         self.assertEqual(grade(self.decision, self.payload), ({'role': 0, 'solver': 1}, 1, {}))
 
+    def test_split_result_preserves_reading_credit_after_interpretation_guard(self):
+        self.rubric.extend([
+            {'id': 'reading', 'kind': 'analysis', 'analysis_component': 'reading'},
+            {'id': 'interpretation', 'kind': 'analysis', 'analysis_component': 'interpretation',
+             'automatic_zero_if_judge_confirms': 'Claims a same-workload speedup'},
+        ])
+        self.decision['criteria'].update({
+            'reading': verdict('pass', ['A001'], ['p011_b047']),
+            'interpretation': verdict('pass', ['A001'], ['p011_b047']),
+        })
+        self.decision['guards']['interpretation'] = {
+            'verdict': 'triggered', 'reason': 'Confirmed scope error',
+            'excerpt_ids': ['A002'], 'reference_source_ids': ['p011_b047'],
+        }
+        points, role, errors = grade(self.decision, self.payload)
+        self.assertEqual(errors, {})
+        self.assertEqual((points['reading'], points['interpretation']), (1, 0))
+        rows = [{'gold_id': 'experiment', 'criterion_points': points, 'role_points': role}]
+        cases = {'experiment': {'criteria': self.rubric}}
+        result = totals(rows, cases)
+        self.assertEqual((result['analysis']['earned'], result['analysis']['eligible_max']), (1, 2))
+        self.assertEqual(result['analysis_reading']['earned'], 1)
+        self.assertEqual(result['analysis_interpretation']['earned'], 0)
+        self.assertEqual(experiment_macro(rows, cases)['analysis']['score'], 0.5)
+
     def test_missing_citation_and_invalid_excerpt_stay_unresolved(self):
         self.decision['criteria']['solver'] = verdict('pass', ['A003'])
         self.decision['criteria']['solver']['reference_source_ids'] = ['p012_b040']

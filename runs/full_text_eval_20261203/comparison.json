@@ -1,0 +1,1781 @@
+{
+  "discovery": {
+    "tp": 42,
+    "fp": 24,
+    "fn": 8,
+    "precision": 0.6363636363636364,
+    "recall": 0.84,
+    "f1": 0.7241379310344828
+  },
+  "content": {
+    "selected_0": {
+      "end_to_end": {
+        "analysis": {
+          "earned": 63,
+          "resolved_max": 95,
+          "eligible_max": 95,
+          "unresolved": 0
+        },
+        "settings": {
+          "earned": 0,
+          "resolved_max": 0,
+          "eligible_max": 0,
+          "unresolved": 0
+        },
+        "claim_link": {
+          "earned": 34,
+          "resolved_max": 52,
+          "eligible_max": 52,
+          "unresolved": 0
+        },
+        "analysis_reading": {
+          "earned": 9,
+          "resolved_max": 14,
+          "eligible_max": 14,
+          "unresolved": 0
+        },
+        "analysis_interpretation": {
+          "earned": 9,
+          "resolved_max": 14,
+          "eligible_max": 14,
+          "unresolved": 0
+        },
+        "role_0_to_2": {
+          "earned": 74,
+          "resolved_max": 100,
+          "eligible_max": 100,
+          "unresolved": 0
+        }
+      },
+      "experiment_macro": {
+        "analysis": {
+          "score": 0.6951111111111111,
+          "lower": 0.6951111111111111,
+          "upper": 0.6951111111111111,
+          "experiments": 50,
+          "unresolved_experiments": 0
+        },
+        "settings": {
+          "score": null,
+          "lower": null,
+          "upper": null,
+          "experiments": 0,
+          "unresolved_experiments": 0
+        },
+        "role_0_to_2": {
+          "score": 1.48,
+          "lower": 1.48,
+          "upper": 1.48,
+          "experiments": 50,
+          "unresolved_experiments": 0
+        }
+      }
+    },
+    "selected_2": {
+      "end_to_end": {
+        "analysis": {
+          "earned": 65,
+          "resolved_max": 95,
+          "eligible_max": 95,
+          "unresolved": 0
+        },
+        "settings": {
+          "earned": 0,
+          "resolved_max": 0,
+          "eligible_max": 0,
+          "unresolved": 0
+        },
+        "claim_link": {
+          "earned": 34,
+          "resolved_max": 52,
+          "eligible_max": 52,
+          "unresolved": 0
+        },
+        "analysis_reading": {
+          "earned": 9,
+          "resolved_max": 14,
+          "eligible_max": 14,
+          "unresolved": 0
+        },
+        "analysis_interpretation": {
+          "earned": 9,
+          "resolved_max": 14,
+          "eligible_max": 14,
+          "unresolved": 0
+        },
+        "role_0_to_2": {
+          "earned": 74,
+          "resolved_max": 100,
+          "eligible_max": 100,
+          "unresolved": 0
+        }
+      },
+      "experiment_macro": {
+        "analysis": {
+          "score": 0.7151111111111111,
+          "lower": 0.7151111111111111,
+          "upper": 0.7151111111111111,
+          "experiments": 50,
+          "unresolved_experiments": 0
+        },
+        "settings": {
+          "score": null,
+          "lower": null,
+          "upper": null,
+          "experiments": 0,
+          "unresolved_experiments": 0
+        },
+        "role_0_to_2": {
+          "score": 1.48,
+          "lower": 1.48,
+          "upper": 1.48,
+          "experiments": 50,
+          "unresolved_experiments": 0
+        }
+      }
+    },
+    "full_0": {
+      "end_to_end": {
+        "analysis": {
+          "earned": 58,
+          "resolved_max": 95,
+          "eligible_max": 95,
+          "unresolved": 0
+        },
+        "settings": {
+          "earned": 0,
+          "resolved_max": 0,
+          "eligible_max": 0,
+          "unresolved": 0
+        },
+        "claim_link": {
+          "earned": 34,
+          "resolved_max": 52,
+          "eligible_max": 52,
+          "unresolved": 0
+        },
+        "analysis_reading": {
+          "earned": 9,
+          "resolved_max": 14,
+          "eligible_max": 14,
+          "unresolved": 0
+        },
+        "analysis_interpretation": {
+          "earned": 8,
+          "resolved_max": 14,
+          "eligible_max": 14,
+          "unresolved": 0
+        },
+        "role_0_to_2": {
+          "earned": 73,
+          "resolved_max": 100,
+          "eligible_max": 100,
+          "unresolved": 0
+        }
+      },
+      "experiment_macro": {
+        "analysis": {
+          "score": 0.6678888888888889,
+          "lower": 0.6678888888888889,
+          "upper": 0.6678888888888889,
+          "experiments": 50,
+          "unresolved_experiments": 0
+        },
+        "settings": {
+          "score": null,
+          "lower": null,
+          "upper": null,
+          "experiments": 0,
+          "unresolved_experiments": 0
+        },
+        "role_0_to_2": {
+          "score": 1.46,
+          "lower": 1.46,
+          "upper": 1.46,
+          "experiments": 50,
+          "unresolved_experiments": 0
+        }
+      }
+    },
+    "full_2": {
+      "end_to_end": {
+        "analysis": {
+          "earned": 60,
+          "resolved_max": 95,
+          "eligible_max": 95,
+          "unresolved": 0
+        },
+        "settings": {
+          "earned": 0,
+          "resolved_max": 0,
+          "eligible_max": 0,
+          "unresolved": 0
+        },
+        "claim_link": {
+          "earned": 34,
+          "resolved_max": 52,
+          "eligible_max": 52,
+          "unresolved": 0
+        },
+        "analysis_reading": {
+          "earned": 9,
+          "resolved_max": 14,
+          "eligible_max": 14,
+          "unresolved": 0
+        },
+        "analysis_interpretation": {
+          "earned": 8,
+          "resolved_max": 14,
+          "eligible_max": 14,
+          "unresolved": 0
+        },
+        "role_0_to_2": {
+          "earned": 73,
+          "resolved_max": 100,
+          "eligible_max": 100,
+          "unresolved": 0
+        }
+      },
+      "experiment_macro": {
+        "analysis": {
+          "score": 0.6878888888888889,
+          "lower": 0.6878888888888889,
+          "upper": 0.6878888888888889,
+          "experiments": 50,
+          "unresolved_experiments": 0
+        },
+        "settings": {
+          "score": null,
+          "lower": null,
+          "upper": null,
+          "experiments": 0,
+          "unresolved_experiments": 0
+        },
+        "role_0_to_2": {
+          "score": 1.46,
+          "lower": 1.46,
+          "upper": 1.46,
+          "experiments": 50,
+          "unresolved_experiments": 0
+        }
+      }
+    }
+  },
+  "settings": {
+    "selected_0": {
+      "tp": 165,
+      "fp": 1108,
+      "fn": 1469,
+      "precision": 0.12961508248232523,
+      "recall": 0.10097919216646267,
+      "f1": 0.11351909184726522
+    },
+    "full_0": {
+      "tp": 134,
+      "fp": 1430,
+      "fn": 1500,
+      "precision": 0.08567774936061381,
+      "recall": 0.08200734394124846,
+      "f1": 0.08380237648530331
+    },
+    "selected_2": {
+      "tp": 165,
+      "fp": 1108,
+      "fn": 1469,
+      "precision": 0.12961508248232523,
+      "recall": 0.10097919216646267,
+      "f1": 0.11351909184726522
+    },
+    "full_2": {
+      "tp": 134,
+      "fp": 1430,
+      "fn": 1500,
+      "precision": 0.08567774936061381,
+      "recall": 0.08200734394124846,
+      "f1": 0.08380237648530331
+    }
+  },
+  "rechecks": {
+    "selected_0": 0,
+    "selected_2": 17,
+    "full_0": 0,
+    "full_2": 12
+  },
+  "run_checks": {
+    "matched_input_pairs": 66,
+    "usable_first_analyses": 64,
+    "rechecked_analyses_changed": 4,
+    "invalid_output": 1,
+    "invalid_evidence": 1
+  },
+  "input_size": {
+    "median_pages_selected": 2.0,
+    "median_pages_full": 18.0,
+    "token_pairs": 65,
+    "prompt_tokens_selected": 450458,
+    "prompt_tokens_full": 1760262
+  },
+  "papers": {
+    "attention": {
+      "selected_0": {
+        "tp": 9,
+        "fp": 104,
+        "fn": 227,
+        "precision": 0.07964601769911504,
+        "recall": 0.038135593220338986,
+        "f1": 0.05157593123209169
+      },
+      "full_0": {
+        "tp": 0,
+        "fp": 149,
+        "fn": 236,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "selected_2": {
+        "tp": 9,
+        "fp": 104,
+        "fn": 227,
+        "precision": 0.07964601769911504,
+        "recall": 0.038135593220338986,
+        "f1": 0.05157593123209169
+      },
+      "full_2": {
+        "tp": 0,
+        "fp": 149,
+        "fn": 236,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "rare": {
+      "selected_0": {
+        "tp": 79,
+        "fp": 204,
+        "fn": 229,
+        "precision": 0.2791519434628975,
+        "recall": 0.2564935064935065,
+        "f1": 0.2673434856175973
+      },
+      "full_0": {
+        "tp": 92,
+        "fp": 242,
+        "fn": 216,
+        "precision": 0.2754491017964072,
+        "recall": 0.2987012987012987,
+        "f1": 0.2866043613707165
+      },
+      "selected_2": {
+        "tp": 79,
+        "fp": 204,
+        "fn": 229,
+        "precision": 0.2791519434628975,
+        "recall": 0.2564935064935065,
+        "f1": 0.2673434856175973
+      },
+      "full_2": {
+        "tp": 92,
+        "fp": 242,
+        "fn": 216,
+        "precision": 0.2754491017964072,
+        "recall": 0.2987012987012987,
+        "f1": 0.2866043613707165
+      }
+    },
+    "hlas": {
+      "selected_0": {
+        "tp": 36,
+        "fp": 89,
+        "fn": 140,
+        "precision": 0.288,
+        "recall": 0.20454545454545456,
+        "f1": 0.23920265780730898
+      },
+      "full_0": {
+        "tp": 20,
+        "fp": 122,
+        "fn": 156,
+        "precision": 0.14084507042253522,
+        "recall": 0.11363636363636363,
+        "f1": 0.12578616352201258
+      },
+      "selected_2": {
+        "tp": 36,
+        "fp": 89,
+        "fn": 140,
+        "precision": 0.288,
+        "recall": 0.20454545454545456,
+        "f1": 0.23920265780730898
+      },
+      "full_2": {
+        "tp": 20,
+        "fp": 122,
+        "fn": 156,
+        "precision": 0.14084507042253522,
+        "recall": 0.11363636363636363,
+        "f1": 0.12578616352201258
+      }
+    },
+    "audio": {
+      "selected_0": {
+        "tp": 1,
+        "fp": 125,
+        "fn": 94,
+        "precision": 0.007936507936507936,
+        "recall": 0.010526315789473684,
+        "f1": 0.00904977375565611
+      },
+      "full_0": {
+        "tp": 1,
+        "fp": 166,
+        "fn": 94,
+        "precision": 0.005988023952095809,
+        "recall": 0.010526315789473684,
+        "f1": 0.007633587786259542
+      },
+      "selected_2": {
+        "tp": 1,
+        "fp": 125,
+        "fn": 94,
+        "precision": 0.007936507936507936,
+        "recall": 0.010526315789473684,
+        "f1": 0.00904977375565611
+      },
+      "full_2": {
+        "tp": 1,
+        "fp": 166,
+        "fn": 94,
+        "precision": 0.005988023952095809,
+        "recall": 0.010526315789473684,
+        "f1": 0.007633587786259542
+      }
+    },
+    "calm": {
+      "selected_0": {
+        "tp": 2,
+        "fp": 143,
+        "fn": 309,
+        "precision": 0.013793103448275862,
+        "recall": 0.006430868167202572,
+        "f1": 0.008771929824561403
+      },
+      "full_0": {
+        "tp": 1,
+        "fp": 186,
+        "fn": 310,
+        "precision": 0.0053475935828877,
+        "recall": 0.003215434083601286,
+        "f1": 0.004016064257028112
+      },
+      "selected_2": {
+        "tp": 2,
+        "fp": 143,
+        "fn": 309,
+        "precision": 0.013793103448275862,
+        "recall": 0.006430868167202572,
+        "f1": 0.008771929824561403
+      },
+      "full_2": {
+        "tp": 1,
+        "fp": 186,
+        "fn": 310,
+        "precision": 0.0053475935828877,
+        "recall": 0.003215434083601286,
+        "f1": 0.004016064257028112
+      }
+    },
+    "pixels": {
+      "selected_0": {
+        "tp": 19,
+        "fp": 94,
+        "fn": 187,
+        "precision": 0.168141592920354,
+        "recall": 0.09223300970873786,
+        "f1": 0.11912225705329153
+      },
+      "full_0": {
+        "tp": 9,
+        "fp": 126,
+        "fn": 197,
+        "precision": 0.06666666666666667,
+        "recall": 0.043689320388349516,
+        "f1": 0.05278592375366569
+      },
+      "selected_2": {
+        "tp": 19,
+        "fp": 94,
+        "fn": 187,
+        "precision": 0.168141592920354,
+        "recall": 0.09223300970873786,
+        "f1": 0.11912225705329153
+      },
+      "full_2": {
+        "tp": 9,
+        "fp": 126,
+        "fn": 197,
+        "precision": 0.06666666666666667,
+        "recall": 0.043689320388349516,
+        "f1": 0.05278592375366569
+      }
+    },
+    "novel_inner_life": {
+      "selected_0": {
+        "tp": 8,
+        "fp": 57,
+        "fn": 37,
+        "precision": 0.12307692307692308,
+        "recall": 0.17777777777777778,
+        "f1": 0.14545454545454545
+      },
+      "full_0": {
+        "tp": 2,
+        "fp": 88,
+        "fn": 43,
+        "precision": 0.022222222222222223,
+        "recall": 0.044444444444444446,
+        "f1": 0.02962962962962963
+      },
+      "selected_2": {
+        "tp": 8,
+        "fp": 57,
+        "fn": 37,
+        "precision": 0.12307692307692308,
+        "recall": 0.17777777777777778,
+        "f1": 0.14545454545454545
+      },
+      "full_2": {
+        "tp": 2,
+        "fp": 88,
+        "fn": 43,
+        "precision": 0.022222222222222223,
+        "recall": 0.044444444444444446,
+        "f1": 0.02962962962962963
+      }
+    },
+    "callback_audit": {
+      "selected_0": {
+        "tp": 7,
+        "fp": 194,
+        "fn": 108,
+        "precision": 0.03482587064676617,
+        "recall": 0.06086956521739131,
+        "f1": 0.04430379746835443
+      },
+      "full_0": {
+        "tp": 1,
+        "fp": 205,
+        "fn": 114,
+        "precision": 0.0048543689320388345,
+        "recall": 0.008695652173913044,
+        "f1": 0.006230529595015576
+      },
+      "selected_2": {
+        "tp": 7,
+        "fp": 194,
+        "fn": 108,
+        "precision": 0.03482587064676617,
+        "recall": 0.06086956521739131,
+        "f1": 0.04430379746835443
+      },
+      "full_2": {
+        "tp": 1,
+        "fp": 205,
+        "fn": 114,
+        "precision": 0.0048543689320388345,
+        "recall": 0.008695652173913044,
+        "f1": 0.006230529595015576
+      }
+    },
+    "marl": {
+      "selected_0": {
+        "tp": 4,
+        "fp": 98,
+        "fn": 138,
+        "precision": 0.0392156862745098,
+        "recall": 0.028169014084507043,
+        "f1": 0.03278688524590164
+      },
+      "full_0": {
+        "tp": 8,
+        "fp": 146,
+        "fn": 134,
+        "precision": 0.05194805194805195,
+        "recall": 0.056338028169014086,
+        "f1": 0.05405405405405406
+      },
+      "selected_2": {
+        "tp": 4,
+        "fp": 98,
+        "fn": 138,
+        "precision": 0.0392156862745098,
+        "recall": 0.028169014084507043,
+        "f1": 0.03278688524590164
+      },
+      "full_2": {
+        "tp": 8,
+        "fp": 146,
+        "fn": 134,
+        "precision": 0.05194805194805195,
+        "recall": 0.056338028169014086,
+        "f1": 0.05405405405405406
+      }
+    }
+  },
+  "matched_only_settings": {
+    "selected_0": {
+      "tp": 165,
+      "fp": 754,
+      "fn": 1232,
+      "precision": 0.1795429815016322,
+      "recall": 0.11811023622047244,
+      "f1": 0.14248704663212436
+    },
+    "full_0": {
+      "tp": 134,
+      "fp": 940,
+      "fn": 1263,
+      "precision": 0.12476722532588454,
+      "recall": 0.09591982820329277,
+      "f1": 0.1084581141238365
+    },
+    "selected_2": {
+      "tp": 165,
+      "fp": 754,
+      "fn": 1232,
+      "precision": 0.1795429815016322,
+      "recall": 0.11811023622047244,
+      "f1": 0.14248704663212436
+    },
+    "full_2": {
+      "tp": 134,
+      "fp": 940,
+      "fn": 1263,
+      "precision": 0.12476722532588454,
+      "recall": 0.09591982820329277,
+      "f1": 0.1084581141238365
+    }
+  },
+  "provider_pairs": [
+    {
+      "selected": "Nvidia",
+      "full": "Nvidia",
+      "count": 66
+    }
+  ],
+  "rechecked_matched_changes": {
+    "RARE-E06": {
+      "paper": "rare",
+      "prediction_id": "E004"
+    },
+    "CALM-E03": {
+      "paper": "calm",
+      "prediction_id": "E009"
+    },
+    "MARL-E03": {
+      "paper": "marl",
+      "prediction_id": "E005"
+    }
+  },
+  "reviews": {
+    "full_0": [
+      {
+        "gold_id": "ATTN-E01",
+        "prediction_id": "E001",
+        "criterion_points": {
+          "ATTN-E01-R01-C01": 1,
+          "ATTN-E01-R02-C01": 0,
+          "ATTN-E01-R03-C01": 0,
+          "ATTN-E01-L01-C01": 0
+        },
+        "role_points": 1,
+        "direct_review": "M1 and C1 have the German comparison. Although M1 lists the relevant French scores, K incorrectly calls ConvS2S the best single model. M2/F1 assign the Transformer cost only to EN–DE. No explicit attention-only architectural claim in C1."
+      },
+      {
+        "gold_id": "ATTN-E02",
+        "prediction_id": "E002",
+        "criterion_points": {
+          "ATTN-E02-R01-C01": 1,
+          "ATTN-E02-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,M1–M5,C1,F2,F3 give the four target rows on the dev set, the base tie, and the paired head-size changes."
+      },
+      {
+        "gold_id": "ATTN-E03",
+        "prediction_id": null,
+        "criterion_points": {
+          "ATTN-E03-R01-C01": 0,
+          "ATTN-E03-L01-C01": 0
+        },
+        "role_points": 0,
+        "direct_review": "No usable corresponding analysis."
+      },
+      {
+        "gold_id": "ATTN-E04",
+        "prediction_id": null,
+        "criterion_points": {
+          "ATTN-E04-R01-C01": 0,
+          "ATTN-E04-R02-C01": 0,
+          "ATTN-E04-L01-C01": 0
+        },
+        "role_points": 0,
+        "direct_review": "No usable corresponding analysis."
+      },
+      {
+        "gold_id": "ATTN-E05",
+        "prediction_id": null,
+        "criterion_points": {
+          "ATTN-E05-R01-C01": 0,
+          "ATTN-E05-R02-C01-READ": 0,
+          "ATTN-E05-R02-C01-INTERP": 0,
+          "ATTN-E05-L01-C01": 0
+        },
+        "role_points": 0,
+        "direct_review": "No usable corresponding analysis."
+      },
+      {
+        "gold_id": "ATTN-E06",
+        "prediction_id": "E004",
+        "criterion_points": {
+          "ATTN-E06-R01-C01": 1,
+          "ATTN-E06-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,C2,F1 support the equal PPL and near-equal BLEU on the dev set and distinguish the motivation for longer inputs."
+      },
+      {
+        "gold_id": "RARE-E01",
+        "prediction_id": "E001",
+        "criterion_points": {
+          "RARE-E01-R01-C01-READ": 1,
+          "RARE-E01-R01-C01-INTERP": 1,
+          "RARE-E01-R02-C01": 1,
+          "RARE-E01-R03-C01": 0,
+          "RARE-E01-L01-C01": 0
+        },
+        "role_points": 1,
+        "direct_review": "M1,M2,C1 support the reward and risk criteria. M3 includes the correct DDQN RODR, but F1 explicitly denies it. Cross-metric Cliff interpretation is not clearly tied to the known grid dynamics in C1–C3."
+      },
+      {
+        "gold_id": "RARE-E02",
+        "prediction_id": "E002",
+        "criterion_points": {
+          "RARE-E02-R01-C01-READ": 1,
+          "RARE-E02-R01-C01-INTERP": 1,
+          "RARE-E02-R02-C01-READ": 1,
+          "RARE-E02-R02-C01-INTERP": 1,
+          "RARE-E02-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "M1,M3,C1,C2,C4,F2 report the correct AUC and keep scalarized performance distinct from safety-constraint guarantees or explicit risk metrics."
+      },
+      {
+        "gold_id": "RARE-E03",
+        "prediction_id": "E003",
+        "criterion_points": {
+          "RARE-E03-R01-C01-READ": 0,
+          "RARE-E03-R01-C01-INTERP": 0,
+          "RARE-E03-R02-C01-READ": 0,
+          "RARE-E03-R02-C01-INTERP": 0,
+          "RARE-E03-L01-C01": 0
+        },
+        "role_points": 0,
+        "direct_review": "No usable corresponding analysis."
+      },
+      {
+        "gold_id": "RARE-E04",
+        "prediction_id": "E006",
+        "criterion_points": {
+          "RARE-E04-R01-C01": 1,
+          "RARE-E04-R02-C01": 1,
+          "RARE-E04-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "M2,C1–C3,F2 report the four training overhead percentages and similar frozen-policy inference times, excluding simulator and host dispatch."
+      },
+      {
+        "gold_id": "RARE-E05",
+        "prediction_id": "E005",
+        "criterion_points": {
+          "RARE-E05-R01-C01-READ": 1,
+          "RARE-E05-R01-C01-INTERP": 1,
+          "RARE-E05-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F1 give both pairs, the reversed ranking, and condition on dimensions and training budgets."
+      },
+      {
+        "gold_id": "RARE-E06",
+        "prediction_id": "E004",
+        "criterion_points": {
+          "RARE-E06-R01-C01": 1,
+          "RARE-E06-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1 and F1 support the stated nonstationary-grid significance and bounded post-change comparison."
+      },
+      {
+        "gold_id": "HLAS-E01",
+        "prediction_id": "E001",
+        "criterion_points": {
+          "HLAS-R01-C01": 1,
+          "HLAS-R01-C03-READ": 1,
+          "HLAS-R01-C03-INTERP": 1,
+          "HLAS-L01-C02": 1,
+          "HLAS-L01-C03": 0
+        },
+        "role_points": 1,
+        "direct_review": "M1,M2,M6,M9,S report nominal latitudes and distinct timing tasks. C1 links to the near-optimal result. It omits training versus single online policy evaluation from the claimed latency argument."
+      },
+      {
+        "gold_id": "HLAS-E02",
+        "prediction_id": "E002",
+        "criterion_points": {
+          "HLAS-02-C01": 1,
+          "HLAS-R02-C01": 0,
+          "HLAS-R02-C02": 0,
+          "HLAS-R02-C03": 0,
+          "HLAS-L02-C02": 1,
+          "HLAS-L02-C03": 0,
+          "HLAS-E02-SRC-01": 0
+        },
+        "role_points": 1,
+        "direct_review": "M5 gets all four miss counts. F2 puts the latitude in randomized average, M3 mislabels average returns, and F3 omits the training-curve ordering. C1/C2 link each design change but do not identify the coefficient or baseline controls."
+      },
+      {
+        "gold_id": "HLAS-E03",
+        "prediction_id": "E003",
+        "criterion_points": {
+          "HLAS-03-C01": 1,
+          "HLAS-R03-C01": 1,
+          "HLAS-L03-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "M1/M2,C1/C2,F2 give successful HLAS cases, the warm-started NLP failure, and the fixed map and target."
+      },
+      {
+        "gold_id": "AUDIO-E01",
+        "prediction_id": "E002",
+        "criterion_points": {
+          "AUDIO-02-C01-READ": 1,
+          "AUDIO-02-C01-INTERP": 0,
+          "AUDIO-03-C01": 0,
+          "AUDIO-03-C02-READ": 0,
+          "AUDIO-03-C02-INTERP": 0,
+          "AUDIO-04-C01": 0,
+          "AUDIO-L01-C01": 0,
+          "AUDIO-FULL-01-R-RATIONALE-C01": 0,
+          "AUDIO-FULL-01-R-RATIONALE-C02": 0,
+          "AUDIO-E01-SRC-05": 0
+        },
+        "role_points": 1,
+        "direct_review": "M3–M5 read the exact NoMask cells, but the report does not flag the inconsistency with prose. C1 connects masking to a bounded aggregate benefit; Table 4, latency, BAT, rationale comparison and two-event rows are missing here."
+      },
+      {
+        "gold_id": "AUDIO-E02",
+        "prediction_id": "E001",
+        "criterion_points": {
+          "AUDIO-FULL-02-R-C01": 1,
+          "AUDIO-FULL-02-L-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "M1–M3,C1 explicitly attribute the three ratings and score scale to human review of dataset construction."
+      },
+      {
+        "gold_id": "AUDIO-E03",
+        "prediction_id": null,
+        "criterion_points": {
+          "AUDIO-E03-SRC-02-READ": 0,
+          "AUDIO-E03-SRC-02-INTERP": 0,
+          "AUDIO-E03-SRC-03": 0
+        },
+        "role_points": 0,
+        "direct_review": "No usable corresponding analysis."
+      },
+      {
+        "gold_id": "CALM-E01",
+        "prediction_id": "E003",
+        "criterion_points": {
+          "CALM-02-C01": 1,
+          "CALM-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F2 report the two human accuracy results and limit the controllability comparison to reference motions."
+      },
+      {
+        "gold_id": "CALM-E02",
+        "prediction_id": "E010",
+        "criterion_points": {
+          "CALM-R01-C01": 1,
+          "CALM-R01-C02": 1,
+          "CALM-L02-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1 and the per-style numeric outputs reconstruct the correct style and direction columns and link them to training one shared high-level controller."
+      },
+      {
+        "gold_id": "CALM-E03",
+        "prediction_id": "E009",
+        "criterion_points": {
+          "CALM-R02-C01": 0,
+          "CALM-R02-C01-P02": 0,
+          "CALM-L03-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F2 link FSM reuse to the zero-shot tasks and delimit it. The two Run triplets are missing."
+      },
+      {
+        "gold_id": "CALM-E04",
+        "prediction_id": "E004",
+        "criterion_points": {
+          "CALM-03-C01": 1,
+          "CALM-L04-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1 record 78/62/61 and nested removal in the three tested variants."
+      },
+      {
+        "gold_id": "CALM-E05",
+        "prediction_id": "E005",
+        "criterion_points": {
+          "CALM-R03-C01": 1,
+          "CALM-L05-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F1–F2 record the condition change and qualitative scope in a single episode."
+      },
+      {
+        "gold_id": "CALM-E06",
+        "prediction_id": "E008",
+        "criterion_points": {
+          "CALM-R04-C01": 1,
+          "CALM-L06-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F1 record the speed/height pattern and bound the claim to the demonstrated path."
+      },
+      {
+        "gold_id": "CALM-E08",
+        "prediction_id": "E007",
+        "criterion_points": {
+          "CALM-R06-C01": 1,
+          "CALM-L08-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F2 tie lower within-class distance to the representation and limit the t-SNE interpretation."
+      },
+      {
+        "gold_id": "CALM-E09",
+        "prediction_id": "E001",
+        "criterion_points": {
+          "CALM-E09-SRC-02-READ": 1,
+          "CALM-E09-SRC-02-INTERP": 1,
+          "CALM-E09-SRC-04": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1 record exact Fisher values, direction and encoder quality for motion-file coherence."
+      },
+      {
+        "gold_id": "CALM-E10",
+        "prediction_id": null,
+        "criterion_points": {
+          "CALM-E10-SRC-06": 0,
+          "CALM-E10-SRC-08": 0
+        },
+        "role_points": 0,
+        "direct_review": "No usable corresponding analysis."
+      },
+      {
+        "gold_id": "CALM-E11",
+        "prediction_id": "E006",
+        "criterion_points": {
+          "CALM-E11-SRC-10": 1,
+          "CALM-E11-SRC-12": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F1–F2 report the block demonstration, trained downstream policy and qualitative scope."
+      },
+      {
+        "gold_id": "CALM-E12",
+        "prediction_id": null,
+        "criterion_points": {
+          "CALM-E12-SRC-14": 0,
+          "CALM-E12-SRC-16": 0
+        },
+        "role_points": 0,
+        "direct_review": "No usable corresponding analysis."
+      },
+      {
+        "gold_id": "CALM-E13",
+        "prediction_id": null,
+        "criterion_points": {
+          "CALM-E13-SRC-18": 0,
+          "CALM-E13-SRC-20": 0
+        },
+        "role_points": 0,
+        "direct_review": "No usable corresponding analysis."
+      },
+      {
+        "gold_id": "CALM-E14",
+        "prediction_id": null,
+        "criterion_points": {
+          "CALM-E14-SRC-22": 0,
+          "CALM-E14-SRC-24": 0
+        },
+        "role_points": 0,
+        "direct_review": "No usable corresponding analysis."
+      },
+      {
+        "gold_id": "PIXELS-E01",
+        "prediction_id": "E001",
+        "criterion_points": {
+          "PIXELS-02-C01": 1,
+          "PIXELS-02-C01-P02": 1,
+          "PIXELS-02-C04": 1,
+          "PIXELS-L01-C01": 1,
+          "PIXELS-E01-SRC-01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,C3,F1/F2 retain both correct metric pairs and resource counts, distinct architectures/training and the observed exception by class."
+      },
+      {
+        "gold_id": "PIXELS-E02",
+        "prediction_id": "E002",
+        "criterion_points": {
+          "PIXELS-03-C01": 1,
+          "PIXELS-03-C02-READ": 1,
+          "PIXELS-03-C02-INTERP": 1,
+          "PIXELS-FULL-02-L-C01": 0
+        },
+        "role_points": 1,
+        "direct_review": "K,C1,C2 report both gains and separate absolute performance from gain. The analysis does not connect the optimizer condition difference to the scope of the adaptation comparison."
+      },
+      {
+        "gold_id": "PIXELS-E03",
+        "prediction_id": "E003",
+        "criterion_points": {
+          "PIXELS-FULL-03-R-C01": 1,
+          "PIXELS-FULL-03-R-C01-P02": 1,
+          "PIXELS-FULL-03-L-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F2/F3 retain the highest balanced accuracy and near-tied F1 under the fixed structure."
+      },
+      {
+        "gold_id": "PIXELS-E04",
+        "prediction_id": "E004",
+        "criterion_points": {
+          "PIXELS-FULL-04-R-C01": 1,
+          "PIXELS-FULL-04-L-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F2 report both comparisons and the fixed GIN+MaxPool setting."
+      },
+      {
+        "gold_id": "PIXELS-E05",
+        "prediction_id": "E005",
+        "criterion_points": {
+          "PIXELS-04-C01": 1,
+          "PIXELS-04-C02-READ": 1,
+          "PIXELS-04-C02-INTERP": 1,
+          "PIXELS-FULL-05-L-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C2,F2/F3 distinguish the mean macro F1 exception and MaxPool's accuracy and size rationale."
+      },
+      {
+        "gold_id": "LIT-E01",
+        "prediction_id": "E001",
+        "criterion_points": {
+          "LIT-E01-R01-C01": 0,
+          "LIT-E01-L01-C01": 0
+        },
+        "role_points": 1,
+        "direct_review": "K and C1 report direction differences and non-significant period comparison but omit the individual-category test aspect and do not make the proxy versus broader literary hypothesis distinction. Core period-comparison purpose is visible."
+      },
+      {
+        "gold_id": "LIT-E02",
+        "prediction_id": "E003",
+        "criterion_points": {
+          "LIT-E02-R01-C01": 0,
+          "LIT-E02-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K/C1 call overlap a statistical finding without the required separate test. C2 retains subgroup-based sample sensitivity and interprets only the subset."
+      },
+      {
+        "gold_id": "LIT-E03",
+        "prediction_id": "E004",
+        "criterion_points": {
+          "LIT-E03-R01-C01": 1,
+          "LIT-E03-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F2 report the French result opposite the hypothesis, using longer/larger data, with no trend in the other two extensions."
+      },
+      {
+        "gold_id": "ECON-E01",
+        "prediction_id": "E001",
+        "criterion_points": {
+          "ECON-E01-R01-C01": 1,
+          "ECON-E01-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F2 give exact callback values and distinguish the randomized name signal and measured interview outcome from hiring."
+      },
+      {
+        "gold_id": "ECON-E02",
+        "prediction_id": "E005",
+        "criterion_points": {
+          "ECON-E02-R01-C01": 1,
+          "ECON-E02-R01-C02": 1,
+          "ECON-E02-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "M1/M2,C1/C2 give the 0.54 point main effect and nonsignificant interactions, with no relative benefit established."
+      },
+      {
+        "gold_id": "ECON-E03",
+        "prediction_id": "E006",
+        "criterion_points": {
+          "ECON-E03-R01-C01": 1,
+          "ECON-E03-R01-C01-P02": 1,
+          "ECON-E03-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "C2–C4,F2 report no consistent job-requirement pattern or narrower EEO/contractor gap, with sample-specific interactions rather than a causal effect."
+      },
+      {
+        "gold_id": "ECON-E04",
+        "prediction_id": "E007",
+        "criterion_points": {
+          "ECON-E04-R01-C01": 1,
+          "ECON-E04-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "M1,C1–C3,F2 identify four nonsignificant correlations, test maternal education as a proxy and retain low power."
+      },
+      {
+        "gold_id": "ECON-E05",
+        "prediction_id": "E008",
+        "criterion_points": {
+          "ECON-E05-SRC-03": 1,
+          "ECON-E05-SRC-04": 1
+        },
+        "role_points": 2,
+        "direct_review": "C1,F2 explain the name signal check with mostly high recognition and observed exceptions."
+      },
+      {
+        "gold_id": "ECON-E06",
+        "prediction_id": "E002",
+        "criterion_points": {
+          "ECON-E01-R02-C01": 1,
+          "ECON-E01-L02-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F1 contain both quality pairs and do not infer a significant intergroup interaction from the two within-group p-values."
+      },
+      {
+        "gold_id": "MARL-E01",
+        "prediction_id": "E001",
+        "criterion_points": {
+          "MARL-02-C01": 0,
+          "MARL-FULL-01-L-C01": 0
+        },
+        "role_points": 1,
+        "direct_review": "K,C1 report the initial/final ranking only in Easy. F2 explicitly excludes Hard. The mechanistic explanation is more direct than the selected style evidence supports."
+      },
+      {
+        "gold_id": "MARL-E02",
+        "prediction_id": "E004",
+        "criterion_points": {
+          "MARL-03-C02": 1,
+          "MARL-L01-C02": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F2 link adaptive selection to a more balanced radar than fixed skill prompts and confine the comparison to qualitative style."
+      },
+      {
+        "gold_id": "MARL-E03",
+        "prediction_id": "E005",
+        "criterion_points": {
+          "MARL-FULL-03-R-C01": 1,
+          "MARL-FULL-03-L-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1–C3 separate both inferior configurations and link the selected mixture to the tested Hard scenario."
+      },
+      {
+        "gold_id": "MARL-E04",
+        "prediction_id": "E006",
+        "criterion_points": {
+          "MARL-FULL-04-R-C01": 0,
+          "MARL-FULL-04-L-C01": 0
+        },
+        "role_points": 1,
+        "direct_review": "K,C1 assert the Easy advantage was continual and omit the crossing. They connect the counterattack results to fewer controlled agents, but describe averaging or a common seed protocol without specifying single-seed scope."
+      },
+      {
+        "gold_id": "MARL-E05",
+        "prediction_id": "E007",
+        "criterion_points": {
+          "MARL-E05-SRC-02": 1,
+          "MARL-E05-SRC-03": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F2 report the within-segment normalized improvement in a selected run as evidence the skill potential is optimized."
+      }
+    ],
+    "full_2": [
+      {
+        "gold_id": "ATTN-E01",
+        "prediction_id": "E001",
+        "criterion_points": {
+          "ATTN-E01-R01-C01": 1,
+          "ATTN-E01-R02-C01": 0,
+          "ATTN-E01-R03-C01": 0,
+          "ATTN-E01-L01-C01": 0
+        },
+        "role_points": 1,
+        "direct_review": "M1 and C1 have the German comparison. Although M1 lists the relevant French scores, K incorrectly calls ConvS2S the best single model. M2/F1 assign the Transformer cost only to EN–DE. No explicit attention-only architectural claim in C1."
+      },
+      {
+        "gold_id": "ATTN-E02",
+        "prediction_id": "E002",
+        "criterion_points": {
+          "ATTN-E02-R01-C01": 1,
+          "ATTN-E02-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,M1–M5,C1,F2,F3 give the four target rows on the dev set, the base tie, and the paired head-size changes."
+      },
+      {
+        "gold_id": "ATTN-E03",
+        "prediction_id": null,
+        "criterion_points": {
+          "ATTN-E03-R01-C01": 0,
+          "ATTN-E03-L01-C01": 0
+        },
+        "role_points": 0,
+        "direct_review": "No usable corresponding analysis."
+      },
+      {
+        "gold_id": "ATTN-E04",
+        "prediction_id": null,
+        "criterion_points": {
+          "ATTN-E04-R01-C01": 0,
+          "ATTN-E04-R02-C01": 0,
+          "ATTN-E04-L01-C01": 0
+        },
+        "role_points": 0,
+        "direct_review": "No usable corresponding analysis."
+      },
+      {
+        "gold_id": "ATTN-E05",
+        "prediction_id": null,
+        "criterion_points": {
+          "ATTN-E05-R01-C01": 0,
+          "ATTN-E05-R02-C01-READ": 0,
+          "ATTN-E05-R02-C01-INTERP": 0,
+          "ATTN-E05-L01-C01": 0
+        },
+        "role_points": 0,
+        "direct_review": "No usable corresponding analysis."
+      },
+      {
+        "gold_id": "ATTN-E06",
+        "prediction_id": "E004",
+        "criterion_points": {
+          "ATTN-E06-R01-C01": 1,
+          "ATTN-E06-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,C2,F1 support the equal PPL and near-equal BLEU on the dev set and distinguish the motivation for longer inputs."
+      },
+      {
+        "gold_id": "RARE-E01",
+        "prediction_id": "E001",
+        "criterion_points": {
+          "RARE-E01-R01-C01-READ": 1,
+          "RARE-E01-R01-C01-INTERP": 1,
+          "RARE-E01-R02-C01": 1,
+          "RARE-E01-R03-C01": 0,
+          "RARE-E01-L01-C01": 0
+        },
+        "role_points": 1,
+        "direct_review": "M1,M2,C1 support the reward and risk criteria. M3 includes the correct DDQN RODR, but F1 explicitly denies it. Cross-metric Cliff interpretation is not clearly tied to the known grid dynamics in C1–C3."
+      },
+      {
+        "gold_id": "RARE-E02",
+        "prediction_id": "E002",
+        "criterion_points": {
+          "RARE-E02-R01-C01-READ": 1,
+          "RARE-E02-R01-C01-INTERP": 1,
+          "RARE-E02-R02-C01-READ": 1,
+          "RARE-E02-R02-C01-INTERP": 1,
+          "RARE-E02-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "M1,M3,C1,C2,C4,F2 report the correct AUC and keep scalarized performance distinct from safety-constraint guarantees or explicit risk metrics."
+      },
+      {
+        "gold_id": "RARE-E03",
+        "prediction_id": "E003",
+        "criterion_points": {
+          "RARE-E03-R01-C01-READ": 0,
+          "RARE-E03-R01-C01-INTERP": 0,
+          "RARE-E03-R02-C01-READ": 0,
+          "RARE-E03-R02-C01-INTERP": 0,
+          "RARE-E03-L01-C01": 0
+        },
+        "role_points": 0,
+        "direct_review": "No usable corresponding analysis."
+      },
+      {
+        "gold_id": "RARE-E04",
+        "prediction_id": "E006",
+        "criterion_points": {
+          "RARE-E04-R01-C01": 1,
+          "RARE-E04-R02-C01": 1,
+          "RARE-E04-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "M2,C1–C3,F2 report the four training overhead percentages and similar frozen-policy inference times, excluding simulator and host dispatch."
+      },
+      {
+        "gold_id": "RARE-E05",
+        "prediction_id": "E005",
+        "criterion_points": {
+          "RARE-E05-R01-C01-READ": 1,
+          "RARE-E05-R01-C01-INTERP": 1,
+          "RARE-E05-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F1 give both pairs, the reversed ranking, and condition on dimensions and training budgets."
+      },
+      {
+        "gold_id": "RARE-E06",
+        "prediction_id": "E004",
+        "criterion_points": {
+          "RARE-E06-R01-C01": 1,
+          "RARE-E06-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1 retain the same correct qualitative direction and significance comparisons. The changes add numeric context without changing the assessed claim."
+      },
+      {
+        "gold_id": "HLAS-E01",
+        "prediction_id": "E001",
+        "criterion_points": {
+          "HLAS-R01-C01": 1,
+          "HLAS-R01-C03-READ": 1,
+          "HLAS-R01-C03-INTERP": 1,
+          "HLAS-L01-C02": 1,
+          "HLAS-L01-C03": 0
+        },
+        "role_points": 1,
+        "direct_review": "M1,M2,M6,M9,S report nominal latitudes and distinct timing tasks. C1 links to the near-optimal result. It omits training versus single online policy evaluation from the claimed latency argument."
+      },
+      {
+        "gold_id": "HLAS-E02",
+        "prediction_id": "E002",
+        "criterion_points": {
+          "HLAS-02-C01": 1,
+          "HLAS-R02-C01": 0,
+          "HLAS-R02-C02": 0,
+          "HLAS-R02-C03": 0,
+          "HLAS-L02-C02": 1,
+          "HLAS-L02-C03": 0,
+          "HLAS-E02-SRC-01": 0
+        },
+        "role_points": 1,
+        "direct_review": "M5 gets all four miss counts. F2 puts the latitude in randomized average, M3 mislabels average returns, and F3 omits the training-curve ordering. C1/C2 link each design change but do not identify the coefficient or baseline controls."
+      },
+      {
+        "gold_id": "HLAS-E03",
+        "prediction_id": "E003",
+        "criterion_points": {
+          "HLAS-03-C01": 1,
+          "HLAS-R03-C01": 1,
+          "HLAS-L03-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "M1/M2,C1/C2,F2 give successful HLAS cases, the warm-started NLP failure, and the fixed map and target."
+      },
+      {
+        "gold_id": "AUDIO-E01",
+        "prediction_id": "E002",
+        "criterion_points": {
+          "AUDIO-02-C01-READ": 1,
+          "AUDIO-02-C01-INTERP": 0,
+          "AUDIO-03-C01": 0,
+          "AUDIO-03-C02-READ": 0,
+          "AUDIO-03-C02-INTERP": 0,
+          "AUDIO-04-C01": 0,
+          "AUDIO-L01-C01": 0,
+          "AUDIO-FULL-01-R-RATIONALE-C01": 0,
+          "AUDIO-FULL-01-R-RATIONALE-C02": 0,
+          "AUDIO-E01-SRC-05": 0
+        },
+        "role_points": 1,
+        "direct_review": "M3–M5 read the exact NoMask cells, but the report does not flag the inconsistency with prose. C1 connects masking to a bounded aggregate benefit; Table 4, latency, BAT, rationale comparison and two-event rows are missing here."
+      },
+      {
+        "gold_id": "AUDIO-E02",
+        "prediction_id": "E001",
+        "criterion_points": {
+          "AUDIO-FULL-02-R-C01": 1,
+          "AUDIO-FULL-02-L-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "M1–M3,C1 explicitly attribute the three ratings and score scale to human review of dataset construction."
+      },
+      {
+        "gold_id": "AUDIO-E03",
+        "prediction_id": null,
+        "criterion_points": {
+          "AUDIO-E03-SRC-02-READ": 0,
+          "AUDIO-E03-SRC-02-INTERP": 0,
+          "AUDIO-E03-SRC-03": 0
+        },
+        "role_points": 0,
+        "direct_review": "No usable corresponding analysis."
+      },
+      {
+        "gold_id": "CALM-E01",
+        "prediction_id": "E003",
+        "criterion_points": {
+          "CALM-02-C01": 1,
+          "CALM-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F2 report the two human accuracy results and limit the controllability comparison to reference motions."
+      },
+      {
+        "gold_id": "CALM-E02",
+        "prediction_id": "E010",
+        "criterion_points": {
+          "CALM-R01-C01": 1,
+          "CALM-R01-C02": 1,
+          "CALM-L02-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1 and the per-style numeric outputs reconstruct the correct style and direction columns and link them to training one shared high-level controller."
+      },
+      {
+        "gold_id": "CALM-E03",
+        "prediction_id": "E009",
+        "criterion_points": {
+          "CALM-R02-C01": 1,
+          "CALM-R02-C01-P02": 1,
+          "CALM-L03-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "M2/M3 and K acquire both correct Run triplets from the added Table 2 image. C1,F2 maintain bounded FSM policy reuse."
+      },
+      {
+        "gold_id": "CALM-E04",
+        "prediction_id": "E004",
+        "criterion_points": {
+          "CALM-03-C01": 1,
+          "CALM-L04-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1 record 78/62/61 and nested removal in the three tested variants."
+      },
+      {
+        "gold_id": "CALM-E05",
+        "prediction_id": "E005",
+        "criterion_points": {
+          "CALM-R03-C01": 1,
+          "CALM-L05-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F1–F2 record the condition change and qualitative scope in a single episode."
+      },
+      {
+        "gold_id": "CALM-E06",
+        "prediction_id": "E008",
+        "criterion_points": {
+          "CALM-R04-C01": 1,
+          "CALM-L06-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F1 record the speed/height pattern and bound the claim to the demonstrated path."
+      },
+      {
+        "gold_id": "CALM-E08",
+        "prediction_id": "E007",
+        "criterion_points": {
+          "CALM-R06-C01": 1,
+          "CALM-L08-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F2 tie lower within-class distance to the representation and limit the t-SNE interpretation."
+      },
+      {
+        "gold_id": "CALM-E09",
+        "prediction_id": "E001",
+        "criterion_points": {
+          "CALM-E09-SRC-02-READ": 1,
+          "CALM-E09-SRC-02-INTERP": 1,
+          "CALM-E09-SRC-04": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1 record exact Fisher values, direction and encoder quality for motion-file coherence."
+      },
+      {
+        "gold_id": "CALM-E10",
+        "prediction_id": null,
+        "criterion_points": {
+          "CALM-E10-SRC-06": 0,
+          "CALM-E10-SRC-08": 0
+        },
+        "role_points": 0,
+        "direct_review": "No usable corresponding analysis."
+      },
+      {
+        "gold_id": "CALM-E11",
+        "prediction_id": "E006",
+        "criterion_points": {
+          "CALM-E11-SRC-10": 1,
+          "CALM-E11-SRC-12": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F1–F2 report the block demonstration, trained downstream policy and qualitative scope."
+      },
+      {
+        "gold_id": "CALM-E12",
+        "prediction_id": null,
+        "criterion_points": {
+          "CALM-E12-SRC-14": 0,
+          "CALM-E12-SRC-16": 0
+        },
+        "role_points": 0,
+        "direct_review": "No usable corresponding analysis."
+      },
+      {
+        "gold_id": "CALM-E13",
+        "prediction_id": null,
+        "criterion_points": {
+          "CALM-E13-SRC-18": 0,
+          "CALM-E13-SRC-20": 0
+        },
+        "role_points": 0,
+        "direct_review": "No usable corresponding analysis."
+      },
+      {
+        "gold_id": "CALM-E14",
+        "prediction_id": null,
+        "criterion_points": {
+          "CALM-E14-SRC-22": 0,
+          "CALM-E14-SRC-24": 0
+        },
+        "role_points": 0,
+        "direct_review": "No usable corresponding analysis."
+      },
+      {
+        "gold_id": "PIXELS-E01",
+        "prediction_id": "E001",
+        "criterion_points": {
+          "PIXELS-02-C01": 1,
+          "PIXELS-02-C01-P02": 1,
+          "PIXELS-02-C04": 1,
+          "PIXELS-L01-C01": 1,
+          "PIXELS-E01-SRC-01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,C3,F1/F2 retain both correct metric pairs and resource counts, distinct architectures/training and the observed exception by class."
+      },
+      {
+        "gold_id": "PIXELS-E02",
+        "prediction_id": "E002",
+        "criterion_points": {
+          "PIXELS-03-C01": 1,
+          "PIXELS-03-C02-READ": 1,
+          "PIXELS-03-C02-INTERP": 1,
+          "PIXELS-FULL-02-L-C01": 0
+        },
+        "role_points": 1,
+        "direct_review": "K,C1,C2 report both gains and separate absolute performance from gain. The analysis does not connect the optimizer condition difference to the scope of the adaptation comparison."
+      },
+      {
+        "gold_id": "PIXELS-E03",
+        "prediction_id": "E003",
+        "criterion_points": {
+          "PIXELS-FULL-03-R-C01": 1,
+          "PIXELS-FULL-03-R-C01-P02": 1,
+          "PIXELS-FULL-03-L-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F2/F3 retain the highest balanced accuracy and near-tied F1 under the fixed structure."
+      },
+      {
+        "gold_id": "PIXELS-E04",
+        "prediction_id": "E004",
+        "criterion_points": {
+          "PIXELS-FULL-04-R-C01": 1,
+          "PIXELS-FULL-04-L-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F2 report both comparisons and the fixed GIN+MaxPool setting."
+      },
+      {
+        "gold_id": "PIXELS-E05",
+        "prediction_id": "E005",
+        "criterion_points": {
+          "PIXELS-04-C01": 1,
+          "PIXELS-04-C02-READ": 1,
+          "PIXELS-04-C02-INTERP": 1,
+          "PIXELS-FULL-05-L-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C2,F2/F3 distinguish the mean macro F1 exception and MaxPool's accuracy and size rationale."
+      },
+      {
+        "gold_id": "LIT-E01",
+        "prediction_id": "E001",
+        "criterion_points": {
+          "LIT-E01-R01-C01": 0,
+          "LIT-E01-L01-C01": 0
+        },
+        "role_points": 1,
+        "direct_review": "K and C1 report direction differences and non-significant period comparison but omit the individual-category test aspect and do not make the proxy versus broader literary hypothesis distinction. Core period-comparison purpose is visible."
+      },
+      {
+        "gold_id": "LIT-E02",
+        "prediction_id": "E003",
+        "criterion_points": {
+          "LIT-E02-R01-C01": 0,
+          "LIT-E02-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K/C1 call overlap a statistical finding without the required separate test. C2 retains subgroup-based sample sensitivity and interprets only the subset."
+      },
+      {
+        "gold_id": "LIT-E03",
+        "prediction_id": "E004",
+        "criterion_points": {
+          "LIT-E03-R01-C01": 1,
+          "LIT-E03-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F2 report the French result opposite the hypothesis, using longer/larger data, with no trend in the other two extensions."
+      },
+      {
+        "gold_id": "ECON-E01",
+        "prediction_id": "E001",
+        "criterion_points": {
+          "ECON-E01-R01-C01": 1,
+          "ECON-E01-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F2 give exact callback values and distinguish the randomized name signal and measured interview outcome from hiring."
+      },
+      {
+        "gold_id": "ECON-E02",
+        "prediction_id": "E005",
+        "criterion_points": {
+          "ECON-E02-R01-C01": 1,
+          "ECON-E02-R01-C02": 1,
+          "ECON-E02-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "M1/M2,C1/C2 give the 0.54 point main effect and nonsignificant interactions, with no relative benefit established."
+      },
+      {
+        "gold_id": "ECON-E03",
+        "prediction_id": "E006",
+        "criterion_points": {
+          "ECON-E03-R01-C01": 1,
+          "ECON-E03-R01-C01-P02": 1,
+          "ECON-E03-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "C2–C4,F2 report no consistent job-requirement pattern or narrower EEO/contractor gap, with sample-specific interactions rather than a causal effect."
+      },
+      {
+        "gold_id": "ECON-E04",
+        "prediction_id": "E007",
+        "criterion_points": {
+          "ECON-E04-R01-C01": 1,
+          "ECON-E04-L01-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "M1,C1–C3,F2 identify four nonsignificant correlations, test maternal education as a proxy and retain low power."
+      },
+      {
+        "gold_id": "ECON-E05",
+        "prediction_id": "E008",
+        "criterion_points": {
+          "ECON-E05-SRC-03": 1,
+          "ECON-E05-SRC-04": 1
+        },
+        "role_points": 2,
+        "direct_review": "C1,F2 explain the name signal check with mostly high recognition and observed exceptions."
+      },
+      {
+        "gold_id": "ECON-E06",
+        "prediction_id": "E002",
+        "criterion_points": {
+          "ECON-E01-R02-C01": 1,
+          "ECON-E01-L02-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F1 contain both quality pairs and do not infer a significant intergroup interaction from the two within-group p-values."
+      },
+      {
+        "gold_id": "MARL-E01",
+        "prediction_id": "E001",
+        "criterion_points": {
+          "MARL-02-C01": 0,
+          "MARL-FULL-01-L-C01": 0
+        },
+        "role_points": 1,
+        "direct_review": "K,C1 report the initial/final ranking only in Easy. F2 explicitly excludes Hard. The mechanistic explanation is more direct than the selected style evidence supports."
+      },
+      {
+        "gold_id": "MARL-E02",
+        "prediction_id": "E004",
+        "criterion_points": {
+          "MARL-03-C02": 1,
+          "MARL-L01-C02": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F2 link adaptive selection to a more balanced radar than fixed skill prompts and confine the comparison to qualitative style."
+      },
+      {
+        "gold_id": "MARL-E03",
+        "prediction_id": "E005",
+        "criterion_points": {
+          "MARL-FULL-03-R-C01": 1,
+          "MARL-FULL-03-L-C01": 1
+        },
+        "role_points": 2,
+        "direct_review": "M2 adds approximate curve endpoints. K,C1–C3 retain the same correctly scoped motivation and result."
+      },
+      {
+        "gold_id": "MARL-E04",
+        "prediction_id": "E006",
+        "criterion_points": {
+          "MARL-FULL-04-R-C01": 0,
+          "MARL-FULL-04-L-C01": 0
+        },
+        "role_points": 1,
+        "direct_review": "K,C1 assert the Easy advantage was continual and omit the crossing. They connect the counterattack results to fewer controlled agents, but describe averaging or a common seed protocol without specifying single-seed scope."
+      },
+      {
+        "gold_id": "MARL-E05",
+        "prediction_id": "E007",
+        "criterion_points": {
+          "MARL-E05-SRC-02": 1,
+          "MARL-E05-SRC-03": 1
+        },
+        "role_points": 2,
+        "direct_review": "K,C1,F2 report the within-segment normalized improvement in a selected run as evidence the skill potential is optimized."
+      }
+    ]
+  }
+}

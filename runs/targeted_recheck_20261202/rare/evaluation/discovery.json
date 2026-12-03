@@ -1,0 +1,47 @@
+{
+  "paper_id": "rare",
+  "status": "development_draft",
+  "metric_scope": "experiment_discovery_one_to_one",
+  "tp": 6,
+  "fp": 2,
+  "fn": 0,
+  "precision": 0.75,
+  "recall": 1.0,
+  "f1": 0.8571428571428571,
+  "matches": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "RARE-E01"
+    },
+    {
+      "prediction_id": "E002",
+      "gold_id": "RARE-E02"
+    },
+    {
+      "prediction_id": "E003",
+      "gold_id": "RARE-E03"
+    },
+    {
+      "prediction_id": "E004",
+      "gold_id": "RARE-E06"
+    },
+    {
+      "prediction_id": "E005",
+      "gold_id": "RARE-E05"
+    },
+    {
+      "prediction_id": "E006",
+      "gold_id": "RARE-E04"
+    }
+  ],
+  "false_positive_ids": [
+    "E007",
+    "E008"
+  ],
+  "false_negative_ids": [],
+  "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+  "reference_sha256": "88bbb7a76396721ff698f506529e0f0fec3b96859d4d6d226235733ef44148c4",
+  "prediction_sha256": "074d579f578962b639182f2a5369d0ca60e4bcd56e720365df1f178aaa63cb07",
+  "pdf_sha256": "cf95127cf01fce9766d179adf42dbf483a9ee714e7c67620042194fc54ebf556",
+  "alignment_sha256": "a531d1d25cb26abba1d3f82aa36abfec48f084fbc4234de4da9d4c0a5a8a1f13"
+}

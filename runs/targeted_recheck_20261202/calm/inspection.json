@@ -1,0 +1,4075 @@
+{
+  "paper_id": "calm",
+  "inventory": {
+    "paper_summary": "CALM learns a conditional adversarial latent motion representation and low-level policy, then a high-level policy for direction control, enabling zero-shot task solving via FSM. Empirical comparisons are concentrated in Section 8 (Tables 1–2, user study) and Appendix E/F (Table 3 ablation, Figures 7–10 qualitative and latent analyses).",
+    "experiments": [
+      {
+        "question": "Does CALM's pre-trained encoder and low-level policy outperform ASE in encoder quality, diversity, and controllability?",
+        "comparison": "CALM vs ASE on pre-training quantitative metrics",
+        "evidence_ids": [
+          "p006_b012",
+          "p006_b001",
+          "p006_b002",
+          "p006_b003",
+          "p006_b004"
+        ],
+        "design": {
+          "anchor_id": "p006_b012",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "CALM",
+            "ASE"
+          ],
+          "evaluation_units": [
+            "motion classes / sub-motions",
+            "generated motions from random latents",
+            "human-rated generations"
+          ],
+          "protocol": "Train CALM and ASE low-level encoders/policies on the same 160-clip motion dataset; evaluate Fisher's concentration coefficient (encoder quality), Inception Score (diversity from random latents), and generation accuracy via human raters (40 references × 3 generations each). Report means and standard errors where applicable."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 1 pre-training quantitative comparison",
+            "role": "outcome",
+            "pages": [
+              6
+            ]
+          }
+        ],
+        "setup_pages": [
+          6
+        ],
+        "visual_pages": [
+          6
+        ],
+        "source_questions": [
+          "Does CALM's pre-trained encoder and low-level policy outperform ASE in encoder quality, diversity, and controllability?"
+        ],
+        "result_pages": [
+          6
+        ],
+        "experiment_id": "E001"
+      },
+      {
+        "question": "How accurately does CALM perform directional motion control (heading) and zero-shot location/strike tasks across locomotion styles and finishing motions?",
+        "comparison": "CALM directional control and zero-shot task solution by locomotion style and finishing motion",
+        "evidence_ids": [
+          "p006_b018",
+          "p006_b005",
+          "p006_b006",
+          "p006_b007",
+          "p006_b008"
+        ],
+        "design": {
+          "anchor_id": "p006_b018",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "run",
+            "walk",
+            "crouch-walk"
+          ],
+          "evaluation_units": [
+            "episodes / trials per style-finishing combination"
+          ],
+          "protocol": "Use the pre-trained CALM low-level policy and high-level heading policy. For heading, condition on a fixed style and vary direction at random timesteps; measure style success via human raters and direction via cosine distance. For zero-shot location and strike, compose motions via FSM without further training; report success/accuracy per style and finishing motion (stand idle, celebrate, crouch idle, kick, shield charge, sword swipe)."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 2 heading and zero-shot task scores",
+            "role": "outcome",
+            "pages": [
+              6
+            ]
+          }
+        ],
+        "setup_pages": [
+          6,
+          7
+        ],
+        "visual_pages": [
+          6
+        ],
+        "source_questions": [
+          "How accurately does CALM perform directional motion control (heading) and zero-shot location/strike tasks across locomotion styles and finishing motions?"
+        ],
+        "result_pages": [
+          6
+        ],
+        "experiment_id": "E002"
+      },
+      {
+        "question": "Does CALM achieve higher perceived generation accuracy than ASE in a human user study?",
+        "comparison": "CALM vs ASE controllability via human rater accuracy",
+        "evidence_ids": [
+          "p006_b020"
+        ],
+        "design": {
+          "anchor_id": "p006_b020",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "CALM",
+            "ASE"
+          ],
+          "evaluation_units": [
+            "human rater judgments"
+          ],
+          "protocol": "Present raters with 40 reference motions and 3 generated motions per reference for each model; ask raters to classify generated motion as similar or not to the reference; report percentage of accurate generations."
+        },
+        "result_evidence": [
+          {
+            "label": "User study accuracy: CALM 78% vs ASE 35%",
+            "role": "outcome",
+            "pages": [
+              6
+            ]
+          }
+        ],
+        "setup_pages": [
+          6
+        ],
+        "visual_pages": [
+          6
+        ],
+        "source_questions": [
+          "Does CALM achieve higher perceived generation accuracy than ASE in a human user study?"
+        ],
+        "result_pages": [
+          6
+        ],
+        "experiment_id": "E003"
+      },
+      {
+        "question": "Does removing negative samples or latent regularization from CALM pre-training degrade encoder quality, diversity, and accuracy?",
+        "comparison": "Ablation: full CALM vs w/o negative samples vs w/o negative samples and w/o regularization",
+        "evidence_ids": [
+          "p011_b027",
+          "p012_b001",
+          "p012_b002"
+        ],
+        "design": {
+          "anchor_id": "p011_b027",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "full CALM",
+            "w/o negative samples",
+            "w/o negative samples, w/o regularization"
+          ],
+          "evaluation_units": [
+            "motion files / generated motions"
+          ],
+          "protocol": "Train ablated pre-training variants on the same motion dataset; evaluate concentration coefficient (↓), generation score (↑), and accuracy (↑) as in Table 1 metrics."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 3 pre-training ablation results",
+            "role": "outcome",
+            "pages": [
+              12
+            ]
+          }
+        ],
+        "setup_pages": [
+          11,
+          12
+        ],
+        "visual_pages": [
+          12
+        ],
+        "source_questions": [
+          "Does removing negative samples or latent regularization from CALM pre-training degrade encoder quality, diversity, and accuracy?"
+        ],
+        "result_pages": [
+          12
+        ],
+        "experiment_id": "E004"
+      },
+      {
+        "question": "Can the CALM low-level controller transition naturally between skills on demand in a long episode?",
+        "comparison": "Sequential skill transitions within a single long CALM episode",
+        "evidence_ids": [
+          "p011_b030",
+          "p013_b001",
+          "p013_b002",
+          "p013_b003",
+          "p013_b004",
+          "p013_b005",
+          "p013_b006"
+        ],
+        "design": {
+          "anchor_id": "p011_b030",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "idle/battle ready",
+            "sprint",
+            "walk slow",
+            "bounce walking",
+            "attack combo",
+            "shield charge",
+            "sword swipe left",
+            "walk backward",
+            "kick",
+            "run forward shield raised",
+            "turn left",
+            "roar hands up",
+            "crouch idle",
+            "crouch walk"
+          ],
+          "evaluation_units": [
+            "3-second motion segments in a single long episode"
+          ],
+          "protocol": "Run the low-level policy on a long episode; every 3 seconds sample a new motion clip from the reference dataset and condition the low-level policy on its latent; record sequential transitions."
+        },
+        "result_evidence": [
+          {
+            "label": "Figure 7 sequential skill transitions",
+            "role": "outcome",
+            "pages": [
+              13
+            ]
+          }
+        ],
+        "setup_pages": [
+          11,
+          12
+        ],
+        "visual_pages": [
+          13
+        ],
+        "source_questions": [
+          "Can the CALM low-level controller transition naturally between skills on demand in a long episode?"
+        ],
+        "result_pages": [
+          13
+        ],
+        "experiment_id": "E005"
+      },
+      {
+        "question": "Can a high-level policy directly solve standard hierarchical tasks (block, reach, location, strike) with task-specific rewards without style conditioning?",
+        "comparison": "Direct reward-based high-level control on block, reach, location, strike tasks",
+        "evidence_ids": [
+          "p012_b010",
+          "p013_b007",
+          "p013_b008",
+          "p013_b009"
+        ],
+        "design": {
+          "anchor_id": "p012_b010",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "block",
+            "reach",
+            "location",
+            "strike"
+          ],
+          "evaluation_units": [
+            "task episodes"
+          ],
+          "protocol": "Train a high-level policy directly on each task with task-specific reward (e.g., projectile blocked by shield, sword tip to goal, root to goal, strike target) and termination conditions; evaluate task solution qualitatively and via learned behavior."
+        },
+        "result_evidence": [
+          {
+            "label": "Figure 8 standard hierarchical task solving",
+            "role": "outcome",
+            "pages": [
+              13
+            ]
+          }
+        ],
+        "setup_pages": [
+          12
+        ],
+        "visual_pages": [
+          13
+        ],
+        "source_questions": [
+          "Can a high-level policy directly solve standard hierarchical tasks (block, reach, location, strike) with task-specific rewards without style conditioning?"
+        ],
+        "result_pages": [
+          13
+        ],
+        "experiment_id": "E006"
+      },
+      {
+        "question": "Does CALM cluster semantically similar motion classes closer in latent space than ASE?",
+        "comparison": "CALM vs ASE latent-space class proximity",
+        "evidence_ids": [
+          "p012_b038",
+          "p014_b001",
+          "p014_b002",
+          "p014_b003",
+          "p014_b004"
+        ],
+        "design": {
+          "anchor_id": "p012_b038",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "CALM",
+            "ASE"
+          ],
+          "evaluation_units": [
+            "motion class pairs"
+          ],
+          "protocol": "Encode each reference motion with each method's encoder; compute average pairwise distance between motion groups; compare diagonal (within-class) distances and inspect t-SNE of CALM representation."
+        },
+        "result_evidence": [
+          {
+            "label": "Figure 9 distance between motion classes; Figure 10 CALM t-SNE",
+            "role": "outcome",
+            "pages": [
+              14,
+              15
+            ]
+          }
+        ],
+        "setup_pages": [
+          12,
+          14
+        ],
+        "visual_pages": [
+          15
+        ],
+        "source_questions": [
+          "Does CALM cluster semantically similar motion classes closer in latent space than ASE?"
+        ],
+        "result_pages": [
+          14,
+          15
+        ],
+        "experiment_id": "E007"
+      },
+      {
+        "question": "Does CALM smoothly interpolate between semantically connected motions (sprint to crouching idle)?",
+        "comparison": "Latent interpolation demonstration within CALM",
+        "evidence_ids": [
+          "p006_b013",
+          "p007_b004"
+        ],
+        "design": {
+          "anchor_id": "p006_b013",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "sprint encoding",
+            "crouching idle encoding",
+            "interpolated encodings over time"
+          ],
+          "evaluation_units": [
+            "time steps in interpolation"
+          ],
+          "protocol": "Encode 'sprint' and 'crouching idle' motions; linearly interpolate between their latents over time; condition the low-level policy on the interpolated latents and observe motion transition."
+        },
+        "result_evidence": [
+          {
+            "label": "Figure 3e interpolation from sprinting to crouching-idle",
+            "role": "outcome",
+            "pages": [
+              7
+            ]
+          }
+        ],
+        "setup_pages": [
+          6
+        ],
+        "visual_pages": [
+          7
+        ],
+        "source_questions": [
+          "Does CALM smoothly interpolate between semantically connected motions (sprint to crouching idle)?"
+        ],
+        "result_pages": [
+          7
+        ],
+        "experiment_id": "E008"
+      },
+      {
+        "question": "Can CALM solve unseen multi-step tasks (location, strike) zero-shot via FSM without further training?",
+        "comparison": "Zero-shot FSM task solving on location and strike",
+        "evidence_ids": [
+          "p008_b003",
+          "p008_b004",
+          "p008_b005"
+        ],
+        "design": {
+          "anchor_id": "p008_b003",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "location task",
+            "strike task"
+          ],
+          "evaluation_units": [
+            "task episodes"
+          ],
+          "protocol": "Combine the pre-trained low-level controller and high-level locomotion policy; use an FSM to sequence reference motions (e.g., run toward target then kick/sword/shield) without task-specific training or reward redesign; evaluate task completion qualitatively and via Table 2 scores."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 2 zero-shot task solution and Figure 5 inference examples",
+            "role": "outcome",
+            "pages": [
+              6,
+              7
+            ]
+          }
+        ],
+        "setup_pages": [
+          8
+        ],
+        "visual_pages": [
+          7
+        ],
+        "source_questions": [
+          "Can CALM solve unseen multi-step tasks (location, strike) zero-shot via FSM without further training?"
+        ],
+        "result_pages": [
+          6,
+          7
+        ],
+        "experiment_id": "E009"
+      },
+      {
+        "question": "Does CALM enable style-constrained locomotion (heading) via a single high-level controller across run/walk/crouch-walk?",
+        "comparison": "Single high-level controller heading control across styles",
+        "evidence_ids": [
+          "p006_b018",
+          "p007_b005",
+          "p007_b006",
+          "p007_b007"
+        ],
+        "design": {
+          "anchor_id": "p006_b018",
+          "separate_comparison": "heading vs zero-shot task",
+          "varied_conditions": [
+            "run",
+            "walk with shield up",
+            "crouch-walk"
+          ],
+          "evaluation_units": [
+            "heading episodes"
+          ],
+          "protocol": "Train one high-level policy jointly on run, walk with raised shield, and crouch-walk; condition on fixed style and vary direction at random timesteps; quantify style success (human raters) and direction (cosine distance)."
+        },
+        "result_evidence": [
+          {
+            "label": "Figure 4 heading examples and Table 2 heading column",
+            "role": "outcome",
+            "pages": [
+              7
+            ]
+          }
+        ],
+        "setup_pages": [
+          6,
+          7
+        ],
+        "visual_pages": [
+          7
+        ],
+        "source_questions": [
+          "Does CALM enable style-constrained locomotion (heading) via a single high-level controller across run/walk/crouch-walk?"
+        ],
+        "result_pages": [
+          7
+        ],
+        "experiment_id": "E010"
+      }
+    ],
+    "limitations": [
+      "Table 2 appears to report CALM-only scores across styles/finishing motions rather than a direct CALM-vs-ASE row comparison; the ASE comparison is explicit in Table 1 and the user-study accuracy paragraph. Some qualitative figures (Figures 3, 4, 5, 7, 8) are demonstrations rather than controlled comparisons with baselines. Exact numeric values for several Table 2 cells are not fully legible in the supplied text, so those cells are retained as designs with image pages linked but values left for analysis."
+    ],
+    "unattached_supporting_evidence": []
+  },
+  "experiments": [
+    {
+      "experiment": {
+        "question": "Does CALM's pre-trained encoder and low-level policy outperform ASE in encoder quality, diversity, and controllability?",
+        "comparison": "CALM vs ASE on pre-training quantitative metrics",
+        "evidence_ids": [
+          "p006_b012",
+          "p006_b001",
+          "p006_b002",
+          "p006_b003",
+          "p006_b004"
+        ],
+        "design": {
+          "anchor_id": "p006_b012",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "CALM",
+            "ASE"
+          ],
+          "evaluation_units": [
+            "motion classes / sub-motions",
+            "generated motions from random latents",
+            "human-rated generations"
+          ],
+          "protocol": "Train CALM and ASE low-level encoders/policies on the same 160-clip motion dataset; evaluate Fisher's concentration coefficient (encoder quality), Inception Score (diversity from random latents), and generation accuracy via human raters (40 references × 3 generations each). Report means and standard errors where applicable."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 1 pre-training quantitative comparison",
+            "role": "outcome",
+            "pages": [
+              6
+            ]
+          }
+        ],
+        "setup_pages": [
+          6
+        ],
+        "visual_pages": [
+          6
+        ],
+        "source_questions": [
+          "Does CALM's pre-trained encoder and low-level policy outperform ASE in encoder quality, diversity, and controllability?"
+        ],
+        "result_pages": [
+          6
+        ],
+        "experiment_id": "E001"
+      },
+      "status": "no_new_evidence",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "CALM learns to encode motions into representations with much better separation (Fisher’s class separability metric).",
+            "evidence_ids": [
+              "p006_b015",
+              "p006_b004"
+            ],
+            "interpretation": "CALM 0.23 vs ASE 0.68 on Fisher’s concentration coefficient (lower is better), supporting the claim.",
+            "result": "CALM 0.23, ASE 0.68"
+          },
+          {
+            "claim": "CALM significantly improves the diversity of generated motion (Inception Score over randomly sampled latents).",
+            "evidence_ids": [
+              "p006_b017",
+              "p006_b004"
+            ],
+            "interpretation": "CALM 19.8±0.1 vs ASE 18.6±0.4, supporting the claim.",
+            "result": "CALM 19.8±0.1, ASE 18.6±0.4"
+          },
+          {
+            "claim": "CALM enables better control over generated motions compared to ASE, increasing accuracy of perceived generation from 35% to 78%.",
+            "evidence_ids": [
+              "p006_b020",
+              "p006_b004"
+            ],
+            "interpretation": "Human-rater generation accuracy: CALM 78% vs ASE 35%, directly supporting the claim.",
+            "result": "CALM 78%, ASE 35%"
+          }
+        ],
+        "conditions": "CALM vs ASE",
+        "evidence_ids": [
+          "p006_b004",
+          "p006_b015",
+          "p006_b017",
+          "p006_b020"
+        ],
+        "experiment_id": "E001",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p006_b004"
+            ],
+            "interpretation": "The design mentions a 160-clip motion dataset, but the supplied page 6 text does not explicitly state the dataset size or name; only Section 5 reference dataset is referenced.",
+            "observation": "Dataset size/count not verified in supplied text."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p006_b004",
+              "p006_b020"
+            ],
+            "interpretation": "Controllability is measured only via human raters on similarity classification; no automated controllability metric is reported.",
+            "observation": "Controllability relies solely on user study accuracy."
+          }
+        ],
+        "key_results": "CALM outperforms ASE on all three pre-training metrics: lower Fisher’s concentration coefficient (0.23 vs 0.68, lower better), higher Inception Score (19.8±0.1 vs 18.6±0.4), and higher human-rated generation accuracy (78% vs 35%).",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p006_b004",
+              "p006_b015"
+            ],
+            "metric": "Encoder quality (Fisher’s concentration coefficient)",
+            "result": "CALM 0.23; ASE 0.68"
+          },
+          {
+            "evidence_ids": [
+              "p006_b004",
+              "p006_b017"
+            ],
+            "metric": "Diversity (Inception Score)",
+            "result": "CALM 19.8±0.1; ASE 18.6±0.4"
+          },
+          {
+            "evidence_ids": [
+              "p006_b004",
+              "p006_b020"
+            ],
+            "metric": "Controllability (Generation accuracy, human raters)",
+            "result": "CALM 78%; ASE 35%"
+          }
+        ],
+        "metrics": [
+          "Encoder quality (Fisher’s concentration coefficient, ↓)",
+          "Diversity (Inception Score, ↑)",
+          "Controllability (Generation accuracy via human raters, ↑)"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [
+            6
+          ],
+          "query": "Verify whether the 160-clip dataset size or Section 5 dataset details appear elsewhere on page 6 or in nearby text.",
+          "reason": "The design references a 160-clip motion dataset, but page 6 supplied text does not explicitly state it; checking the full page image may resolve this setting.",
+          "tool": "read_pages"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b006"
+            ],
+            "name": "Encoder architecture",
+            "unit": "",
+            "value": "Standard MLP mapping E(M) ↦ z"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b006"
+            ],
+            "name": "Policy architecture",
+            "unit": "",
+            "value": "MLP π(s, H(z)) ↦ a, a∈R31"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b006"
+            ],
+            "name": "Conditional discriminator architecture",
+            "unit": "",
+            "value": "Additional input head H(z) for latent parsing, followed by MLP"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b017"
+            ],
+            "name": "Diversity latent sampling",
+            "unit": "",
+            "value": "Randomly sampled latents z ~ Z"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b020"
+            ],
+            "name": "Controllability user study references",
+            "unit": "",
+            "value": "40 reference motions"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b020"
+            ],
+            "name": "Controllability generations per reference",
+            "unit": "",
+            "value": "3 generations per reference"
+          },
+          {
+            "applies_to": "CALM",
+            "evidence_ids": [
+              "p006_b004"
+            ],
+            "name": "Encoder quality",
+            "unit": "",
+            "value": "0.23"
+          },
+          {
+            "applies_to": "ASE",
+            "evidence_ids": [
+              "p006_b004"
+            ],
+            "name": "Encoder quality",
+            "unit": "",
+            "value": "0.68"
+          },
+          {
+            "applies_to": "CALM",
+            "evidence_ids": [
+              "p006_b004"
+            ],
+            "name": "Diversity",
+            "unit": "",
+            "value": "19.8±0.1"
+          },
+          {
+            "applies_to": "ASE",
+            "evidence_ids": [
+              "p006_b004"
+            ],
+            "name": "Diversity",
+            "unit": "",
+            "value": "18.6±0.4"
+          },
+          {
+            "applies_to": "CALM",
+            "evidence_ids": [
+              "p006_b004"
+            ],
+            "name": "Controllability",
+            "unit": "%",
+            "value": "78"
+          },
+          {
+            "applies_to": "ASE",
+            "evidence_ids": [
+              "p006_b004"
+            ],
+            "name": "Controllability",
+            "unit": "%",
+            "value": "35"
+          }
+        ],
+        "summary": "CALM vs ASE pre-training comparison on encoder quality, diversity, and controllability. CALM outperforms ASE on all three metrics.",
+        "unresolved": [
+          "Dataset size (160-clip) not explicitly verified in supplied page 6 text; only Section 5 reference dataset is mentioned."
+        ]
+      },
+      "text_coverage_pages": [
+        6
+      ],
+      "image_ids": [
+        "image:page_006"
+      ],
+      "tool_history": [
+        {
+          "requested_action": {
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "pages": [
+              6
+            ],
+            "query": "Verify whether the 160-clip dataset size or Section 5 dataset details appear elsewhere on page 6 or in nearby text.",
+            "reason": "The design references a 160-clip motion dataset, but page 6 supplied text does not explicitly state it; checking the full page image may resolve this setting.",
+            "tool": "read_pages"
+          },
+          "decision": "no_specific_new_evidence"
+        }
+      ]
+    },
+    {
+      "experiment": {
+        "question": "How accurately does CALM perform directional motion control (heading) and zero-shot location/strike tasks across locomotion styles and finishing motions?",
+        "comparison": "CALM directional control and zero-shot task solution by locomotion style and finishing motion",
+        "evidence_ids": [
+          "p006_b018",
+          "p006_b005",
+          "p006_b006",
+          "p006_b007",
+          "p006_b008"
+        ],
+        "design": {
+          "anchor_id": "p006_b018",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "run",
+            "walk",
+            "crouch-walk"
+          ],
+          "evaluation_units": [
+            "episodes / trials per style-finishing combination"
+          ],
+          "protocol": "Use the pre-trained CALM low-level policy and high-level heading policy. For heading, condition on a fixed style and vary direction at random timesteps; measure style success via human raters and direction via cosine distance. For zero-shot location and strike, compose motions via FSM without further training; report success/accuracy per style and finishing motion (stand idle, celebrate, crouch idle, kick, shield charge, sword swipe)."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 2 heading and zero-shot task scores",
+            "role": "outcome",
+            "pages": [
+              6
+            ]
+          }
+        ],
+        "setup_pages": [
+          6,
+          7
+        ],
+        "visual_pages": [
+          6
+        ],
+        "source_questions": [
+          "How accurately does CALM perform directional motion control (heading) and zero-shot location/strike tasks across locomotion styles and finishing motions?"
+        ],
+        "result_pages": [
+          6
+        ],
+        "experiment_id": "E002"
+      },
+      "status": "finished",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "CALM learns a semantically meaningful latent representation and a directable policy; high-level policy controls direction of style-constrained locomotion (run, walk with raised shield, walk crouching) without further training for unseen tasks.",
+            "evidence_ids": [
+              "p006_b009",
+              "p006_b018",
+              "p006_b019",
+              "p006_b020",
+              "p007_b000",
+              "image:E002_step_1_tool"
+            ],
+            "interpretation": "Table 2 and Section 8.2.1 report style success (human raters) and direction cosine distance for heading, plus per-ending scores for zero-shot location and strike across run/walk/crouch-walk and six finishing motions. Results are high but not perfect (e.g., Walk heading style 0.81; some strike/location endings below 1.0), supporting the claim while qualifying that control is strong yet style- and ending-dependent.",
+            "result": "Heading: Run style 1.00 / score 0.92; Walk style 0.81 / score 0.92; Crouch-walk style 0.94 / score 0.91. Location per style: Run 0.98/0.99/0.96; Walk 0.99/1.00/0.97; Crouch-walk 0.98/0.99/0.97. Strike per style: Run 0.96/1/0.99; Walk 0.98/1.00/0.96; Crouch-walk 0.99/1.00/0.99."
+          }
+        ],
+        "conditions": "Three locomotion styles: run, walk, crouch-walk. Heading: fixed style, direction changed at random timesteps; style success by human raters, direction by cosine distance between requested and actual movement direction. Zero-shot location: endings stand idle (♂), celebrate arms-up (·), crouch idle (l). Zero-shot strike: endings kick (ê), shield charge (æ), sword swipe (s). Composed via FSM without further training; reported as per-ending scores.",
+        "evidence_ids": [
+          "p006_b003",
+          "p006_b005",
+          "p006_b008",
+          "p006_b018",
+          "p006_b019",
+          "p007_b000",
+          "image:E002_step_1_tool"
+        ],
+        "experiment_id": "E002",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p006_b003",
+              "p006_b005",
+              "p006_b008",
+              "p007_b000"
+            ],
+            "interpretation": "Table 2 gives per-ending scores but does not state the number of episodes/trials per style-finishing combination, confidence intervals, or whether human-rater style success and cosine distance were aggregated across the same trials.",
+            "observation": "Only mean-style scores and per-ending scores are reported; trial counts and variance for Table 2 are absent."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p006_b018",
+              "p006_b019",
+              "p007_b000"
+            ],
+            "interpretation": "Heading high-level policy was conditioned on jointly learning run, walking with raised shield, and walk crouching; zero-shot results are limited to the six listed finishing motions and three locomotion styles, not arbitrary styles or tasks.",
+            "observation": "Generalization beyond the tested styles/finishing motions is not demonstrated in Table 2."
+          },
+          {
+            "category": "unknown",
+            "evidence_ids": [
+              "p006_b003",
+              "p006_b005",
+              "p006_b008",
+              "p007_b000"
+            ],
+            "interpretation": "The raw table text interleaves symbols and numbers; exact mapping of each symbol to its score for some cells is ambiguous from the supplied text alone (e.g., whether Run strike ê=1 and æ=0.99 vs. other ordering).",
+            "observation": "Symbol-to-score alignment in Table 2 needs confirmation from the page image."
+          }
+        ],
+        "key_results": "CALM achieves high directional control and zero-shot task scores across styles. Heading style success: run 1.00, walk 0.81, crouch-walk 0.94; heading direction scores: run 0.92, walk 0.92, crouch-walk 0.91. Location scores by style: run 0.98/0.99/0.96 (stand idle/celebrate/crouch idle), walk 0.99/1.00/0.97, crouch-walk 0.98/0.99/0.97. Strike scores by style: run 0.96/1/0.99 (kick/shield charge/sword swipe), walk 0.98/1.00/0.96, crouch-walk 0.99/1.00/0.99. Walk heading style success is the weakest result (0.81), and several strike/location endings fall short of 1.00, indicating strong but imperfect control.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p006_b003",
+              "p007_b000"
+            ],
+            "metric": "Heading style success (human raters)",
+            "result": "1.00 (run), 0.81 (walk), 0.94 (crouch-walk)"
+          },
+          {
+            "evidence_ids": [
+              "p006_b003",
+              "p007_b000"
+            ],
+            "metric": "Heading direction score (cosine distance)",
+            "result": "0.92 (run), 0.92 (walk), 0.91 (crouch-walk)"
+          },
+          {
+            "evidence_ids": [
+              "p006_b003",
+              "p007_b000"
+            ],
+            "metric": "Zero-shot location score — stand idle (♂)",
+            "result": "0.98 (run), 0.99 (walk), 0.98 (crouch-walk)"
+          },
+          {
+            "evidence_ids": [
+              "p006_b003",
+              "p007_b000"
+            ],
+            "metric": "Zero-shot location score — celebrate arms-up (·)",
+            "result": "0.99 (run), 1.00 (walk), 0.99 (crouch-walk)"
+          },
+          {
+            "evidence_ids": [
+              "p006_b003",
+              "p007_b000",
+              "image:E002_step_1_tool"
+            ],
+            "metric": "Zero-shot location score — crouch idle (l)",
+            "result": "0.96 (run), 0.97 (walk), 0.97 (crouch-walk)"
+          },
+          {
+            "evidence_ids": [
+              "p006_b003",
+              "p007_b000",
+              "image:E002_step_1_tool"
+            ],
+            "metric": "Zero-shot strike score — kick (ê)",
+            "result": "0.96 (run), 0.98 (walk), 0.99 (crouch-walk)"
+          },
+          {
+            "evidence_ids": [
+              "p006_b003",
+              "p007_b000",
+              "image:E002_step_1_tool"
+            ],
+            "metric": "Zero-shot strike score — shield charge (æ)",
+            "result": "1 (run), 1.00 (walk), 1.00 (crouch-walk)"
+          },
+          {
+            "evidence_ids": [
+              "p006_b003",
+              "p007_b000"
+            ],
+            "metric": "Zero-shot strike score — sword swipe (s)",
+            "result": "0.99 (run), 0.96 (walk), 0.99 (crouch-walk)"
+          }
+        ],
+        "metrics": [
+          "Heading style success (human raters)",
+          "Heading direction score (cosine distance between requested and actual movement direction)",
+          "Zero-shot location score per finishing motion (stand idle, celebrate arms-up, crouch idle)",
+          "Zero-shot strike score per finishing motion (kick, shield charge, sword swipe)"
+        ],
+        "next_action": {
+          "bbox": [
+            520,
+            100,
+            920,
+            260
+          ],
+          "pages": [
+            6
+          ],
+          "query": "Confirm exact symbol-to-score alignment in Table 2 for run/walk/crouch-walk location and strike cells.",
+          "reason": "The supplied text interleaves Table 2 symbols and numbers; a zoom of the Table 2 region on page 6 will resolve which score belongs to each finishing motion symbol before finalizing metric_results.",
+          "tool": "zoom"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b006",
+              "p007_b000"
+            ],
+            "name": "Encoder architecture",
+            "unit": "",
+            "value": "standard MLP mapping E(M) ↦ z"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b006",
+              "p007_b000"
+            ],
+            "name": "Policy and conditional discriminator input head",
+            "unit": "",
+            "value": "additional input head H(z) for latent parsing, followed by MLP π(s, H(z)) ↦ a"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b006",
+              "p007_b000"
+            ],
+            "name": "Action dimension",
+            "unit": "",
+            "value": "a ∈ R^31"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b018",
+              "p006_b019",
+              "p007_b000"
+            ],
+            "name": "Heading styles",
+            "unit": "",
+            "value": "run, walking with raised shield, walk crouching (jointly learned)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b018",
+              "p006_b019",
+              "p007_b000"
+            ],
+            "name": "Heading evaluation protocol",
+            "unit": "",
+            "value": "high-level policy conditioned on fixed style; direction changed at random timesteps"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b018",
+              "p006_b019",
+              "p007_b000"
+            ],
+            "name": "Heading style metric",
+            "unit": "",
+            "value": "success in generating requested style, measured using human raters"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b018",
+              "p006_b019",
+              "p007_b000"
+            ],
+            "name": "Heading direction metric",
+            "unit": "",
+            "value": "cosine distance between requested and actual movement direction"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b008",
+              "p007_b000"
+            ],
+            "name": "Zero-shot task composition",
+            "unit": "",
+            "value": "FSM without further training"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b008",
+              "p007_b000"
+            ],
+            "name": "Location finishing motions",
+            "unit": "",
+            "value": "stand idle (♂), celebrate arms-up (·), crouch idle (l)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b008",
+              "p007_b000"
+            ],
+            "name": "Strike finishing motions",
+            "unit": "",
+            "value": "kick (ê), shield charge (æ), sword swipe (s)"
+          },
+          {
+            "applies_to": "run",
+            "evidence_ids": [
+              "p006_b003",
+              "p007_b000"
+            ],
+            "name": "Heading style success",
+            "unit": "",
+            "value": "1"
+          },
+          {
+            "applies_to": "run",
+            "evidence_ids": [
+              "p006_b003",
+              "p007_b000"
+            ],
+            "name": "Heading direction score",
+            "unit": "",
+            "value": "0.92"
+          },
+          {
+            "applies_to": "run",
+            "evidence_ids": [
+              "p006_b003",
+              "p007_b000"
+            ],
+            "name": "Location score — stand idle",
+            "unit": "",
+            "value": "0.98"
+          },
+          {
+            "applies_to": "run",
+            "evidence_ids": [
+              "p006_b003",
+              "p007_b000"
+            ],
+            "name": "Location score — celebrate arms-up",
+            "unit": "",
+            "value": "0.99"
+          },
+          {
+            "applies_to": "run",
+            "evidence_ids": [
+              "p006_b003",
+              "p007_b000"
+            ],
+            "name": "Location score — crouch idle",
+            "unit": "",
+            "value": "0.96"
+          },
+          {
+            "applies_to": "run",
+            "evidence_ids": [
+              "p006_b003",
+              "p007_b000"
+            ],
+            "name": "Strike score — kick",
+            "unit": "",
+            "value": "1"
+          },
+          {
+            "applies_to": "run",
+            "evidence_ids": [
+              "p006_b003",
+              "p007_b000"
+            ],
+            "name": "Strike score — shield charge",
+            "unit": "",
+            "value": "0.99"
+          },
+          {
+            "applies_to": "run",
+            "evidence_ids": [
+              "p006_b003",
+              "p007_b000"
+            ],
+            "name": "Strike score — sword swipe",
+            "unit": "",
+            "value": "0.99"
+          },
+          {
+            "applies_to": "walk",
+            "evidence_ids": [
+              "p006_b005",
+              "p007_b000"
+            ],
+            "name": "Heading style success",
+            "unit": "",
+            "value": "0.81"
+          },
+          {
+            "applies_to": "walk",
+            "evidence_ids": [
+              "p006_b005",
+              "p007_b000"
+            ],
+            "name": "Heading direction score",
+            "unit": "",
+            "value": "0.92"
+          },
+          {
+            "applies_to": "walk",
+            "evidence_ids": [
+              "p006_b005",
+              "p007_b000"
+            ],
+            "name": "Location score — stand idle",
+            "unit": "",
+            "value": "0.99"
+          },
+          {
+            "applies_to": "walk",
+            "evidence_ids": [
+              "p006_b005",
+              "p007_b000"
+            ],
+            "name": "Location score — celebrate arms-up",
+            "unit": "",
+            "value": "1"
+          },
+          {
+            "applies_to": "walk",
+            "evidence_ids": [
+              "p006_b005",
+              "p007_b000"
+            ],
+            "name": "Location score — crouch idle",
+            "unit": "",
+            "value": "0.97"
+          },
+          {
+            "applies_to": "walk",
+            "evidence_ids": [
+              "p006_b005",
+              "p007_b000"
+            ],
+            "name": "Strike score — kick",
+            "unit": "",
+            "value": "0.98"
+          },
+          {
+            "applies_to": "walk",
+            "evidence_ids": [
+              "p006_b005",
+              "p007_b000"
+            ],
+            "name": "Strike score — shield charge",
+            "unit": "",
+            "value": "1"
+          },
+          {
+            "applies_to": "walk",
+            "evidence_ids": [
+              "p006_b005",
+              "p007_b000"
+            ],
+            "name": "Strike score — sword swipe",
+            "unit": "",
+            "value": "0.96"
+          },
+          {
+            "applies_to": "crouch-walk",
+            "evidence_ids": [
+              "p006_b008",
+              "p007_b000"
+            ],
+            "name": "Heading style success",
+            "unit": "",
+            "value": "0.94"
+          },
+          {
+            "applies_to": "crouch-walk",
+            "evidence_ids": [
+              "p006_b008",
+              "p007_b000"
+            ],
+            "name": "Heading direction score",
+            "unit": "",
+            "value": "0.91"
+          },
+          {
+            "applies_to": "crouch-walk",
+            "evidence_ids": [
+              "p006_b008",
+              "p007_b000"
+            ],
+            "name": "Location score — stand idle",
+            "unit": "",
+            "value": "0.98"
+          },
+          {
+            "applies_to": "crouch-walk",
+            "evidence_ids": [
+              "p006_b008",
+              "p007_b000"
+            ],
+            "name": "Location score — celebrate arms-up",
+            "unit": "",
+            "value": "0.99"
+          },
+          {
+            "applies_to": "crouch-walk",
+            "evidence_ids": [
+              "p006_b008",
+              "p007_b000"
+            ],
+            "name": "Location score — crouch idle",
+            "unit": "",
+            "value": "0.99"
+          },
+          {
+            "applies_to": "crouch-walk",
+            "evidence_ids": [
+              "p006_b008",
+              "p007_b000"
+            ],
+            "name": "Strike score — kick",
+            "unit": "",
+            "value": "0.99"
+          },
+          {
+            "applies_to": "crouch-walk",
+            "evidence_ids": [
+              "p006_b008",
+              "p007_b000"
+            ],
+            "name": "Strike score — shield charge",
+            "unit": "",
+            "value": "1"
+          },
+          {
+            "applies_to": "crouch-walk",
+            "evidence_ids": [
+              "p006_b008",
+              "p007_b000"
+            ],
+            "name": "Strike score — sword swipe",
+            "unit": "",
+            "value": "0.99"
+          }
+        ],
+        "summary": "CALM directional control and zero-shot task solution were evaluated across run, walk, and crouch-walk styles using Table 2. Heading used human-rater style success and cosine-distance direction scores; zero-shot location and strike used per-ending scores for six finishing motions composed via FSM without further training. Results are generally high, with walk heading style success lowest at 0.81 and several task endings below 1.00.",
+        "unresolved": [
+          "Exact number of episodes/trials per style-finishing combination for Table 2",
+          "Variance or confidence intervals for Table 2 heading and zero-shot scores"
+        ]
+      },
+      "text_coverage_pages": [
+        6,
+        7
+      ],
+      "image_ids": [
+        "image:page_006",
+        "image:E002_step_1_tool"
+      ],
+      "tool_history": [
+        {
+          "requested_action": {
+            "bbox": [
+              520,
+              100,
+              920,
+              260
+            ],
+            "pages": [
+              6
+            ],
+            "query": "Confirm exact symbol-to-score alignment in Table 2 for run/walk/crouch-walk location and strike cells.",
+            "reason": "The supplied text interleaves Table 2 symbols and numbers; a zoom of the Table 2 region on page 6 will resolve which score belongs to each finishing motion symbol before finalizing metric_results.",
+            "tool": "zoom"
+          },
+          "selected_target": {
+            "action": {
+              "bbox": [
+                520,
+                100,
+                920,
+                260
+              ],
+              "pages": [
+                6
+              ],
+              "query": "Confirm exact symbol-to-score alignment in Table 2 for run/walk/crouch-walk location and strike cells.",
+              "reason": "The supplied text interleaves Table 2 symbols and numbers; a zoom of the Table 2 region on page 6 will resolve which score belongs to each finishing motion symbol before finalizing metric_results.",
+              "tool": "zoom"
+            },
+            "scope": "result",
+            "priority": 0,
+            "visual_labels": [
+              [
+                "table",
+                "2"
+              ]
+            ]
+          },
+          "result": {
+            "tool": "zoom",
+            "page": 6,
+            "bbox": [
+              520,
+              100,
+              920,
+              260
+            ],
+            "image_id": "image:E002_step_1_tool"
+          },
+          "focused_review": {
+            "assessment": "The zoom confirms Table 2's exact symbol-to-score alignment. The supplied text misaligned two Run strike cells: kick (ê) is 0.96, not 1.00, and shield charge (æ) is 1, not 0.99. It also misaligned Crouch-walk location crouch idle (l): 0.97, not 0.99. All other cells match. I corrected metric_results[2], [4], [5], [6] and the dependent summary/key_results/claim_links text, and marked the alignment issue resolved. Trial-count/variance issues remain open.",
+            "edits": 5,
+            "additions": 0,
+            "resolved": 1
+          }
+        }
+      ]
+    },
+    {
+      "experiment": {
+        "question": "Does CALM achieve higher perceived generation accuracy than ASE in a human user study?",
+        "comparison": "CALM vs ASE controllability via human rater accuracy",
+        "evidence_ids": [
+          "p006_b020"
+        ],
+        "design": {
+          "anchor_id": "p006_b020",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "CALM",
+            "ASE"
+          ],
+          "evaluation_units": [
+            "human rater judgments"
+          ],
+          "protocol": "Present raters with 40 reference motions and 3 generated motions per reference for each model; ask raters to classify generated motion as similar or not to the reference; report percentage of accurate generations."
+        },
+        "result_evidence": [
+          {
+            "label": "User study accuracy: CALM 78% vs ASE 35%",
+            "role": "outcome",
+            "pages": [
+              6
+            ]
+          }
+        ],
+        "setup_pages": [
+          6
+        ],
+        "visual_pages": [
+          6
+        ],
+        "source_questions": [
+          "Does CALM achieve higher perceived generation accuracy than ASE in a human user study?"
+        ],
+        "result_pages": [
+          6
+        ],
+        "experiment_id": "E003"
+      },
+      "status": "finished",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "CALM enables better control over generated motions compared to ASE, increasing accuracy of perceived generation from 35% to 78%",
+            "evidence_ids": [
+              "p006_b020",
+              "p006_b004"
+            ],
+            "interpretation": "The user study result directly supports the claim: CALM 78% vs ASE 35% accuracy in human rater classification of generated motion similarity to reference.",
+            "result": "CALM 78%, ASE 35%"
+          }
+        ],
+        "conditions": "CALM vs ASE",
+        "evidence_ids": [
+          "p006_b020",
+          "p006_b004"
+        ],
+        "experiment_id": "E003",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p006_b020"
+            ],
+            "interpretation": "The paper does not report the number of human raters, inter-rater agreement, or statistical significance for the user study.",
+            "observation": "Only aggregate accuracy percentages (78% vs 35%) are reported."
+          }
+        ],
+        "key_results": "CALM achieved 78% perceived generation accuracy versus ASE 35% in the human user study, a 43 percentage point difference favoring CALM.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p006_b020",
+              "p006_b004"
+            ],
+            "metric": "Generation accuracy (Controllability)",
+            "result": "CALM 78%; ASE 35%"
+          }
+        ],
+        "metrics": [
+          "percentage of accurate generations"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [
+            6
+          ],
+          "query": "user study rater count or statistical details",
+          "reason": "No further tool needed; all requested evidence is present on page 6.",
+          "tool": "finish"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b020"
+            ],
+            "name": "Reference motions per model",
+            "unit": "",
+            "value": "40"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b020"
+            ],
+            "name": "Generations per reference",
+            "unit": "",
+            "value": "3"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b020"
+            ],
+            "name": "Rater classification task",
+            "unit": "",
+            "value": "classify generated motion as similar or not to reference"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b020"
+            ],
+            "name": "Textual description source",
+            "unit": "",
+            "value": "Juravsky et al. [2022]"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b020",
+              "p006_b004"
+            ],
+            "name": "Metric",
+            "unit": "%",
+            "value": "percentage of accurate generations"
+          },
+          {
+            "applies_to": "CALM",
+            "evidence_ids": [
+              "p006_b004",
+              "p006_b020"
+            ],
+            "name": "Model",
+            "unit": "",
+            "value": "CALM"
+          },
+          {
+            "applies_to": "ASE",
+            "evidence_ids": [
+              "p006_b004",
+              "p006_b020"
+            ],
+            "name": "Model",
+            "unit": "",
+            "value": "ASE"
+          }
+        ],
+        "summary": "In the human user study on page 6, CALM achieved 78% perceived generation accuracy compared to ASE's 35%, supporting the claim that CALM enables better control over generated motions. The study presented raters with 40 reference motions and 3 generations per reference for each model, asking raters to classify generated motion as similar or not to the reference using textual descriptions from Juravsky et al. [2022].",
+        "unresolved": [
+          "Number of human raters not reported",
+          "Inter-rater agreement not reported",
+          "Statistical significance not reported"
+        ]
+      },
+      "text_coverage_pages": [
+        6
+      ],
+      "image_ids": [
+        "image:page_006"
+      ],
+      "tool_history": []
+    },
+    {
+      "experiment": {
+        "question": "Does removing negative samples or latent regularization from CALM pre-training degrade encoder quality, diversity, and accuracy?",
+        "comparison": "Ablation: full CALM vs w/o negative samples vs w/o negative samples and w/o regularization",
+        "evidence_ids": [
+          "p011_b027",
+          "p012_b001",
+          "p012_b002"
+        ],
+        "design": {
+          "anchor_id": "p011_b027",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "full CALM",
+            "w/o negative samples",
+            "w/o negative samples, w/o regularization"
+          ],
+          "evaluation_units": [
+            "motion files / generated motions"
+          ],
+          "protocol": "Train ablated pre-training variants on the same motion dataset; evaluate concentration coefficient (↓), generation score (↑), and accuracy (↑) as in Table 1 metrics."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 3 pre-training ablation results",
+            "role": "outcome",
+            "pages": [
+              12
+            ]
+          }
+        ],
+        "setup_pages": [
+          11,
+          12
+        ],
+        "visual_pages": [
+          12
+        ],
+        "source_questions": [
+          "Does removing negative samples or latent regularization from CALM pre-training degrade encoder quality, diversity, and accuracy?"
+        ],
+        "result_pages": [
+          12
+        ],
+        "experiment_id": "E004"
+      },
+      "status": "recheck_budget_exhausted",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "Adding each design element (negative samples, latent regularization) further improves generation quality of the model.",
+            "evidence_ids": [
+              "p011_b029",
+              "p012_b001",
+              "image:page_012"
+            ],
+            "interpretation": "Table 3 shows monotonic improvement across all three metrics as design elements are added: Concentration decreases (0.35 → 0.24 → 0.23), Generation increases (12.8±0.05 → 15.7±0.07 → 19.8±0.11), Accuracy increases (61% → 62% → 78%). This supports the claim, though the gap between full CALM and w/o negative samples is small for Concentration (0.23 vs 0.24).",
+            "result": "Full CALM: Concentration 0.23, Generation 19.8±0.11, Accuracy 78%. w/o negative samples: Concentration 0.24, Generation 15.7±0.07, Accuracy 62%. w/o negative samples, w/o regularization: Concentration 0.35, Generation 12.8±0.05, Accuracy 61%. Both removals degrade all three metrics; removing both degrades most severely."
+          }
+        ],
+        "conditions": "full CALM; w/o negative samples; w/o negative samples, w/o regularization",
+        "evidence_ids": [
+          "p011_b027",
+          "p011_b028",
+          "p011_b029",
+          "p012_b001",
+          "image:page_012"
+        ],
+        "experiment_id": "E004",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p011_b027",
+              "p011_b028",
+              "p011_b029",
+              "p012_b001",
+              "image:page_012"
+            ],
+            "interpretation": "The ablation isolates two design knobs (negative samples, latent regularization) but does not report a separate condition for removing regularization alone, so the individual contribution of regularization cannot be isolated from the combined removal condition.",
+            "observation": "Only three conditions are reported: full CALM, w/o negative samples, and w/o negative samples + w/o regularization. No 'w/o regularization only' row exists in Table 3."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p011_b022",
+              "p011_b023",
+              "p012_b001",
+              "image:page_012"
+            ],
+            "interpretation": "Accuracy is based on human rater classification of generated motions against reference clips (40 motions, 3 per clip), not an automated classifier; Generation score lacks a defined unit in the supplied text.",
+            "observation": "Accuracy reflects human classification agreement; Generation is a scalar score with ± standard error but no explicit unit or formula provided in the ablation text."
+          }
+        ],
+        "key_results": "Removing negative samples degrades all metrics (Concentration 0.23→0.24, Generation 19.8±0.11→15.7±0.07, Accuracy 78%→62%). Removing both negative samples and latent regularization degrades further (Concentration 0.35, Generation 12.8±0.05, Accuracy 61%). The full model achieves the best encoder quality (lowest concentration), diversity (highest generation), and accuracy (78%).",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p012_b001",
+              "image:page_012"
+            ],
+            "metric": "Concentration",
+            "result": "0.23 (lower is better; encoder concentrability coefficient averaged over motion files). Unit: dimensionless ratio."
+          },
+          {
+            "evidence_ids": [
+              "p012_b001",
+              "image:page_012"
+            ],
+            "metric": "Generation",
+            "result": "19.8±0.11 (higher is better; generation score). Unit: score points."
+          },
+          {
+            "evidence_ids": [
+              "p012_b001",
+              "image:page_012"
+            ],
+            "metric": "Accuracy",
+            "result": "78% (higher is better; mean human classification accuracy over generated motions). Unit: percent."
+          },
+          {
+            "evidence_ids": [
+              "p012_b001",
+              "image:page_012"
+            ],
+            "metric": "Concentration",
+            "result": "0.24 (lower is better). Unit: dimensionless ratio."
+          },
+          {
+            "evidence_ids": [
+              "p012_b001",
+              "image:page_012"
+            ],
+            "metric": "Generation",
+            "result": "15.7±0.07 (higher is better). Unit: score points."
+          },
+          {
+            "evidence_ids": [
+              "p012_b001",
+              "image:page_012"
+            ],
+            "metric": "Accuracy",
+            "result": "62% (higher is better). Unit: percent."
+          },
+          {
+            "evidence_ids": [
+              "p012_b001",
+              "image:page_012"
+            ],
+            "metric": "Concentration",
+            "result": "0.35 (lower is better). Unit: dimensionless ratio."
+          },
+          {
+            "evidence_ids": [
+              "p012_b001",
+              "image:page_012"
+            ],
+            "metric": "Generation",
+            "result": "12.8±0.05 (higher is better). Unit: score points."
+          },
+          {
+            "evidence_ids": [
+              "p012_b001",
+              "image:page_012"
+            ],
+            "metric": "Accuracy",
+            "result": "61% (higher is better). Unit: percent."
+          }
+        ],
+        "metrics": [
+          "Concentration (↓)",
+          "Generation (↑)",
+          "Accuracy (↑)"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [
+            11
+          ],
+          "query": "any training hyperparameters (learning rate, batch size, epochs, optimizer) for the pre-training ablation in Appendix E.1",
+          "reason": "No explicit pre-training hyperparameters for the ablation are visible in the supplied text; page 11 may contain setup details before section E.1.",
+          "tool": "read_pages"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p011_b027",
+              "p011_b028",
+              "p011_b029",
+              "p012_b001",
+              "image:page_012"
+            ],
+            "name": "ablation condition",
+            "unit": "",
+            "value": "full CALM"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p011_b027",
+              "p011_b028",
+              "p011_b029",
+              "p012_b001",
+              "image:page_012"
+            ],
+            "name": "ablation condition",
+            "unit": "",
+            "value": "w/o negative samples"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p011_b027",
+              "p011_b028",
+              "p011_b029",
+              "p012_b001",
+              "image:page_012"
+            ],
+            "name": "ablation condition",
+            "unit": "",
+            "value": "w/o negative samples, w/o regularization"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p011_b028",
+              "p012_b001",
+              "image:page_012"
+            ],
+            "name": "removed component",
+            "unit": "",
+            "value": "negative samples from discriminator training"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p011_b028",
+              "p012_b001",
+              "image:page_012"
+            ],
+            "name": "removed component",
+            "unit": "",
+            "value": "latent space regularization term"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p011_b022",
+              "p011_b023",
+              "p012_b001",
+              "image:page_012"
+            ],
+            "name": "reference motions selected for generation evaluation",
+            "unit": "",
+            "value": "40 motions randomly selected from the dataset"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p011_b022",
+              "p011_b023",
+              "p012_b001",
+              "image:page_012"
+            ],
+            "name": "generated motions per reference clip",
+            "unit": "",
+            "value": "3"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p011_b022",
+              "p011_b023",
+              "p012_b001",
+              "image:page_012"
+            ],
+            "name": "initial state sampling",
+            "unit": "",
+            "value": "randomly sampled from the data"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p011_b022",
+              "p011_b023",
+              "p012_b001",
+              "image:page_012"
+            ],
+            "name": "evaluation rater task",
+            "unit": "",
+            "value": "human raters classify each generated motion"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p011_b009",
+              "p011_b010",
+              "p011_b011",
+              "p011_b012",
+              "p011_b013",
+              "p011_b014",
+              "p011_b015",
+              "p011_b016",
+              "p011_b017",
+              "p011_b018",
+              "p011_b019",
+              "p011_b020",
+              "p012_b001",
+              "image:page_012"
+            ],
+            "name": "concentration coefficient formula",
+            "unit": "",
+            "value": "coeff(M) = (sum over Mi,Mj in M of ||E(Mi)-E(Mj)||) / (|M|^2) divided by (sum over Mi in M, Mk in M' of ||E(Mi)-E(Mk)||) / (|M|·|M'|); reported as average over motion files"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p012_b001",
+              "image:page_012"
+            ],
+            "name": "metric direction",
+            "unit": "",
+            "value": "Concentration ↓, Generation ↑, Accuracy ↑"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p011_b027",
+              "p011_b028",
+              "p011_b029",
+              "p012_b001",
+              "image:page_012"
+            ],
+            "name": "evaluation phase",
+            "unit": "",
+            "value": "pre-training phase ablation"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p011_b027",
+              "p011_b028",
+              "p011_b029",
+              "p012_b001",
+              "image:page_012"
+            ],
+            "name": "dataset",
+            "unit": "",
+            "value": "same motion dataset used for pre-training (not further specified in supplied text)"
+          }
+        ],
+        "summary": "Table 3 (page 12) reports pre-training ablation across three conditions. Full CALM achieves Concentration 0.23, Generation 19.8±0.11, Accuracy 78%. Removing negative samples yields 0.24, 15.7±0.07, 62%. Removing both negative samples and latent regularization yields 0.35, 12.8±0.05, 61%. All three metrics degrade monotonically as design elements are removed, supporting the claim that each element improves generation quality. The supplied text does not report pre-training hyperparameters (learning rate, batch size, epochs, optimizer) for these ablation runs, nor a separate 'w/o regularization only' condition.",
+        "unresolved": [
+          "pre-training hyperparameters (learning rate, batch size, number of epochs, optimizer) for the ablation runs are not reported in the supplied text",
+          "exact definition/unit of the Generation score is not provided in the supplied text",
+          "whether the 40-motion / 3-per-clip / human-rater protocol from section C.2 applies identically to the Table 3 ablation is not explicitly confirmed",
+          "no separate condition for removing latent regularization alone is reported, so its individual effect cannot be isolated"
+        ]
+      },
+      "text_coverage_pages": [
+        11,
+        12
+      ],
+      "image_ids": [
+        "image:page_012"
+      ],
+      "tool_history": [
+        {
+          "requested_action": {
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "pages": [
+              11
+            ],
+            "query": "any training hyperparameters (learning rate, batch size, epochs, optimizer) for the pre-training ablation in Appendix E.1",
+            "reason": "No explicit pre-training hyperparameters for the ablation are visible in the supplied text; page 11 may contain setup details before section E.1.",
+            "tool": "read_pages"
+          },
+          "selected_target": {
+            "action": {
+              "bbox": [
+                0,
+                0,
+                1000,
+                1000
+              ],
+              "pages": [
+                11
+              ],
+              "query": "any training hyperparameters (learning rate, batch size, epochs, optimizer) for the pre-training ablation in Appendix E.1",
+              "reason": "No explicit pre-training hyperparameters for the ablation are visible in the supplied text; page 11 may contain setup details before section E.1.",
+              "tool": "read_pages"
+            },
+            "scope": "settings",
+            "priority": 4,
+            "visual_labels": []
+          },
+          "decision": "lower_priority_after_budget"
+        }
+      ]
+    },
+    {
+      "experiment": {
+        "question": "Can the CALM low-level controller transition naturally between skills on demand in a long episode?",
+        "comparison": "Sequential skill transitions within a single long CALM episode",
+        "evidence_ids": [
+          "p011_b030",
+          "p013_b001",
+          "p013_b002",
+          "p013_b003",
+          "p013_b004",
+          "p013_b005",
+          "p013_b006"
+        ],
+        "design": {
+          "anchor_id": "p011_b030",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "idle/battle ready",
+            "sprint",
+            "walk slow",
+            "bounce walking",
+            "attack combo",
+            "shield charge",
+            "sword swipe left",
+            "walk backward",
+            "kick",
+            "run forward shield raised",
+            "turn left",
+            "roar hands up",
+            "crouch idle",
+            "crouch walk"
+          ],
+          "evaluation_units": [
+            "3-second motion segments in a single long episode"
+          ],
+          "protocol": "Run the low-level policy on a long episode; every 3 seconds sample a new motion clip from the reference dataset and condition the low-level policy on its latent; record sequential transitions."
+        },
+        "result_evidence": [
+          {
+            "label": "Figure 7 sequential skill transitions",
+            "role": "outcome",
+            "pages": [
+              13
+            ]
+          }
+        ],
+        "setup_pages": [
+          11,
+          12
+        ],
+        "visual_pages": [
+          13
+        ],
+        "source_questions": [
+          "Can the CALM low-level controller transition naturally between skills on demand in a long episode?"
+        ],
+        "result_pages": [
+          13
+        ],
+        "experiment_id": "E005"
+      },
+      "status": "recheck_budget_exhausted",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "CALM의 저수준 컨트롤러가 자연스럽고 요구에 따라 기술 간 전환을 수행할 수 있다",
+            "evidence_ids": [
+              "p011_b030",
+              "p012_b008",
+              "p013_b006"
+            ],
+            "interpretation": "저자 주장은 p011_b030의 실험 설계 문장과 p012_b008의 'Figure 7에서 에이전트가 복잡한 동작 간 전환을 학습한다'는 진술, 그리고 p013_b006의 Figure 7 캡션(단일 장기 에피소드에서 3초마다 새로운 동작을 샘플링해 순차적으로 수행)에 의해 뒷받침된다. 정량적 성공/실패 지표가 보고되지 않아 지원 정도는 정성적 시연 수준에 국한된다.",
+            "result": "Figure 7의 15개 3초 세그먼트가 단일 장기 에피소드에서 순차적으로 수행된 기술 전환을 시각적으로 보여준다."
+          }
+        ],
+        "conditions": "단일 장기 에피소드에서 3초마다 참조 데이터셋에서 새로운 모션 클립을 샘플링하고 저수준 정책을 해당 잠재 표현으로 조건화하여 순차적 기술 전환을 기록함",
+        "evidence_ids": [
+          "p011_b030",
+          "p012_b004",
+          "p012_b008",
+          "p013_b006"
+        ],
+        "experiment_id": "E005",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p011_b030",
+              "p012_b008",
+              "p013_b006"
+            ],
+            "interpretation": "전환의 자연스러움이나 성공 여부를 정량화한 지표(예: 전환 실패률, 프레임 단위 연속성, 인간 평가 점수)가 보고되지 않았으며, Figure 7은 정성적 시연만 제공한다.",
+            "observation": "Figure 7 캡션과 p012_b008은 전환이 발생했음을 서술하지만, 측정 가능한 결과 수치는 없다."
+          }
+        ],
+        "key_results": "단일 장기 에피소드에서 3초마다 새로운 모션 클립을 샘플링해 저수준 정책을 조건화한 결과, Figure 7에 idle/battle ready, sprint, walk slow, bounce walking, attack combo, shield charge, sword swipe left, walk backward, kick, run forward shield raised, turn left, roar hands up, crouch idle, crouch walk 등 15개 기술이 순차적으로 수행된 시연이 제시되었다. p012_b008은 '에이전트가 복잡한 동작 간 전환을 학습했다'고 서술한다. 정량적 성공/실패 지표는 보고되지 않았다.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p013_b001",
+              "p013_b002",
+              "p013_b003",
+              "p013_b004",
+              "p013_b005",
+              "p013_b006"
+            ],
+            "metric": "시연된 기술(3초 세그먼트)",
+            "result": "15개 기술이 단일 장기 에피소드에서 순차적으로 수행됨: (a) Idle, battle ready; (b) Sprint; (c) Walk slow; (d) Bounce walking; (e) Attack combo; (f) Shield charge; (g) Sword swipe left; (h) Attack combo; (i) Walk backward; (j) Kick; (k) Run forward, shield raised; (l) Turn left; (m) Roar, hands up; (n) Crouch, idle; (o) Crouch, walk"
+          },
+          {
+            "evidence_ids": [
+              "p012_b008"
+            ],
+            "metric": "전환 학습 여부(저자 서술)",
+            "result": "에이전트가 복잡한 동작 간 전환을 학습함(정량적 수치 미제공)"
+          }
+        ],
+        "metrics": [
+          "시연된 기술(3초 세그먼트)",
+          "전환 학습 여부(저자 서술)"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [
+            11
+          ],
+          "query": "E.2 Skill transitions 섹션의 전체 텍스트와 실험 설정(에피소드 길이, 샘플링 간격, 데이터셋, 시드 등)을 확인하기 위해 페이지 11을 다시 읽는다.",
+          "reason": "E.2 섹션의 시작 부분(p011_b030)이 페이지 11 하단에서 잘려 있어, 실험의 구체적 설정(예: 에피소드 길이, 시드, 데이터셋 세부사항)을 누락 없이 확인하기 위해 페이지 11 전체를 재확인해야 한다.",
+          "tool": "read_pages"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p011_b030",
+              "p012_b004",
+              "p013_b006"
+            ],
+            "name": "실행 모드",
+            "unit": "",
+            "value": "저수준 정책을 단일 장기 에피소드에서 실행"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p013_b006"
+            ],
+            "name": "모션 클립 샘플링 간격",
+            "unit": "초",
+            "value": "3"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p011_b030",
+              "p012_b004",
+              "p013_b006"
+            ],
+            "name": "조건화 대상",
+            "unit": "",
+            "value": "샘플된 모션 클립의 해당 잠재 표현"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p011_b030",
+              "p012_b004"
+            ],
+            "name": "모션 클립 출처",
+            "unit": "",
+            "value": "참조 데이터셋"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p013_b006"
+            ],
+            "name": "에피소드 구성",
+            "unit": "",
+            "value": "단일 장기 에피소드에서 모션을 순차적으로 수행"
+          },
+          {
+            "applies_to": "idle/battle ready",
+            "evidence_ids": [
+              "p013_b001",
+              "p013_b006"
+            ],
+            "name": "시연 기술",
+            "unit": "",
+            "value": "Idle, battle ready"
+          },
+          {
+            "applies_to": "sprint",
+            "evidence_ids": [
+              "p013_b002",
+              "p013_b006"
+            ],
+            "name": "시연 기술",
+            "unit": "",
+            "value": "Sprint"
+          },
+          {
+            "applies_to": "walk slow",
+            "evidence_ids": [
+              "p013_b003",
+              "p013_b006"
+            ],
+            "name": "시연 기술",
+            "unit": "",
+            "value": "Walk slow"
+          },
+          {
+            "applies_to": "bounce walking",
+            "evidence_ids": [
+              "p013_b004",
+              "p013_b006"
+            ],
+            "name": "시연 기술",
+            "unit": "",
+            "value": "Bounce walking"
+          },
+          {
+            "applies_to": "attack combo",
+            "evidence_ids": [
+              "p013_b004",
+              "p013_b006"
+            ],
+            "name": "시연 기술",
+            "unit": "",
+            "value": "Attack combo"
+          },
+          {
+            "applies_to": "shield charge",
+            "evidence_ids": [
+              "p013_b004",
+              "p013_b006"
+            ],
+            "name": "시연 기술",
+            "unit": "",
+            "value": "Shield charge"
+          },
+          {
+            "applies_to": "sword swipe left",
+            "evidence_ids": [
+              "p013_b005",
+              "p013_b006"
+            ],
+            "name": "시연 기술",
+            "unit": "",
+            "value": "Sword swipe left"
+          },
+          {
+            "applies_to": "attack combo",
+            "evidence_ids": [
+              "p013_b005",
+              "p013_b006"
+            ],
+            "name": "시연 기술",
+            "unit": "",
+            "value": "Attack combo"
+          },
+          {
+            "applies_to": "walk backward",
+            "evidence_ids": [
+              "p013_b005",
+              "p013_b006"
+            ],
+            "name": "시연 기술",
+            "unit": "",
+            "value": "Walk backward"
+          },
+          {
+            "applies_to": "kick",
+            "evidence_ids": [
+              "p013_b005",
+              "p013_b006"
+            ],
+            "name": "시연 기술",
+            "unit": "",
+            "value": "Kick"
+          },
+          {
+            "applies_to": "run forward shield raised",
+            "evidence_ids": [
+              "p013_b005",
+              "p013_b006"
+            ],
+            "name": "시연 기술",
+            "unit": "",
+            "value": "Run forward, shield raised"
+          },
+          {
+            "applies_to": "turn left",
+            "evidence_ids": [
+              "p013_b005",
+              "p013_b006"
+            ],
+            "name": "시연 기술",
+            "unit": "",
+            "value": "Turn left"
+          },
+          {
+            "applies_to": "roar hands up",
+            "evidence_ids": [
+              "p013_b005",
+              "p013_b006"
+            ],
+            "name": "시연 기술",
+            "unit": "",
+            "value": "Roar, hands up"
+          },
+          {
+            "applies_to": "crouch idle",
+            "evidence_ids": [
+              "p013_b005",
+              "p013_b006"
+            ],
+            "name": "시연 기술",
+            "unit": "",
+            "value": "Crouch, idle"
+          },
+          {
+            "applies_to": "crouch walk",
+            "evidence_ids": [
+              "p013_b005",
+              "p013_b006"
+            ],
+            "name": "시연 기술",
+            "unit": "",
+            "value": "Crouch, walk"
+          }
+        ],
+        "summary": "CALM 저수준 컨트롤러는 단일 장기 에피소드에서 3초마다 참조 데이터셋의 새로운 모션 클립을 샘플링해 해당 잠재 표현으로 조건화함으로써, idle/battle ready부터 crouch walk까지 15개 기술을 순차적으로 자연스럽게 전환할 수 있음을 Figure 7로 시연했다. p012_b008은 이를 '복잡한 동작 간 전환 학습'으로 서술하지만, 정량적 성공/실패 지표는 보고되지 않아 정성적 시연 수준에 그친다.",
+        "unresolved": [
+          "에피소드 총 길이(초 또는 프레임)",
+          "참조 데이터셋의 구체적 이름/구성",
+          "무작위 시드",
+          "저수준 정책의 네트워크 아키텍처 및 하이퍼파라미터",
+          "전환 자연스러움을 평가한 정량적 지표(예: 인간 평가 점수, 전환 실패률)"
+        ]
+      },
+      "text_coverage_pages": [
+        11,
+        12,
+        13
+      ],
+      "image_ids": [
+        "image:page_013"
+      ],
+      "tool_history": [
+        {
+          "requested_action": {
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "pages": [
+              11
+            ],
+            "query": "E.2 Skill transitions 섹션의 전체 텍스트와 실험 설정(에피소드 길이, 샘플링 간격, 데이터셋, 시드 등)을 확인하기 위해 페이지 11을 다시 읽는다.",
+            "reason": "E.2 섹션의 시작 부분(p011_b030)이 페이지 11 하단에서 잘려 있어, 실험의 구체적 설정(예: 에피소드 길이, 시드, 데이터셋 세부사항)을 누락 없이 확인하기 위해 페이지 11 전체를 재확인해야 한다.",
+            "tool": "read_pages"
+          },
+          "selected_target": {
+            "action": {
+              "bbox": [
+                0,
+                0,
+                1000,
+                1000
+              ],
+              "pages": [
+                11
+              ],
+              "query": "E.2 Skill transitions 섹션의 전체 텍스트와 실험 설정(에피소드 길이, 샘플링 간격, 데이터셋, 시드 등)을 확인하기 위해 페이지 11을 다시 읽는다.",
+              "reason": "E.2 섹션의 시작 부분(p011_b030)이 페이지 11 하단에서 잘려 있어, 실험의 구체적 설정(예: 에피소드 길이, 시드, 데이터셋 세부사항)을 누락 없이 확인하기 위해 페이지 11 전체를 재확인해야 한다.",
+              "tool": "read_pages"
+            },
+            "scope": "settings",
+            "priority": 4,
+            "visual_labels": []
+          },
+          "decision": "lower_priority_after_budget"
+        }
+      ]
+    },
+    {
+      "experiment": {
+        "question": "Can a high-level policy directly solve standard hierarchical tasks (block, reach, location, strike) with task-specific rewards without style conditioning?",
+        "comparison": "Direct reward-based high-level control on block, reach, location, strike tasks",
+        "evidence_ids": [
+          "p012_b010",
+          "p013_b007",
+          "p013_b008",
+          "p013_b009"
+        ],
+        "design": {
+          "anchor_id": "p012_b010",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "block",
+            "reach",
+            "location",
+            "strike"
+          ],
+          "evaluation_units": [
+            "task episodes"
+          ],
+          "protocol": "Train a high-level policy directly on each task with task-specific reward (e.g., projectile blocked by shield, sword tip to goal, root to goal, strike target) and termination conditions; evaluate task solution qualitatively and via learned behavior."
+        },
+        "result_evidence": [
+          {
+            "label": "Figure 8 standard hierarchical task solving",
+            "role": "outcome",
+            "pages": [
+              13
+            ]
+          }
+        ],
+        "setup_pages": [
+          12
+        ],
+        "visual_pages": [
+          13
+        ],
+        "source_questions": [
+          "Can a high-level policy directly solve standard hierarchical tasks (block, reach, location, strike) with task-specific rewards without style conditioning?"
+        ],
+        "result_pages": [
+          13
+        ],
+        "experiment_id": "E006"
+      },
+      "status": "recheck_budget_exhausted",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "고수준 정책이 스타일 컨디셔닝 없이 태스크별 보상으로 블록, 리치, 로케이션, 스트라이크 태스크를 직접 해결할 수 있다.",
+            "evidence_ids": [
+              "p012_b012",
+              "p012_b013",
+              "p013_b007",
+              "p013_b008",
+              "p013_b009"
+            ],
+            "interpretation": "Figure 8의 네 서브피겨는 고수준 정책이 저수준 정책을 직접 제어하며 태스크별 목적 함수를 최적화함을 시각적으로 보여준다. 텍스트는 각 태스크의 보상과 종료 조건을 명시하고, 블록과 리치에서 구체적 동작 학습을 서술한다. 그러나 정량적 성공률, 에피소드 수, 학습 곡선은 보고되지 않아 정성적 시연 수준의 증거에 그친다.",
+            "result": "Figure 8 (a)-(d)는 네 태스크 각각에서 고수준 정책이 저수준 정책을 제어하는 장면을 보여준다. 텍스트는 블록(방패 투사체 차단), 리치(검 끝 목표 위치 도달), 로케이션(루트 목표 위치 도달), 스트라이크(대상 타격) 보상과 종료 조건을 명시한다."
+          }
+        ],
+        "conditions": "block, reach, location, strike",
+        "evidence_ids": [
+          "p012_b010",
+          "p012_b012",
+          "p012_b013",
+          "p012_b014",
+          "p012_b015",
+          "p012_b016",
+          "p012_b017",
+          "p012_b018",
+          "p012_b019",
+          "p012_b020",
+          "p012_b021",
+          "p012_b022",
+          "p012_b023",
+          "p012_b024",
+          "p012_b025",
+          "p012_b026",
+          "p012_b027",
+          "p012_b028",
+          "p012_b029",
+          "p012_b030",
+          "p012_b031",
+          "p012_b032",
+          "p012_b033",
+          "p012_b034",
+          "p012_b035",
+          "p012_b036",
+          "p012_b037",
+          "p012_b038",
+          "p012_b039",
+          "p012_b040",
+          "p012_b041",
+          "p012_b042",
+          "p013_b007",
+          "p013_b008",
+          "p013_b009"
+        ],
+        "experiment_id": "E006",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p013_b007",
+              "p013_b008",
+              "p013_b009"
+            ],
+            "interpretation": "Figure 8은 정성적 시연만 제공하며, 성공률, 에피소드 수, 학습 곡선 등 정량적 결과는 보고되지 않았다.",
+            "observation": "Figure 8의 네 서브피겨는 각 태스크에서 고수준 정책이 저수준 정책을 제어하는 장면을 보여준다."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p012_b012",
+              "p012_b013",
+              "p013_b007",
+              "p013_b008",
+              "p013_b009"
+            ],
+            "interpretation": "고수준 정책이 태스크별 보상으로 직접 학습할 수 있음을 시사하지만, 정량적 성능 지표 부재로 일반화 가능성이나 신뢰도를 판단할 수 없다.",
+            "observation": "텍스트는 네 태스크 모두에서 고수준 정책이 태스크별 보상을 최적화하며 동작을 학습한다고 서술한다."
+          }
+        ],
+        "key_results": "고수준 정책이 스타일 컨디셔닝 없이 태스크별 보상과 종료 조건으로 직접 학습되어 블록, 리치, 로케이션, 스트라이크 태스크를 해결하는 장면이 Figure 8에 정성적으로 제시되었다. 블록은 방패로 투사체 차단, 리치는 검 끝을 목표 위치에 도달, 로케이션은 루트를 목표 위치에 도달, 스트라이크는 대상을 타격하는 동작을 학습했다. 정량적 성공률이나 학습 곡선은 보고되지 않았다.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p012_b014",
+              "p012_b015",
+              "p012_b016",
+              "p012_b017",
+              "p013_b007"
+            ],
+            "metric": "태스크 해결 여부 (정성적)",
+            "result": "고수준 정책이 방패로 투사체를 차단하는 동작을 학습함 (Figure 8a, E.3.1 Block). 보상: r_block^t = 1(projectile blocked by shield). 종료: 투사체가 방패에 맞으면 성공."
+          },
+          {
+            "evidence_ids": [
+              "p012_b018",
+              "p012_b019",
+              "p012_b020",
+              "p012_b021",
+              "p012_b022",
+              "p012_b023",
+              "p012_b024",
+              "p012_b025",
+              "p012_b026",
+              "p012_b027",
+              "p012_b028",
+              "p012_b029",
+              "p013_b008"
+            ],
+            "metric": "태스크 해결 여부 (정성적)",
+            "result": "고수준 정책이 검 끝을 지정된 x* 위치에 도달하고 목표 주변에서 상대적으로 정지 상태를 유지하는 동작을 학습함 (Figure 8b, E.3.2 Reach). 보상: r_reach^t = -4||x_sword^t - x*||^2."
+          },
+          {
+            "evidence_ids": [
+              "p012_b029",
+              "p012_b030",
+              "p012_b031",
+              "p012_b032",
+              "p012_b033",
+              "p012_b034",
+              "p012_b035",
+              "p012_b036",
+              "p012_b037",
+              "p012_b038",
+              "p012_b039",
+              "p012_b040",
+              "p012_b041",
+              "p013_b009"
+            ],
+            "metric": "태스크 해결 여부 (정성적)",
+            "result": "고수준 정책이 루트를 목표 위치 x*로 이동하는 동작(달리기)을 학습함 (Figure 8c, E.3.3 Location). 보상: r_location^t = exp(-0.5||x* - x_root^t||^2)."
+          },
+          {
+            "evidence_ids": [
+              "p012_b042",
+              "p012_b013",
+              "p013_b009"
+            ],
+            "metric": "태스크 해결 여부 (정성적)",
+            "result": "고수준 정책이 대상을 향해 달려가 검으로 타격하는 동작을 학습함 (Figure 8d, E.3.4 Strike). 보상: r_strike^t = 1 - u_up · u* (대상 로컬 업 벡터와 전역 업 벡터의 내적 기반). 종료: 검이 아닌 요소로 대상을 터치하면 종료."
+          }
+        ],
+        "metrics": [
+          "태스크 해결 여부 (정성적 시연)"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [
+            12
+          ],
+          "query": "E.3 Downstream tasks 섹션 전체와 Figure 8 관련 텍스트를 다시 읽어 정량적 결과 누락 여부와 고수준 정책 학습 하이퍼파라미터를 확인한다.",
+          "reason": "제공된 페이지 12 텍스트가 조각난 상태로 보상 수식 일부만 포함되어 있어, 고수준 정책 학습 설정(학습률, 에피소드 수, 네트워크 아키텍처 등)과 정량적 결과 누락 여부를 확인하기 위해 페이지 12 전체를 다시 읽어야 한다.",
+          "tool": "read_pages"
+        },
+        "settings": [
+          {
+            "applies_to": "block",
+            "evidence_ids": [
+              "p012_b014",
+              "p012_b015",
+              "p012_b016",
+              "p012_b017"
+            ],
+            "name": "보상 함수",
+            "unit": "",
+            "value": "r_block^t = 1(projectile blocked by shield)"
+          },
+          {
+            "applies_to": "block",
+            "evidence_ids": [
+              "p012_b011",
+              "p012_b012"
+            ],
+            "name": "종료 조건",
+            "unit": "",
+            "value": "투사체가 방패에 맞으면 성공 종료"
+          },
+          {
+            "applies_to": "reach",
+            "evidence_ids": [
+              "p012_b018",
+              "p012_b019",
+              "p012_b020",
+              "p012_b021",
+              "p012_b022",
+              "p012_b023",
+              "p012_b024",
+              "p012_b025",
+              "p012_b026",
+              "p012_b027",
+              "p012_b028",
+              "p012_b029"
+            ],
+            "name": "보상 함수",
+            "unit": "",
+            "value": "r_reach^t = -4||x_sword^t - x*||^2"
+          },
+          {
+            "applies_to": "reach",
+            "evidence_ids": [
+              "p012_b018"
+            ],
+            "name": "종료 조건",
+            "unit": "",
+            "value": "검 끝이 목표 위치 x*에 도달"
+          },
+          {
+            "applies_to": "location",
+            "evidence_ids": [
+              "p012_b029",
+              "p012_b030",
+              "p012_b031",
+              "p012_b032",
+              "p012_b033",
+              "p012_b034",
+              "p012_b035",
+              "p012_b036",
+              "p012_b037",
+              "p012_b038",
+              "p012_b039",
+              "p012_b040",
+              "p012_b041"
+            ],
+            "name": "보상 함수",
+            "unit": "",
+            "value": "r_location^t = exp(-0.5||x* - x_root^t||^2)"
+          },
+          {
+            "applies_to": "location",
+            "evidence_ids": [
+              "p012_b029"
+            ],
+            "name": "종료 조건",
+            "unit": "",
+            "value": "루트가 목표 위치 x*에 도달"
+          },
+          {
+            "applies_to": "strike",
+            "evidence_ids": [
+              "p012_b003",
+              "p012_b004",
+              "p012_b005",
+              "p012_b006",
+              "p012_b007",
+              "p012_b008",
+              "p012_b009",
+              "p012_b010",
+              "p012_b011",
+              "p012_b012",
+              "p012_b013"
+            ],
+            "name": "보상 함수",
+            "unit": "",
+            "value": "r_strike^t = 1 - u_up · u*"
+          },
+          {
+            "applies_to": "strike",
+            "evidence_ids": [
+              "p012_b011"
+            ],
+            "name": "종료 조건",
+            "unit": "",
+            "value": "검 이외의 요소로 대상을 터치하면 환경 종료"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p012_b012",
+              "p012_b013"
+            ],
+            "name": "스타일 컨디셔닝",
+            "unit": "",
+            "value": "사용 안 함"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p012_b012",
+              "p012_b013"
+            ],
+            "name": "고수준 정책 학습 방식",
+            "unit": "",
+            "value": "저수준 정책을 직접 제어하며 태스크별 목적 함수 최적화"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p013_b007",
+              "p013_b008",
+              "p013_b009"
+            ],
+            "name": "평가 단위",
+            "unit": "task episodes",
+            "value": "태스크 에피소드"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p013_b007",
+              "p013_b008",
+              "p013_b009"
+            ],
+            "name": "결과 제시 방식",
+            "unit": "",
+            "value": "Figure 8 정성적 시연 이미지 (a) Block, (b) Reach, (c) Location, (d) Strike"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p012_b012"
+            ],
+            "name": "참조 그림",
+            "unit": "",
+            "value": "Figure 8"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p012_b010"
+            ],
+            "name": "부록 섹션",
+            "unit": "",
+            "value": "E.3 Downstream tasks"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p012_b014",
+              "p012_b015",
+              "p012_b016",
+              "p012_b017"
+            ],
+            "name": "태스크 설명",
+            "unit": "",
+            "value": "투사체가 에이전트에게 던져지고 방패로 차단해야 함"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p012_b018",
+              "p012_b019"
+            ],
+            "name": "태스크 설명",
+            "unit": "",
+            "value": "검 끝을 지정된 x* 위치로 가져가야 함"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p012_b029",
+              "p012_b030"
+            ],
+            "name": "태스크 설명",
+            "unit": "",
+            "value": "캐릭터가 목표 위치 x*에 도달해야 함"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p012_b042",
+              "p012_b013"
+            ],
+            "name": "태스크 설명",
+            "unit": "",
+            "value": "대상을 검으로 타격해야 함"
+          }
+        ],
+        "summary": "고수준 정책이 스타일 컨디셔닝 없이 태스크별 보상으로 블록, 리치, 로케이션, 스트라이크 태스크를 직접 해결할 수 있는지 검증하는 실험이다. Figure 8의 네 서브피겨는 각 태스크에서 고수준 정책이 저수준 정책을 제어하는 정성적 시연을 보여준다. 텍스트는 각 태스크의 보상 함수와 종료 조건을 명시하지만, 정량적 성공률, 에피소드 수, 학습 곡선은 보고되지 않았다.",
+        "unresolved": [
+          "고수준 정책의 학습 하이퍼파라미터(학습률, 네트워크 아키텍처, 에피소드 수 등)가 보고되지 않음",
+          "각 태스크의 정량적 성공률 또는 성능 지표가 보고되지 않음",
+          "학습 곡선이나 수렴 여부가 보고되지 않음",
+          "보상 수식의 일부 조각이 누락되어 정확한 수식을 완전히 재구성하기 어려움"
+        ]
+      },
+      "text_coverage_pages": [
+        12,
+        13
+      ],
+      "image_ids": [
+        "image:page_013"
+      ],
+      "tool_history": [
+        {
+          "requested_action": {
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "pages": [
+              12
+            ],
+            "query": "E.3 Downstream tasks 섹션 전체와 Figure 8 관련 텍스트를 다시 읽어 정량적 결과 누락 여부와 고수준 정책 학습 하이퍼파라미터를 확인한다.",
+            "reason": "제공된 페이지 12 텍스트가 조각난 상태로 보상 수식 일부만 포함되어 있어, 고수준 정책 학습 설정(학습률, 에피소드 수, 네트워크 아키텍처 등)과 정량적 결과 누락 여부를 확인하기 위해 페이지 12 전체를 다시 읽어야 한다.",
+            "tool": "read_pages"
+          },
+          "selected_target": {
+            "action": {
+              "bbox": [
+                0,
+                0,
+                1000,
+                1000
+              ],
+              "pages": [
+                12
+              ],
+              "query": "E.3 Downstream tasks 섹션 전체와 Figure 8 관련 텍스트를 다시 읽어 정량적 결과 누락 여부와 고수준 정책 학습 하이퍼파라미터를 확인한다.",
+              "reason": "제공된 페이지 12 텍스트가 조각난 상태로 보상 수식 일부만 포함되어 있어, 고수준 정책 학습 설정(학습률, 에피소드 수, 네트워크 아키텍처 등)과 정량적 결과 누락 여부를 확인하기 위해 페이지 12 전체를 다시 읽어야 한다.",
+              "tool": "read_pages"
+            },
+            "scope": "settings",
+            "priority": 4,
+            "visual_labels": [
+              [
+                "figure",
+                "8"
+              ]
+            ]
+          },
+          "decision": "lower_priority_after_budget"
+        }
+      ]
+    },
+    {
+      "experiment": {
+        "question": "Does CALM cluster semantically similar motion classes closer in latent space than ASE?",
+        "comparison": "CALM vs ASE latent-space class proximity",
+        "evidence_ids": [
+          "p012_b038",
+          "p014_b001",
+          "p014_b002",
+          "p014_b003",
+          "p014_b004"
+        ],
+        "design": {
+          "anchor_id": "p012_b038",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "CALM",
+            "ASE"
+          ],
+          "evaluation_units": [
+            "motion class pairs"
+          ],
+          "protocol": "Encode each reference motion with each method's encoder; compute average pairwise distance between motion groups; compare diagonal (within-class) distances and inspect t-SNE of CALM representation."
+        },
+        "result_evidence": [
+          {
+            "label": "Figure 9 distance between motion classes; Figure 10 CALM t-SNE",
+            "role": "outcome",
+            "pages": [
+              14,
+              15
+            ]
+          }
+        ],
+        "setup_pages": [
+          12,
+          14
+        ],
+        "visual_pages": [
+          15
+        ],
+        "source_questions": [
+          "Does CALM cluster semantically similar motion classes closer in latent space than ASE?"
+        ],
+        "result_pages": [
+          14,
+          15
+        ],
+        "experiment_id": "E007"
+      },
+      "status": "recheck_budget_exhausted",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "CALM clusters motion groups closer in latent space than ASE, shown by lower diagonal (within-class) distances in Figure 9, indicating stronger semantic meaning where similar motions are clustered closely.",
+            "evidence_ids": [
+              "p014_b003",
+              "p014_b004",
+              "image:page_015"
+            ],
+            "interpretation": "Figure 9 heatmaps show CALM diagonal cells darker (lower distance/higher proximity) than ASE diagonal cells; ASE off-diagonal cells are comparably dark, indicating ASE does not preserve semantic relations between classes. Supports the claim qualitatively; no exact numeric distances or statistical test are reported.",
+            "result": "CALM within-class distances are lower (darker diagonal) than ASE; ASE does not maintain semantic relations between motion classes."
+          },
+          {
+            "claim": "CALM t-SNE (Figure 10) suggests sub-sequences from the same motion clip receive similar representations and reside in proximity.",
+            "evidence_ids": [
+              "p014_b005",
+              "image:page_015"
+            ],
+            "interpretation": "Authors caveat that t-SNE does not preserve global structure; the proximity observation is qualitative and limited to sub-sequences of the same clip, not cross-class semantic clustering.",
+            "result": "Qualitative proximity of same-clip sub-sequences in CALM t-SNE, with global-structure caveat."
+          }
+        ],
+        "conditions": "CALM vs ASE latent-space encoders applied to the same reference motion dataset; motion classes split into roughly 5 categories: Walking motions, Sword attacks, Shield attacks, Turning motions, Idle motions.",
+        "evidence_ids": [
+          "p012_b038",
+          "p014_b001",
+          "p014_b002",
+          "p014_b003",
+          "p014_b004",
+          "image:page_015"
+        ],
+        "experiment_id": "E007",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p014_b003",
+              "p014_b004",
+              "image:page_015"
+            ],
+            "interpretation": "No exact pairwise distance values, no statistical significance test, and no ASE t-SNE panel are reported; ASE conclusion is textual only.",
+            "observation": "Figure 9 provides heatmaps and colorbars but no cell-level numeric values; text states ASE does not maintain semantic relations without quoting distances."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p014_b005",
+              "image:page_015"
+            ],
+            "interpretation": "t-SNE does not preserve global structure, so Figure 10 cannot by itself establish cross-class semantic clustering; it only suggests same-clip sub-sequence proximity.",
+            "observation": "Figure 10 is CALM-only t-SNE with labeled subset of ~180 motions; authors explicitly note the global-structure limitation."
+          },
+          {
+            "category": "unknown",
+            "evidence_ids": [
+              "p014_b004"
+            ],
+            "interpretation": "The sentence about ASE distances is cut off in the supplied text ('...between motion'), so the exact ASE finding wording is incomplete.",
+            "observation": "Text truncation at p014_b004 prevents full capture of the ASE semantic-relation statement."
+          }
+        ],
+        "key_results": "CALM shows lower within-class (diagonal) pairwise latent distances than ASE in Figure 9, consistent with CALM clustering semantically similar motion classes closer; ASE does not maintain semantic relations between motion classes. CALM t-SNE (Figure 10) qualitatively shows same-clip sub-sequences in proximity, but t-SNE does not preserve global structure and no ASE t-SNE is shown. Outcomes are qualitative; exact distances and significance are not reported.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p014_b003",
+              "image:page_015"
+            ],
+            "metric": "Average pairwise latent-space distance between motion groups (Figure 9 heatmap; darker = higher proximity / lower distance)",
+            "result": "CALM diagonal (within-class) cells are darker (lower distance) than ASE diagonal cells; ASE off-diagonal cells are comparably dark, indicating weak between-class separation. Exact values not reported."
+          },
+          {
+            "evidence_ids": [
+              "p014_b004",
+              "image:page_015"
+            ],
+            "metric": "ASE maintenance of semantic relations between motion classes",
+            "result": "ASE does not maintain semantic relations between motion classes (textual statement; exact distances not reported)."
+          },
+          {
+            "evidence_ids": [
+              "p014_b005",
+              "image:page_015"
+            ],
+            "metric": "CALM t-SNE proximity of sub-sequences from the same motion clip",
+            "result": "Sub-sequences from the same motion clip reside in proximity in CALM latent space (qualitative; t-SNE does not preserve global structure)."
+          }
+        ],
+        "metrics": [
+          "Average pairwise latent-space distance between motion groups (Figure 9)",
+          "Maintenance of semantic relations between motion classes in ASE encodings",
+          "t-SNE proximity of same-clip sub-sequences in CALM (Figure 10)"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [
+            14
+          ],
+          "query": "recover truncated ASE sentence and any exact distance values near Figure 9",
+          "reason": "The ASE semantic-relation sentence at p014_b004 is cut off ('...between motion'), and Figure 9 cell values are not legible; reading page 14 fully may recover the exact ASE finding and any reported numbers.",
+          "tool": "read_pages"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p014_b003"
+            ],
+            "name": "Reference motion dataset categories",
+            "unit": "",
+            "value": "Walking motions, Sword attacks, Shield attacks, Turning motions, Idle motions (roughly 5 categories)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p014_b002",
+              "p014_b003"
+            ],
+            "name": "Number of motions in reference dataset",
+            "unit": "",
+            "value": "approximately 180"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p014_b003"
+            ],
+            "name": "Encoding procedure",
+            "unit": "",
+            "value": "Encode each motion in the reference dataset using each method's respective encoder"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p014_b003"
+            ],
+            "name": "Distance metric",
+            "unit": "",
+            "value": "Average pairwise distance between motion groups"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p014_b003",
+              "image:page_015"
+            ],
+            "name": "Figure 9 color scale meaning",
+            "unit": "",
+            "value": "Darker colors represent higher pairwise-latent-space proximity (lower distance) between the two motion classes"
+          },
+          {
+            "applies_to": "CALM",
+            "evidence_ids": [
+              "image:page_015"
+            ],
+            "name": "CALM colorbar range",
+            "unit": "",
+            "value": "1.00 to 1.25"
+          },
+          {
+            "applies_to": "ASE",
+            "evidence_ids": [
+              "image:page_015"
+            ],
+            "name": "ASE colorbar range",
+            "unit": "",
+            "value": "1.15 to 1.40"
+          },
+          {
+            "applies_to": "CALM",
+            "evidence_ids": [
+              "p014_b004",
+              "image:page_015"
+            ],
+            "name": "t-SNE method",
+            "unit": "",
+            "value": "t-SNE [Van der Maaten and Hinton 2008]"
+          },
+          {
+            "applies_to": "CALM",
+            "evidence_ids": [
+              "p014_b004"
+            ],
+            "name": "t-SNE labeling scope",
+            "unit": "",
+            "value": "Only a subset of motions labeled for clarity"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p014_b003"
+            ],
+            "name": "Comparison basis",
+            "unit": "",
+            "value": "Diagonal (within-class) distances in Figure 9"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p014_b003"
+            ],
+            "name": "Interpretation of lower diagonal distance",
+            "unit": "",
+            "value": "Stronger semantic meaning – similar motions clustered closely within latent space"
+          }
+        ],
+        "summary": "CALM clusters semantically similar motion classes closer in latent space than ASE: Figure 9 shows lower within-class (diagonal) pairwise distances for CALM than ASE, while ASE does not maintain semantic relations between motion classes. CALM t-SNE (Figure 10) qualitatively shows same-clip sub-sequence proximity, but t-SNE does not preserve global structure and no ASE t-SNE or exact distance values/significance tests are reported.",
+        "unresolved": [
+          "Exact ASE sentence after 'between motion' is truncated in supplied text (p014_b004).",
+          "Exact pairwise distance values for CALM and ASE cells are not reported; only heatmap colors/colorbars are visible.",
+          "No statistical significance test or confidence intervals for the distance comparison are reported.",
+          "No ASE t-SNE panel is provided for comparison with CALM Figure 10."
+        ]
+      },
+      "text_coverage_pages": [
+        12,
+        14,
+        15
+      ],
+      "image_ids": [
+        "image:page_015"
+      ],
+      "tool_history": [
+        {
+          "requested_action": {
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "pages": [
+              14
+            ],
+            "query": "recover truncated ASE sentence and any exact distance values near Figure 9",
+            "reason": "The ASE semantic-relation sentence at p014_b004 is cut off ('...between motion'), and Figure 9 cell values are not legible; reading page 14 fully may recover the exact ASE finding and any reported numbers.",
+            "tool": "read_pages"
+          },
+          "selected_target": {
+            "action": {
+              "bbox": [
+                0,
+                0,
+                1000,
+                1000
+              ],
+              "pages": [
+                14
+              ],
+              "query": "recover truncated ASE sentence and any exact distance values near Figure 9",
+              "reason": "The ASE semantic-relation sentence at p014_b004 is cut off ('...between motion'), and Figure 9 cell values are not legible; reading page 14 fully may recover the exact ASE finding and any reported numbers.",
+              "tool": "read_pages"
+            },
+            "scope": "result",
+            "priority": 2,
+            "visual_labels": [
+              [
+                "figure",
+                "9"
+              ]
+            ]
+          },
+          "decision": "lower_priority_after_budget"
+        }
+      ]
+    },
+    {
+      "experiment": {
+        "question": "Does CALM smoothly interpolate between semantically connected motions (sprint to crouching idle)?",
+        "comparison": "Latent interpolation demonstration within CALM",
+        "evidence_ids": [
+          "p006_b013",
+          "p007_b004"
+        ],
+        "design": {
+          "anchor_id": "p006_b013",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "sprint encoding",
+            "crouching idle encoding",
+            "interpolated encodings over time"
+          ],
+          "evaluation_units": [
+            "time steps in interpolation"
+          ],
+          "protocol": "Encode 'sprint' and 'crouching idle' motions; linearly interpolate between their latents over time; condition the low-level policy on the interpolated latents and observe motion transition."
+        },
+        "result_evidence": [
+          {
+            "label": "Figure 3e interpolation from sprinting to crouching-idle",
+            "role": "outcome",
+            "pages": [
+              7
+            ]
+          }
+        ],
+        "setup_pages": [
+          6
+        ],
+        "visual_pages": [
+          7
+        ],
+        "source_questions": [
+          "Does CALM smoothly interpolate between semantically connected motions (sprint to crouching idle)?"
+        ],
+        "result_pages": [
+          7
+        ],
+        "experiment_id": "E008"
+      },
+      "status": "recheck_budget_exhausted",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "CALM smoothly transitions between sprint and crouching idle, decreasing both speed and height while continuously performing a form of walking motion.",
+            "evidence_ids": [
+              "p006_b013",
+              "p007_b004"
+            ],
+            "interpretation": "The authors' qualitative claim is directly supported by Figure 3e and its accompanying graph, which show continuous frame-by-frame transition and monotonic decreases in velocity and height across the interpolation parameter from 0.0 to 1.0. No statistical test or quantitative metric is reported for this demonstration.",
+            "result": "Figure 3e shows a continuous sequence of humanoid frames transitioning from sprinting to crouching idle, with the graph below showing velocity dropping from ~6 to ~0 and height dropping as the interpolation parameter goes from 0.0 to 1.0."
+          }
+        ],
+        "conditions": "interpolation parameter from sprint encoding (0.0) to crouching idle encoding (1.0)",
+        "evidence_ids": [
+          "p006_b013",
+          "p007_b004"
+        ],
+        "experiment_id": "E008",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p006_b013",
+              "p007_b004"
+            ],
+            "interpretation": "The paper provides only a qualitative demonstration (Figure 3e) with no reported quantitative metric, statistical test, or exact numeric values for speed/height at specific interpolation points. The graph axes lack precise tick labels for the height curve, so exact values cannot be extracted.",
+            "observation": "No quantitative outcome values are reported for the interpolation; only visual/qualitative description is given."
+          }
+        ],
+        "key_results": "CALM produces a continuous, human-like transition from sprinting to crouching idle as the latent interpolation parameter moves from 0.0 to 1.0, with speed and height decreasing while the character maintains a walking-like motion throughout.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "p006_b013",
+              "p007_b004"
+            ],
+            "metric": "qualitative transition smoothness",
+            "result": "Smooth continuous transition from sprinting to crouching idle; speed decreases from ~6 to ~0 and height decreases over interpolation parameter 0.0 to 1.0; motion remains walking-like throughout."
+          },
+          {
+            "evidence_ids": [
+              "p006_b013",
+              "p007_b004"
+            ],
+            "metric": "semantic latent structure",
+            "result": "Interpolation between semantically connected motions yields intermediate walking motions rather than artifacts or abrupt switches."
+          }
+        ],
+        "metrics": [
+          "qualitative transition smoothness",
+          "semantic latent structure"
+        ],
+        "next_action": {
+          "bbox": [
+            80,
+            290,
+            920,
+            370
+          ],
+          "pages": [
+            7
+          ],
+          "query": "Figure 3e graph axes and curves",
+          "reason": "The graph in Figure 3e shows velocity and height curves over the interpolation parameter, but exact axis labels and values are not fully legible in the supplied full-page image. Zooming into the graph region could confirm whether precise numeric values or axis labels are present that would allow recording exact metric values.",
+          "tool": "zoom"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b006"
+            ],
+            "name": "encoder architecture",
+            "unit": "",
+            "value": "standard MLP mapping E(M) ↦ z"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b006"
+            ],
+            "name": "policy input head",
+            "unit": "",
+            "value": "additional input head H(z) for latent parsing, followed by MLP π(s, H(z)) ↦ a"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b006"
+            ],
+            "name": "action dimension",
+            "unit": "",
+            "value": "a∈R31"
+          },
+          {
+            "applies_to": "sprint encoding",
+            "evidence_ids": [
+              "p006_b013"
+            ],
+            "name": "source motion",
+            "unit": "",
+            "value": "sprint"
+          },
+          {
+            "applies_to": "crouching idle encoding",
+            "evidence_ids": [
+              "p006_b013"
+            ],
+            "name": "source motion",
+            "unit": "",
+            "value": "crouching idle"
+          },
+          {
+            "applies_to": "interpolated encodings over time",
+            "evidence_ids": [
+              "p006_b013",
+              "p007_b004"
+            ],
+            "name": "interpolation parameter range",
+            "unit": "",
+            "value": "0.0 to 1.0"
+          },
+          {
+            "applies_to": "interpolated encodings over time",
+            "evidence_ids": [
+              "p006_b013"
+            ],
+            "name": "interpolation method",
+            "unit": "",
+            "value": "linear interpolation between encodings over time"
+          },
+          {
+            "applies_to": "interpolated encodings over time",
+            "evidence_ids": [
+              "p006_b013"
+            ],
+            "name": "conditioning target",
+            "unit": "",
+            "value": "low-level policy conditioned on interpolated latents"
+          }
+        ],
+        "summary": "The experiment demonstrates qualitative latent-space interpolation in CALM between sprint and crouching idle. Figure 3e shows continuous frame transitions with decreasing speed and height across the interpolation parameter 0.0–1.0, supporting the authors' claim of smooth semantic interpolation. No quantitative metrics or exact values are reported beyond the visual demonstration.",
+        "unresolved": [
+          "exact numeric values of velocity and height at specific interpolation points (graph axes not precisely labeled in supplied image)",
+          "whether interpolation is explicitly linear or another schedule (text says 'interpolate between their encodings over time' without specifying linear)"
+        ]
+      },
+      "text_coverage_pages": [
+        6,
+        7
+      ],
+      "image_ids": [
+        "image:page_007"
+      ],
+      "tool_history": [
+        {
+          "requested_action": {
+            "bbox": [
+              80,
+              290,
+              920,
+              370
+            ],
+            "pages": [
+              7
+            ],
+            "query": "Figure 3e graph axes and curves",
+            "reason": "The graph in Figure 3e shows velocity and height curves over the interpolation parameter, but exact axis labels and values are not fully legible in the supplied full-page image. Zooming into the graph region could confirm whether precise numeric values or axis labels are present that would allow recording exact metric values.",
+            "tool": "zoom"
+          },
+          "selected_target": {
+            "action": {
+              "bbox": [
+                80,
+                290,
+                920,
+                370
+              ],
+              "pages": [
+                7
+              ],
+              "query": "Figure 3e graph axes and curves",
+              "reason": "The graph in Figure 3e shows velocity and height curves over the interpolation parameter, but exact axis labels and values are not fully legible in the supplied full-page image. Zooming into the graph region could confirm whether precise numeric values or axis labels are present that would allow recording exact metric values.",
+              "tool": "zoom"
+            },
+            "scope": "result",
+            "priority": 2,
+            "visual_labels": [
+              [
+                "figure",
+                "3e"
+              ]
+            ]
+          },
+          "decision": "lower_priority_after_budget"
+        }
+      ]
+    },
+    {
+      "experiment": {
+        "question": "Can CALM solve unseen multi-step tasks (location, strike) zero-shot via FSM without further training?",
+        "comparison": "Zero-shot FSM task solving on location and strike",
+        "evidence_ids": [
+          "p008_b003",
+          "p008_b004",
+          "p008_b005"
+        ],
+        "design": {
+          "anchor_id": "p008_b003",
+          "separate_comparison": "",
+          "varied_conditions": [
+            "location task",
+            "strike task"
+          ],
+          "evaluation_units": [
+            "task episodes"
+          ],
+          "protocol": "Combine the pre-trained low-level controller and high-level locomotion policy; use an FSM to sequence reference motions (e.g., run toward target then kick/sword/shield) without task-specific training or reward redesign; evaluate task completion qualitatively and via Table 2 scores."
+        },
+        "result_evidence": [
+          {
+            "label": "Table 2 zero-shot task solution and Figure 5 inference examples",
+            "role": "outcome",
+            "pages": [
+              6,
+              7
+            ]
+          }
+        ],
+        "setup_pages": [
+          8
+        ],
+        "visual_pages": [
+          7
+        ],
+        "source_questions": [
+          "Can CALM solve unseen multi-step tasks (location, strike) zero-shot via FSM without further training?"
+        ],
+        "result_pages": [
+          6,
+          7
+        ],
+        "experiment_id": "E009"
+      },
+      "status": "finished",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "CALM solves unseen multi-step tasks zero-shot via FSM without further training or task-specific reward design",
+            "evidence_ids": [
+              "p008_b003",
+              "p008_b005",
+              "image:page_007",
+              "image:page_006"
+            ],
+            "interpretation": "Authors claim zero-shot task solving via FSM sequencing of pre-trained motions; Figure 5 qualitatively shows six location/strike variants and Table 2 quantitatively confirms high scores (location 0.96–0.99, strike 0.96–1.00, heading 0.91–0.92), providing both qualitative and quantitative support.",
+            "result": "Qualitative success shown in Figure 5 for all six location/strike variants; Table 2 reports quantitative scores: location 0.96–0.99 across run/walk/crouch-walk and stand idle/celebrate/crouch idle endings, strike 0.96–1.00 across kick/shield charge/sword swipe endings, and heading scores 0.91–0.92."
+          }
+        ],
+        "conditions": "두 조건: location task(목표 지점에 도달해 머무름, 마무리 동작: stand idle/celebrate/crouch idle), strike task(대상에 도달해 쓰러뜨림, 마무리 동작: kick/shield charge/sword swipe). 두 조건 모두 사전 학습된 저수준 컨트롤러와 고수준 이동 정책을 결합하고, FSM이 참조 동작 시퀀스를 순서대로 명령하며, 추가 학습이나 태스크별 보상 재설계 없음.",
+        "evidence_ids": [
+          "p008_b003",
+          "p008_b005",
+          "image:page_007",
+          "image:page_006"
+        ],
+        "experiment_id": "E009",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p006_b002",
+              "p006_b003",
+              "p006_b004",
+              "image:page_006"
+            ],
+            "interpretation": "Table 2가 location/strike 정량 결과를 제공하며, 조건별 수치(성공률/스타일 생성 정확도 및 방향 cosine distance 유사도)를 확인할 수 있음. 모든 점수가 0.96 이상으로 높은 성능을 보임.",
+            "observation": "Table 2 헤더와 전 행을 판독 가능. Location: Run(♂ 0.98, · 0.99, l 0.96), Walk(♂ 0.99, · 1, l 0.97), Crouch Walk(♂ 0.98, · 0.99, l 0.97). Strike: Run(ê 0.96, æ 1, s 0.99), Walk(ê 0.98, æ 1, s 0.96), Crouch Walk(ê 0.99, æ 1, s 0.99). Heading: Run(Style 1, Score 0.92), Walk(Style 0.81, Score 0.92), Crouch Walk(Style 0.94, Score 0.91)."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p008_b002"
+            ],
+            "interpretation": "저자들은 계단 오르기나 불규칙 지형처럼 학습 시 역학과 크게 다른 태스크는 FSM만으로 풀기 어려울 수 있으며 추가 학습이 필요할 수 있다고 제한을 명시함.",
+            "observation": "FSM 로버스트니스 한계: 훈련과 역학이 크게 다른 태스크(계단, 불규칙 지형)는 해결 능력 제한."
+          },
+          {
+            "category": "unknown",
+            "evidence_ids": [
+              "p008_b003",
+              "p008_b005",
+              "image:page_007"
+            ],
+            "interpretation": "에피소드 단위 성공/실패 비율, 시도 횟수, 마무리 동작별 성패 등 조건별 정량 결과가 제공된 텍스트/이미지에서 확인되지 않음.",
+            "observation": "Figure 5는 6가지 변형을 질적으로 보여주지만, 태스크 완료 정량 지표는 누락."
+          },
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p008_b003"
+            ],
+            "interpretation": "FSM 전환 조건(예: '목표 범위 내 진입 시 latent 직접 제공')은 서술로만 제시되고 구체적 임계값이나 거리 기준은 명시되지 않음.",
+            "observation": "FSM 시퀀싱 규칙의 수치적 임계값(범위, 타이밍 등) 미제공."
+          }
+        ],
+        "key_results": "Figure 5의 질적 예시 6개(location 2개, strike 4개)가 추가 학습 없이 FSM으로 태스크를 해결함을 보여줌. Table 2 정량 결과는 location 태스크 0.96~0.99, strike 태스크 0.96~1.00, heading 태스크 0.91~0.92로 보고되어 정량적 완료율을 확인할 수 있음. 저자는 추가 학습/보상 재설계 없이 FSM 순차 명령으로 인간_like 동작 구성이 태스크를 해결한다고 주장함.",
+        "metric_results": [
+          {
+            "evidence_ids": [
+              "image:page_007"
+            ],
+            "metric": "태스크 완료(질적)",
+            "result": "성공(시연으로 보임): (a) Location: Run, then Crouch-idle; (b) Location: Crouch-walk, then Roar; (c) Strike: Crouch-walk, then Sword-swing left; (d) Strike: Run, then Shield-charge; (e) Strike: Crouch-walk, then Shield-swipe; (f) Strike: Walk, then Kick. Figure 5 캡션: 'Without any further training, CALM solves multiple different tasks and the same task in multiple different forms.' applies_to: location, strike"
+          },
+          {
+            "evidence_ids": [
+              "p008_b005"
+            ],
+            "metric": "태스크 해결 주장",
+            "result": "FSM이 참조 동작 간 전환을 순차적으로 명령하여 태스크 해결; 추가 학습이나 태스크별 보상 재설계 없음. applies_to: location, strike"
+          },
+          {
+            "evidence_ids": [
+              "p008_b003"
+            ],
+            "metric": "제어 입력",
+            "result": "목표 위치 방향 벡터를 캐릭터 로컬 좌표계로 제공; 도달 후 저수준 정책에 요청 동작(latent, 예: kick/shield charge/sword swipe) 직접 제공. applies_to: location, strike"
+          },
+          {
+            "evidence_ids": [
+              "image:page_006"
+            ],
+            "metric": "Table 2 Location 정량 점수",
+            "result": "Run: ♂(stand idle) 0.98, ·(celebrate) 0.99, l(crouch idle) 0.96; Walk: ♂ 0.99, · 1, l 0.97; Crouch Walk: ♂ 0.98, · 0.99, l 0.97. applies_to: location"
+          },
+          {
+            "evidence_ids": [
+              "image:page_006"
+            ],
+            "metric": "Table 2 Strike 정량 점수",
+            "result": "Run: ê(kick) 0.96, æ(shield charge) 1, s(sword swipe) 0.99; Walk: ê 0.98, æ 1, s 0.96; Crouch Walk: ê 0.99, æ 1, s 0.99. applies_to: strike"
+          },
+          {
+            "evidence_ids": [
+              "image:page_006"
+            ],
+            "metric": "Table 2 Heading 정량 점수",
+            "result": "Run: Style 1, Score 0.92; Walk: Style 0.81, Score 0.92; Crouch Walk: Style 0.94, Score 0.91. applies_to: heading"
+          },
+          {
+            "evidence_ids": [
+              "image:page_006"
+            ],
+            "metric": "Table 2 캡션 및 조건",
+            "result": "Table 2는 directional motion control(heading)과 zero-shot task solution 정량 평가. 세 가지 locomotion(run, walk, crouch-walk). Location finishing motion: ♂(stand idle), ·(celebrate, arms-up), l(crouch idle). Strike finishing motion: ê(kick), æ(shield charge), s(sword swipe). applies_to: location, strike"
+          },
+          {
+            "evidence_ids": [
+              "image:page_006"
+            ],
+            "metric": "Table 2 측정 지표",
+            "result": "Location/Strike 점수는 생성된 요청 스타일 성공률(human raters) 및 요청 방향과 실제 이동 방향 간의 cosine distance로 측정. applies_to: location, strike"
+          }
+        ],
+        "metrics": [
+          "태스크 완료(질적, Figure 5)",
+          "태스크 해결 주장(Table 2 인용, 정량 수치 판독 불가)",
+          "제어 입력 프로토콜(로컬 좌표계 방향 벡터 + 동작 latent)"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [
+            6
+          ],
+          "query": "Table 2 location/strike quantitative scores",
+          "reason": "Table 2의 location/strike 조건별 정량 수치가 제공된 텍스트에서 깨져 있어, 페이지 6 전체 이미지를 확대해 표 내용을 판독해야 함.",
+          "tool": "read_pages"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b003"
+            ],
+            "name": "사전 학습된 저수준 컨트롤러 + 고수준 이동 정책 재사용",
+            "unit": "",
+            "value": "추가 학습 없이 재사용"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b003"
+            ],
+            "name": "작업 순서 결정 방식",
+            "unit": "",
+            "value": "FSM(유한 상태 기계) 시퀀싱"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b003"
+            ],
+            "name": "태스크별 보상 재설계",
+            "unit": "",
+            "value": "없음(off)"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b003"
+            ],
+            "name": "추가 학습",
+            "unit": "",
+            "value": "없음(zero-shot)"
+          },
+          {
+            "applies_to": "location",
+            "evidence_ids": [
+              "p006_b002",
+              "p008_b003"
+            ],
+            "name": "목표 조건",
+            "unit": "",
+            "value": "목표 위치(깃발 주변 원)에 도달해 머무름"
+          },
+          {
+            "applies_to": "location",
+            "evidence_ids": [
+              "p006_b002"
+            ],
+            "name": "마무리 동작 후보",
+            "unit": "",
+            "value": "stand idle, celebrate(arms-up), crouch idle"
+          },
+          {
+            "applies_to": "strike",
+            "evidence_ids": [
+              "p006_b002",
+              "p008_b003"
+            ],
+            "name": "목표 조건",
+            "unit": "",
+            "value": "대상에 도달해 쓰러뜨림"
+          },
+          {
+            "applies_to": "strike",
+            "evidence_ids": [
+              "p006_b002"
+            ],
+            "name": "마무리 동작 후보",
+            "unit": "",
+            "value": "kick, shield charge, sword swipe"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b003"
+            ],
+            "name": "방향 입력 표현",
+            "unit": "",
+            "value": "캐릭터 로컬 좌표계의 목표 위치 방향 벡터"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p008_b003"
+            ],
+            "name": "근접 시 저수준 정책 입력",
+            "unit": "",
+            "value": "요청 동작에 해당하는 latent 직접 제공"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b006"
+            ],
+            "name": "액션 차원",
+            "unit": "",
+            "value": "31"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b006"
+            ],
+            "name": "인코더/정책/판별자 구조",
+            "unit": "",
+            "value": "인코더 MLP E(M)↦z; 정책과 조건 판별자는 추가 입력 헤드 H(z) 뒤 MLP π(s,H(z))↦a"
+          },
+          {
+            "applies_to": "location",
+            "evidence_ids": [
+              "image:page_007"
+            ],
+            "name": "시연 변형",
+            "unit": "",
+            "value": "(a) Run, then Crouch-idle; (b) Crouch-walk, then Roar"
+          },
+          {
+            "applies_to": "strike",
+            "evidence_ids": [
+              "image:page_007"
+            ],
+            "name": "시연 변형",
+            "unit": "",
+            "value": "(c) Crouch-walk, then Sword-swing left; (d) Run, then Shield-charge; (e) Crouch-walk, then Shield-swipe; (f) Walk, then Kick"
+          }
+        ],
+        "summary": "CALM은 사전 학습된 저수준 컨트롤러와 고수준 이동 정책을 FSM으로 엮어 location과 strike 태스크를 추가 학습 없이 zero-shot으로 해결함을 질적·정량적으로 보임(Figure 5, Table 2). Table 2에 따르면 location 태스크(Run/Walk/Crouch-walk × stand idle/celebrate/crouch idle)는 0.96~0.99, strike 태스크(× kick/shield charge/sword swipe)는 0.96~1.00의 점수를 기록하며, heading 태스크도 Run 0.92, Walk 0.92, Crouch Walk 0.91로 높은 방향 제어 성능을 보임. FSM 로버스트니스 한계(계단, 불규칙 지형 등)는 저자가 직접 언급함.",
+        "unresolved": [
+          "FSM 전환 임계값(목표 범위 거리, 타이밍 등) 수치 미제공",
+          "에피소드 단위 시도/성공 횟수 미제공"
+        ]
+      },
+      "text_coverage_pages": [
+        6,
+        7,
+        8
+      ],
+      "image_ids": [
+        "image:page_007",
+        "image:page_006"
+      ],
+      "tool_history": [
+        {
+          "requested_action": {
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "pages": [
+              6
+            ],
+            "query": "Table 2 location/strike quantitative scores",
+            "reason": "Table 2의 location/strike 조건별 정량 수치가 제공된 텍스트에서 깨져 있어, 페이지 6 전체 이미지를 확대해 표 내용을 판독해야 함.",
+            "tool": "read_pages"
+          },
+          "selected_target": {
+            "action": {
+              "bbox": [
+                0,
+                0,
+                1000,
+                1000
+              ],
+              "pages": [
+                6
+              ],
+              "query": "Table 2 location/strike quantitative scores",
+              "reason": "Table 2의 location/strike 조건별 정량 수치가 제공된 텍스트에서 깨져 있어, 페이지 6 전체 이미지를 확대해 표 내용을 판독해야 함.",
+              "tool": "read_pages"
+            },
+            "scope": "result",
+            "priority": 1,
+            "visual_labels": [
+              [
+                "table",
+                "2"
+              ]
+            ]
+          },
+          "result": {
+            "tool": "read_pages",
+            "pages": [
+              6
+            ]
+          },
+          "focused_review": {
+            "assessment": "페이지 6 전체 이미지에서 Table 2를 판독하여 location/strike 조건별 정량 점수를 모두 확인할 수 있음. 기존 '판독 불가' 주장은 해소됨. Table 2는 run/walk/crouch-walk 각 motion에 대해 location(3종 finishing motion)과 strike(3종 finishing motion)의 Score를 보고하며, 모든 값이 0.96~1.00 사이로 높은 완료/유사도를 보임. 이는 CALM이 추가 학습 없이 FSM으로 unseen multi-step 태스크를 zero-shot 해결함을 정량적으로 뒷받침함. FSM 전환 임계값과 에피소드 단위 시도/성공 횟수는 여전히 미제공이므로 관련 unresolved 항목은 유지함.",
+            "edits": 6,
+            "additions": 5,
+            "resolved": 1
+          }
+        }
+      ]
+    },
+    {
+      "experiment": {
+        "question": "Does CALM enable style-constrained locomotion (heading) via a single high-level controller across run/walk/crouch-walk?",
+        "comparison": "Single high-level controller heading control across styles",
+        "evidence_ids": [
+          "p006_b018",
+          "p007_b005",
+          "p007_b006",
+          "p007_b007"
+        ],
+        "design": {
+          "anchor_id": "p006_b018",
+          "separate_comparison": "heading vs zero-shot task",
+          "varied_conditions": [
+            "run",
+            "walk with shield up",
+            "crouch-walk"
+          ],
+          "evaluation_units": [
+            "heading episodes"
+          ],
+          "protocol": "Train one high-level policy jointly on run, walk with raised shield, and crouch-walk; condition on fixed style and vary direction at random timesteps; quantify style success (human raters) and direction (cosine distance)."
+        },
+        "result_evidence": [
+          {
+            "label": "Figure 4 heading examples and Table 2 heading column",
+            "role": "outcome",
+            "pages": [
+              7
+            ]
+          }
+        ],
+        "setup_pages": [
+          6,
+          7
+        ],
+        "visual_pages": [
+          7
+        ],
+        "source_questions": [
+          "Does CALM enable style-constrained locomotion (heading) via a single high-level controller across run/walk/crouch-walk?"
+        ],
+        "result_pages": [
+          7
+        ],
+        "experiment_id": "E010"
+      },
+      "status": "recheck_budget_exhausted",
+      "analysis": {
+        "claim_links": [
+          {
+            "claim": "A single high-level controller can learn to control the low-level policy for Heading, producing motions with similar characteristics in the requested direction across run, walk with raised shield, and crouch-walk.",
+            "evidence_ids": [
+              "p006_b018",
+              "p007_b007",
+              "p007_b008",
+              "p007_b009"
+            ],
+            "interpretation": "The authors state this method choice and show qualitative examples in Figure 4; Table 2 heading column is referenced for quantification but its numeric values are not legible in the supplied page image, so the strength of quantitative support cannot be verified from the supplied text alone.",
+            "result": "Figure 4 shows heading examples for all three styles; text states high-level policy was conditioned on jointly learning run, walking with raised shield, and walk crouching."
+          },
+          {
+            "claim": "Evaluation reports style success using human raters and direction using cosine distance between requested and actual movement direction.",
+            "evidence_ids": [
+              "p006_b019"
+            ],
+            "interpretation": "This is the stated evaluation protocol; no numeric human-rater success or cosine-distance values are visible in the supplied text/image, so outcomes remain unverified quantitatively.",
+            "result": "Protocol described; metrics named but values not supplied."
+          }
+        ],
+        "conditions": "run; walk with shield up; crouch-walk",
+        "evidence_ids": [
+          "p006_b018",
+          "p006_b019",
+          "p007_b007",
+          "p007_b008",
+          "p007_b009"
+        ],
+        "experiment_id": "E010",
+        "findings": [
+          {
+            "category": "reporting_gap",
+            "evidence_ids": [
+              "p006_b018",
+              "p006_b019",
+              "image:page_007"
+            ],
+            "interpretation": "The paper references Table 2 Heading column for quantification and names human-rater style success and cosine-distance direction as metrics, but the supplied page 6 text does not include the Table 2 numeric values and the page 7 image does not make Table 2 legible. Whether heading succeeded quantitatively per style is therefore not confirmed by the supplied evidence.",
+            "observation": "No numeric heading outcomes (human-rater style success or cosine distance) are present in the supplied text or legible in the supplied page image."
+          },
+          {
+            "category": "scope_limitation",
+            "evidence_ids": [
+              "p006_b018",
+              "p007_b007",
+              "p007_b008",
+              "p007_b009"
+            ],
+            "interpretation": "The design covers exactly three locomotion styles (run, walk with raised shield, crouch-walk) under one jointly trained high-level controller; results do not generalize to other styles or to zero-shot task solving, which is a separate comparison.",
+            "observation": "Only run, walk with shield up, and crouch-walk are varied conditions for this heading experiment."
+          }
+        ],
+        "key_results": "Figure 4 qualitatively shows a single high-level controller producing heading for run, walk with shield up, and crouch-walk; the text states the high-level policy was jointly conditioned on these three styles and that evaluation uses human-rater style success and cosine-distance direction, but no numeric per-style outcomes are verifiable from the supplied evidence.",
+        "metric_results": [],
+        "metrics": [
+          "style success (human raters)",
+          "direction (cosine distance between requested and actual movement direction)"
+        ],
+        "next_action": {
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "pages": [
+            6
+          ],
+          "query": "Table 2 Heading column numeric values for run, walk with shield up, and crouch-walk (human-rater style success and cosine distance)",
+          "reason": "The experiment's quantitative outcomes are referenced as Table 2 Heading column but are not legible in the supplied page 7 image and not included in the supplied page 6 text; reading page 6 at higher resolution may recover the table values needed to complete metric_results.",
+          "tool": "read_pages"
+        },
+        "settings": [
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b018"
+            ],
+            "name": "high-level policy training scope",
+            "unit": "",
+            "value": "jointly conditioned on run, walking with a raised shield, and walk crouching"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b019"
+            ],
+            "name": "evaluation style conditioning",
+            "unit": "",
+            "value": "fixed style per episode"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b019"
+            ],
+            "name": "direction variation",
+            "unit": "",
+            "value": "changed at random timesteps"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b019"
+            ],
+            "name": "style success metric",
+            "unit": "",
+            "value": "human raters"
+          },
+          {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b019"
+            ],
+            "name": "direction metric",
+            "unit": "",
+            "value": "cosine distance between requested and actual movement direction"
+          },
+          {
+            "applies_to": "run",
+            "evidence_ids": [
+              "p007_b007"
+            ],
+            "name": "heading style",
+            "unit": "",
+            "value": "run"
+          },
+          {
+            "applies_to": "walk with shield up",
+            "evidence_ids": [
+              "p007_b008"
+            ],
+            "name": "heading style",
+            "unit": "",
+            "value": "walk, shield up"
+          },
+          {
+            "applies_to": "crouch-walk",
+            "evidence_ids": [
+              "p007_b009"
+            ],
+            "name": "heading style",
+            "unit": "",
+            "value": "crouch-walk"
+          }
+        ],
+        "summary": "CALM is claimed to enable style-constrained locomotion (heading) via one high-level controller across run, walk with shield up, and crouch-walk. Figure 4 provides qualitative examples for all three styles, and the text names human-rater style success and cosine-distance direction as metrics, but the supplied evidence does not include verifiable numeric per-style outcomes from Table 2.",
+        "unresolved": [
+          "Table 2 Heading column numeric values (human-rater style success and cosine distance) for run, walk with shield up, and crouch-walk are not legible in the supplied page image and not included in the supplied text."
+        ]
+      },
+      "text_coverage_pages": [
+        6,
+        7
+      ],
+      "image_ids": [
+        "image:page_007"
+      ],
+      "tool_history": [
+        {
+          "requested_action": {
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "pages": [
+              6
+            ],
+            "query": "Table 2 Heading column numeric values for run, walk with shield up, and crouch-walk (human-rater style success and cosine distance)",
+            "reason": "The experiment's quantitative outcomes are referenced as Table 2 Heading column but are not legible in the supplied page 7 image and not included in the supplied page 6 text; reading page 6 at higher resolution may recover the table values needed to complete metric_results.",
+            "tool": "read_pages"
+          },
+          "selected_target": {
+            "action": {
+              "bbox": [
+                0,
+                0,
+                1000,
+                1000
+              ],
+              "pages": [
+                6
+              ],
+              "query": "Table 2 Heading column numeric values for run, walk with shield up, and crouch-walk (human-rater style success and cosine distance)",
+              "reason": "The experiment's quantitative outcomes are referenced as Table 2 Heading column but are not legible in the supplied page 7 image and not included in the supplied page 6 text; reading page 6 at higher resolution may recover the table values needed to complete metric_results.",
+              "tool": "read_pages"
+            },
+            "scope": "result",
+            "priority": 1,
+            "visual_labels": [
+              [
+                "table",
+                "2"
+              ]
+            ]
+          },
+          "decision": "lower_priority_after_budget"
+        }
+      ]
+    }
+  ],
+  "run_status": {
+    "version": "experiment-agent-v3",
+    "status": "finished",
+    "pdf_sha256": "913d4ccaceda14a2ca39f7e080e679d948225894f5721aed8d3115551d78d285",
+    "inventory_provisional": true,
+    "recheck_policy": "focused-evidence-v3",
+    "n": 10,
+    "analyzed_experiments": 10,
+    "r": 2,
+    "logical_calls_executed": 13,
+    "planned_base_calls": 11,
+    "provider_requests": 2,
+    "cache_hits": 11,
+    "note": "One inventory + one initial call per experiment + bounded extra calls. Truncated JSON may receive one larger token budget. Finished is workflow state, not scientific correctness."
+  }
+}

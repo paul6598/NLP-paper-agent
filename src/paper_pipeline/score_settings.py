@@ -8,10 +8,9 @@ import re
 import unicodedata
 
 from .pipeline import dump
+from .report import USABLE_ANALYSIS_STATES as USABLE
 from .score_inventory import file_hash, score_files
 
-USABLE = {'finished', 'recheck_budget_exhausted', 'invalid_tool_request', 'no_new_evidence',
-          'recheck_failed'}
 SCHEMA = 'reported-settings-v1'
 NUMBER = r'[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?'
 SUPERSCRIPTS = str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻', '0123456789+-')

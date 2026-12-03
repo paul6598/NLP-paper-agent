@@ -1,0 +1,2184 @@
+{
+  "scope": "reported-settings-v1",
+  "annotation_status": "assistant_draft",
+  "end_to_end": {
+    "tp": 7,
+    "fp": 194,
+    "fn": 108,
+    "precision": 0.03482587064676617,
+    "recall": 0.06086956521739131,
+    "f1": 0.04430379746835443
+  },
+  "matched_experiments": {
+    "tp": 7,
+    "fp": 134,
+    "fn": 108,
+    "precision": 0.04964539007092199,
+    "recall": 0.06086956521739131,
+    "f1": 0.0546875
+  },
+  "rows": [
+    {
+      "gold_id": "ECON-E01",
+      "prediction_id": "E001",
+      "status": "finished",
+      "matched": [
+        {
+          "setting_id": "ECON-S005",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b009"
+            ],
+            "name": "직종 범주",
+            "unit": "",
+            "value": "세일즈, 행정 지원, 사무, 고객 서비스"
+          }
+        },
+        {
+          "setting_id": "ECON-S006",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b009"
+            ],
+            "name": "광고 제외 기준",
+            "unit": "",
+            "value": "지원자가 전화하거나 직접 방문하도록 요구하는 광고 제외"
+          }
+        },
+        {
+          "setting_id": "ECON-S008",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b004",
+              "p006_b005"
+            ],
+            "name": "발송 방식",
+            "unit": "",
+            "value": "팩스(일부 우편)"
+          }
+        },
+        {
+          "setting_id": "ECON-S010",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b004",
+              "p006_b005"
+            ],
+            "name": "서식 및 커버레터",
+            "unit": "",
+            "value": "글꼴, 레이아웃, 커버레터 스타일 무작위 선택"
+          }
+        },
+        {
+          "setting_id": "ECON-S011",
+          "prediction": {
+            "applies_to": "Boston",
+            "evidence_ids": [
+              "p006_b009"
+            ],
+            "name": "수집 기간",
+            "unit": "",
+            "value": "2001년 7월~2002년 1월"
+          }
+        },
+        {
+          "setting_id": "ECON-S013",
+          "prediction": {
+            "applies_to": "Chicago",
+            "evidence_ids": [
+              "p006_b009"
+            ],
+            "name": "수집 기간",
+            "unit": "",
+            "value": "2001년 7월~2002년 5월"
+          }
+        },
+        {
+          "setting_id": "ECON-S052",
+          "prediction": {
+            "applies_to": "shared",
+            "evidence_ids": [
+              "p006_b007"
+            ],
+            "name": "측정 불가 결과",
+            "unit": "",
+            "value": "가상 주소로 인한 우편 연락은 측정 불가"
+          }
+        }
+      ],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b004",
+            "p006_b005"
+          ],
+          "name": "이력서 품질 수준",
+          "unit": "",
+          "value": "고품질 2부, 저품질 2부"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b004",
+            "p006_b005"
+          ],
+          "name": "이름 인종 배정",
+          "unit": "",
+          "value": "고품질 1부와 저품질 1부에 아프리카계 미국인풍 이름, 나머지 고품질 1부와 저품질 1부에 백인풍 이름 무작위 배정"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b004",
+            "p006_b005"
+          ],
+          "name": "성별 이름 사용 규칙",
+          "unit": "",
+          "value": "세일즈 직종은 남녀 이름 모두 사용, 행정/사무직은 거의 전적으로 여성 이름 사용"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b004",
+            "p006_b005"
+          ],
+          "name": "전화번호 배정",
+          "unit": "",
+          "value": "인종/성별/도시/이력서 품질 셀별 동일한 가상 전화번호 사용"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b003"
+          ],
+          "name": "우편 주소 배정",
+          "unit": "",
+          "value": "보스턴과 시카고 5자리 우편번호별 최대 3개 주소, 이력서 전체에 무작위 배정"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b003"
+          ],
+          "name": "이메일 주소 배정",
+          "unit": "",
+          "value": "도시별 4개 중립 이메일 주소, 대부분 고품질 이력서에 추가"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b009"
+          ],
+          "name": "광고 출처",
+          "unit": "",
+          "value": "The Boston Globe와 The Chicago Tribune 일요일판 구인 광고"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b008"
+          ],
+          "name": "콜백 측정 정의",
+          "unit": "",
+          "value": "전화 또는 이메일 회신으로 인터뷰 초청 여부 측정, 고용주 메시지 내용으로 이력서-광고 쌍에 매칭"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b008"
+          ],
+          "name": "이메일 회신 비율",
+          "unit": "",
+          "value": "매우 적음"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b009"
+          ],
+          "name": "동일 광고 내 동일 이름 중복 금지",
+          "unit": "",
+          "value": "하나의 광고에 동일한 이름을 가진 이력서 여러 부 발송 금지"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b008"
+          ],
+          "name": "광고당 이력서 발송 수",
+          "unit": "",
+          "value": "대부분 4부(고품질 2, 저품질 2), 이력서 은행에 적합한 이력서가 부족한 경우 2부"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p006_b009"
+          ],
+          "name": "평등 고용주 명시 여부 기록",
+          "unit": "",
+          "value": "광고가 'Equal Opportunity Employer'를 명시하는지 기록"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "ECON-S001",
+        "ECON-S002",
+        "ECON-S003",
+        "ECON-S004",
+        "ECON-S007",
+        "ECON-S009",
+        "ECON-S012",
+        "ECON-S014",
+        "ECON-S015",
+        "ECON-S016",
+        "ECON-S017",
+        "ECON-S018",
+        "ECON-S049",
+        "ECON-S050",
+        "ECON-S051"
+      ]
+    },
+    {
+      "gold_id": "ECON-E02",
+      "prediction_id": "E005",
+      "status": "no_new_evidence",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b001",
+            "p013_b009"
+          ],
+          "name": "종속 변수",
+          "unit": "",
+          "value": "콜백 더미"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b009",
+            "p013_b013"
+          ],
+          "name": "회귀 모형",
+          "unit": "",
+          "value": "probit 회귀(경계 효과 보고)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p013_b009",
+            "p013_b013"
+          ],
+          "name": "표준오차 클러스터링 단위",
+          "unit": "",
+          "value": "고용 광고(employment-ad) 수준"
+        },
+        {
+          "applies_to": "열 1, 3, 5",
+          "evidence_ids": [
+            "p013_b009",
+            "p013_b013"
+          ],
+          "name": "포함된 고정 효과",
+          "unit": "",
+          "value": "도시 더미만 포함"
+        },
+        {
+          "applies_to": "열 2, 4, 6",
+          "evidence_ids": [
+            "p013_b009",
+            "p013_b013",
+            "p013_b014"
+          ],
+          "name": "포함된 고정 효과 및 상호작용",
+          "unit": "",
+          "value": "도시 더미, 도시 더미 × 인종 더미 상호작용, 아프리카계 미국인 더미"
+        },
+        {
+          "applies_to": "열 1, 2",
+          "evidence_ids": [
+            "p013_b003",
+            "p013_b006"
+          ],
+          "name": "우편번호 특성",
+          "unit": "",
+          "value": "Fraction Whites"
+        },
+        {
+          "applies_to": "열 3, 4",
+          "evidence_ids": [
+            "p013_b003",
+            "p013_b006"
+          ],
+          "name": "우편번호 특성",
+          "unit": "",
+          "value": "Fraction college or more"
+        },
+        {
+          "applies_to": "열 5, 6",
+          "evidence_ids": [
+            "p013_b005",
+            "p013_b006"
+          ],
+          "name": "우편번호 특성",
+          "unit": "",
+          "value": "Log(per capita income)"
+        },
+        {
+          "applies_to": "열 2, 4, 6",
+          "evidence_ids": [
+            "p013_b007",
+            "p013_b008"
+          ],
+          "name": "상호작용 항",
+          "unit": "",
+          "value": "우편번호 특성 × 아프리카계 미국인 이름 더미"
+        },
+        {
+          "applies_to": "열 2, 4, 6",
+          "evidence_ids": [
+            "p013_b008"
+          ],
+          "name": "아프리카계 미국인 이름 더미 주 효과",
+          "unit": "",
+          "value": "포함(열 2: -0.031, SE 0.015; 열 4: -0.031, SE 0.013; 열 6: -0.112, SE 0.152)"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "ECON-S001",
+        "ECON-S002",
+        "ECON-S003",
+        "ECON-S004",
+        "ECON-S005",
+        "ECON-S006",
+        "ECON-S007",
+        "ECON-S008",
+        "ECON-S009",
+        "ECON-S010",
+        "ECON-S011",
+        "ECON-S012",
+        "ECON-S013",
+        "ECON-S014",
+        "ECON-S015",
+        "ECON-S016",
+        "ECON-S017",
+        "ECON-S019",
+        "ECON-S020",
+        "ECON-S021",
+        "ECON-S022",
+        "ECON-S023",
+        "ECON-S024",
+        "ECON-S049",
+        "ECON-S050",
+        "ECON-S051",
+        "ECON-S052"
+      ]
+    },
+    {
+      "gold_id": "ECON-E03",
+      "prediction_id": "E006",
+      "status": "no_new_evidence",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p014_b013"
+          ],
+          "name": "샘플 범위",
+          "unit": "이력서",
+          "value": "모든 발송 이력서(N=4,870), 단 고용주 특성 행은 이용 가능한 관측 수에 따라 다름"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p014_b013"
+          ],
+          "name": "회귀 모형",
+          "unit": "",
+          "value": "별도 probit 회귀(행별)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p014_b013"
+          ],
+          "name": "종속 변수",
+          "unit": "",
+          "value": "콜백 더미"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p014_b013"
+          ],
+          "name": "기본 설명 변수",
+          "unit": "",
+          "value": "아프리카계 미국인 이름 더미, 해당 구인 요건/고용주 특성 더미, 두 항의 상호작용"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p014_b013"
+          ],
+          "name": "보고 대상",
+          "unit": "",
+          "value": "상호작용 항의 한계 효과(콜백 확률 변화)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p014_b013"
+          ],
+          "name": "표준 오차 클러링 단위",
+          "unit": "",
+          "value": "고용 광고 수준"
+        },
+        {
+          "applies_to": "Any requirement? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "샘플 평균",
+          "unit": "",
+          "value": "0.79"
+        },
+        {
+          "applies_to": "Any requirement? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "표준 편차",
+          "unit": "",
+          "value": "0.41"
+        },
+        {
+          "applies_to": "Any requirement? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "상호작용 항 한계 효과",
+          "unit": "",
+          "value": "0.023"
+        },
+        {
+          "applies_to": "Any requirement? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "표준 오차",
+          "unit": "",
+          "value": "0.015"
+        },
+        {
+          "applies_to": "Experience? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "샘플 평균",
+          "unit": "",
+          "value": "0.44"
+        },
+        {
+          "applies_to": "Experience? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "표준 편차",
+          "unit": "",
+          "value": "0.49"
+        },
+        {
+          "applies_to": "Experience? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "상호작용 항 한계 효과",
+          "unit": "",
+          "value": "0.011"
+        },
+        {
+          "applies_to": "Experience? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "표준 오차",
+          "unit": "",
+          "value": "0.013"
+        },
+        {
+          "applies_to": "Computer skills? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "샘플 평균",
+          "unit": "",
+          "value": "0.44"
+        },
+        {
+          "applies_to": "Computer skills? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "표준 편차",
+          "unit": "",
+          "value": "0.50"
+        },
+        {
+          "applies_to": "Computer skills? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "상호작용 항 한계 효과",
+          "unit": "",
+          "value": "0.000"
+        },
+        {
+          "applies_to": "Computer skills? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "표준 오차",
+          "unit": "",
+          "value": "0.013"
+        },
+        {
+          "applies_to": "Communication skills? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "샘플 평균",
+          "unit": "",
+          "value": "0.12"
+        },
+        {
+          "applies_to": "Communication skills? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "표준 편차",
+          "unit": "",
+          "value": "0.33"
+        },
+        {
+          "applies_to": "Communication skills? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "상호작용 항 한계 효과",
+          "unit": "",
+          "value": "-0.000"
+        },
+        {
+          "applies_to": "Communication skills? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "표준 오차",
+          "unit": "",
+          "value": "0.015"
+        },
+        {
+          "applies_to": "Organization skills? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "샘플 평균",
+          "unit": "",
+          "value": "0.07"
+        },
+        {
+          "applies_to": "Organization skills? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "표준 편차",
+          "unit": "",
+          "value": "0.26"
+        },
+        {
+          "applies_to": "Organization skills? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "상호작용 항 한계 효과",
+          "unit": "",
+          "value": "0.028"
+        },
+        {
+          "applies_to": "Organization skills? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "표준 오차",
+          "unit": "",
+          "value": "0.029"
+        },
+        {
+          "applies_to": "Education? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "샘플 평균",
+          "unit": "",
+          "value": "0.11"
+        },
+        {
+          "applies_to": "Education? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "표준 편차",
+          "unit": "",
+          "value": "0.31"
+        },
+        {
+          "applies_to": "Education? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "상호작용 항 한계 효과",
+          "unit": "",
+          "value": "-0.031"
+        },
+        {
+          "applies_to": "Education? (Y=1)",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "표준 오차",
+          "unit": "",
+          "value": "0.017"
+        },
+        {
+          "applies_to": "Total number of requirements",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "샘플 평균",
+          "unit": "",
+          "value": "1.18"
+        },
+        {
+          "applies_to": "Total number of requirements",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "표준 편차",
+          "unit": "",
+          "value": "0.93"
+        },
+        {
+          "applies_to": "Total number of requirements",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "상호작용 항 한계 효과",
+          "unit": "",
+          "value": "0.002"
+        },
+        {
+          "applies_to": "Total number of requirements",
+          "evidence_ids": [
+            "p014_b004"
+          ],
+          "name": "표준 오차",
+          "unit": "",
+          "value": "0.006"
+        },
+        {
+          "applies_to": "Equal opportunity employer? (Y=1)",
+          "evidence_ids": [
+            "p014_b008"
+          ],
+          "name": "샘플 평균",
+          "unit": "",
+          "value": "0.29"
+        },
+        {
+          "applies_to": "Equal opportunity employer? (Y=1)",
+          "evidence_ids": [
+            "p014_b008"
+          ],
+          "name": "표준 편차",
+          "unit": "",
+          "value": "0.45"
+        },
+        {
+          "applies_to": "Equal opportunity employer? (Y=1)",
+          "evidence_ids": [
+            "p014_b008"
+          ],
+          "name": "상호작용 항 한계 효과",
+          "unit": "",
+          "value": "-0.013"
+        },
+        {
+          "applies_to": "Equal opportunity employer? (Y=1)",
+          "evidence_ids": [
+            "p014_b008"
+          ],
+          "name": "표준 오차",
+          "unit": "",
+          "value": "0.012"
+        },
+        {
+          "applies_to": "Federal contractor? (Y=1)",
+          "evidence_ids": [
+            "p014_b008"
+          ],
+          "name": "샘플 평균",
+          "unit": "",
+          "value": "0.11"
+        },
+        {
+          "applies_to": "Federal contractor? (Y=1)",
+          "evidence_ids": [
+            "p014_b008"
+          ],
+          "name": "표준 편차",
+          "unit": "",
+          "value": "0.32"
+        },
+        {
+          "applies_to": "Federal contractor? (Y=1)",
+          "evidence_ids": [
+            "p014_b008"
+          ],
+          "name": "관측 수",
+          "unit": "",
+          "value": "3,102"
+        },
+        {
+          "applies_to": "Federal contractor? (Y=1)",
+          "evidence_ids": [
+            "p014_b008"
+          ],
+          "name": "상호작용 항 한계 효과",
+          "unit": "",
+          "value": "-0.035"
+        },
+        {
+          "applies_to": "Federal contractor? (Y=1)",
+          "evidence_ids": [
+            "p014_b008"
+          ],
+          "name": "표준 오차",
+          "unit": "",
+          "value": "0.016"
+        },
+        {
+          "applies_to": "Log(employment)",
+          "evidence_ids": [
+            "p014_b009"
+          ],
+          "name": "샘플 평균",
+          "unit": "",
+          "value": "5.74"
+        },
+        {
+          "applies_to": "Log(employment)",
+          "evidence_ids": [
+            "p014_b009"
+          ],
+          "name": "표준 편차",
+          "unit": "",
+          "value": "1.74"
+        },
+        {
+          "applies_to": "Log(employment)",
+          "evidence_ids": [
+            "p014_b009"
+          ],
+          "name": "관측 수",
+          "unit": "",
+          "value": "1,690"
+        },
+        {
+          "applies_to": "Log(employment)",
+          "evidence_ids": [
+            "p014_b009"
+          ],
+          "name": "상호작용 항 한계 효과",
+          "unit": "",
+          "value": "-0.001"
+        },
+        {
+          "applies_to": "Log(employment)",
+          "evidence_ids": [
+            "p014_b009"
+          ],
+          "name": "표준 오차",
+          "unit": "",
+          "value": "0.005"
+        },
+        {
+          "applies_to": "Ownership status: Privately held",
+          "evidence_ids": [
+            "p014_b010"
+          ],
+          "name": "샘플 평균",
+          "unit": "",
+          "value": "0.74"
+        },
+        {
+          "applies_to": "Ownership status: Privately held",
+          "evidence_ids": [
+            "p014_b010"
+          ],
+          "name": "상호작용 항 한계 효과",
+          "unit": "",
+          "value": "0.011"
+        },
+        {
+          "applies_to": "Ownership status: Privately held",
+          "evidence_ids": [
+            "p014_b010"
+          ],
+          "name": "표준 오차",
+          "unit": "",
+          "value": "0.019"
+        },
+        {
+          "applies_to": "Ownership status: Publicly traded",
+          "evidence_ids": [
+            "p014_b010"
+          ],
+          "name": "샘플 평균",
+          "unit": "",
+          "value": "0.15"
+        },
+        {
+          "applies_to": "Ownership status: Publicly traded",
+          "evidence_ids": [
+            "p014_b010"
+          ],
+          "name": "상호작용 항 한계 효과",
+          "unit": "",
+          "value": "-0.025"
+        },
+        {
+          "applies_to": "Ownership status: Publicly traded",
+          "evidence_ids": [
+            "p014_b010"
+          ],
+          "name": "표준 오차",
+          "unit": "",
+          "value": "0.015"
+        },
+        {
+          "applies_to": "Ownership status: Not-for-profit",
+          "evidence_ids": [
+            "p014_b010"
+          ],
+          "name": "샘플 평균",
+          "unit": "",
+          "value": "0.11"
+        },
+        {
+          "applies_to": "Ownership status: Not-for-profit",
+          "evidence_ids": [
+            "p014_b010"
+          ],
+          "name": "상호작용 항 한계 효과",
+          "unit": "",
+          "value": "0.025"
+        },
+        {
+          "applies_to": "Ownership status: Not-for-profit",
+          "evidence_ids": [
+            "p014_b010"
+          ],
+          "name": "표준 오차",
+          "unit": "",
+          "value": "0.042"
+        },
+        {
+          "applies_to": "Ownership status",
+          "evidence_ids": [
+            "p014_b010"
+          ],
+          "name": "관측 수",
+          "unit": "",
+          "value": "2,878"
+        },
+        {
+          "applies_to": "Fraction African-Americans in employer's zip code",
+          "evidence_ids": [
+            "p014_b012"
+          ],
+          "name": "샘플 평균",
+          "unit": "",
+          "value": "0.08"
+        },
+        {
+          "applies_to": "Fraction African-Americans in employer's zip code",
+          "evidence_ids": [
+            "p014_b012"
+          ],
+          "name": "표준 편차",
+          "unit": "",
+          "value": "0.15"
+        },
+        {
+          "applies_to": "Fraction African-Americans in employer's zip code",
+          "evidence_ids": [
+            "p014_b012"
+          ],
+          "name": "관측 수",
+          "unit": "",
+          "value": "1,918"
+        },
+        {
+          "applies_to": "Fraction African-Americans in employer's zip code",
+          "evidence_ids": [
+            "p014_b012"
+          ],
+          "name": "상호작용 항 한계 효과",
+          "unit": "",
+          "value": "0.117"
+        },
+        {
+          "applies_to": "Fraction African-Americans in employer's zip code",
+          "evidence_ids": [
+            "p014_b012"
+          ],
+          "name": "표준 오차",
+          "unit": "",
+          "value": "0.062"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "ECON-S001",
+        "ECON-S002",
+        "ECON-S003",
+        "ECON-S004",
+        "ECON-S005",
+        "ECON-S006",
+        "ECON-S007",
+        "ECON-S008",
+        "ECON-S009",
+        "ECON-S010",
+        "ECON-S011",
+        "ECON-S012",
+        "ECON-S013",
+        "ECON-S014",
+        "ECON-S015",
+        "ECON-S016",
+        "ECON-S017",
+        "ECON-S025",
+        "ECON-S026",
+        "ECON-S027",
+        "ECON-S028",
+        "ECON-S049",
+        "ECON-S050",
+        "ECON-S051",
+        "ECON-S052"
+      ]
+    },
+    {
+      "gold_id": "ECON-E04",
+      "prediction_id": "E007",
+      "status": "no_new_evidence",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b006",
+            "p018_b013",
+            "p018_b014"
+          ],
+          "name": "Data source",
+          "unit": "",
+          "value": "Massachusetts birth certificate data"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p017_b006",
+            "p018_b013"
+          ],
+          "name": "Birth years",
+          "unit": "",
+          "value": "1970 to 1986"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p018_b012",
+            "p018_b014"
+          ],
+          "name": "Mother education definition",
+          "unit": "",
+          "value": "percent of babies born with that name whose mother had at least completed a high school degree"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p018_b016"
+          ],
+          "name": "Imputation rule for small education-name cells",
+          "unit": "",
+          "value": "when fewer than 10 births with education data are recorded in a particular education-name cell, impute five births"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p018_b016"
+          ],
+          "name": "Imputed names",
+          "unit": "",
+          "value": "Latonya (African-American female), Rasheed and Hakim (African-American male)"
+        },
+        {
+          "applies_to": "African-American male",
+          "evidence_ids": [
+            "p018_b016"
+          ],
+          "name": "Dropped name",
+          "unit": "",
+          "value": "Tremayne (too few births with available education data)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p018_b012"
+          ],
+          "name": "Name ranking within group",
+          "unit": "",
+          "value": "ranked by increasing callback rate within each race-gender group"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p018_b012"
+          ],
+          "name": "Correlation statistic",
+          "unit": "",
+          "value": "Spearman rank order correlation between callback rate and mother education within each race-gender group"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p018_b012"
+          ],
+          "name": "Significance test",
+          "unit": "",
+          "value": "p-value for the test of independence"
+        },
+        {
+          "applies_to": "White female",
+          "evidence_ids": [
+            "p018_b006"
+          ],
+          "name": "Spearman correlation",
+          "unit": "",
+          "value": "-0.318"
+        },
+        {
+          "applies_to": "White female",
+          "evidence_ids": [
+            "p018_b006"
+          ],
+          "name": "p-value",
+          "unit": "",
+          "value": "0.404"
+        },
+        {
+          "applies_to": "African-American female",
+          "evidence_ids": [
+            "p018_b006"
+          ],
+          "name": "Spearman correlation",
+          "unit": "",
+          "value": "-0.383"
+        },
+        {
+          "applies_to": "African-American female",
+          "evidence_ids": [
+            "p018_b006"
+          ],
+          "name": "p-value",
+          "unit": "",
+          "value": "0.309"
+        },
+        {
+          "applies_to": "White male",
+          "evidence_ids": [
+            "p018_b011"
+          ],
+          "name": "Spearman correlation",
+          "unit": "",
+          "value": "-0.0251"
+        },
+        {
+          "applies_to": "White male",
+          "evidence_ids": [
+            "p018_b011"
+          ],
+          "name": "p-value",
+          "unit": "",
+          "value": "0.949"
+        },
+        {
+          "applies_to": "African-American male",
+          "evidence_ids": [
+            "p018_b011"
+          ],
+          "name": "Spearman correlation",
+          "unit": "",
+          "value": "-0.595"
+        },
+        {
+          "applies_to": "African-American male",
+          "evidence_ids": [
+            "p018_b011"
+          ],
+          "name": "p-value",
+          "unit": "",
+          "value": "0.120"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p019_b001"
+          ],
+          "name": "Observations per female name cell",
+          "unit": "",
+          "value": "about 200"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p019_b001"
+          ],
+          "name": "Observations per male name cell",
+          "unit": "",
+          "value": "about 70"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "ECON-S029",
+        "ECON-S030",
+        "ECON-S031",
+        "ECON-S032",
+        "ECON-S033",
+        "ECON-S034",
+        "ECON-S035",
+        "ECON-S036"
+      ]
+    },
+    {
+      "gold_id": "ECON-E05",
+      "prediction_id": "E008",
+      "status": "no_new_evidence",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b008",
+            "p005_b005",
+            "p022_b014"
+          ],
+          "name": "출생 증명서 데이터 지역 및 기간",
+          "unit": "",
+          "value": "매사추세츠주, 1974~1979년 출생아"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b003",
+            "p022_b014"
+          ],
+          "name": "설문 응답자 수",
+          "unit": "명/이름",
+          "value": "30"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b003",
+            "p022_b014"
+          ],
+          "name": "설문 응답 선택지",
+          "unit": "",
+          "value": "White, African-American, Other, Cannot Tell"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b008",
+            "p005_b009",
+            "p022_b014"
+          ],
+          "name": "가능도 비율 계산 기준",
+          "unit": "",
+          "value": "한 이름이 해당 인종 아기에게 붙을 가능성을 다른 인종 아기에게 붙을 가능성으로 나눈 값"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p005_b009",
+            "p022_b014"
+          ],
+          "name": "데이터 검열 규칙",
+          "unit": "",
+          "value": "인종/이름 셀 출생아 수가 5명 미만이면 검열(0인지 검열된 셀인지 불명)"
+        },
+        {
+          "applies_to": "White female",
+          "evidence_ids": [
+            "p022_b001",
+            "p022_b014"
+          ],
+          "name": "이름 목록",
+          "unit": "",
+          "value": "Allison, Anne, Carrie, Emily, Jill, Laurie, Kristen, Meredith, Sarah"
+        },
+        {
+          "applies_to": "White female",
+          "evidence_ids": [
+            "p022_b001",
+            "p022_b014"
+          ],
+          "name": "L(W)/L(B) 가능도 비율",
+          "unit": "",
+          "value": "∞ (모든 이름)"
+        },
+        {
+          "applies_to": "White female",
+          "evidence_ids": [
+            "p022_b001",
+            "p022_b014"
+          ],
+          "name": "Perception White 인식률",
+          "unit": "",
+          "value": "Allison 0.926, Anne 0.962, Carrie 0.923, Emily 0.925, Jill 0.889, Laurie 0.963, Kristen 0.963, Meredith 0.926, Sarah 0.852"
+        },
+        {
+          "applies_to": "White female",
+          "evidence_ids": [
+            "p022_b001",
+            "p022_b014"
+          ],
+          "name": "해당 인종 전체 출생 비중",
+          "unit": "percent",
+          "value": "3.8"
+        },
+        {
+          "applies_to": "African-American female",
+          "evidence_ids": [
+            "p022_b001",
+            "p022_b014"
+          ],
+          "name": "이름 목록",
+          "unit": "",
+          "value": "Aisha, Ebony, Keisha, Kenya, Lakisha, Latonya, Latoya, Tamika, Tanisha"
+        },
+        {
+          "applies_to": "African-American female",
+          "evidence_ids": [
+            "p022_b001",
+            "p022_b014"
+          ],
+          "name": "L(B)/L(W) 가능도 비율",
+          "unit": "",
+          "value": "Aisha 209, Ebony ∞, Keisha 116, Kenya ∞, Lakisha ∞, Latonya ∞, Latoya ∞, Tamika 284, Tanisha ∞"
+        },
+        {
+          "applies_to": "African-American female",
+          "evidence_ids": [
+            "p022_b001",
+            "p022_b014"
+          ],
+          "name": "Perception Black 인식률",
+          "unit": "",
+          "value": "Aisha 0.97, Ebony 0.9, Keisha 0.93, Kenya 0.967, Lakisha 0.967, Latonya 1, Latoya 1, Tamika 1, Tanisha 1"
+        },
+        {
+          "applies_to": "African-American female",
+          "evidence_ids": [
+            "p022_b001",
+            "p022_b014"
+          ],
+          "name": "해당 인종 전체 출생 비중",
+          "unit": "percent",
+          "value": "7.1"
+        },
+        {
+          "applies_to": "White male",
+          "evidence_ids": [
+            "p022_b001",
+            "p022_b014"
+          ],
+          "name": "이름 목록",
+          "unit": "",
+          "value": "Brad, Brendan, Geoffrey, Greg, Brett, Jay, Matthew, Neil, Todd"
+        },
+        {
+          "applies_to": "White male",
+          "evidence_ids": [
+            "p022_b001",
+            "p022_b014"
+          ],
+          "name": "L(W)/L(B) 가능도 비율",
+          "unit": "",
+          "value": "∞ (모든 이름)"
+        },
+        {
+          "applies_to": "White male",
+          "evidence_ids": [
+            "p022_b001",
+            "p022_b014"
+          ],
+          "name": "Perception White 인식률",
+          "unit": "",
+          "value": "Brad 1, Brendan 0.667, Geoffrey 0.731, Greg 1, Brett 0.923, Jay 0.926, Matthew 0.888, Neil 0.654, Todd 0.926"
+        },
+        {
+          "applies_to": "White male",
+          "evidence_ids": [
+            "p022_b001",
+            "p022_b014"
+          ],
+          "name": "해당 인종 전체 출생 비중",
+          "unit": "percent",
+          "value": "1.7"
+        },
+        {
+          "applies_to": "African-American male",
+          "evidence_ids": [
+            "p022_b001",
+            "p022_b014"
+          ],
+          "name": "이름 목록",
+          "unit": "",
+          "value": "Darnell, Hakim, Jamal, Jermaine, Kareem, Leroy, Rasheed, Tremayne, Tyrone"
+        },
+        {
+          "applies_to": "African-American male",
+          "evidence_ids": [
+            "p022_b001",
+            "p022_b014"
+          ],
+          "name": "L(B)/L(W) 가능도 비율",
+          "unit": "",
+          "value": "Darnell ∞, Hakim 257, Jamal 90.5, Jermaine ∞, Kareem ∞, Leroy 44.5, Rasheed ∞, Tremayne ∞, Tyrone 62.5"
+        },
+        {
+          "applies_to": "African-American male",
+          "evidence_ids": [
+            "p022_b001",
+            "p022_b014"
+          ],
+          "name": "Perception Black 인식률",
+          "unit": "",
+          "value": "Darnell 0.967, Hakim 0.933, Jamal 0.967, Jermaine 1, Kareem 0.967, Leroy 0.933, Rasheed 0.931, Tremayne 0.897, Tyrone 0.900"
+        },
+        {
+          "applies_to": "African-American male",
+          "evidence_ids": [
+            "p022_b001",
+            "p022_b014"
+          ],
+          "name": "해당 인종 전체 출생 비중",
+          "unit": "percent",
+          "value": "3.1"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "ECON-S037",
+        "ECON-S038",
+        "ECON-S039",
+        "ECON-S040",
+        "ECON-S041"
+      ]
+    },
+    {
+      "gold_id": "ECON-E06",
+      "prediction_id": "E002",
+      "status": "recheck_budget_exhausted",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p009_b005",
+            "p009_b008"
+          ],
+          "name": "광고당 발송 이력서 수",
+          "unit": "개",
+          "value": "4(고품질 2개, 저품질 2개)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p010_b001",
+            "p010_b002",
+            "p010_b003",
+            "p010_b004",
+            "p010_b005",
+            "p010_b006",
+            "p010_b007",
+            "p010_b008",
+            "p010_b009",
+            "p010_b010",
+            "p010_b011",
+            "p010_b012",
+            "p010_b013",
+            "p010_b014",
+            "p010_b015",
+            "p010_b016"
+          ],
+          "name": "분석 샘플",
+          "unit": "이력서",
+          "value": "전체 4,870개(White 2,435, African-American 2,435)"
+        },
+        {
+          "applies_to": "White 고품질",
+          "evidence_ids": [
+            "p011_b001",
+            "p011_b006"
+          ],
+          "name": "발송 이력서 수",
+          "unit": "개",
+          "value": "1,223"
+        },
+        {
+          "applies_to": "White 저품질",
+          "evidence_ids": [
+            "p011_b001",
+            "p011_b006"
+          ],
+          "name": "발송 이력서 수",
+          "unit": "개",
+          "value": "1,212"
+        },
+        {
+          "applies_to": "African-American 고품질",
+          "evidence_ids": [
+            "p011_b001",
+            "p011_b006"
+          ],
+          "name": "발송 이력서 수",
+          "unit": "개",
+          "value": "1,223"
+        },
+        {
+          "applies_to": "African-American 저품질",
+          "evidence_ids": [
+            "p011_b001",
+            "p011_b006"
+          ],
+          "name": "발송 이력서 수",
+          "unit": "개",
+          "value": "1,212"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p009_b005",
+            "p010_b001",
+            "p010_b002",
+            "p010_b003",
+            "p010_b004",
+            "p010_b005",
+            "p010_b006",
+            "p010_b007",
+            "p010_b008",
+            "p010_b009",
+            "p010_b010",
+            "p010_b011",
+            "p010_b012",
+            "p010_b013",
+            "p010_b014",
+            "p010_b015",
+            "p010_b016"
+          ],
+          "name": "품질 분류 기준",
+          "unit": "",
+          "value": "Section II 주관적 품질 분류(Table 3: 경력, 고용 공백, 재학 중 근무, 군 경험, 이메일, 수상, 컴퓨터 기술, 특수 기술 등)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b001",
+            "p011_b006"
+          ],
+          "name": "통계 검정",
+          "unit": "",
+          "value": "인종 내 품질 그룹 간 비율 등가 검정(귀무가설: 품질 간 콜백률 동일)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b001",
+            "p011_b006"
+          ],
+          "name": "보고 지표",
+          "unit": "",
+          "value": "콜백률(%), 고/저 비율, 차이(백분율 포인트), p-값"
+        }
+      ],
+      "false_negative_setting_ids": [
+        "ECON-S001",
+        "ECON-S002",
+        "ECON-S003",
+        "ECON-S004",
+        "ECON-S005",
+        "ECON-S006",
+        "ECON-S007",
+        "ECON-S008",
+        "ECON-S009",
+        "ECON-S010",
+        "ECON-S011",
+        "ECON-S012",
+        "ECON-S013",
+        "ECON-S014",
+        "ECON-S015",
+        "ECON-S016",
+        "ECON-S017",
+        "ECON-S042",
+        "ECON-S043",
+        "ECON-S044",
+        "ECON-S045",
+        "ECON-S046",
+        "ECON-S047",
+        "ECON-S048",
+        "ECON-S049",
+        "ECON-S050",
+        "ECON-S051",
+        "ECON-S052"
+      ]
+    },
+    {
+      "gold_id": null,
+      "prediction_id": "E003",
+      "status": "finished",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b006",
+            "p011_b009"
+          ],
+          "name": "예측 품질 추정용 표본 비율",
+          "unit": "",
+          "value": "1/3 (random subsample)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b006",
+            "p011_b009"
+          ],
+          "name": "예측 콜백 산출 및 고/저 분류 대상 표본 비율",
+          "unit": "",
+          "value": "2/3 (remaining resumes)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b006",
+            "p011_b009"
+          ],
+          "name": "고/저 품질 분류 기준",
+          "unit": "",
+          "value": "예측 콜백의 중간값(median)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b006",
+            "p011_b009"
+          ],
+          "name": "추정 모형",
+          "unit": "",
+          "value": "probit regression of callback dummy"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b006",
+            "p011_b009"
+          ],
+          "name": "회귀 통제 변수",
+          "unit": "",
+          "value": "이력서 특성(Table 3), 성별 더미, 도시 더미, 6개 직종 더미, 채용 공고 직무 요구 사항 더미 벡터"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p011_b006",
+            "p011_b009"
+          ],
+          "name": "검정 방법",
+          "unit": "",
+          "value": "인종 내 품질 그룹 간 비율 검정(test of proportion)"
+        },
+        {
+          "applies_to": "예측 고품질(상위 중간값)",
+          "evidence_ids": [
+            "p011_b004",
+            "p011_b006"
+          ],
+          "name": "White 발송 이력서 수",
+          "unit": "",
+          "value": "816"
+        },
+        {
+          "applies_to": "예측 저품질(하위 중간값)",
+          "evidence_ids": [
+            "p011_b004",
+            "p011_b006"
+          ],
+          "name": "White 발송 이력서 수",
+          "unit": "",
+          "value": "822"
+        },
+        {
+          "applies_to": "예측 고품질(상위 중간값)",
+          "evidence_ids": [
+            "p011_b004",
+            "p011_b006"
+          ],
+          "name": "African-American 발송 이력서 수",
+          "unit": "",
+          "value": "814"
+        },
+        {
+          "applies_to": "예측 저품질(하위 중간값)",
+          "evidence_ids": [
+            "p011_b004",
+            "p011_b006"
+          ],
+          "name": "African-American 발송 이력서 수",
+          "unit": "",
+          "value": "819"
+        },
+        {
+          "applies_to": "예측 고품질(상위 중간값)",
+          "evidence_ids": [
+            "p011_b004",
+            "p011_b006"
+          ],
+          "name": "White 콜백률",
+          "unit": "%",
+          "value": "13.60"
+        },
+        {
+          "applies_to": "예측 저품질(하위 중간값)",
+          "evidence_ids": [
+            "p011_b004",
+            "p011_b006"
+          ],
+          "name": "White 콜백률",
+          "unit": "%",
+          "value": "7.18"
+        },
+        {
+          "applies_to": "예측 고품질(상위 중간값)",
+          "evidence_ids": [
+            "p011_b004",
+            "p011_b006"
+          ],
+          "name": "African-American 콜백률",
+          "unit": "%",
+          "value": "8.60"
+        },
+        {
+          "applies_to": "예측 저품질(하위 중간값)",
+          "evidence_ids": [
+            "p011_b004",
+            "p011_b006"
+          ],
+          "name": "African-American 콜백률",
+          "unit": "%",
+          "value": "5.37"
+        },
+        {
+          "applies_to": "예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값)",
+          "evidence_ids": [
+            "p011_b004",
+            "p011_b006"
+          ],
+          "name": "White 콜백률 차이",
+          "unit": "percentage points",
+          "value": "6.42"
+        },
+        {
+          "applies_to": "예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값)",
+          "evidence_ids": [
+            "p011_b004",
+            "p011_b006"
+          ],
+          "name": "White p-value",
+          "unit": "",
+          "value": "0.0000"
+        },
+        {
+          "applies_to": "예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값)",
+          "evidence_ids": [
+            "p011_b004",
+            "p011_b006"
+          ],
+          "name": "White 고/저 비율",
+          "unit": "",
+          "value": "1.89"
+        },
+        {
+          "applies_to": "예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값)",
+          "evidence_ids": [
+            "p011_b004",
+            "p011_b006"
+          ],
+          "name": "African-American 콜백률 차이",
+          "unit": "percentage points",
+          "value": "3.23"
+        },
+        {
+          "applies_to": "예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값)",
+          "evidence_ids": [
+            "p011_b004",
+            "p011_b006"
+          ],
+          "name": "African-American p-value",
+          "unit": "",
+          "value": "0.0104"
+        },
+        {
+          "applies_to": "예측 고품질(상위 중간값) vs 예측 저품질(하위 중간값)",
+          "evidence_ids": [
+            "p011_b004",
+            "p011_b006"
+          ],
+          "name": "African-American 고/저 비율",
+          "unit": "",
+          "value": "1.60"
+        }
+      ],
+      "false_negative_setting_ids": []
+    },
+    {
+      "gold_id": null,
+      "prediction_id": "E004",
+      "status": "no_new_evidence",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "전체 표본",
+          "evidence_ids": [
+            "p012_b009"
+          ],
+          "name": "종속 변수",
+          "unit": "",
+          "value": "콜백 더미(Callback Dummy)"
+        },
+        {
+          "applies_to": "전체 표본",
+          "evidence_ids": [
+            "p012_b009"
+          ],
+          "name": "추정 방법",
+          "unit": "",
+          "value": "probit 회귀"
+        },
+        {
+          "applies_to": "전체 표본",
+          "evidence_ids": [
+            "p012_b009"
+          ],
+          "name": "보고되는 효과 단위",
+          "unit": "",
+          "value": "연속 변수는 추정 한계 변화량, 더미 변수는 추정 이산 변화량"
+        },
+        {
+          "applies_to": "전체 표본",
+          "evidence_ids": [
+            "p012_b009"
+          ],
+          "name": "추가 통제 변수",
+          "unit": "",
+          "value": "도시 더미, 성별 더미, 6개 직종 더미, 고용 광고에 명시된 직무 요구 사항 더미 벡터"
+        },
+        {
+          "applies_to": "전체 표본",
+          "evidence_ids": [
+            "p012_b009"
+          ],
+          "name": "표준 오차 클러스터링 단위",
+          "unit": "",
+          "value": "고용주 광고(employment-ad) 수준"
+        },
+        {
+          "applies_to": "전체 표본",
+          "evidence_ids": [
+            "p012_b001"
+          ],
+          "name": "표본 크기",
+          "unit": "이력서",
+          "value": "4,870"
+        },
+        {
+          "applies_to": "White 이름 전용",
+          "evidence_ids": [
+            "p012_b001"
+          ],
+          "name": "표본 크기",
+          "unit": "이력서",
+          "value": "2,435"
+        },
+        {
+          "applies_to": "African-American 이름 전용",
+          "evidence_ids": [
+            "p012_b001"
+          ],
+          "name": "표본 크기",
+          "unit": "이력서",
+          "value": "2,435"
+        },
+        {
+          "applies_to": "전체 표본",
+          "evidence_ids": [
+            "p012_b001"
+          ],
+          "name": "경험 변수 스케일",
+          "unit": "*10",
+          "value": "Years of experience (*10)"
+        },
+        {
+          "applies_to": "전체 표본",
+          "evidence_ids": [
+            "p012_b001"
+          ],
+          "name": "경험 제곱 변수 스케일",
+          "unit": "*100",
+          "value": "Years of experience^2 (*100)"
+        },
+        {
+          "applies_to": "전체 표본",
+          "evidence_ids": [
+            "p012_b001"
+          ],
+          "name": "공동 영인 검정 통계량",
+          "unit": "카이제곱",
+          "value": "54.50 (p=0.0000)"
+        },
+        {
+          "applies_to": "White 이름 전용",
+          "evidence_ids": [
+            "p012_b001"
+          ],
+          "name": "공동 영인 검정 통계량",
+          "unit": "카이제곱",
+          "value": "57.59 (p=0.0000)"
+        },
+        {
+          "applies_to": "African-American 이름 전용",
+          "evidence_ids": [
+            "p012_b001"
+          ],
+          "name": "공동 영인 검정 통계량",
+          "unit": "카이제곱",
+          "value": "23.85 (p=0.0080)"
+        },
+        {
+          "applies_to": "전체 표본",
+          "evidence_ids": [
+            "p012_b001"
+          ],
+          "name": "예측 콜백 표준편차",
+          "unit": "",
+          "value": "0.047"
+        },
+        {
+          "applies_to": "White 이름 전용",
+          "evidence_ids": [
+            "p012_b001"
+          ],
+          "name": "예측 콜백 표준편차",
+          "unit": "",
+          "value": "0.062"
+        },
+        {
+          "applies_to": "African-American 이름 전용",
+          "evidence_ids": [
+            "p012_b001"
+          ],
+          "name": "예측 콜백 표준편차",
+          "unit": "",
+          "value": "0.037"
+        }
+      ],
+      "false_negative_setting_ids": []
+    },
+    {
+      "gold_id": null,
+      "prediction_id": "E009",
+      "status": "recheck_budget_exhausted",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "White female",
+          "evidence_ids": [
+            "p022_b001",
+            "p022_b014"
+          ],
+          "name": "이름 그룹의 전체 출생 비중",
+          "unit": "%",
+          "value": "3.8 percent"
+        },
+        {
+          "applies_to": "African-American female",
+          "evidence_ids": [
+            "p022_b001",
+            "p022_b014"
+          ],
+          "name": "이름 그룹의 전체 출생 비중",
+          "unit": "%",
+          "value": "7.1 percent"
+        },
+        {
+          "applies_to": "White male",
+          "evidence_ids": [
+            "p022_b001",
+            "p022_b014"
+          ],
+          "name": "이름 그룹의 전체 출생 비중",
+          "unit": "%",
+          "value": "1.7 percent"
+        },
+        {
+          "applies_to": "African-American male",
+          "evidence_ids": [
+            "p022_b001",
+            "p022_b014"
+          ],
+          "name": "이름 그룹의 전체 출생 비중",
+          "unit": "%",
+          "value": "3.1 percent"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p019_b004"
+          ],
+          "name": "분석 단위",
+          "unit": "",
+          "value": "개별 이름"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p019_b004"
+          ],
+          "name": "비교 대상 연습",
+          "unit": "",
+          "value": "Table 8과 유사한 연습"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p019_b004"
+          ],
+          "name": "측정 지표",
+          "unit": "",
+          "value": "이름별 콜백률과 이름 빈도 간의 순위 상관(rank-order correlation)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p022_b014"
+          ],
+          "name": "이름 빈도 자료 출처 및 기간",
+          "unit": "",
+          "value": "매사추세츠주 출생, 1974~1979년"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p022_b014"
+          ],
+          "name": "이름 빈도 지표 정의",
+          "unit": "",
+          "value": "해당 인종 그룹 내 모든 출생에서 해당 이름들이 차지하는 비중(proportion of all births in that race group)"
+        }
+      ],
+      "false_negative_setting_ids": []
+    },
+    {
+      "gold_id": null,
+      "prediction_id": "E010",
+      "status": "no_new_evidence",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p015_b006",
+            "p016_b003"
+          ],
+          "name": "직업 범주 수",
+          "unit": "개",
+          "value": "6"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p015_b006"
+          ],
+          "name": "직업 범주 목록",
+          "unit": "",
+          "value": "경영자/관리자; 행정 감독자; 영업 대표; 영업 직원; 비서/법률 보조; 사무직"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p016_b003"
+          ],
+          "name": "산업 범주 수",
+          "unit": "개",
+          "value": "6"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p016_b003"
+          ],
+          "name": "산업 범주 목록",
+          "unit": "",
+          "value": "제조; 운송/통신; 도소매; 금융/보험/부동산; 비즈니스/개인 서비스; 보건/교육/사회 서비스"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p016_b003"
+          ],
+          "name": "임금 격차 기준 연도/출처",
+          "unit": "",
+          "value": "1990 Census-based measures"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p016_b003"
+          ],
+          "name": "임금 격차 측정 대상",
+          "unit": "",
+          "value": "직업 및 산업 수입; White/African-American 임금 격차"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p016_b003"
+          ],
+          "name": "분류 단위",
+          "unit": "",
+          "value": "고용 광고(직업·산업 분류 가능 건)"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p016_b005"
+          ],
+          "name": "영가설",
+          "unit": "",
+          "value": "모든 직업·산업 범주에서 인종 간 콜백 격차가 동일함"
+        },
+        {
+          "applies_to": "shared",
+          "evidence_ids": [
+            "p016_b005"
+          ],
+          "name": "예외 범주",
+          "unit": "",
+          "value": "운송/통신(양의 격차 미관찰)"
+        }
+      ],
+      "false_negative_setting_ids": []
+    },
+    {
+      "gold_id": null,
+      "prediction_id": "E011",
+      "status": "recheck_failed",
+      "matched": [],
+      "false_positive_settings": [
+        {
+          "applies_to": "고용주 우편번호의 아프리카계 미국인 비율 행(Table 7 마지막 행)",
+          "evidence_ids": [
+            "p014_b010",
+            "p014_b012",
+            "p014_b013",
+            "p014_b014",
+            "p014_b015",
+            "p014_b016"
+          ],
+          "name": "샘플 정의",
+          "unit": "이력서",
+          "value": "발송 이력서 중 고용주 위치(우편번호) 확인 가능한 하위 샘플 (N = 1,918); 전체 발송 이력서 N=4,870 중 이 행에 한해 제한"
+        },
+        {
+          "applies_to": "고용주 우편번호의 아프리카계 미국인 비율 행(Table 7 마지막 행)",
+          "evidence_ids": [
+            "p014_b013",
+            "p014_b014",
+            "p014_b015",
+            "p014_b016"
+          ],
+          "name": "회귀 모형",
+          "unit": "",
+          "value": "콜백 더미를 종속 변수로 하는 별도 프로빗 회귀; 독립 변수: 아프리카계 미국인 이름 더미, 해당 특성 더미, 해당 특성 × 아프리카계 미국인 이름 상호작용 항"
+        },
+        {
+          "applies_to": "고용주 우편번호의 아프리카계 미국인 비율 행(Table 7 마지막 행)",
+          "evidence_ids": [
+            "p014_b013",
+            "p014_b014",
+            "p014_b015",
+            "p014_b016"
+          ],
+          "name": "보고 계수",
+          "unit": "",
+          "value": "상호작용 항에 대한 추정 확률 변화(marginal effect on callbacks for African-American names)"
+        },
+        {
+          "applies_to": "고용주 우편번호의 아프리카계 미국인 비율 행(Table 7 마지막 행)",
+          "evidence_ids": [
+            "p014_b013"
+          ],
+          "name": "표준오차 보정",
+          "unit": "",
+          "value": "고용 광고 수준(clustering at the employment-ad level)에서 군집화된 표준오차"
+        },
+        {
+          "applies_to": "고용주 우편번호의 아프리카계 미국인 비율 행(Table 7 마지막 행)",
+          "evidence_ids": [
+            "p014_b010",
+            "p014_b012"
+          ],
+          "name": "고용주 우편번호의 아프리카계 미국인 비율 표본 통계량",
+          "unit": "",
+          "value": "평균 0.08, 표준편차 0.15"
+        },
+        {
+          "applies_to": "도시별 재추정(미보고)",
+          "evidence_ids": [
+            "p016_b007"
+          ],
+          "name": "도시별 재추정 단위",
+          "unit": "도시",
+          "value": "도시별로 별도 회귀 재추정(구체적 도시명·수치 미보고; 시카고에서만 통계적 유의라고 서술)"
+        }
+      ],
+      "false_negative_setting_ids": []
+    }
+  ]
+}

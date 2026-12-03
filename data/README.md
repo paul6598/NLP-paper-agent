@@ -1,6 +1,6 @@
 # 평가 데이터
 
-기말 발표는 논문 9편의 실험 50건을 평가한다. 아래 표는 개발용 자료를 포함한 전체 13편의 출처와 채점표를 담고 있다. [발표 범위와 읽기 자료](PRESENTATION_SCOPE.md) · [최신 평가 결과](SCORECARD_RESULTS_20261201.md) · [11월 30일 집계](archive/SCORECARD_RESULTS_20261130.md)
+기말 발표는 논문 9편의 실험 50건을 평가한다. 아래 표는 개발용 자료를 포함한 전체 13편의 출처와 기본 채점표를 담고 있다. [발표 범위, 읽기 자료와 최종 결과](PRESENTATION_SCOPE.md) · [12월 1일 집계](SCORECARD_RESULTS_20261201.md) · [11월 30일 집계](archive/SCORECARD_RESULTS_20261130.md)
 
 ## 논문과 기준 판본
 
@@ -27,5 +27,5 @@ HLAS, CALM, RARe는 개발·검증 사례다. Attention Is All You Need는 기�
 - `metadata.json`에는 판본 해시와 검토 상태가 있다.
 - `inventory_reference.json`에는 전체 실험과 경계 판단 근거가 있다.
 - `evaluation_revised.jsonl`은 결과·주장 채점 기준의 원본이다. 발표용 9편은 `settings_reference.json`에 원문에 명시된 재현 설정을 별도로 둔다. `scorecard.json`은 두 자료를 컴파일한 평가 입력이다. `evaluation_draft.jsonl`과 `archive/`는 이전 결과를 재현할 때 사용한다.
-- 발표용 범위와 점수는 [9편 50건 범위](PRESENTATION_SCOPE.md)와 [12월 1일 재평가](SCORECARD_RESULTS_20261201.md)에 있다.
+- 발표용 결과 채점표는 기본 채점표에 [수치·해석 분리 기준](analysis_score_splits.json)을 적용해 생성한다. [생성 방법](../docs/EVALUATION_PIPELINE.md#5-저장-결과-재채점)
 - 원문 위치는 PDF의 1부터 시작하는 페이지 번호로 기록한다. GitHub 체크아웃에서 전체 판본 검증을 실행하려면 메타데이터가 가리키는 PDF와 파일럿 예측 파일을 팀 작업 환경에서 별도로 확보해야 한다.

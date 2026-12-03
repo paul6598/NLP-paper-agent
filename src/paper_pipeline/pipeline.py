@@ -12,10 +12,10 @@ import requests
 API = 'https://openrouter.ai/api/v1'
 
 
-def _http_worker(headers, body, output):
+def _http_worker(headers, body, output, deadline=180):
     try:
         response = requests.post(API + '/chat/completions', headers=headers, json=body,
-                                 timeout=(15, 180))
+                                 timeout=(15, deadline))
         output.put((response.status_code, response.json()))
     except (requests.RequestException, ValueError):
         output.put((0, {}))
@@ -25,7 +25,7 @@ def post_completion(headers, body, deadline=180):
     """Wall-clock deadline, including providers that keep a connection alive indefinitely."""
     context = multiprocessing.get_context('spawn')
     output = context.Queue()
-    process = context.Process(target=_http_worker, args=(headers, body, output))
+    process = context.Process(target=_http_worker, args=(headers, body, output, deadline))
     process.start()
     try:
         status, payload = output.get(timeout=deadline)

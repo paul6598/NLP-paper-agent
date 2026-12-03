@@ -1,0 +1,37 @@
+{
+  "paper_id": "audio",
+  "status": "development_draft",
+  "metric_scope": "experiment_discovery_one_to_one",
+  "tp": 2,
+  "fp": 6,
+  "fn": 1,
+  "precision": 0.25,
+  "recall": 0.6666666666666666,
+  "f1": 0.36363636363636365,
+  "matches": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "AUDIO-E02"
+    },
+    {
+      "prediction_id": "E002",
+      "gold_id": "AUDIO-E01"
+    }
+  ],
+  "false_positive_ids": [
+    "E003",
+    "E004",
+    "E005",
+    "E006",
+    "E007",
+    "E008"
+  ],
+  "false_negative_ids": [
+    "AUDIO-E03"
+  ],
+  "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+  "reference_sha256": "23c8a3d27bd3758f69aba1c157956500f1506da24599ad90a97f3010272b13ae",
+  "prediction_sha256": "3fbaf429c0850be530967b62d722cece5b40606f0c3e101ad5e882b52df48ed9",
+  "pdf_sha256": "3884323c4cdd8736f9651a07c0cca3cb6cd262ba2e92c9ed509982ac5a78efaf",
+  "alignment_sha256": "94729d5bd8f253170fe422aff4d023cfcc99de7ae06a6e5c5a253a2eb4df614b"
+}

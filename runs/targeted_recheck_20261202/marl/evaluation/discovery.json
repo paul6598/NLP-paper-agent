@@ -1,0 +1,43 @@
+{
+  "paper_id": "marl",
+  "status": "development_draft",
+  "metric_scope": "experiment_discovery_one_to_one",
+  "tp": 5,
+  "fp": 2,
+  "fn": 0,
+  "precision": 0.7142857142857143,
+  "recall": 1.0,
+  "f1": 0.8333333333333334,
+  "matches": [
+    {
+      "prediction_id": "E001",
+      "gold_id": "MARL-E01"
+    },
+    {
+      "prediction_id": "E004",
+      "gold_id": "MARL-E02"
+    },
+    {
+      "prediction_id": "E005",
+      "gold_id": "MARL-E03"
+    },
+    {
+      "prediction_id": "E006",
+      "gold_id": "MARL-E04"
+    },
+    {
+      "prediction_id": "E007",
+      "gold_id": "MARL-E05"
+    }
+  ],
+  "false_positive_ids": [
+    "E002",
+    "E003"
+  ],
+  "false_negative_ids": [],
+  "note": "Inventory only. Result correctness, settings, claim links, and analysis completion are separate.",
+  "reference_sha256": "5f82ced9ef268ed8f9366e61608ed04a22b7e9e1b52b7dd58d1d30bed28f62c4",
+  "prediction_sha256": "cd8e883479a57ef7751335c4af54ccba3db9ec3b08be1df983d0fd3ffc9a5b86",
+  "pdf_sha256": "1c7d54af463f6a877a7acd95435f357dd9e7945a3d19f950e6fd44da3d542096",
+  "alignment_sha256": "5ed8e09b49b87bb2ac8b503fc76ec873b2b39ec0723809e7898c4201c9432068"
+}

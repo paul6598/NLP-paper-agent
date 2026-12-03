@@ -8,6 +8,7 @@ import re
 STATUS = {
     'finished': '분석 완료',
     'partial': '부분 완료',
+    'no_experiments_found': '찾은 실험 없음',
     'inventory_failed': '실험 목록 추출 실패',
     'invalid_inventory': '실험 목록 검증 실패',
     'inventory_limit_exceeded': '실험 수 한도 초과',
@@ -21,6 +22,8 @@ STATUS = {
     'api_error': '모델 API 오류',
     'transport_error': '모델 연결 오류',
 }
+RECHECK_STATUSES = ('recheck_budget_exhausted', 'no_new_evidence', 'invalid_tool_request', 'recheck_failed')
+USABLE_ANALYSIS_STATES = frozenset(('finished', *RECHECK_STATUSES))
 FINDINGS = {'reporting_gap': '보고상 확인 사항', 'scope_limitation': '해석 범위', 'unknown': '미확인 사항'}
 PUNCTUATION = re.compile(r'([\\`*_{}\[\]<>|!#&~$])')
 EVIDENCE_ID = r'(?:p(?P<text_page>\d{3,})\\?_b\d{3,}|image:(?:page_(?P<image_page>\d{3,})|[A-Za-z0-9_-]+))'
@@ -49,19 +52,40 @@ def plain(value):
     return PUNCTUATION.sub(r'\\\1', ' '.join(text.split()))
 
 
+def has_analysis(item):
+    analysis = item.get('analysis')
+    return item.get('status') in USABLE_ANALYSIS_STATES and isinstance(analysis, dict) and bool(analysis)
+
+
+def analysis_progress(results, found):
+    done = sum(has_analysis(row) for row in results)
+    status = 'no_experiments_found' if found == 0 else 'finished' if done == found else 'partial'
+    return {'status': status, 'analyzed_experiments': done}
+
+
 def render(inspection):
     inventory = inspection.get('inventory') or {}
     summary = inspection['run_status']
     stored = {row['experiment']['experiment_id']: row for row in inspection['experiments']}
     experiments = inventory.get('experiments') or [row['experiment'] for row in stored.values()]
     found = summary.get('n', len(experiments))
-    done = sum(row['status'] == 'finished' for row in stored.values())
-    status = STATUS.get(summary['status'], summary['status'])
-    lines = [f'# {plain(inspection["paper_id"])} — 논문 실험 분석', '',
-             f'**{plain(status)}** · 찾은 실험 {found}개 · 분석 완료 {done}/{found}개']
+    progress = analysis_progress(stored.values(), found)
+    done = progress['analyzed_experiments']
+    state = summary['status']
+    if state in ('finished', 'partial', 'no_experiments_found'):
+        state = progress['status']
+    heading = f'찾은 실험 {found}개 · 분석 완료 {done}/{found}개'
+    if state != 'finished':
+        heading = f'{STATUS.get(state, state)} · {heading}'
+    lines = [f'# {plain(inspection["paper_id"])} — 논문 실험 분석', '', f'**{plain(heading)}**']
     if 'r' in summary:
-        lines[-1] += f' · 추가 읽기 후 재분석 {summary["r"]}회'
+        lines[-1] += f' · 추가 확인 호출 {summary["r"]}회'
     lines.append('')
+    recheck_counts = [(state, sum(row['status'] == state and has_analysis(row) for row in stored.values()))
+                      for state in RECHECK_STATUSES]
+    recheck_notes = ' · '.join(f'{STATUS[state]} {count}건' for state, count in recheck_counts if count)
+    if recheck_notes:
+        lines.extend([f'**추가 확인 상태** · {recheck_notes}', ''])
     if summary.get('error') or summary.get('record_status'):
         reason = summary.get('error') or STATUS.get(summary['record_status'], summary['record_status'])
         lines.extend([plain(reason), ''])
@@ -71,15 +95,18 @@ def render(inspection):
         lines.extend(['## 실험 목록', ''])
         for exp in experiments:
             eid = exp['experiment_id']
-            state = stored.get(eid, {}).get('status', 'pending')
+            item = stored.get(eid, {})
+            state = item.get('status', 'pending')
             label = plain(STATUS.get(state, state))
+            if has_analysis(item) and state in RECHECK_STATUSES:
+                label = f'분석 완료 · {label}'
             lines.append(f'- [{plain(eid)} — {plain(exp["question"])}](#{eid.lower()}) · {label}')
         lines.append('')
     for exp in experiments:
         eid = exp['experiment_id']
         item = stored.get(eid, {})
         state = item.get('status', 'pending')
-        analysis = item.get('analysis') if state != 'invalid_evidence' else None
+        analysis = item['analysis'] if has_analysis(item) else None
         lines.extend([f'## {eid}', '', f'**{plain(exp["question"])}**', ''])
         if exp.get('comparison'):
             lines.extend([f'**비교 설계** · {plain(exp["comparison"])}', ''])
@@ -90,7 +117,7 @@ def render(inspection):
             lines.extend([f'**{plain(STATUS.get(state, state))}** · 표시할 검증된 분석 결과가 없습니다.', ''])
             continue
         if state != 'finished':
-            lines.extend([f'**{plain(STATUS.get(state, state))}** · 현재까지의 분석입니다.', ''])
+            lines.extend([f'**{plain(STATUS.get(state, state))}** · 확보한 분석을 표시합니다.', ''])
         if analysis.get('conditions') and analysis['conditions'] != exp.get('comparison'):
             lines.extend([f'**실험 조건** · {plain(analysis["conditions"])}', ''])
         key_results = plain(analysis.get('key_results')) or plain(analysis.get('summary'))
@@ -123,7 +150,7 @@ def render(inspection):
     if inventory.get('limitations'):
         lines.extend(['## 논문 분석 범위와 한계', '',
                       *(f'- {plain(note)}' for note in inventory['limitations']), ''])
-    lines.extend(['---', '', '이 보고서는 Agent가 PDF에서 추출한 분석입니다. 완료 상태는 처리 진행도를 뜻합니다.',
+    lines.extend(['---', '', '분석 완료는 형식과 출처 검사를 통과해 보고서에 표시할 수 있는 분석이 있다는 뜻입니다.',
                   '', '[구조화 결과](inspection.json) · [실행 상태](run_status.json)', ''])
     return '\n'.join(lines)
 

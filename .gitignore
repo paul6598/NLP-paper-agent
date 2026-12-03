@@ -32,6 +32,26 @@ __pycache__/
 /runs/presentation_eval_20261201/codex_review/*/*
 !/runs/presentation_eval_20261201/codex_review/*/review.json
 
+!/runs/targeted_recheck_20261202/
+/runs/targeted_recheck_20261202/*
+!/runs/targeted_recheck_20261202/comparison.json
+!/runs/targeted_recheck_20261202/*/
+/runs/targeted_recheck_20261202/*/*
+!/runs/targeted_recheck_20261202/*/inspection.json
+!/runs/targeted_recheck_20261202/*/inspection.md
+!/runs/targeted_recheck_20261202/*/run_status.json
+!/runs/targeted_recheck_20261202/*/evaluation/
+/runs/targeted_recheck_20261202/*/evaluation/*
+!/runs/targeted_recheck_20261202/*/evaluation/discovery.json
+!/runs/targeted_recheck_20261202/*/evaluation/settings.json
+
+!/runs/inventory_budget_frozen_20261203/
+/runs/inventory_budget_frozen_20261203/*
+!/runs/inventory_budget_frozen_20261203/comparison.json
+!/runs/full_text_eval_20261203/
+/runs/full_text_eval_20261203/*
+!/runs/full_text_eval_20261203/comparison.json
+
 !/runs/archive/
 /runs/archive/*
 !/runs/archive/attention_is_all_you_need_demo/
